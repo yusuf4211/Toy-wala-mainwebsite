@@ -15,7 +15,7 @@ const OrderHistory = () => {
           <div className="text-center h-100 d-flex justify-content-center align-items-center">
             <div className="card-body">
               <h5 className="mb-4">You have not ordered any product</h5>
-              <a href="#" type="button" className="btn btn-primary my-3">Order Now</a>
+              <a href="/" type="button" className="btn btn-primary my-3">Order Now</a>
             </div>
           </div>
         </div>
@@ -40,10 +40,10 @@ const OrderHistory = () => {
                         <span className="name">VIEW ITEMS</span>
                       </button>
                       <div className="dropdown-menu my-0">
-                        <a className="dropdown-item" href="#">VIEW ITEMS 1</a>
-                        <a className="dropdown-item" href="#">VIEW ITEMS 2</a>
-                        <a className="dropdown-item" href="#">VIEW ITEMS 3</a>
-                        <a className="dropdown-item" href="#">VIEW ITEMS 4</a>
+                        <a className="dropdown-item" href="/">VIEW ITEMS 1</a>
+                        <a className="dropdown-item" href="/">VIEW ITEMS 2</a>
+                        <a className="dropdown-item" href="/">VIEW ITEMS 3</a>
+                        <a className="dropdown-item" href="/">VIEW ITEMS 4</a>
                       </div>
                     </div>
                   </div>
@@ -71,10 +71,10 @@ const OrderHistory = () => {
                         <span className="name">VIEW ITEMS</span>
                       </button>
                       <div className="dropdown-menu my-0">
-                        <a className="dropdown-item" href="#">VIEW ITEMS 1</a>
-                        <a className="dropdown-item" href="#">VIEW ITEMS 2</a>
-                        <a className="dropdown-item" href="#">VIEW ITEMS 3</a>
-                        <a className="dropdown-item" href="#">VIEW ITEMS 4</a>
+                        <a className="dropdown-item" href="/">VIEW ITEMS 1</a>
+                        <a className="dropdown-item" href="/">VIEW ITEMS 2</a>
+                        <a className="dropdown-item" href="/">VIEW ITEMS 3</a>
+                        <a className="dropdown-item" href="/">VIEW ITEMS 4</a>
                       </div>
                     </div>
                   </div>
@@ -102,10 +102,10 @@ const OrderHistory = () => {
                         <span className="name">VIEW ITEMS</span>
                       </button>
                       <div className="dropdown-menu my-0">
-                        <a className="dropdown-item" href="#">VIEW ITEMS 1</a>
-                        <a className="dropdown-item" href="#">VIEW ITEMS 2</a>
-                        <a className="dropdown-item" href="#">VIEW ITEMS 3</a>
-                        <a className="dropdown-item" href="#">VIEW ITEMS 4</a>
+                        <a className="dropdown-item" href="/">VIEW ITEMS 1</a>
+                        <a className="dropdown-item" href="/">VIEW ITEMS 2</a>
+                        <a className="dropdown-item" href="/">VIEW ITEMS 3</a>
+                        <a className="dropdown-item" href="/">VIEW ITEMS 4</a>
                       </div>
                     </div>
                   </div>
@@ -133,10 +133,10 @@ const OrderHistory = () => {
                         <span className="name">VIEW ITEMS</span>
                       </button>
                       <div className="dropdown-menu my-0">
-                        <a className="dropdown-item" href="#">VIEW ITEMS 1</a>
-                        <a className="dropdown-item" href="#">VIEW ITEMS 2</a>
-                        <a className="dropdown-item" href="#">VIEW ITEMS 3</a>
-                        <a className="dropdown-item" href="#">VIEW ITEMS 4</a>
+                        <a className="dropdown-item" href="/">VIEW ITEMS 1</a>
+                        <a className="dropdown-item" href="/">VIEW ITEMS 2</a>
+                        <a className="dropdown-item" href="/">VIEW ITEMS 3</a>
+                        <a className="dropdown-item" href="/">VIEW ITEMS 4</a>
                       </div>
                     </div>
                   </div>

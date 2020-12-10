@@ -8,32 +8,32 @@ const Categories = () => {
         <div className="row">
           <div className="col-12 categories-product-slider">
             <div className="categories-product-carousel"> 
-              <a href="#" className="card text-center col-auto py-4">
+              <a href="/" className="card text-center col-auto py-4">
                 <div className="card-body px-3">
                   All
                 </div>
               </a>
-              <a href="#" className="card text-center col-auto py-4">
+              <a href="/" className="card text-center col-auto py-4">
                 <div className="card-body px-3">
                   Actions
                 </div>
               </a>
-              <a href="#" className="card text-center col-auto py-4">
+              <a href="/" className="card text-center col-auto py-4">
                 <div className="card-body px-3">
                   Bath Toys
                 </div>
               </a>
-              <a href="#" className="card text-center col-auto py-4">
+              <a href="/" className="card text-center col-auto py-4">
                 <div className="card-body px-3">
                   Board Games
                 </div>
               </a>
-              <a href="#" className="card text-center col-auto py-4">
+              <a href="/" className="card text-center col-auto py-4">
                 <div className="card-body px-3">
                   Eggs &amp; Dairy
                 </div>
               </a>
-              <a href="#" className="card text-center col-auto py-4">
+              <a href="/" className="card text-center col-auto py-4">
                 <div className="card-body px-3">
                   Indoor Outdoor Play
                 </div>
@@ -43,12 +43,12 @@ const Categories = () => {
                   Puzzle
                 </div>
               </a>
-              <a href="#" className="card text-center col-auto py-4">
+              <a href="/" className="card text-center col-auto py-4">
                 <div className="card-body px-3">
                   Sport
                 </div>
               </a>
-              <a href="#" className="card text-center col-auto py-4">
+              <a href="/" className="card text-center col-auto py-4">
                 <div className="card-body px-3">
                   Cars
                 </div>

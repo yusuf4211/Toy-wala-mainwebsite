@@ -5,7 +5,7 @@ import '../style/css/custom.css'
 import SideTab from '../components/others/SideTab'
 // import '../style/scss/custom.scss'
 import Account from './Account'
-import Wallet from './Wallet'
+// import Wallet from './Wallet'
 import OrderHistory from './OrderHistory'
 import Address from './Address';
 // import Account from './Account'

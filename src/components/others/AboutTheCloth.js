@@ -19,7 +19,7 @@ const AboutTheCloth = () => {
               <source media="(min-width:768px)" srcSet="assets/images/banners/768x350.jpg" />
               <source media="(min-width:576px)" srcSet="assets/images/banners/576x300.jpg" />
               <source media="(min-width:425px)" srcSet="assets/images/banners/425300.jpg" />
-              <img src="assets/images/banners/320x300.jpg" alt="banner image" className="img-fluid w-100" />
+              <img src="assets/images/banners/320x300.jpg" alt="" className="img-fluid w-100" />
             </picture>
           </div>
         </div>

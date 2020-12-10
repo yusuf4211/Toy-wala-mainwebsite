@@ -18,22 +18,22 @@ const ImageGallery = () => {
                     </button>
                   </div>
                   <div className="img-holer">
-                    <img src alt="image" className="img-fluid w-100" />
+                    <img src alt="" className="img-fluid w-100" />
                   </div>
                 </div>
               </div>
               <div className="product-item-images">
                 <div className="product-item-images-holer">
-                  <img src="assets/images/product/product4.jpg" alt="image" className="img-fluid w-100" />
+                  <img src="assets/images/product/product4.jpg" alt="" className="img-fluid w-100" />
                 </div>
                 <div className="product-item-images-holer">
-                  <img src="assets/images/product/product4.jpg" alt="image" className="img-fluid w-100" />
+                  <img src="assets/images/product/product4.jpg" alt="" className="img-fluid w-100" />
                 </div>
                 <div className="product-item-images-holer">
-                  <img src="assets/images/product/product5.jpg" alt="image" className="img-fluid w-100" />
+                  <img src="assets/images/product/product5.jpg" alt="" className="img-fluid w-100" />
                 </div>
                 <div className="product-item-images-holer">
-                  <img src="assets/images/product/product5.jpg" alt="image" className="img-fluid w-100" />
+                  <img src="assets/images/product/product5.jpg" alt="" className="img-fluid w-100" />
                 </div>
               </div>
             </div>

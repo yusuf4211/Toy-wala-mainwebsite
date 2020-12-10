@@ -1,7 +1,7 @@
 import React from 'react';
 import Header from '../components/header/HeaderOne';
 
-import ImportantDetails from '../components/others/ImportantDetails';
+// import ImportantDetails from '../components/others/ImportantDetails';
 import Footer from '../components/footer/Footer';
 
 

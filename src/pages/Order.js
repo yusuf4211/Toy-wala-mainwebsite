@@ -245,7 +245,7 @@ const Order = () => {
                 <div className="card-header bg-none font-weight-medium">My Cart</div>
                 <div className="card-body p-0">
                   <div className="product-card d-xl-flex">
-                    <div className="producr-image-holder col-xl-5 p-3"><img src="assets/images/product/product1.jpg" alt="image" className="img-fluid w-100" /></div>
+                    <div className="producr-image-holder col-xl-5 p-3"><img src="assets/images/product/product1.jpg" alt="" className="img-fluid w-100" /></div>
                     <div className="product-card-content p-xl-2 px-3 d-flex align-items-center">
                       <div>
                         <div className="mb-2 font-weight-medium">Toys Name</div>
@@ -254,7 +254,7 @@ const Order = () => {
                     </div>
                   </div>
                   <div className="product-card d-xl-flex">
-                    <div className="producr-image-holder col-xl-5 p-3"><img src="assets/images/product/product1.jpg" alt="image" className="img-fluid w-100" /></div>
+                    <div className="producr-image-holder col-xl-5 p-3"><img src="assets/images/product/product1.jpg" alt="" className="img-fluid w-100" /></div>
                     <div className="product-card-content p-xl-2 px-3 d-flex align-items-center">
                       <div>
                         <div className="mb-2 font-weight-medium">Toys Name</div>
@@ -263,7 +263,7 @@ const Order = () => {
                     </div>
                   </div>
                   <div className="product-card d-xl-flex">
-                    <div className="producr-image-holder col-xl-5 p-3"><img src="assets/images/product/product1.jpg" alt="image" className="img-fluid w-100" /></div>
+                    <div className="producr-image-holder col-xl-5 p-3"><img src="assets/images/product/product1.jpg" alt="" className="img-fluid w-100" /></div>
                     <div className="product-card-content p-xl-2 px-3 d-flex align-items-center">
                       <div>
                         <div className="mb-2 font-weight-medium">Toys Name</div>

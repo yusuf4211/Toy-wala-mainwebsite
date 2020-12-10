@@ -46,13 +46,15 @@ const Header = () => {
           <a className="btn btn-search rounded-0 nav-link d-md-none" data-toggle="collapse" href="#searchdrop" aria-expanded="false" aria-controls="searchdrop">
             <span className><i className="ti-search" /></span>
           </a>
-          <a className="btn btns rounded-0 nav-link" data-toggle="collapse" href="#searchdrop" aria-expanded="false" aria-controls="searchdrop">
-            <span className="mr-1"><i className="fas fa-user" /></span>
-            <span className="name">Sign up</span>
+          <a class="btn text-dark btns rounded-0 nav-link signup-tab-open" data-backdrop="static" data-keyboard="false" data-toggle="modal" href="#login-signup-modal" aria-expanded="false" aria-controls="login-signup-modal-title"
+           data-href="#signup">
+            <span class="mr-1"><i class="fas fa-user"></i></span>
+            <span class="name">Sign up</span>
           </a>
-          <a className="btn btns rounded-0 nav-link d-flex align-items-center" data-toggle="modal" href="#login-signup-modal" aria-expanded="false" aria-controls="login-signup-modal-title">
-            <span className="sprite-icon icon-sigin-alt w-20p" />
-            <span className="name">Login</span>
+
+          <a class="btn text-dark btns rounded-0 nav-link d-flex align-items-center signup-tab-open" data-backdrop="static" data-keyboard="false" data-toggle="modal" href="#login-signup-modal" aria-expanded="false" aria-controls="login-signup-modal-title" data-href="#login">
+            <span class="sprite-icon icon-sigin-alt w-20p"></span>
+            <span class="name">Login</span>
           </a>
           {/* <div class="dropdown-menu my-0" id="my-account-dropdown">
           <a class="dropdown-item" id="my-account-drop-tab" data-toggle="pill" href="#my-account" role="tab" aria-controls="my-account" aria-selected="true">My Account</a>
@@ -91,7 +93,7 @@ const Header = () => {
                     <h5 className="card-title mb-3">Your Cart is Empty</h5>
                     <p>You haven’t added any toys item in your
                       cart yet!</p>
-                    <a href="#" className="btn btn-primary mt-4">Browse Products</a>
+                    <a href="/" className="btn btn-primary mt-4">Browse Products</a>
                   </div>
                 </div>
               </div>
@@ -103,7 +105,7 @@ const Header = () => {
                   <div className="card product">
                     <div className="row mx-0 align-items-center">
                       <div className="col-3 col-max-xxs-12 px-0 product-img">
-                        <img src="assets/images/product/product1.jpg" alt="image" className="img-fluid" />
+                        <img src="assets/images/product/product1.jpg" alt="" className="img-fluid" />
                       </div>
                       <div className="col col-max-xxs-12 flex-column justify-content-between pr-0">
                         <div className="text-dark pt-3">Toys Name</div>
@@ -138,7 +140,7 @@ const Header = () => {
                   <div className="card product">
                     <div className="row mx-0 align-items-center">
                       <div className="col-3 col-max-xxs-12 px-0 product-img">
-                        <img src="assets/images/product/product1.jpg" alt="image" className="img-fluid" />
+                        <img src="assets/images/product/product1.jpg" alt="" className="img-fluid" />
                       </div>
                       <div className="col col-max-xxs-12 flex-column justify-content-between pr-0">
                         <div className="text-dark pt-3">Toys Name</div>
@@ -173,7 +175,7 @@ const Header = () => {
                   <div className="card product">
                     <div className="row mx-0 align-items-center">
                       <div className="col-3 col-max-xxs-12 px-0 product-img">
-                        <img src="assets/images/product/product1.jpg" alt="image" className="img-fluid" />
+                        <img src="assets/images/product/product1.jpg" alt="" className="img-fluid" />
                       </div>
                       <div className="col col-max-xxs-12 flex-column justify-content-between pr-0">
                         <div className="text-dark pt-3">Toys Name</div>
@@ -209,7 +211,7 @@ const Header = () => {
                 <div className="coupon-apply card">
                   <p className="text-dark h6 mt-2">Coupon</p>
                   <div className="input-group input-group-lg inputs mt-3 mb-1">
-                    <input type="text" className="form-control bg-none" placeholder="Type Coupon Code" aria-label aria-describedby="basic-addon1" />
+                    <input type="text" className="form-control bg-none" placeholder="Type Coupon Code" aria-describedby="basic-addon1" />
                     <div className="input-group-append">
                       <button type className="input-group-text bg-none text-warning save-details">Apply</button>
                       <button type className="input-group-text bg-none text-warning edit-details" style={{display: 'none'}}>Change</button>
@@ -250,7 +252,7 @@ const Header = () => {
               <div className="card card-body rounded-0 p-0 border-0">
                 <div className="col-md-10 col-11 align-self-center text-center">
                   <h3 className="main-heading text-uppercase text-center">What are you looking for?</h3>
-                  <input type="text" className="form-control rounded-0 h-100 py-3 my-3" placeholder="ENTER YOUR SEARCH HERE" aria-label aria-describedby="basic-addon1" />
+                  <input type="text" className="form-control rounded-0 h-100 py-3 my-3" placeholder="ENTER YOUR SEARCH HERE"  aria-describedby="basic-addon1" />
                   <div className="text-center">
                     <button className="btn btn-primary rounded-0" type="button">Find</button>
                   </div>

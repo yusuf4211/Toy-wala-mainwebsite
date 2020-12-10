@@ -28,13 +28,13 @@ const ProductInfoView = () => {
               </div> */}
         <div className="pt-sm-5 pt-4 row mx-lg-0">
           <div className="col-lg-6 col-md-6 col-max-xs-6 col-max-xxs-12 order-md-1 px-lg-0 mb-sm-4 mb-3">
-            <a href="#" className="btn btn-block px-xl-5 btn-primary text-uppercase">Buy Now</a>
+            <a href="/" className="btn btn-block px-xl-5 btn-primary text-uppercase">Buy Now</a>
           </div>
           <div className="col-lg-6 col-md-6 col-max-xs-6 col-max-xxs-12 order-md-3 px-lg-0 mb-sm-4 mb-3">
-            <a href="#" className="btn btn-block px-xl-5 btn-outline-primary text-uppercase"><span className="fas fa-shopping-cart" /> Add to Cart</a>
+            <a href="/" className="btn btn-block px-xl-5 btn-outline-primary text-uppercase"><span className="fas fa-shopping-cart" /> Add to Cart</a>
           </div>
           <div className="col-lg-6 col-md-6 col-max-xs-12 order-md-2 px-lg-0 mb-sm-4 mb-3">
-            <a href="#" className="btn btn-block px-xl-5 text-warning text-uppercase"><i className="ti-heart" /> Add to Wishlist</a>
+            <a href="/" className="btn btn-block px-xl-5 text-warning text-uppercase"><i className="ti-heart" /> Add to Wishlist</a>
           </div>
         </div>
       </div>
