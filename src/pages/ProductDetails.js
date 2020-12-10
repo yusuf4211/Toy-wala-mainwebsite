@@ -1,0 +1,54 @@
+import React from 'react'
+import Layout from '../layout/LayoutOne';
+// import '../style/product.scss';
+import '../style/css/custom.css'
+import ImageGallery from '../wrapper/product/ImageGallery';
+
+import ProductInfoView from "../components/product/ProductInfoView";
+import ProductSimilar from "../components/others/ProductSimiliar";
+import ReviewRating from "../components/others/ReviewRating";
+import AdditionalInformation from '../components/product/AdditionalInformation';
+const ProductDetails = () => {
+    return (
+      <>
+        <Layout>
+            <div>
+        <section className="pt-4">
+          <div className="container px-sm-0">
+            <div className="row">
+              <ImageGallery/>
+              <ProductInfoView/>
+         
+            </div>
+            <AdditionalInformation/>
+            <ReviewRating/>
+          </div>
+       
+      
+        </section>
+       <ProductSimilar/>
+      </div>
+        </Layout>
+        <div className="modal fade" id="product-item-show-modal" tabIndex={-1} role="dialog" aria-labelledby="product-item-show-modalTitle" aria-hidden="true">
+        <div className="modal-dialog modal-lg modal-dialog-centered" role="document">
+          <div className="modal-content">
+            <div className="modal-header bg-light-primary">
+              <h5 className="modal-title" id="product-item-show-modalTitle">Modal title</h5>
+              <button type="button" className="close" data-dismiss="modal" aria-label="Close">
+                <span className="text-warning fa" aria-hidden="true">×</span>
+              </button>
+            </div>
+            <div className="modal-body bg-light-primary">
+              <div className="img-holder">
+                <img src alt="product-img" id="product-item-show-large" className="img-fluid w-100" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+        </>
+    )
+}
+
+export default ProductDetails

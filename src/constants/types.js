@@ -1,0 +1,22 @@
+export const IS_ERROR = 'IS_ERROR';
+export const IS_LOADING = 'IS_LOADING';
+export const LOGIN_SUCCESS = 'LOGIN_SUCCESS';
+export const SESSIONEXPIRED = 'SESSIONEXPIRED';
+export const NAVBARDATA = 'NAVBARDATA';
+export const HOMESECTIONDATA = 'HOMESECTIONDATA';
+export const PRODUCTLISTDATA = 'PRODUCTLISTDATA';
+export const PRODUCTDETAIL = 'PRODUCTDETAIL';
+export const VARIANTLIST = 'VARIANTLIST';
+
+
+
+
+
+export const ERROR_MESSAGE = 'ERROR_MESSAGE';
+export const REGISTER_SUCCESS = 'REGISTER_SUCCESS';
+
+
+
+
+
+
