@@ -13,10 +13,10 @@ const SideTab = () => {
             <i className="sprite-icon icon-map-marker-gray w-20p mr-1" />
             <span className="text">My Addreses</span>
           </a>
-          <a className="nav-link" id="my-wallet-tab" data-toggle="pill" href="#my-wallet" role="tab" aria-controls="my-wallet" aria-selected="false">
+          {/* <a className="nav-link" id="my-wallet-tab" data-toggle="pill" href="#my-wallet" role="tab" aria-controls="my-wallet" aria-selected="false">
             <i className="sprite-icon icon-my-wallet-gray w-20p mr-1" />
             <span className="text">My Wallet</span>
-          </a>
+          </a> */}
           <a className="nav-link" id="order-history-tab" data-toggle="pill" href="#order-history" role="tab" aria-controls="order-history" aria-selected="false">
             <i className="sprite-icon icon-order-history-gray w-20p mr-1" />
             <span className="text">Order History</span>

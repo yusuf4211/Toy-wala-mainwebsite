@@ -10,8 +10,8 @@ import Sorting from '../components/others/Sorting'
 const Shop = () => {
     return (
         <Layout>
-             <section className="pt-4">
-        <div className="container">
+             <section className="pt-0">
+        <div className="container-fluid px-md-5 mx-sm-3">
           <div className="row">
            <Sidebar/>
             <div className="col-xxxl-10 col-xl-10 pr-sm-0">
@@ -19,22 +19,22 @@ const Shop = () => {
               <div className="row">
                <ProductCard/>
               </div>{/* row */}
-              <div className="row justify-content-center mx-0">
-                <nav>
-                  <ul className="pagination">
-                    <li className="page-item p-4">
-                      <a className="page-link" href="#!" tabIndex={-1}>
-                        <span className="ti-angle-left" />
-                      </a>
-                    </li>
-                    <li className="page-item p-4">
-                      <a className="page-link" href="#!">
-                        <span className="ti-angle-right" />
-                      </a>
-                    </li>
-                  </ul>
-                </nav>
-              </div>
+              <div class="row justify-content-center mx-0">
+                  <nav>
+                    <ul class="pagination">
+                      <li class="page-item p-4">
+                        <a class="page-link" href="#!" tabindex="-1">
+                          <span class="ti-angle-left"></span>
+                        </a>
+                      </li>
+                      <li class="page-item p-4">
+                        <a class="page-link" href="#!">
+                          <span class="ti-angle-right"></span>
+                        </a>
+                      </li>
+                    </ul>
+                  </nav>
+                </div>
             </div>{/* col */}
           </div>{/* row */}
         </div>

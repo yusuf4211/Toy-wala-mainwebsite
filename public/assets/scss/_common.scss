@@ -19,7 +19,7 @@
 
 // body start
 body{
-  color: $dark;
+  color: $dark-black;
   background-color: #fff;  
   margin: 0px;  
   padding: 0px;  
@@ -70,7 +70,7 @@ label {
   @extend %font-montserrat;
   margin-bottom: 0.25rem;
   color: #444;
-  font-weight: bolder;
+  font-weight: 700;
 }
 .vertical-divider{
 	&:after{
@@ -86,12 +86,6 @@ label {
 * {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-}
-.img-rounded{
-  @include rounded(2rem);
-} 
-.border-5{
-  border:5px solid $white;
 }
 @media #{$mq-xxlarge} {
 	h1, .h1 {
@@ -303,7 +297,7 @@ canvas[resize] {
     max-width: 1100px;
   }
   @media #{$mq-xxlarge} {
-		max-width: 1300px;
+		max-width: 1240px;
   }
   @media #{$mq-xxxlarge} {
 		max-width: 1360px;
@@ -512,8 +506,14 @@ canvas[resize] {
 .youtube-text {
   color: #cd201f!important;
 } 
+.bg-green {
+  background-color: $warning!important;
+}
+.bg-dark-violet {
+  background-color: $primary !important;
+}
 .bg-none{
-  background: transparent !important;
+  background-color: transparent !important;
 }
 .bg-red {
   background-color: $red!important;
@@ -521,9 +521,6 @@ canvas[resize] {
 .text-light-gray {
   color: $light-gray!important;
 } 
-.bg-light-gray {
-  background-color: $light-gray!important;
-}
 .bg-xt-light {
   background-color: lighten($primary, 14%);
 } 
@@ -537,11 +534,12 @@ canvas[resize] {
   font-weight: 100!important;
 }
 .font-weight-medium{
-  font-weight: 600!important;
+  font-weight: 700!important;
 }
 .list-group-primary{
   .list-group-item{
     background-color: $lighter-primary;
+    color: $gray;
     &.active{
       background-color: $warning;
       color:$white;
@@ -552,21 +550,18 @@ canvas[resize] {
 .text-gray {
   color: $gray!important;
 } 
-.bg-gray {
-  background-color: $gray!important;
-} 
 .text-primary {
   color: $primary !important;
 } 
-.border-primary {
-  border-color: $primary !important;
-} 
-.border-warning {
+.border-warning{
   border-color: $warning !important;
-} 
+}
 .text-success {
   color: $deep-green !important;
 } 
+.text-light-success {
+  color: $green !important;
+}
 .text-warning {
   color: $warning !important;
   &.btn{
@@ -575,23 +570,17 @@ canvas[resize] {
     }
   }
 } 
-.cross{
-  text-decoration: line-through;
-}
-.text-yellow{
-  color: $yellow !important;
-}
-.text-deep-orange{
-  color: $deep-orange !important;
-}
-.text-sky-blue{
-  color: $sky-blue !important;
-}
 .text-deep-primary {
   color: $deep-primary !important;
 } 
+.border-deep-primary {
+  border-color: $deep-primary !important;
+}
 .text-light-primary {
   color: $light-primary !important;
+}
+.border-light-primary {
+  border-color: $light-primary !important;
 }
   
 .text-black {
@@ -695,12 +684,12 @@ canvas[resize] {
   background-image: none!important;
 }
 p{
-  margin-bottom: 0.75rem;
+  margin-bottom: 0.25rem;
   @media #{$mq-medium} {
-    margin-bottom: 1rem;
+    margin-bottom: 0.5rem;
   }
   @media #{$mq-xxxlarge} {
-    margin-bottom: 1rem;
+    margin-bottom: 0.75rem;
   }
 }
 .btn{
@@ -729,10 +718,6 @@ p{
     font-size: 1.25rem;
   }
   @include transition1;
-  &:active,
-  &:hover,
-  &:focus { 
-  }
 }
 .btn-xl{
   padding: 0.5rem ;
@@ -774,8 +759,8 @@ p{
   &:focus,
   &:hover{
     color:$white;
-    background-color: $primary!important;
-    border-color: $primary!important;
+    background-color: $deep-primary!important;
+    border-color: $deep-primary!important;
   // @include box-shadow(0, 5px, 15px, rgba($color: $primary, $alpha: 0.4));
   }
 }
@@ -785,13 +770,7 @@ p{
   border-color:$primary!important;
 }
 .bg-light{
-  background: $light-gray!important;
-}
-.bg-lighter-gray{
-  background: $lighter-gray!important;
-}
-.bg-lighter-primary{
-  background: $lighter-primary!important;
+  background: $light-gray;
 }
 .bg-hover-primary{
   @include hover(){
@@ -834,17 +813,17 @@ p{
   }
 }
 .btn-light {
-  color:$deep-primary;
+  color:black;
   background-color: lighten($white, 2%);
   border-color: lighten($white, 2%);
-  border-width: 2px;
   &:active,
   &:active,
   &:focus,
   &:hover{
     color:$white;
-    background-color: rgba($color: $deep-primary, $alpha: 0.9);
-    border-color: rgba($color: $white, $alpha: 0.9);
+    background-color: rgba($color: $primary, $alpha: 0.9);
+    border-color: rgba($color: $primary, $alpha: 0.9);
+ 
   }
 }
 .shadow-primary {
@@ -866,7 +845,6 @@ p{
     color: $deep-primary;
   }
 }
-
 section, .section {
   background-color: $white;
   @include padding(2rem null);
@@ -880,13 +858,12 @@ section, .section {
     }
     .main-heading{
       display: block;
-      color:$deep-primary;
       position: relative;
-      text-transform: uppercase;
+      // text-transform: uppercase;
       // line-height: 3rem;
-      @include padding(0.25rem 0); 
-      @media #{$mq-max-xsmall} { 
-        font-size: 1.8rem;
+      @include padding(0.25rem 0);
+      @media #{$mq-max-small} { 
+        font-size: 1.7rem;
       }
       @media #{$mq-max-xxsmall} { 
         font-size: 1.3rem;
@@ -897,29 +874,41 @@ section, .section {
       }
       &:before{
         content:" ";
-        width:150px;
-        height: 3px;
-        @include position(absolute, 50% null null -155px);
-        @include transform(translateY(-50%));
-        background-color: $gray;
-        @media #{$mq-max-medium}{
-          display: none;
+        right: 110%;
+        @media #{$mq-xmedium}{
+          right: 120%;
         }
       }
       &:after{
         content:" ";
-        width:150px;
+        left: 110%;
+        @media #{$mq-xmedium}{
+          left: 120%;
+        }
+      }
+      &:before, &:after{
+        width:155px;
         height: 3px;
-        @include position(absolute, 50% -155px null null);
+        @include position(absolute, 50% null null null);
         @include transform(translateY(-50%));
-        background-color: $gray;
-        @media #{$mq-max-medium}{
-          display: none;
+        background-color: $deep-primary;
+        @media #{$mq-max-xmedium} { 
+          width: 110px;
+        }
+        @media #{$mq-max-small} { 
+          width: 80px;
+        }
+        @media #{$mq-max-xsmall} { 
+          width: 50px;
+        }
+        @media #{$mq-max-xxsmall} { 
+          width: 10px;
         }
       }
     }
   }
 }
+
 
 
 .fa-icon{
@@ -960,15 +949,12 @@ section, .section {
 }
 
 .badge{
-  background-color: rgba($color: $deep-green, $alpha: 0.25);
-  color: $deep-green;
+  background-color: $warning;
+  color: $white;
   font-weight: 300;
   @include padding(null 0.8rem);
-  @include rounded(2px);
-  &.badge-info{
-    background: $purple;
-    color:$white;
-  }
+  @include rounded(2px)
+  // @include transform(scale(1.1));
 }
 
 .img-white{
@@ -1070,9 +1056,6 @@ section, .section {
   .h6-max-xs{
     font-size: 1rem;
   }
-  .border-top-max-md{
-    border-top: 1px solid rgba(0,0,0,.125)!important;
-  }
 }
 @media #{$mq-max-xxsmall}{
   .col-max-xxs-12{
@@ -1080,7 +1063,7 @@ section, .section {
     flex: 0 0 100%;
     max-width: 100%;
   }
-  .order-max-xxs-1 { 
+  .order-max-xxs-1 {
     -ms-flex-order: 21;
     order: 1;
   }
@@ -1093,7 +1076,7 @@ section, .section {
   }
 }
 
-button,input,a,.btn{
+button,input, select, a,.btn{
   &:focus, &.focus{
   outline: 0px dotted;
   outline: 0px auto -webkit-focus-ring-color!important;
@@ -1121,13 +1104,14 @@ button,input,a,.btn{
     }
   }
 }
+
 .custom-radio{
   position: relative;
   padding-left: 1.8rem;
   &-label{
     font-weight: 500;
     &:before{
-      border: 2px solid $light-gray2;
+      border: 2px solid $light-gray;
       left: initial;					
       @include rounded(100%);
       @include size(20px);
@@ -1162,9 +1146,10 @@ button,input,a,.btn{
   &-label{
     // position: relative;
     font-weight: 500;
+    color: $gray;
     margin-top: 6px;
     &:before{
-      border: 1px solid $gray;
+      border: 1px solid $light-gray;
       @include rounded(2px);
       @include position(absolute, 50% null null 0rem);
       @include transform(translateY(-50%));
@@ -1251,30 +1236,11 @@ button,input,a,.btn{
 }
 .custom-select{
   background: url("../images/icons/custom-select-arrow-down.png") no-repeat right 0.8rem center/14px 7px;
+  &.select-arrow-warning{
+    background: url("../images/icons/custom-select-arrow-warning-down.png") no-repeat right 0.5rem center/14px 7px;
+  }
 }
 
-.custom-card {
-  .card-overlay {
-      position: relative;
-      overflow: hidden;
-      .content-overlay {
-          text-align: center;
-          background-color: rgba($color: $white, $alpha: 0.8);
-          border: 10px solid $light-gray;
-          @include position(absolute,
-          0 0 0 0);
-          @include size(100%);
-          @include padding(1.3rem);
-          @include transition(all 0.3s);
-          @include transform(translateY(-100%));
-      }
-  }
-  &:hover {
-      .content-overlay {
-          @include transform(translateY(0));
-      }
-  }
-}
 
 .custom-social-icon {
   @include size(35px);
@@ -1289,11 +1255,10 @@ button,input,a,.btn{
   margin-bottom: 0;
   background-color: transparent;
   .breadcrumb-item{
-    color:$dark;
-    font-weight: 400; 
+    a{color:$dark;}
+    font-weight: 600; 
     &.active{
       color:$warning;
-      font-weight: 500;
     }
   }
   .breadcrumb-item+.breadcrumb-item{

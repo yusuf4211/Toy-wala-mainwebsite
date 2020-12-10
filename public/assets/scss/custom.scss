@@ -15,17 +15,7 @@ main{
 // .sprite-icon{
 // 	border:1px solid $primary;
 // } 
-i.fas.fa-lock{
-	position: relative;
-	&:after {
-		content: " ";
-		width: 2px;
-		height: 5px;
-		background: white;
-		@include rounded(100px);
-		@include position(absolute, 62% null null 45% );
-	}
-}
+
 .icon-sigin-alt{
 	background-position: -141px -7px;
 }
@@ -34,9 +24,6 @@ i.fas.fa-lock{
 }
 .icon-map-marker-gray{
 	background-position: -41px -69px;
-}
-.icon-my-wallet-gray{
-	background-position: -166px -69px;
 }
 .icon-order-history-gray{
 	background-position: -77px -69px;
@@ -65,15 +52,7 @@ i.fas.fa-lock{
 .icon-full-screen{
 	background-position: -235px -35px;
 }
-.icon-thumb-up{
-	background-position: -306px -37px;
-}
-.icon-flag{
-	background-position: -329px -37px;
-}
-.icon-calendar-warning{
-	background-position: -206px -69px;
-}
+
 /*--------------------------------------------------------------
 #  header 
 --------------------------------------------------------------*/
@@ -83,11 +62,8 @@ i.fas.fa-lock{
 	position: fixed;
 	width: 100%;
 	top:0;
-	background-color: $lighter-gray;
+	background-color: $primary;
 	z-index: 1030;
-	&.custom-shadow{
-		box-shadow: 0px 0px 20px rgba(0, 0, 0, 0.1)!important;
-	}
 	.navbar{
 		// @include padding(0.5rem!important);
 		@media #{$mq-small}{
@@ -95,15 +71,10 @@ i.fas.fa-lock{
 		}
 		.navbar-brand{
 			.logo{
-				max-width: 120px;
-				@media #{$mq-xmedium}{
-					max-width: 150px;
-				}
-			}
-		}
-		.input-group{
-			input[type="search"]{
-				background-color: $gray;
+				// max-width: 120px;
+				// @media #{$mq-xmedium}{
+				// 	max-width: 150px;
+				// }
 			}
 		}
 		.nav-btns .sign-in, .nav-btns .cart, .navbar-toggler,
@@ -111,8 +82,8 @@ i.fas.fa-lock{
 		}
 		.navbar-toggler{
 			color:$black;
-				opacity: 1!important;
-				font-size: 2rem!important;
+			opacity: 1!important;
+			font-size: 2rem!important;
 			i{
 				opacity: 1!important;
 			}
@@ -177,7 +148,7 @@ i.fas.fa-lock{
 				@extend %font-roboto;
 				i{
 					font-size: 15px;
-					color: $primary;
+					color: $white;
 				}
 			} 
 			.btn-drop{
@@ -188,9 +159,6 @@ i.fas.fa-lock{
 					border: transparent;
 					.name{
 						color: $dark;
-					}
-					i{
-						color: $primary;
 					}
 					&:after{
 						border: 0;
@@ -217,16 +185,13 @@ i.fas.fa-lock{
 							background-color: transparent;
 							color: $warning;
 						}
-						@include last-child(){
-							color: $primary;
-						}
 					}
 				}
 				&.show{
 					.btn{
 						background-color:$warning;
 						border-color:$warning;
-						.name, i{
+						.name{
 							color: $white;
 						}
 						&::after{
@@ -241,19 +206,18 @@ i.fas.fa-lock{
 				align-items: center;
 				justify-content: center;
 				display: flex;
-				background-color: $primary;
+				background-color: $white;
 				position: relative;
 				border: 0;
 				i{
 					font-size: 15px;
 					// color:black;
 				}  
-				.sprite-icon{
-					@extend %img-black-to-white;
-				}
 				@include hover(){
 					i{color:$white;}
-					
+					.sprite-icon{
+						@extend %img-black-to-white;
+					}
 					background-color: $warning;
 				}
 			}
@@ -307,47 +271,6 @@ i.fas.fa-lock{
 		right: 0;
 		left: 0;
 		z-index: 1030;
-		// .navbar{
-		// 	.navbar-toggler{
-		// 		color:$primary;
-		// 		&.close{
-		// 			color:$white;
-		// 		}
-		// 	}
-		// 	.navbar-brand{
-		// 		padding: 0;
-		// 		.logo{
-		// 			&.logo-white{
-		// 				display: none;
-		// 			}
-		// 			&.logo-black{
-		// 				display: block;
-		// 			}
-		// 		}
-		// 	}
-		// 	.navbar-nav{
-		// 		.nav-item{
-		// 			.nav-link{
-		// 				color:$black;
-		// 				@include hover(){
-		// 				color:$primary;
-		// 				}
-		// 			}
-		// 			&.active{
-		// 				.nav-link{
-		// 					color:$primary;
-		// 				}
-		// 			}
-		// 		}
-		// 	}
-		// 	.nav-btns{
-		// 		.btn{
-		// 			background-color: $primary;
-		// 			border-color: $primary;
-		// 			color:$white!important;
-		// 		}
-		// 	}
-		// }
 	}
 	@media #{$mq-max-large}{
 		.offcanvas-collapse {
@@ -422,24 +345,19 @@ i.fas.fa-lock{
 		}
 	}
 	&-header{
-		background-color: $light-gray;
+		background-color: $lighter-primary;
+		@include padding(1rem 1.7rem);
 		@include position(sticky, 0 0 null 0);
 		z-index: 1030;
 		width: 100%;
-		@include padding(1rem 1.7rem);
 		.close{
-			font-size: 1.3rem;
-			opacity: 1!important;
-			span{
-				opacity: 1;
-			}
+			font-size: 1.3rem;;
 		}
 	}
 	&-body{
-		background-color: $white;
 		&.full-height{
-			min-height: calc(100vh);
-			.empty-cart-img{
+			min-height: calc(100vh - 60px);
+			.empty-cart-icon{
 				i{
 					position: relative;
 					color: $deep-primary;
@@ -449,7 +367,7 @@ i.fas.fa-lock{
 						height: 7px;
 						@include rounded(10px);
 						background-color: $white;
-						@include position(absolute, 50% 0 0 50%);
+						@include position(absolute, 40% 0 0 50%);
 						@include transform(translateY(-50%))
 					}
 				}
@@ -461,7 +379,7 @@ i.fas.fa-lock{
 		}
 		.product-items{
 			.product{
-				background-color: $light-gray;
+				background-color: $lighter-primary;
 				&-img{
 					max-width: 100px;
 				}
@@ -471,6 +389,9 @@ i.fas.fa-lock{
 					border-bottom: 0;
 				}
 			}
+		}
+		.close{
+			font-size: 1.3rem;;
 		}
 		label{
 			color:$gray;
@@ -517,11 +438,10 @@ i.fas.fa-lock{
 			}
 		}
 		.billing-detail{
-				background-color: $light-gray;
+				background-color: $lighter-primary;
 		}
 	}
 }
-
 
 /*--------------------------------------------------------------
 # Common component 
@@ -551,7 +471,7 @@ i.fas.fa-lock{
 
 .categories-product{
 	.container{
-		background-color: $light-gray;
+		background-color: $white;
 		@include rounded(0 0 1rem 1rem);
 		// @include create-box-shadow(0, 0, 4px, 0, rgba(0,0,0,0.25));
 	}
@@ -577,17 +497,11 @@ i.fas.fa-lock{
 				border:0;
 				outline: 0;
 			}
-			img{
-				max-width: 80px;
-				margin: auto;
-			}
 			.card-body{
 				@include padding(0 null);
-				p{
 					color:$dark;
 					font-size: 14px;
 					display: block;
-				}
 			}
 		}
 	}
@@ -595,26 +509,22 @@ i.fas.fa-lock{
 }
 
 .product{
-	border: 0;
-	@include hover(){
-		border:0;
-		outline:0;
-	}
+	border:0;
 	&-simple{ 
 		&-top{
-			background: $lighter-gray;
-			border:0;
+			background: $white;
+			border:1px solid $deep-primary;
+			@include rounded(2px);
 			@include padding(15px);
 			@include create-box-shadow(0, 4px, 30px, 0,  rgba($color:#7574B5,$alpha:0.2));
 		}
 	}
 	&-item{
-		background: $lighter-gray;
+		background: $white;
+		border:1px solid $deep-primary;
+		@include rounded(4px);
 		@include create-box-shadow(0, 10px, 30px, 0, rgba($color:#ABC5DD,$alpha:0.4));
 		@include padding(15px);
-	}
-	.rating{
-		border-bottom:2px solid $lighter-light;
 	}
 	&-small{
 		font-size: 10px;
@@ -623,15 +533,18 @@ i.fas.fa-lock{
 	}
 	&-img{
 		text-align: center;
+		margin-bottom: 5px;
 	}
 	&-name{
 		color:$dark;
+		font-weight: 600;
 		small{
 			color:$gray;
 		}
 	}
 	&-price{
 		font-weight: 600;
+		color: $green;
 		.cross{
 			color:$gray;
 			position: relative;
@@ -645,26 +558,9 @@ i.fas.fa-lock{
 		margin-left: auto;
 	}
 }
-
-.important-detail{
-	background-color: $light;
-	padding-bottom: 2rem;
-	.container{
-		position: relative;
-		&:after{
-			content: " ";
-			background: $gray;
-			width: 90%;
-			height:1px;
-			@include position(absolute, null null -2rem 5%);
-		}
-	}
-}
-
 /*--------------------------------------------------------------
 #  My Account 
 --------------------------------------------------------------*/
-
 
 // My account tabs
 .my-account{
@@ -674,7 +570,7 @@ i.fas.fa-lock{
 		.nav-link{
 			align-items:center;
 			display:flex;
-			border: 1px solid $lighter-light2;
+			border: 1px solid $lighter-light;
 			border-top-width:0;
 			@include padding(1rem);
 			@include rounded(0 0 0 0);
@@ -684,17 +580,6 @@ i.fas.fa-lock{
 			}
 			@include last-child(){
 				@include rounded(0 0 4px 4px);
-				color: $primary;
-				.sprite-icon{
-					background-position-y: -39px;
-				}
-				&.active{
-					background-color: transparent!important;
-					border-color: $lighter-light2!important;
-					.sprite-icon{
-						background-position-y: -39px;
-					}
-				}
 			}
 			&.active{
 				background-color: $warning;
@@ -728,12 +613,12 @@ i.fas.fa-lock{
 			}
 			.user-phone, .user-email{
 				input, .input-group-prepend i{
-					color: $light-gray2;
+					color: $light-gray;
 				}
 			}
 			.user-bio{
 				textarea{
-					color: $light-gray2;
+					color: $light-gray;
 					text-align: left!important;
 					@include rounded(7px);
 				}
@@ -753,98 +638,24 @@ i.fas.fa-lock{
 				}
 			}
 			.address-box{
-				border-bottom: 1px solid $lighter-light2;
+				border-bottom: 1px solid $lighter-gray;
 				margin-bottom: 1.5rem;
 				@include last-child(){
 					margin-bottom: 0rem;
 					border-bottom-color:transparent;
 				}
-				.address-card-edit{
-					.btn{
-						color: $lighter-light2;
-						@include hover(){
-							color: $primary;
-						}
-					}
-				}
 			}
-		}
-	}
-	#my-wallet{
-		.table-responsive{
-			overflow-x: scroll;
-			table{
-				@media #{$mq-max-medium}{
-					min-width: 900px;
-				}
-			}
-		}
-		.card{
-			.wallet-card{
-				.input-group{
-					.input-group-prepend{
-						.input-group-text{
-							border: 0;
-							@include rounded(2rem);
-						}
-					}
-					input{
-						@include rounded(2rem 0 0 2rem);
-						border-right: 0;
-						&:focus{
-							border-color: #ced4da!important;
-							outline: 0!important;
-							box-shadow: 0 0 0 0 transparent!important;
-						}
-					}
-					.input-group-append{
-						.input-group-text{
-							border-left: 0;
-							@include rounded(0 2rem 2rem 0);
-						}
-					}
-				}
-			}
-			.address-box{
-				border-bottom: 1px solid $lighter-light2;
-				margin-bottom: 1.5rem;
-				@include last-child(){
-					margin-bottom: 0rem;
-					border-bottom-color:transparent;
-				}
-				.address-card-edit{
-					.btn{
-						color: $lighter-light2;
-						@include hover(){
-							color: $primary;
-						}
-					}
-				}
-			}
-		}
-	}
-	.history-card-holder{
-		@media #{$mq-max-medium}{
-			overflow-x: scroll;
 		}
 	}
 	#order-history{
 		.history-card{
-			@media #{$mq-max-medium}{
-				min-width: 900px;
+			margin-bottom: 1rem;
+			@include last-child(){
+				margin-bottom:0;
 			}
 			.card{
-				.card-header{
-					background-color: #FFF7F2;
-				}
 				.card-body{
 					background-color: #FFF7F2;
-					.fas{
-						color: $yellow;
-					}
-					.far{
-						color: $light-gray2;
-					}
 				}
 			}
 		}
@@ -861,10 +672,7 @@ i.fas.fa-lock{
 	}
 }
 
-/*--------------------------------------------------------------
-# checkout
---------------------------------------------------------------*/
-.checkout{
+.my-details{
 	.add-icon-btn{
 		@include size(20px);
 		border-width: 2px;
@@ -887,10 +695,6 @@ i.fas.fa-lock{
 	}
 	.card{
 		background-color: #FAF8F8;
-		.edit-right-top{
-			@include position(absolute, 15px 15px null null);
-			z-index: 100;
-		}
 	}
 	.my-cart-box{
 		.product-card{
@@ -902,95 +706,9 @@ i.fas.fa-lock{
 	}
 }
 
-/*--------------------------------------------------------------
-# index page 
---------------------------------------------------------------*/
-.offer-card-banner{
-	.slick-slide{
-		&:focus, &:active{
-			box-shadow: 0 0 0 0 transparent;
-			outline: 0;
-		}
-	}
-	.slick-dots{
-		li{
-			button{
-				font-size: 1rem!important;
-				&::before{
-					@include size(20px!important);
-					font-size: 1rem!important;
-				}
-			}
-		}
-	}
-}
-
-.premium-banner{
-	position:relative;
-	width: 100%;
-	margin: auto;
-	.carousel-indicators{
-		margin-bottom: -30px;
-		li{
-			background-color: $light-primary;
-			@include size(8px);
-			@include rounded(100px!important);
-			display: inline-block;
-			border:0;
-			@include transition1;
-			&.active{
-				background-color: $white;
-				border-color: $white;
-			}
-		}
-	}
-	&:before{
-		content:" ";
-		@include size(100%);
-		background-color: #FBE4DC;
-		@include position(absolute, 0 0 0 0);
-	}
-	position: relative;
-	.carousel-item{
-		background-color: $transparent; 
-		h1, h3,p,{
-			text-align: left;
-			position: relative;
-			// text-transform: uppercase;
-			color: $white;
-			display: block;
-			@include padding(0.5rem);
-		}
-	} 
-}
-
-.premium-features{
-	position: relative;
-	&:after{
-		content: " ";
-		width: 100%;
-		height: 100px;
-		background-color: #FBE4DC;
-		@include position(absolute, 0 0 0 0);
-		z-index: 0;
-	}
-	.custom-shadow{
-		@include create-box-shadow(0px, 4px, 34px, 0, rgba(0, 0, 0, 0.1));
-	}
-	.card{
-		@include padding(2rem);
-		z-index: 1;
-		.icon{
-			@include size(80px);
-			@include rounded(100%);
-			display: flex;
-			align-items: center;
-			justify-content: center;
-			border: 1px solid $primary;
-		}
-	}
-}
-
+// *{
+// 	border:1px solid red;
+// }
 
 /*--------------------------------------------------------------
 # wishlist page
@@ -1002,7 +720,7 @@ i.fas.fa-lock{
 		background-color: #FFFDFD;
 	}
 	.wishlist-card-titles{
-		border-bottom: 1px solid $gray;
+		border-bottom: 1px solid $lighter-gray;
 	}
 	.wishlist-card{
 		&-body{
@@ -1013,7 +731,7 @@ i.fas.fa-lock{
 			}
 		}
 		@media #{$mq-small}{
-			border-bottom: 1px solid $gray;
+			border-bottom: 1px solid $lighter-gray;
 		}
 		@include last-child(){
 			border-bottom-color: transparent;
@@ -1041,7 +759,7 @@ i.fas.fa-lock{
 		}
 		.slick-active{ 
 			&:focus{
-				border-color:$primary!important;
+				border-color:$warning!important;
 				outline:0;
 				box-shadow: 0 0 0 0 transparent;
 			}
@@ -1049,17 +767,17 @@ i.fas.fa-lock{
 	}
 	.product-item-images{ 
 		.slick-active{ 
-			border:2px solid $gray;
+			border:2px solid $light-gray;
 			@include transform(scale(0.8));
 			@include rounded(4px);
 			&:focus{
-				border-color:$primary!important;
+				border-color:$warning!important;
 				outline:0;
 				box-shadow: 0 0 0 0 transparent;
 			}
 		}
 		.slick-current{
-			border-color:$primary!important;
+			border-color:$warning!important;
 		}
 	}
 }
@@ -1070,69 +788,14 @@ i.fas.fa-lock{
 	// p{color:$gray;}
 }
 .product-detail-card{
-	p{
-		margin-bottom: 0;
-	}
-}
-
-
-.rating-card{
-	font-size: 14px;
-	@media #{$mq-small}{
-		@include rounded(4px 0 0 4px);
-		border-right: 0;
-	}
-	h5{
-		font-weight: 600;	
-	}
-	.card-header{
-		border-bottom: 0;
-		background-color: $transparent;
-		&-content{
-			border-bottom: 1px solid rgba(0,0,0,.125);
-		}
-		i{
-			font-size: 11px;
-		}
-	}
-	.card-body{
-		font-size: 14px;
-		i{
-			font-size: 10px;
-		}
-	}
-	.progress-bars{
-		.col-auto{
-			min-width: 35px;
-		}
-		.progress{
-			height: 0.5rem;
-			&-bar{
-				@include rounded(2rem);
-			}
-		}
-	}
-}
-
-.review-card{
-	font-size: 14px;
-	@media #{$mq-small}{
-		@include rounded(0 4px 4px 0);
-	}
-	i{
-		font-size: 10px;
-	}
-	.btn{
-		@include size(30px);
-		@include padding(0);
-		@include rounded(10rem);
-		background-color: $light-gray;
-		border-color: $light-gray;
-		@include hover(){
-			background-color: $primary;
-			border-color: $primary;
-			.sprite-icon{
-				background-position-y: -7px!important;
+	.list-group-item{
+		border: 0;
+		padding: 0;
+		span{
+			color:#000000;
+			&.text-gray{
+				width: 200px;
+				display: inline-block;
 			}
 		}
 	}
@@ -1142,50 +805,40 @@ i.fas.fa-lock{
 --------------------------------------------------------------*/
 .banner{
 	position:relative;
-	width: 97%;
-	margin: auto;
 	.carousel-indicators{
-		margin-bottom: -30px;
 		li{
-			background-color: $light-primary;
+			background-color: $deep-primary;
 			@include size(8px);
 			@include rounded(100px!important);
 			display: inline-block;
-			border:0;
+			border:2px solid $deep-primary;
 			@include transition1;
 			&.active{
-				background-color: $white;
-				border-color: $white;
+				background-color: $transparent;
+				border-color: $warning;
+				// width: 30px;
 			}
 		}
-	}
-	&:before{
-		content:" ";
-		@include size(100%);
-		background-color: $warning;
-		@include position(absolute, 0 0 0 0);
-		@include rounded(2rem);
 	}
 	position: relative;
 	.carousel-item{
 		background-color: $transparent; 
-		h1, h3,p,{
-			text-align: left;
-			position: relative;
-			// text-transform: uppercase;
-			color: $white;
-			display: block;
-			@include padding(0.5rem);
+		.carousel-caption{
+			@include position(absolute, 60% 0 0 0);
+			@include transform(translateY(-50%));
+			@include size(100%);
+			h1, h3{
+				text-align: left;
+				position: relative;
+				// text-transform: uppercase;
+				color: $dark;
+				display: block;
+				@include padding(0.5rem);
+			}
 		}
 	} 
 }
 
-.offerr-for-you{
-	background: #FFF3F3;
-	.card{
-		border: 2px solid $deep-primary;
-	}
-}
 
 .offer-banner{
 	.box{
@@ -1283,7 +936,7 @@ i.fas.fa-lock{
 			content:" ";
 			width:calc(100% + 200px);
 			height:100%;
-			background-color: $deep-primary;
+			background-color: $light-primary;
 			@include position(absolute, 0 0 0 null);
 			@include rounded(0 0 8rem 0);
 		}
@@ -1292,24 +945,21 @@ i.fas.fa-lock{
 	&-content{
 		h2{
 			text-transform: uppercase;
-			border-bottom: 3px solid $white;
-		}
-		h2,p{
-			color:$white;
+			border-bottom: 3px solid $deep-primary;
 		}
 	}
 }
- 
+
 /*--------------------------------------------------------------
-#  Sidebar
+#  Sidebar-filter
 --------------------------------------------------------------*/
-.sidebar-btn{
+.sidebar-filter-btn{
 	@include padding(0 null);
 	@media #{$mq-large}{
 			display: none!important;
 	}
 }
-.sidebar{
+.sidebar-filter{
 	display: block!important;
 	@media #{$mq-large}{
 		.close{
@@ -1318,49 +968,85 @@ i.fas.fa-lock{
 	}
 	@media #{$mq-max-large}{
 		@include fixed-top;
+		width: 320px;
+		left: -320px;
 		background-color: $white;
-		width: 200px;
 		height: 100vh!important;
-		left:-200px;
 		@include transition1;
 		overflow-y: scroll;
-	}
-	&-content{
-		.price-range-slider {
-			.slider.slider-horizontal{
-				width: 100%;
-			}
-			.btn-outline-secondary{
-				@media #{$mq-max-large}{
-					border-color:$dark;
-					color:$dark;
-				}
-			}
-			.slider-track{
-				height: 3px!important;
-				margin-top: 0!important;
-				@include transform(translateY(-50%));
-			}
-			#price-range-slider .slider-selection {
-				background: $warning;
-			}
-			.slider-handle{
-				background-color: $warning!important;
-				background-image: linear-gradient(to bottom, $warning, $warning);
-			}
-		}
-
-		@media #{$mq-max-large}{
-			@include padding(15px);
-		}
-		label{
-			color:$dark;
+		&:after{
+			content: " ";
+			// @include size(100%);
+			width:calc(100% - 320px);
+			height: 100%;
+			@include position(fixed, 0 0 0 null);
+			background-color: rgba(0,0,0, 0);
+			display:none;
 		}
 	}
 	&.show{
 		left:0;
+		&::after{
+			background-color: rgba(0,0,0, 0.5);
+			display:block;
+		}
+	}
+	&-body{
+		@media #{$mq-max-large}{
+			@include padding(null 2rem 2rem 2rem);
+		}
+		.close{
+			font-size: 1.3rem;;
+		}
+		label{
+			color:$gray;
+		}
+	}
+	&-header{
+		@media #{$mq-large}{
+			display: none!important;
+		}
+		background-color: $lighter-primary;
+		@include padding(1.7rem);
+		.close{
+			font-size: 1.3rem;;
+		}
+	}
+	.product-categories{
+		label{
+			font-size: 14px;
+			font-weight: 400;
+		}
+	}
+	.price-range-slider {
+		.slider.slider-horizontal{
+			width: 100%;
+		}
+		.btn-outline-secondary{
+			background-color: transparent;
+			border-color:$green;
+			color:$green;
+			@media #{$mq-max-large}{
+				border-color:$green;
+				color:$green;
+			}
+		}
+		.slider-track{
+			height: 3px!important;
+			margin-top: 0!important;
+			@include transform(translateY(-50%));
+		}
+		#price-range-slider .slider-selection{
+			background: $warning;
+		}
+		.slider-handle{
+			@include transform(scale(0.6));
+			background-color: $warning!important;
+			background-image: linear-gradient(to bottom, $warning, $warning);
+		}
 	}
 }
+
 
 /*--------------------------------------------------------------
 #  custom-modal
@@ -1382,8 +1068,8 @@ i.fas.fa-lock{
 			&-link{
 				background:transparent;
 				border:0;
-				border-bottom:2px solid $gray;
-				color:$gray;
+				border-bottom:2px solid $light-gray;
+				color:$light-gray;
 				text-transform: uppercase;
 				@include rounded(0);
 				@include hover(){
@@ -1403,7 +1089,7 @@ i.fas.fa-lock{
 			.btn{
 				padding: 0;
 				@include size(55px);
-				border:1px solid $gray;
+				border:1px solid $light-gray;
 				@include rounded(50%);
 				margin: null 1rem;
 				i{
@@ -1413,18 +1099,18 @@ i.fas.fa-lock{
 		}
 		form{
 			.input-group{
-				border-bottom: 2px solid $gray;
+				border-bottom: 2px solid $light-gray;
 				&-text{
 					background-color: $white!important;
 					border:0;
 					i{
-						color:$gray;
+						color:$light-gray;
 						font-size: 19px;
 					}
 				}
 				::placeholder{
 					font-weight: 400;
-					color: $gray;
+					color: $light-gray;
 				}
 				&-prepend{
 					.input-group-text{font-style: 19px;}
@@ -1467,14 +1153,11 @@ i.fas.fa-lock{
 	}
 }
 
-
 /*--------------------------------------------------------------
 #  footer
 --------------------------------------------------------------*/
 footer{
-	section{
-		padding-top: 2.3rem;
-	}
+	// @include rounded(2rem 2rem 0 0);
 	background-color:$light;
 	@media #{$mq-xmedium}{
 		@include position(fixed,null 0 0 0);
@@ -1500,9 +1183,11 @@ footer{
 		}
 	}
 	.social-icons{
+		@media #{$mq-max-xxsmall}{
+			-ms-flex-direction: column!important;
+			flex-direction: column!important;
+		}
 		a{
-			margin-top: 0;
-			margin-bottom: 5px;
 			margin-right: 5px;
 			// background-color: $white;
 			color:$white;

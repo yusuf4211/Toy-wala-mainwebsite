@@ -5,7 +5,7 @@ import '../style/css/custom.css'
 import SideTab from '../components/others/SideTab'
 // import '../style/scss/custom.scss'
 import Account from './Account'
-import Wallet from './Wallet'
+// import Wallet from './Wallet'
 import OrderHistory from './OrderHistory'
 import Address from './Address';
 // import Account from './Account'
@@ -36,7 +36,7 @@ const MyAccount = () => {
               <div className="tab-content h-100" id="v-pills-tabContent">
               <Account />
               <Address />
-               <Wallet />
+               {/* <Wallet /> */}
                <OrderHistory/>
                 <div className="tab-pane fade" id="logout" role="tabpanel" aria-labelledby="logout-tab">...</div>
               </div>

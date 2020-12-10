@@ -323,5 +323,5 @@
   font-family: 'Roboto Condensed', sans-serif;
 }
 %img-black-to-white {
-  @include filter(invert(100%));
+  @include filter(invert(100%) contrast(200%));
 } 
