@@ -3,92 +3,128 @@ import '../../style/css/custom.css';
 
 const OfferForYou = () => {
     return (
-        <section className="offerr-for-you">
+      <section className="offers">
         <div className="container">
           <div className="row section-heading text-center justify-content-center">
-            <h2 className="main-heading">OFFERS FOR YOU</h2>
+            <h2 className="main-heading">Blockbuster Offers</h2>
           </div>
           <div className="row">
-            <div className="col-lg-3 col-md-4 col-sm-6 col-max-xs-6 col-max-xxs-12 mb-4 pb-2 d-flex"> 
-              <a href="abc" className="card product product-simple-top">
-                <div className="pb-4">
-                  <img src="assets/images/product/aashirwad-atta.png" alt="" className="img-fluid w-100" /> 
-                  <div className="text-center px-sm-3 text-dark">
-                    50% Off on Flour
-                  </div>
+            <div className="col-md-3 col-sm-6 col-max-xs-6 col-max-xxs-12"> 
+              <div className="card product product-simple">
+                <div className="product-simple-top pb-4">
+                  <div className="d-flex justify-content-end"><span className="badge">-40%</span></div>
+                  <a href="product.html">
+                    <img src="assets/images/product/product1.jpg" alt="images" className="img-fluid w-100" />
+                  </a>
                 </div>
-              </a>
+                <div className="card-body text-center">
+                  <a href="product.html" className="mb-2 h6 product-name">Toys Name</a>
+                  <p className="product-price"><i className="fas fa-rupee-sign" /> 900</p>
+                </div>
+              </div> 
             </div>
-            <div className="col-lg-3 col-md-4 col-sm-6 col-max-xs-6 col-max-xxs-12 mb-4 pb-2 d-flex"> 
-              <a href="abc" className="card product product-simple-top">
-                <div className="pb-4">
-                  <img src="assets/images/product/mccain-nuggets.png" alt="" className="img-fluid w-100" /> 
-                  <div className="text-center px-sm-3 text-dark">
-                    50% Off on McCain
-                  </div>
+            <div className="col-md-3 col-sm-6 col-max-xs-6 col-max-xxs-12"> 
+              <div className="card product product-simple">
+                <div className="product-simple-top pb-4">
+                  <div className="d-flex justify-content-end"><span className="badge">-40%</span></div>
+                  <a href="#">
+                    <img src="assets/images/product/product2.jpg" alt="images" className="img-fluid w-100" />
+                  </a>
                 </div>
-              </a>
+                <div className="card-body text-center">
+                  <a href="#" className="mb-2 h6 product-name">Toys Name</a>
+                  <p className="product-price"><i className="fas fa-rupee-sign" /> 450</p>
+                </div>
+              </div> 
             </div>
-            <div className="col-lg-3 col-md-4 col-sm-6 col-max-xs-6 col-max-xxs-12 mb-4 pb-2 d-flex"> 
-              <a href="abc" className="card product product-simple-top">
-                <div className="pb-4">
-                  <img src="assets/images/product/oreo-biscuits.png" alt="" className="img-fluid w-100" /> 
-                  <div className="text-center px-sm-3 text-dark">
-                    50% Off on Biscuits
-                  </div>
+            <div className="col-md-3 col-sm-6 col-max-xs-6 col-max-xxs-12"> 
+              <div className="card product product-simple">
+                <div className="product-simple-top pb-4">
+                  <div className="d-flex justify-content-end"><span className="badge">-40%</span></div>
+                  <a href="#">
+                    <img src="assets/images/product/product3.jpg" alt="images" className="img-fluid w-100" />
+                  </a>
                 </div>
-              </a>
+                <div className="card-body text-center">
+                  <a href="#" className="mb-2 h6 product-name">Toys Name</a>
+                  <p className="product-price"><i className="fas fa-rupee-sign" /> 200</p>
+                </div>
+              </div> 
             </div>
-            <div className="col-lg-3 col-md-4 col-sm-6 col-max-xs-6 col-max-xxs-12 mb-4 pb-2 d-flex"> 
-              <a href="abc" className="card product product-simple-top">
-                <div className="pb-4">
-                  <img src="assets/images/product/roasted-cashew.png" alt="" className="img-fluid w-100" /> 
-                  <div className="text-center px-sm-3 text-dark">
-                    50% Off on Dry Fruits
-                  </div>
+            <div className="col-md-3 col-sm-6 col-max-xs-6 col-max-xxs-12"> 
+              <div className="card product product-simple">
+                <div className="product-simple-top pb-4">
+                  <div className="d-flex justify-content-end"><span className="badge">-40%</span></div>
+                  <a href="#">
+                    <img src="assets/images/product/product4.jpg" alt="images" className="img-fluid w-100" />
+                  </a>
                 </div>
-              </a>
+                <div className="card-body text-center">
+                  <a href="#" className="mb-2 h6 product-name">Toys Name</a>
+                  <p className="product-price"><i className="fas fa-rupee-sign" /> 980</p>
+                </div>
+              </div> 
             </div>
-            <div className="col-lg-3 col-md-4 col-sm-6 col-max-xs-6 col-max-xxs-12 mb-4 pb-2 d-flex"> 
-              <a href="abc" className="card product product-simple-top">
-                <div className="pb-4">
-                  <img src="assets/images/product/ferrero-rocher.png" alt="" className="img-fluid w-100" /> 
-                  <div className="text-center px-sm-3 text-dark">
-                    50% Off on Chocolates
-                  </div>
+            <div className="col-md-3 col-sm-6 col-max-xs-6 col-max-xxs-12"> 
+              <div className="card product product-simple">
+                <div className="product-simple-top pb-4">
+                  <div className="d-flex justify-content-end"><span className="badge">-40%</span></div>
+                  <a href="#">
+                    <img src="assets/images/product/product5.jpg" alt="images" className="img-fluid w-100" />
+                  </a>
                 </div>
-              </a>
+                <div className="card-body text-center">
+                  <a href="#" className="mb-2 h6 product-name">Toys Name</a>
+                  <p className="product-price"><i className="fas fa-rupee-sign" /> 450</p>
+                </div>
+              </div> 
             </div>
-            <div className="col-lg-3 col-md-4 col-sm-6 col-max-xs-6 col-max-xxs-12 mb-4 pb-2 d-flex"> 
-              <a href="abc" className="card product product-simple-top">
-                <div className="pb-4">
-                  <img src="assets/images/product/dragon-fruit.png" alt="" className="img-fluid w-100" /> 
-                  <div className="text-center px-sm-3 text-dark">
-                    50% Off on Fruits
-                  </div>
+            <div className="col-md-3 col-sm-6 col-max-xs-6 col-max-xxs-12"> 
+              <div className="card product product-simple">
+                <div className="product-simple-top pb-4">
+                  <div className="d-flex justify-content-end"><span className="badge">-40%</span></div>
+                  <a href="#">
+                    <img src="assets/images/product/product6.jpg" alt="images" className="img-fluid w-100" />
+                  </a>
                 </div>
-              </a>
-            </div>            
-            <div className="col-lg-3 col-md-4 col-sm-6 col-max-xs-6 col-max-xxs-12 mb-4 pb-2 d-flex"> 
-              <a href="abc" className="card product product-simple-top">
-                <div className="pb-4">
-                  <img src="assets/images/product/organic-green-tea.png" alt="" className="img-fluid w-100" /> 
-                  <div className="text-center px-sm-3 text-dark">
-                    50% Off on Organic
-                    Products
-                  </div>
+                <div className="card-body text-center">
+                  <a href="#" className="mb-2 h6 product-name">Toys Name</a>
+                  <p className="product-price"><i className="fas fa-rupee-sign" /> 250</p>
                 </div>
-              </a>
+              </div> 
             </div>
-            <div className="col-lg-3 col-md-4 col-sm-6 col-max-xs-6 col-max-xxs-12 mb-4 pb-2 d-flex"> 
-              <a href="abc" className="card product product-simple-top">
-                <div className="pb-4">
-                  <img src="assets/images/product/roasted-cashews.png" alt="" className="img-fluid w-100" /> 
-                  <div className="text-center px-sm-3 text-dark">
-                    50% Off on Snacks
-                  </div>
+            <div className="col-md-3 col-sm-6 col-max-xs-6 col-max-xxs-12"> 
+              <div className="card product product-simple">
+                <div className="product-simple-top pb-4">
+                  <div className="d-flex justify-content-end"><span className="badge">-40%</span></div>
+                  <a href="#">
+                    <img src="assets/images/product/product7.jpg" alt="images" className="img-fluid w-100" />
+                  </a>
                 </div>
-              </a>
+                <div className="card-body text-center">
+                  <a href="#" className="mb-2 h6 product-name">Toys Name</a>
+                  <p className="product-price"><i className="fas fa-rupee-sign" /> 95</p>
+                </div>
+              </div> 
+            </div>
+            <div className="col-md-3 col-sm-6 col-max-xs-6 col-max-xxs-12"> 
+              <div className="card product product-simple">
+                <div className="product-simple-top pb-4">
+                  <div className="d-flex justify-content-end"><span className="badge">-40%</span></div>
+                  <a href="#">
+                    <img src="assets/images/product/product8.jpg" alt="images" className="img-fluid w-100" />
+                  </a>
+                </div>
+                <div className="card-body text-center">
+                  <a href="#" className="mb-2 h6 product-name">Toys Name</a>
+                  <p className="product-price"><i className="fas fa-rupee-sign" /> 980</p>
+                </div>
+              </div> 
+            </div> 
+          </div>
+          <div className="row">
+            <div className="col-12 text-center py-2">
+              <a href="offer.html" className="btn btn-primary px-5">Explore All Offers</a>
             </div>
           </div>
         </div>

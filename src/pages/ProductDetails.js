@@ -21,7 +21,7 @@ const ProductDetails = () => {
          
             </div>
             <AdditionalInformation/>
-            <ReviewRating/>
+            {/* <ReviewRating/> */}
           </div>
        
       

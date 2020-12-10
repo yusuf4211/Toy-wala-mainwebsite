@@ -10,10 +10,10 @@ const Layout = (props) => {
         <>
             <Header />
             <main class="page-wrapper home-page">
-               
+       
             {props.children}
             
-            <ImportantDetails/>
+            {/* <ImportantDetails/> */}
             </main>
             <Footer />
          

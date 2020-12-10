@@ -30,16 +30,17 @@ const Layout = (props) => {
             <main class="page-wrapper home-page">
             {props.children}
             <AboutTheCloth />
-            <Banner3/>
-            <StaticContent />
+            {/* <Banner3/> */}
+            {/* <StaticContent /> */}
             <OffersForYou />
-            <MostSoldProducts/>
             <OfferBanner/>
+            <MostSoldProducts/>
+           
             <MostViewedProducts/>
             <Banner2/>
-            <ArjoiPremium/>
+            {/* <ArjoiPremium/> */}
             <LastViewedProducts/>
-            <ImportantDetails/>
+            {/* <ImportantDetails/> */}
             </main>
             <Footer />
             <LoginRegister />

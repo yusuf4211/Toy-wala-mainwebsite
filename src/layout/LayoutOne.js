@@ -11,21 +11,21 @@ const Layout = (props) => {
             <Header />
             <main class="page-wrapper home-page">
                 <Categories/>
-                <section className="py-0  bg-lighter-gray">
-        <div className="container">
-          <div className="row py-3">
+                <div className="py-3 border-top border-light-primary bg-white">
+                <div class="container-fluid px-md-5 mx-sm-3">
+          <div class="row">
             <nav aria-label="breadcrumb">
-              <ol className="breadcrumb h5 custom-breadcrumb">
-                <li className="breadcrumb-item"><a href="index.html">Home</a></li>
-                <li className="breadcrumb-item active" aria-current="page">Grocery</li>
+              <ol class="breadcrumb h5 custom-breadcrumb">
+                <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Puzzle</li>
               </ol>
             </nav>
           </div>
-          </div>
-      </section>
+        </div>
+      </div>
             {props.children}
             
-            <ImportantDetails/>
+            {/* <ImportantDetails/> */}
             </main>
             <Footer />
          

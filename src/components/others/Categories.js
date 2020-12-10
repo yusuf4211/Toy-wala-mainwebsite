@@ -3,64 +3,61 @@ import '../../style/css/custom.css';
 
 const Categories = () => {
     return (
-        <section className="categories-product pt-0 pb-4">
-        <div className="container">
-          <div className="row">
-            <div className="col-12 categories-product-slider">
-              <div className="categories-product-carousel"> 
-                <a href="categories.html" className="card text-center col-auto">
-                  <img src="assets/images/categories/grocery.png" alt="imag" className="img-fluid w-100" />
-                  <div className="card-body">
-                    <p>Grocery</p>
-                  </div>
-                </a>
-                <a href="abc" className="card text-center col-auto">
-                  <img src="assets/images/categories/fruits-and-vegetables.png" alt="imae" className="img-fluid w-100" />
-                  <div className="card-body">
-                    <p>Fruits and Vegetables</p>
-                  </div>
-                </a>
-                <a href="abc" className="card text-center col-auto">
-                  <img src="assets/images/categories/snackes.png" alt="img" className="img-fluid w-100" />
-                  <div className="card-body">
-                    <p>Snacks</p>
-                  </div>
-                </a>
-                <a href="abc" className="card text-center col-auto">
-                  <img src="assets/images/categories/chocolate.png" alt="im" className="img-fluid w-100" />
-                  <div className="card-body">
-                    <p>Chocolates</p>
-                  </div>
-                </a>
-                <a href="abc" className="card text-center col-auto">
-                  <img src="assets/images/categories/eggs-dairy.png" alt="" className="img-fluid w-100" />
-                  <div className="card-body">
-                    <p>Eggs &amp; Dairy</p>
-                  </div>
-                </a>
-                <a href="abc" className="card text-center col-auto">
-                  <img src="assets/images/categories/household-Items.png" alt="" className="img-fluid w-100" />
-                  <div className="card-body">
-                    <p>Household Items</p>
-                  </div>
-                </a>
-                <a href="abc" className="card text-center col-auto">
-                  <img src="assets/images/categories/grocery.png" alt="" className="img-fluid w-100" />
-                  <div className="card-body">
-                    <p>Grocery</p>
-                  </div>
-                </a>
-                <a href="avc" className="card text-center col-auto">
-                  <img src="assets/images/categories/fruits-and-vegetables.png" alt="" className="img-fluid w-100" />
-                  <div className="card-body">
-                    <p>Fruits and Vegetables</p>
-                  </div>
-                </a>
-              </div>
+      <section className="categories-product pt-0 pb-2 px-sm-3">
+      <div className="container-fluid">
+        <div className="row">
+          <div className="col-12 categories-product-slider">
+            <div className="categories-product-carousel"> 
+              <a href="#" className="card text-center col-auto py-4">
+                <div className="card-body px-3">
+                  All
+                </div>
+              </a>
+              <a href="#" className="card text-center col-auto py-4">
+                <div className="card-body px-3">
+                  Actions
+                </div>
+              </a>
+              <a href="#" className="card text-center col-auto py-4">
+                <div className="card-body px-3">
+                  Bath Toys
+                </div>
+              </a>
+              <a href="#" className="card text-center col-auto py-4">
+                <div className="card-body px-3">
+                  Board Games
+                </div>
+              </a>
+              <a href="#" className="card text-center col-auto py-4">
+                <div className="card-body px-3">
+                  Eggs &amp; Dairy
+                </div>
+              </a>
+              <a href="#" className="card text-center col-auto py-4">
+                <div className="card-body px-3">
+                  Indoor Outdoor Play
+                </div>
+              </a>
+              <a href="puzzle.html" className="card active text-center col-auto py-4">
+                <div className="card-body px-3">
+                  Puzzle
+                </div>
+              </a>
+              <a href="#" className="card text-center col-auto py-4">
+                <div className="card-body px-3">
+                  Sport
+                </div>
+              </a>
+              <a href="#" className="card text-center col-auto py-4">
+                <div className="card-body px-3">
+                  Cars
+                </div>
+              </a>
             </div>
           </div>
         </div>
-      </section>
+      </div>
+    </section>
     )
 }
 

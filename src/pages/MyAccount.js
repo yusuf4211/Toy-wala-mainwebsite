@@ -36,7 +36,7 @@ const MyAccount = () => {
               <div className="tab-content h-100" id="v-pills-tabContent">
               <Account />
               <Address />
-               <Wallet />
+               {/* <Wallet /> */}
                <OrderHistory/>
                 <div className="tab-pane fade" id="logout" role="tabpanel" aria-labelledby="logout-tab">...</div>
               </div>
