@@ -1,0 +1,133 @@
+import React from 'react';
+import '../../style/css/custom.css';
+
+const MostSoldProducts = () => {
+    return (
+      <section className="sold-product">
+      <div className="container">
+        <div className="row section-heading text-center justify-content-center">
+          <h2 className="main-heading">Most Sold Toys</h2>
+        </div>
+        <div className="product-items-carousel">
+          <div className="col-md-3 col-sm-6"> 
+            <div className="card product product-simple">
+              <div className="product-simple-top pb-4">
+                <div className="d-flex justify-content-end"><span className="badge">-40%</span></div>
+                <a href="/">
+                  <img src="assets/images/product/product9.jpg" alt="" className="img-fluid w-100" />
+                </a>
+              </div>
+              <div className="card-body text-center">
+                <a href="/" className="mb-2 h6 product-name">Toys Name</a>
+                <p className="product-price"><i className="fas fa-rupee-sign" /> 900</p>
+              </div>
+            </div> 
+          </div>
+          <div className="col-md-3 col-sm-6"> 
+            <div className="card product product-simple">
+              <div className="product-simple-top pb-4">
+                <div className="d-flex justify-content-end"><span className="badge">-40%</span></div>
+                <a href="/">
+                  <img src="assets/images/product/product10.jpg" alt="" className="img-fluid w-100" />
+                </a>
+              </div>
+              <div className="card-body text-center">
+                <a href="/" className="mb-2 h6 product-name">Toys Name</a>
+                <p className="product-price"><i className="fas fa-rupee-sign" /> 450</p>
+              </div>
+            </div> 
+          </div>
+          <div className="col-md-3 col-sm-6"> 
+            <div className="card product product-simple">
+              <div className="product-simple-top pb-4">
+                <div className="d-flex justify-content-end"><span className="badge">-40%</span></div>
+                <a href="/">
+                  <img src="assets/images/product/product11.jpg" alt="" className="img-fluid w-100" />
+                </a>
+              </div>
+              <div className="card-body text-center">
+                <a href="/" className="mb-2 h6 product-name">Toys Name</a>
+                <p className="product-price"><i className="fas fa-rupee-sign" /> 200</p>
+              </div>
+            </div> 
+          </div>
+          <div className="col-md-3 col-sm-6"> 
+            <div className="card product product-simple">
+              <div className="product-simple-top pb-4">
+                <div className="d-flex justify-content-end"><span className="badge">-40%</span></div>
+                <a href="/">
+                  <img src="assets/images/product/product12.jpg" alt="" className="img-fluid w-100" />
+                </a>
+              </div>
+              <div className="card-body text-center">
+                <a href="/" className="mb-2 h6 product-name">Toys Name</a>
+                <p className="product-price"><i className="fas fa-rupee-sign" /> 980</p>
+              </div>
+            </div> 
+          </div>
+          <div className="col-md-3 col-sm-6"> 
+            <div className="card product product-simple">
+              <div className="product-simple-top pb-4">
+                <div className="d-flex justify-content-end"><span className="badge">-40%</span></div>
+                <a href="/">
+                  <img src="assets/images/product/product9.jpg" alt="" className="img-fluid w-100" />
+                </a>
+              </div>
+              <div className="card-body text-center">
+                <a href="/" className="mb-2 h6 product-name">Toys Name</a>
+                <p className="product-price"><i className="fas fa-rupee-sign" /> 900</p>
+              </div>
+            </div> 
+          </div>
+          <div className="col-md-3 col-sm-6"> 
+            <div className="card product product-simple">
+              <div className="product-simple-top pb-4">
+                <div className="d-flex justify-content-end"><span className="badge">-40%</span></div>
+                <a href="/">
+                  <img src="assets/images/product/product10.jpg" alt="" className="img-fluid w-100" />
+                </a>
+              </div>
+              <div className="card-body text-center">
+                <a href="/" className="mb-2 h6 product-name">Toys Name</a>
+                <p className="product-price"><i className="fas fa-rupee-sign" /> 450</p>
+              </div>
+            </div> 
+          </div>
+          <div className="col-md-3 col-sm-6"> 
+            <div className="card product product-simple">
+              <div className="product-simple-top pb-4">
+                <div className="d-flex justify-content-end"><span className="badge">-40%</span></div>
+                <a href="/">
+                  <img src="assets/images/product/product11.jpg" alt="" className="img-fluid w-100" />
+                </a>
+              </div>
+              <div className="card-body text-center">
+                <a href="/" className="mb-2 h6 product-name">Toys Name</a>
+                <p className="product-price"><i className="fas fa-rupee-sign" /> 200</p>
+              </div>
+            </div> 
+          </div>
+          <div className="col-md-3 col-sm-6"> 
+            <div className="card product product-simple">
+              <div className="product-simple-top pb-4">
+                <div className="d-flex justify-content-end"><span className="badge">-40%</span></div>
+                <a href="/">
+                  <img src="assets/images/product/product12.jpg" alt="" className="img-fluid w-100" />
+                </a>
+              </div>
+              <div className="card-body text-center">
+                <a href="/" className="mb-2 h6 product-name">Toys Name</a>
+                <p className="product-price"><i className="fas fa-rupee-sign" /> 980</p>
+              </div>
+            </div> 
+          </div>
+        </div> 
+      </div>
+    </section>
+
+
+
+    )
+}
+
+export default MostSoldProducts;
