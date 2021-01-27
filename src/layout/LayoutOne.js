@@ -1,14 +1,20 @@
 import React from 'react';
 import Header from '../components/header/Header';
-
+import HeaderOne from '../components/header/HeaderOne';
 // import ImportantDetails from '../components/others/ImportantDetails';
 import Footer from '../components/footer/Footer';
 import Categories from '../components/others/Categories';
+import {  useSelector } from "react-redux";
+import LoginRegister from '../pages/LoginRegister'
 
 const Layout = (props) => {
+  const {authenticated} = useSelector((state) => state);
+    const st= useSelector((state) => state);
+    console.log("State", st)
     return (
         <>
-            <Header />
+            {authenticated?(<HeaderOne />):(<Header />)}
+
             <main class="page-wrapper home-page">
                 <Categories/>
                 <div className="py-3 border-top border-light-primary bg-white">
@@ -25,7 +31,7 @@ const Layout = (props) => {
       </div>
             {props.children}
             
-            {/* <ImportantDetails/> */}
+            <LoginRegister/>
             </main>
             <Footer />
          

@@ -7,7 +7,8 @@ import '../style/css/custom.css'
 import AddMobileNumber from '../components/others/AddMobileNumber'
 import ChangeMobileNumber from '../components/others/ChangeMobileNumber'
 import DeliveryAddressModal from '../components/others/DeliveryAddressModal'
-import BillingAddressModal from '../components/others/BillingAddressModal'
+import BillingAddressModal from '../components/others/BillingAddressModal';
+import {Link} from 'react-router-dom';
 const Order = () => {
     return (
         <Layout>
@@ -18,7 +19,7 @@ const Order = () => {
             <div className="col-12">
               <nav aria-label="breadcrumb">
                 <ol className="breadcrumb pl-0 h5 main-heading custom-breadcrumb">
-                  <li className="breadcrumb-item"><a href="index.html">Home</a></li>
+                  <li className="breadcrumb-item"><Link to="/">Home</Link></li>
                   <li className="breadcrumb-item active" aria-current="page">Checkout</li>
                 </ol>
               </nav>

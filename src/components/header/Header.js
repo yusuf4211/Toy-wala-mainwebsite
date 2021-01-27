@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react'
 import '../../style/css/custom.css';
 import '../../pages/LoginRegister'
+import {Link} from 'react-router-dom';
 
 
 
@@ -17,10 +18,10 @@ const Header = () => {
 
       <header id="top-header" className="site-header"> 
       <nav className="navbar container navbar-expand-xl px-md-0 py-0 navbar-dark">
-        <a className="navbar-brand" href="index.html">
-          {/* <img src="assets/images/logo.png" alt="logo" class="logo img-fluid"> */}
-          <h4 className="mb-0 logo">LOGO</h4>
-        </a>
+        <Link className="navbar-brand" to="/">
+          <img src="assets/images/logo.jpg" alt="logo" class="logo img-fluid"/>
+          {/* <h4 className="mb-0 logo">LOGO</h4> */}
+        </Link>
         <div className="nav-btns nav-item ml-auto col px-0 px-ms-3 d-flex align-items-center justify-content-end">
           <div className="input-group col-lg-2 col-md-3 col px-0 d-none d-sm-flex">
             <div className="input-group-prepend bg-none">
@@ -62,10 +63,10 @@ const Header = () => {
           <a class="dropdown-item" id="my-address-drop-tab" data-toggle="pill" href="#my-address" role="tab" aria-controls="my-address" aria-selected="true">My Addresses</a>
           <a class="dropdown-item" href="#">Logout</a>
         </div> */}
-          <a className="btn btns rounded-0 nav-link d-none d-sm-block" href="wishlist.html">
+          <Link  to="/wishlist" className="btn btns rounded-0 nav-link d-none d-sm-block">
             <span className="mr-1"><i className="fas fa-heart" /></span>
             <span className="name">Wishlist</span>
-          </a>
+          </Link>
           <a className="btn btns px-0 nav-link d-flex" data-toggle="collapse" href="#sidebar-cart" aria-expanded="false" aria-controls="sidebar-cart">
             <div className="btn-cart rounded">
               <span className="sprite-icon icon-shopping-cart-alt w-20p" />

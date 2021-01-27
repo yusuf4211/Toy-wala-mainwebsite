@@ -53,7 +53,7 @@ function App() {
           <Route
             exact
             path={process.env.PUBLIC_URL + '/cart'}
-            component={Cart}
+            component={requireAuth(Cart)}
           />
             <Route
             exact
@@ -63,12 +63,12 @@ function App() {
           <Route
             exact
             path={process.env.PUBLIC_URL + '/order'}
-            component={Order}
+            component={requireAuth(Order)}
           />
           <Route
             exact
             path={process.env.PUBLIC_URL + '/wishlist'}
-            component={Wishlist}
+            component={requireAuth(Wishlist)}
           />
           <Route
             exact
@@ -79,6 +79,11 @@ function App() {
             exact
             path={process.env.PUBLIC_URL + '/shop'}
             component={noRequireAuth(Shop)}
+          />
+          <Route
+            exact
+            path={process.env.PUBLIC_URL + '/toyvala-shop'}
+            component={requireAuth(Shop)}
           />
            <Route
             exact

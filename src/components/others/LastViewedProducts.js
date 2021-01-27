@@ -1,5 +1,6 @@
 import React from 'react';
 import '../../style/css/custom.css';
+import {Link} from 'react-router-dom';
 
 const LastViewedProducts = () => {
     return (
@@ -10,116 +11,132 @@ const LastViewedProducts = () => {
         </div>
         <div className="product-items-carousel">
           <div className="col-md-3 col-sm-6"> 
+           <Link to="/product-details">
             <div className="card product product-simple">
               <div className="product-simple-top pb-4">
                 <div className="d-flex justify-content-end"><span className="badge">-40%</span></div>
-                <a href="/">
+               
                   <img src="assets/images/product/product5.jpg" alt="" className="img-fluid w-100" />
-                </a>
+                
               </div>
               <div className="card-body text-center">
-                <a href="/" className="mb-2 h6 product-name">Toys Name</a>
+                <p className="mb-2 h6 product-name">Toys Name</p>
                 <p className="product-price"><i className="fas fa-rupee-sign" /> 900</p>
               </div>
             </div> 
+            </Link> 
           </div>
           <div className="col-md-3 col-sm-6"> 
+           <Link to="/product-details">
             <div className="card product product-simple">
               <div className="product-simple-top pb-4">
                 <div className="d-flex justify-content-end"><span className="badge">-40%</span></div>
-                <a href="/">
+             
                   <img src="assets/images/product/product6.jpg" alt="" className="img-fluid w-100" />
-                </a>
+              
               </div>
               <div className="card-body text-center">
-                <a href="/" className="mb-2 h6 product-name">Toys Name</a>
+                <p className="mb-2 h6 product-name">Toys Name</p>
                 <p className="product-price"><i className="fas fa-rupee-sign" /> 450</p>
               </div>
             </div> 
+            </Link> 
           </div>
           <div className="col-md-3 col-sm-6"> 
+           <Link to="/product-details">
             <div className="card product product-simple">
               <div className="product-simple-top pb-4">
                 <div className="d-flex justify-content-end"><span className="badge">-40%</span></div>
-                <a href="/">
+               
                   <img src="assets/images/product/product7.jpg" alt="" className="img-fluid w-100" />
-                </a>
+              
               </div>
               <div className="card-body text-center">
-                <a href="/" className="mb-2 h6 product-name">Toys Name</a>
+               <p className="mb-2 h6 product-name">Toys Name</p>
                 <p className="product-price"><i className="fas fa-rupee-sign" /> 200</p>
               </div>
             </div> 
+            </Link> 
           </div>
           <div className="col-md-3 col-sm-6"> 
+           <Link to="/product-details">
             <div className="card product product-simple">
               <div className="product-simple-top pb-4">
                 <div className="d-flex justify-content-end"><span className="badge">-40%</span></div>
-                <a href="/">
+               
                   <img src="assets/images/product/product8.jpg" alt="" className="img-fluid w-100" />
-                </a>
+               
               </div>
               <div className="card-body text-center">
-                <a href="/" className="mb-2 h6 product-name">Toys Name</a>
+                <p className="mb-2 h6 product-name">Toys Name</p>
                 <p className="product-price"><i className="fas fa-rupee-sign" /> 980</p>
               </div>
             </div> 
+            </Link> 
           </div>
           <div className="col-md-3 col-sm-6"> 
+           <Link to="/product-details">
             <div className="card product product-simple">
               <div className="product-simple-top pb-4">
                 <div className="d-flex justify-content-end"><span className="badge">-40%</span></div>
-                <a href="/">
+              
                   <img src="assets/images/product/product5.jpg" alt="" className="img-fluid w-100" />
-                </a>
+               
               </div>
               <div className="card-body text-center">
-                <a href="/" className="mb-2 h6 product-name">Toys Name</a>
+                <p className="mb-2 h6 product-name">Toys Name</p>
                 <p className="product-price"><i className="fas fa-rupee-sign" /> 900</p>
               </div>
             </div> 
+            </Link> 
           </div>
           <div className="col-md-3 col-sm-6"> 
+           <Link to="/product-details">
             <div className="card product product-simple">
               <div className="product-simple-top pb-4">
                 <div className="d-flex justify-content-end"><span className="badge">-40%</span></div>
-                <a href="/">
+               
                   <img src="assets/images/product/product6.jpg" alt="" className="img-fluid w-100" />
-                </a>
+              
               </div>
               <div className="card-body text-center">
-                <a href="/" className="mb-2 h6 product-name">Toys Name</a>
+               <p className="mb-2 h6 product-name">Toys Name</p>
                 <p className="product-price"><i className="fas fa-rupee-sign" /> 450</p>
               </div>
             </div> 
+            </Link> 
           </div>
           <div className="col-md-3 col-sm-6"> 
+           <Link to="/product-details">
             <div className="card product product-simple">
               <div className="product-simple-top pb-4">
                 <div className="d-flex justify-content-end"><span className="badge">-40%</span></div>
-                <a href="/">
+               
                   <img src="assets/images/product/product7.jpg" alt="" className="img-fluid w-100" />
-                </a>
+              
               </div>
               <div className="card-body text-center">
-                <a href="/" className="mb-2 h6 product-name">Toys Name</a>
+                <p className="mb-2 h6 product-name">Toys Name</p>
                 <p className="product-price"><i className="fas fa-rupee-sign" /> 200</p>
               </div>
             </div> 
+            </Link> 
           </div>
           <div className="col-md-3 col-sm-6"> 
+           <Link to="/product-details">
             <div className="card product product-simple">
               <div className="product-simple-top pb-4">
                 <div className="d-flex justify-content-end"><span className="badge">-40%</span></div>
-                <a href="/">
+               
                   <img src="assets/images/product/product8.jpg" alt="" className="img-fluid w-100" />
-                </a>
+              
               </div>
               <div className="card-body text-center">
-                <a href="/" className="mb-2 h6 product-name">Toys Name</a>
+                <p className="mb-2 h6 product-name">Toys Name</p>
                 <p className="product-price"><i className="fas fa-rupee-sign" /> 980</p>
               </div>
             </div> 
+            </Link> 
           </div> 
         </div>
       </div>
