@@ -6,6 +6,7 @@ import Footer from '../components/footer/Footer';
 import Categories from '../components/others/Categories';
 import {  useSelector } from "react-redux";
 import LoginRegister from '../pages/LoginRegister'
+import {Link} from 'react-router-dom';
 
 const Layout = (props) => {
   const {authenticated} = useSelector((state) => state);
@@ -22,7 +23,7 @@ const Layout = (props) => {
           <div class="row">
             <nav aria-label="breadcrumb">
               <ol class="breadcrumb h5 custom-breadcrumb">
-                <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+                <li class="breadcrumb-item"><Link to="/">Home</Link></li>
                 <li class="breadcrumb-item active" aria-current="page">Puzzle</li>
               </ol>
             </nav>

@@ -1,7 +1,20 @@
-import React from 'react';
-
+import React,{useEffect} from 'react';
+import loadjs from 'loadjs';
 import '../../style/css/custom.css';
+
 const ImageGallery = () => {
+
+  useEffect(() => {
+   
+  }, []);
+
+    useEffect(() => {
+    loadjs('/assets/js/jquery.min.js', function() {
+        loadjs('/assets/plugins/slick/slick.min.js', function(){
+        loadjs('/assets/js/custom.min.js', function() {})
+   })
+   })
+  })
    
     return (
        
@@ -18,7 +31,7 @@ const ImageGallery = () => {
                     </button>
                   </div>
                   <div className="img-holer">
-                    <img src alt="" className="img-fluid w-100" />
+                    <img src="assets/images/product/product4.jpg" alt="" className="img-fluid w-100" />
                   </div>
                 </div>
               </div>

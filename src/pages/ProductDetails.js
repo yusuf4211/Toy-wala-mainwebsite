@@ -9,6 +9,7 @@ import ProductSimilar from "../components/others/ProductSimiliar";
 // import ReviewRating from "../components/others/ReviewRating";
 import AdditionalInformation from '../components/product/AdditionalInformation';
 const ProductDetails = () => {
+  
     return (
       <>
         <Layout>

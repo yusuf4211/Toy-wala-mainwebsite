@@ -8,7 +8,7 @@ const MostViewedProducts = () => {
         <section className="viewed-product pt-0">
           <div className="container">
             <div className="row section-heading text-center justify-content-center">
-              <h2 className="main-heading">Most Viewed Toys</h2>
+              <h4 className="main-heading">Most Viewed Toys</h4>
             </div>
             <div className="product-items-carousel">
               <div className="col-md-3 col-sm-6"> 

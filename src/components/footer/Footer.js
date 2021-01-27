@@ -22,7 +22,7 @@ const Footer = (props) => {
             </div>{/*col*/}
             <div className="col-md-3 col-6 my-3 justify-content-md-center d-flex">
               <div className="nav flex-column">
-                <h6 className="mb-3">Useful Links</h6>
+                <h6 className="mb-3">Information</h6>
                 <Link to="/" className="nav-link pl-0 py-1">Return Policy</Link> 
                 <Link to="/" className="nav-link pl-0 py-1">Support Policy</Link> 
                 <Link to="/" className="nav-link pl-0 py-1" >Terms &amp; Conditions</Link> 

@@ -7,7 +7,7 @@ const OfferForYou = () => {
       <section className="offers">
         <div className="container">
           <div className="row section-heading text-center justify-content-center">
-            <h2 className="main-heading">Blockbuster Offers</h2>
+            <h4 className="main-heading">Blockbuster Offers</h4>
           </div>
           <div className="row">
             <div className="col-md-3 col-sm-6 col-max-xs-6 col-max-xxs-12"> 
@@ -141,7 +141,9 @@ const OfferForYou = () => {
           </div>
           <div className="row">
             <div className="col-12 text-center py-2">
-              <Link to="/shop" className="btn btn-primary px-5">Explore All Offers</Link>
+            <Link to="/shop">
+              <button className="btn btn-primary px-5">Explore All Offers</button>
+            </Link>
             </div>
           </div>
         </div>
