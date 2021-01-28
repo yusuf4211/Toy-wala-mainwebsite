@@ -87,11 +87,46 @@ const ContactForm = () => {
           </div>
       </section>
 
+
     </main>
 
 
+    
 
         </div>
+
+        <div className="bg-primary newsletter">
+        <div className="container">
+
+        <div className="row">
+          <div className="col-md-6 col-12">
+
+          <div className="row">
+            <div className="col-md-2 col-2">
+            <img src="assets/images/icons/Vector(7).png" alt="iamge"/>
+            </div>
+            <div className="col-md-10 col-10">
+        <h1>NEWSLETTER</h1>
+        <p>Signup Our newsletter And get latest updates!</p>
+            </div>
+          </div>
+
+          </div>
+
+          <div className="col-md-6 col-12">
+              <div class="buttonAdjust">
+                  <input type="text" class="form-control news-custom-form" placeholder="Your Mail Address"/>
+                  <button className="btn btn-primary ml-2">Subscribe</button>
+             
+              </div>
+          </div>
+
+
+        </div>
+
+        
+        </div>
+      </div>
            
         </Layout>
     )
