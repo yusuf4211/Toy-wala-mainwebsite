@@ -32,7 +32,7 @@ const AboutUs = () => {
             </div>
             <div class="col-auto ml-auto">
               <div class="img-holder">
-                <img src="assets/images/cms/terms-and-conditions.png" alt="iamge"/>
+                <img src="assets/images/cms/undraw_Goals_re_lu76 1.png" alt="iamge"/>
               </div>
             </div>
           </div>

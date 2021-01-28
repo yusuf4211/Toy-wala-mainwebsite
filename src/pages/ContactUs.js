@@ -2,6 +2,7 @@ import React, {useState, useEffect} from 'react';
 import Layout from '../layout/LayoutOne';
 import Accordion from 'react-bootstrap/Accordion'
 import Card from 'react-bootstrap/Card';
+import {Link} from 'react-router-dom';
 
 const ContactUs = () => {
     const [open, setOpen]=useState(false);
@@ -32,7 +33,7 @@ const ContactUs = () => {
         setOpen(false);
         setOpen1(false);
         setOpen2(false);
-        setOpen3(!open2);
+        setOpen3(!open3);
     }
 
     useEffect(() => {
@@ -61,34 +62,27 @@ const ContactUs = () => {
         <div class="container-fluid pb-4 px-md-0 pl-sm-3">
           <div class="row">
             <div class="col-auto">
-              <h5>Contact Us</h5>
+              <h5>Help Center</h5>
               <p class="font-weight-bold my-2">Please get in touch and we will be happy to help you</p>
             </div>
             <div class="col-auto ml-auto">
               <div class="img-holder">
-                <img src="assets/images/cms/terms-and-conditions.png" alt="iamge"/>
+                <img src="assets/images/cms/undraw_contact_us_15o2 1.png" alt="iamge"/>
               </div>
             </div>
           </div>
         </div>  
-
+<hr/>
         <div class="container-fluid pb-4 px-md-0 pl-sm-3  text-justify">
           <div class="row">
+          
             <div class="col-12 pb-2">
-                <hr/>
-                <p class="font-weight-bold my-3">Need Help with recent Purchase?.</p>
-                    <p>There are no order to show</p>
-                <hr/>
-            </div> 
-
-            <div class="col-12 pb-2">
-                <p class="font-weight-bold my-3">Need Help with recent Purchase? </p>
+                <p class="font-weight-bold my-3">More Queries related to your experience</p>
                     
                     
- 
                 <Accordion className="mt-5">
                     <Card style={{border:0, backgroundColor:'#ffffff'}}>
-                        <Accordion.Toggle onClick={openFun} as={Card.Header} style={{border:0, backgroundColor:'#ffffff', padding:0}} eventKey="0">
+                        <Accordion.Toggle onClick={openFun} as={Card.Header} style={{border:0, backgroundColor:'#F4EFEF',cursor:'pointer'}} eventKey="0">
                         <p>
                         <b>Payment/Refund</b>
                         <span className="float-right" style={{cursor:'pointer'}}>
@@ -102,13 +96,15 @@ const ContactUs = () => {
                         </Accordion.Toggle>
                         <Accordion.Collapse eventKey="0">
                         <Card.Body> 
-                        Payment/Refund
+                        <Link to="/contact-form">
+                        <p onClick={()=>localStorage.setItem('contactTitle', 'Payment/Refund')}>Payment/Refund</p>
+                        </Link>
                         </Card.Body>
                         </Accordion.Collapse>
                     </Card>
                     <br/>
                     <Card  style={{border:0, backgroundColor:'#ffffff'}}>
-                        <Accordion.Toggle onClick={open1Fun} as={Card.Header} style={{border:0, backgroundColor:'#ffffff', padding:0}}  eventKey="1">
+                        <Accordion.Toggle onClick={open1Fun} as={Card.Header} style={{border:0, backgroundColor:'#F4EFEF',cursor:'pointer'}}  eventKey="1">
                         
                         <p>
                         <b>Offers, Discounts, Coupons</b>
@@ -123,13 +119,17 @@ const ContactUs = () => {
                         </Accordion.Toggle>
                         <Accordion.Collapse eventKey="1">
                         <Card.Body>
-                        Offers, Discounts, Coupons
+                        <Link to="/contact-form">
+                        <p onClick={()=>localStorage.setItem('contactTitle', 'Offers, Discounts, Coupons')}>
+                          Offers, Discounts, Coupons
+                        </p>
+                        </Link>
                         </Card.Body>
                         </Accordion.Collapse>
                     </Card>
                     <br/>
                     <Card  style={{border:0, backgroundColor:'#ffffff'}}>
-                        <Accordion.Toggle onClick={open2Fun} as={Card.Header} style={{border:0, backgroundColor:'#ffffff', padding:0}}  eventKey="2">
+                        <Accordion.Toggle onClick={open2Fun} as={Card.Header} style={{border:0, backgroundColor:'#F4EFEF',cursor:'pointer'}}  eventKey="2">
                         
                         <p>
                         <b>Manage Your Account</b>
@@ -144,13 +144,17 @@ const ContactUs = () => {
                         </Accordion.Toggle>
                         <Accordion.Collapse eventKey="2">
                         <Card.Body>
-                        Manage Your Account
+                        <Link to="/contact-form">
+                        <p onClick={()=>localStorage.setItem('contactTitle', 'Manage Your Account')}>
+                          Manage Your Account
+                        </p>
+                        </Link>
                         </Card.Body>
                         </Accordion.Collapse>
                     </Card>
                     <br/>
                     <Card  style={{border:0, backgroundColor:'#ffffff'}}>
-                        <Accordion.Toggle onClick={open3Fun} as={Card.Header} style={{border:0, backgroundColor:'#ffffff', padding:0}}  eventKey="3">
+                        <Accordion.Toggle onClick={open3Fun} as={Card.Header} style={{border:0, backgroundColor:'#F4EFEF',cursor:'pointer'}}  eventKey="3">
                         
                         <p>
                         <b>Other</b>
@@ -165,7 +169,11 @@ const ContactUs = () => {
                         </Accordion.Toggle>
                         <Accordion.Collapse eventKey="3">
                         <Card.Body>
-                        Other
+                        <Link to="/contact-form">
+                        <p onClick={()=>localStorage.setItem('contactTitle', 'Other')}>
+                          Other
+                        </p>
+                        </Link>
                         </Card.Body>
                         </Accordion.Collapse>
                     </Card>

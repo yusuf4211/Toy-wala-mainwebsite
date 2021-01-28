@@ -1,7 +1,7 @@
 import React from 'react';
 // import logo from './logo.svg';
 // import './style/common.scss';
-import './style/css/custom2.css';
+import './style/css/custom2.scss';
 
 import { BrowserRouter as Router, Switch, Route } from 'react-router-dom';
 import { authenticated } from './actions/login';
@@ -20,6 +20,7 @@ import Privacy from './pages/cms/Privacy';
 import AboutUs from './pages/cms/AboutUs';
 import FAQuestion from './pages/cms/FAQuestion';
 import ContactUs from './pages/ContactUs';
+import ContactForm from './pages/ContactForm';
 
 import MyAccount from './pages/MyAccount';
 import { store } from '../src/components/store';
@@ -132,6 +133,12 @@ function App() {
             exact
             path={process.env.PUBLIC_URL + '/contact-us'}
             component={ContactUs}
+          />
+
+          <Route
+            exact
+            path={process.env.PUBLIC_URL + '/contact-form'}
+            component={ContactForm}
           />
 
           
