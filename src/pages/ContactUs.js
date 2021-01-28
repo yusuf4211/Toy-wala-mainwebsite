@@ -1,0 +1,189 @@
+import React, {useState} from 'react';
+import Layout from '../layout/LayoutOne';
+import Accordion from 'react-bootstrap/Accordion'
+import Card from 'react-bootstrap/Card';
+
+const ContactUs = () => {
+    const [open, setOpen]=useState(false);
+    const [open1, setOpen1]=useState(false);
+    const [open2, setOpen2]=useState(false);
+    const [open3, setOpen3]=useState(false);
+
+    const openFun =()=>{
+        setOpen(!open);
+        setOpen1(false);
+        setOpen2(false);
+        setOpen3(false);
+    }
+
+    const open1Fun =()=>{
+        setOpen(false);
+        setOpen1(!open1);
+        setOpen2(false);
+        setOpen3(false);
+    }
+    const open2Fun =()=>{
+        setOpen(false);
+        setOpen1(false);
+        setOpen2(!open2);
+        setOpen3(false);
+    }
+    const open3Fun =()=>{
+        setOpen(false);
+        setOpen1(false);
+        setOpen2(false);
+        setOpen3(!open2);
+    }
+
+    return (
+        <Layout>
+        <div className="container">
+ 
+    <main class="page-wrapper">
+      <div class="py-3 bg-white">
+        <div class="container">
+          <div class="row">
+            <nav aria-label="breadcrumb">
+              <ol class="breadcrumb pl-sm-0 main-heading custom-breadcrumb">
+                <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Contact Us</li>
+              </ol>
+            </nav>
+          </div>
+        </div>
+      </div>
+
+      <section class="pt-4 px-lg-5 px-md-4 px-3">
+        <div class="container-fluid pb-4 px-md-0 pl-sm-3">
+          <div class="row">
+            <div class="col-auto">
+              <h5>Contact Us</h5>
+              <p class="font-weight-bold my-2">Please get in touch and we will be happy to help you</p>
+            </div>
+            <div class="col-auto ml-auto">
+              <div class="img-holder">
+                <img src="assets/images/cms/terms-and-conditions.png" alt="iamge"/>
+              </div>
+            </div>
+          </div>
+        </div>  
+
+        <div class="container-fluid pb-4 px-md-0 pl-sm-3  text-justify">
+          <div class="row">
+            <div class="col-12 pb-2">
+                <hr/>
+                <p class="font-weight-bold my-3">Need Help with recent Purchase?.</p>
+                    <p>There are no order to show</p>
+                <hr/>
+            </div> 
+
+            <div class="col-12 pb-2">
+                <p class="font-weight-bold my-3">Need Help with recent Purchase? </p>
+                    
+                    
+ 
+                <Accordion className="mt-5">
+                    <Card style={{border:0, backgroundColor:'#ffffff'}}>
+                        <Accordion.Toggle onClick={openFun} as={Card.Header} style={{border:0, backgroundColor:'#ffffff', padding:0}} eventKey="0">
+                        <p>
+                        <b>Payment/Refund</b>
+                        <span className="float-right" style={{cursor:'pointer'}}>
+                        {!open ?
+                        <img src="assets/images/icons/Vector(6).png" alt=""/>
+                        :
+                        <img src="assets/images/icons/Vector (1).png" alt=""/>
+                        }
+                        </span>
+                        </p>
+                        </Accordion.Toggle>
+                        <Accordion.Collapse eventKey="0">
+                        <Card.Body> 
+                        Payment/Refund
+                        </Card.Body>
+                        </Accordion.Collapse>
+                    </Card>
+                    <br/>
+                    <Card  style={{border:0, backgroundColor:'#ffffff'}}>
+                        <Accordion.Toggle onClick={open1Fun} as={Card.Header} style={{border:0, backgroundColor:'#ffffff', padding:0}}  eventKey="1">
+                        
+                        <p>
+                        <b>Offers, Discounts, Coupons</b>
+                        <span className="float-right" style={{cursor:'pointer'}}>
+                        {!open1 ?
+                        <img src="assets/images/icons/Vector(6).png" alt=""/>
+                        :
+                        <img src="assets/images/icons/Vector (1).png" alt=""/>
+                        }
+                        </span>
+                        </p>
+                        </Accordion.Toggle>
+                        <Accordion.Collapse eventKey="1">
+                        <Card.Body>
+                        Offers, Discounts, Coupons
+                        </Card.Body>
+                        </Accordion.Collapse>
+                    </Card>
+                    <br/>
+                    <Card  style={{border:0, backgroundColor:'#ffffff'}}>
+                        <Accordion.Toggle onClick={open2Fun} as={Card.Header} style={{border:0, backgroundColor:'#ffffff', padding:0}}  eventKey="2">
+                        
+                        <p>
+                        <b>Manage Your Account</b>
+                        <span className="float-right" style={{cursor:'pointer'}}>
+                        {!open2 ?
+                        <img src="assets/images/icons/Vector(6).png" alt=""/>
+                        :
+                        <img src="assets/images/icons/Vector (1).png" alt=""/>
+                        }
+                        </span>
+                        </p>
+                        </Accordion.Toggle>
+                        <Accordion.Collapse eventKey="2">
+                        <Card.Body>
+                        Manage Your Account
+                        </Card.Body>
+                        </Accordion.Collapse>
+                    </Card>
+                    <br/>
+                    <Card  style={{border:0, backgroundColor:'#ffffff'}}>
+                        <Accordion.Toggle onClick={open3Fun} as={Card.Header} style={{border:0, backgroundColor:'#ffffff', padding:0}}  eventKey="3">
+                        
+                        <p>
+                        <b>Other</b>
+                        <span className="float-right" style={{cursor:'pointer'}}>
+                        {!open3 ?
+                        <img src="assets/images/icons/Vector(6).png" alt=""/>
+                        :
+                        <img src="assets/images/icons/Vector (1).png" alt=""/>
+                        }
+                        </span>
+                        </p>
+                        </Accordion.Toggle>
+                        <Accordion.Collapse eventKey="3">
+                        <Card.Body>
+                        Other
+                        </Card.Body>
+                        </Accordion.Collapse>
+                    </Card>
+
+
+                </Accordion>
+
+            </div> 
+
+
+            </div> 
+          </div>
+      </section>
+
+    </main>
+
+
+
+        </div>
+           
+        </Layout>
+    )
+}
+
+export default ContactUs

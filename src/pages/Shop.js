@@ -2,7 +2,7 @@ import React from 'react';
 // import shopList from '../wrapper/shop/ShopList';
 import Layout from '../layout/LayoutOne';
 // import '../style/shop.scss';
-
+import {Link} from 'react-router-dom';
 import ProductCard from '../components/others/ProductCard';
 
 import Sidebar from '../components/others/Sidebar'
@@ -10,8 +10,23 @@ import Sorting from '../components/others/Sorting'
 const Shop = () => {
     return (
         <Layout>
+
+        
+
+
              <section className="pt-0">
         <div className="container-fluid px-md-5 mx-sm-3">
+
+        <div class="row">
+            <nav aria-label="breadcrumb">
+              <ol class="breadcrumb h5 custom-breadcrumb">
+                <li class="breadcrumb-item"><Link to="/">Home</Link></li>
+                <li class="breadcrumb-item active" aria-current="page">Puzzle</li>
+              </ol>
+            </nav>
+          </div>
+
+
           <div className="row">
            <Sidebar/>
             <div className="col-xxxl-10 col-xl-10 pr-sm-0">

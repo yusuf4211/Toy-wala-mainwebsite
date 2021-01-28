@@ -13,6 +13,12 @@ import Wishlist from './pages/Wishlist';
 import ProductDetails from './pages/ProductDetails';
 import Shop from './pages/Shop';
 import Faq from './pages/Premium';
+import TermandCondition from './pages/cms/TermandCondition';
+import DeliveryInfo from './pages/cms/DeliveryInfo';
+import Privacy from './pages/cms/Privacy';
+import AboutUs from './pages/cms/AboutUs';
+import FAQuestion from './pages/cms/FAQuestion';
+import ContactUs from './pages/ContactUs';
 
 import MyAccount from './pages/MyAccount';
 import { store } from '../src/components/store';
@@ -91,6 +97,42 @@ function App() {
             component={Faq}
           />
        
+       <Route
+            exact
+            path={process.env.PUBLIC_URL + '/term-and-condition'}
+            component={TermandCondition}
+          />
+
+          <Route
+            exact
+            path={process.env.PUBLIC_URL + '/about'}
+            component={AboutUs}
+          />
+
+          <Route
+            exact
+            path={process.env.PUBLIC_URL + '/privacy'}
+            component={Privacy}
+          />
+
+          <Route
+            exact
+            path={process.env.PUBLIC_URL + '/delivery-info'}
+            component={DeliveryInfo}
+          />
+
+         <Route
+            exact
+            path={process.env.PUBLIC_URL + '/faq'}
+            component={FAQuestion}
+          />
+
+          <Route
+            exact
+            path={process.env.PUBLIC_URL + '/contact-us'}
+            component={ContactUs}
+          />
+
           
         </Switch>
       </Router>
