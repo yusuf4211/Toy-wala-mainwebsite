@@ -1,6 +1,7 @@
 import React from 'react';
 // import logo from './logo.svg';
 // import './style/common.scss';
+import './style/css/custom2.css';
 
 import { BrowserRouter as Router, Switch, Route } from 'react-router-dom';
 import { authenticated } from './actions/login';

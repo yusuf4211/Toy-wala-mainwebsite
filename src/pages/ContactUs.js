@@ -1,4 +1,4 @@
-import React, {useState} from 'react';
+import React, {useState, useEffect} from 'react';
 import Layout from '../layout/LayoutOne';
 import Accordion from 'react-bootstrap/Accordion'
 import Card from 'react-bootstrap/Card';
@@ -34,6 +34,10 @@ const ContactUs = () => {
         setOpen2(false);
         setOpen3(!open2);
     }
+
+    useEffect(() => {
+      window.scrollTo(0, 0);
+    }, []);
 
     return (
         <Layout>
