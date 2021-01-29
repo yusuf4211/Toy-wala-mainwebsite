@@ -48,14 +48,16 @@ const Header = () => {
               </div>
             </div>
             <div className="btn  btn-group btn-drop px-0 py-0 ml-sm-3" data-toggle="collapse" href="#searchdrop" aria-expanded="false" aria-controls="searchdrop">
+            
               <button type="button" className="btn btn-danger dropdown-toggle mb-0" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                 <span className="mr-1"><i className="fas fa-user" /></span>
                 <span className="name">{fullname}</span>
               </button>
-              <div className="dropdown-menu my-0" id="my-account-dropdown">
-                <Link to="/my-account" className="dropdown-item">My Account</Link>
-                <Link to="/home" className="dropdown-item" >Order History</Link>
-                <Link to="/home" className="dropdown-item">My Addresses</Link>
+              <div className="dropdown-menu my-0">
+                <Link to="/my-account" className="dropdown-item"><span onClick={()=>{localStorage.setItem('ActiveAccount', 'myAccount')}}>My Account</span></Link>
+               <Link to="/my-account" className="dropdown-item"><span onClick={()=>{localStorage.setItem('ActiveAccount', 'myAddress')}}>My Addresses</span></Link>
+                <Link to="/my-account" className="dropdown-item" ><span onClick={()=>{localStorage.setItem('ActiveAccount', 'myOrder')}}>Order History</span></Link>
+                
                 <a onClick={()=>{dispatch(logoutUser())
                 window.location.reload()} }className="dropdown-item" href="/">Logout</a>
               </div>

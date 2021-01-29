@@ -67,7 +67,7 @@ function App() {
             <Route
             exact
             path={process.env.PUBLIC_URL + '/my-account'}
-            component={MyAccount}
+            component={requireAuth(MyAccount)}
           />
           <Route
             exact

@@ -9,7 +9,7 @@ import '../style/css/custom.css'
 
 const Account = () => {
     return (
-        <div className="tab-pane fade show active" id="my-account" role="tabpanel" aria-labelledby="my-account-tab">
+        <div className={localStorage.getItem("ActiveAccount")==="myAccount" ? "tab-pane fade show active" : "tab-pane fade "} id="my-account" role="tabpanel" aria-labelledby="my-account-tab">
         <div className="details" id="user-details">
           <div className="row">
             <div className="form-group col-auto order-max-xs-2">

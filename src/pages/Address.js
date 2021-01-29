@@ -9,7 +9,7 @@ import '../style/css/custom.css'
 
 const Address = () => {
     return (
-        <div className="tab-pane fade h-100" id="my-address" role="tabpanel" aria-labelledby="my-address-tab">
+        <div className={localStorage.getItem("ActiveAccount")==="myAddress" ? "tab-pane fade show active h-100" : "tab-pane fade h-100"} id="my-address" role="tabpanel" aria-labelledby="my-address-tab">
         <div className="h-100 d-none">
           <div className="text-center h-100 d-flex justify-content-center align-items-center">
             <div className="card-body">

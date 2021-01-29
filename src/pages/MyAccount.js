@@ -1,4 +1,4 @@
-import React from 'react';
+import React, {useEffect} from 'react';
 // import shopList from '../wrapper/shop/ShopList';
 import Layout from '../layout/LayoutTwo';
 import '../style/css/custom.css'
@@ -12,8 +12,21 @@ import Address from './Address';
 import AddMobileNumber from '../components/others/AddMobileNumber'
 import ChangeMobileNumber from '../components/others/ChangeMobileNumber'
 import DeliveryAddressModal from '../components/others/DeliveryAddressModal'
-import BillingAddressModal from '../components/others/BillingAddressModal'
+import BillingAddressModal from '../components/others/BillingAddressModal';
+import loadjs from 'loadjs';
+
+
 const MyAccount = () => {
+  console.log("my account-----")
+
+  useEffect(() => {
+    loadjs('/assets/js/jquery.min.js', function() {
+        loadjs('/assets/plugins/slick/slick.min.js', function(){
+        loadjs('/assets/js/custom.min.js', function() {})
+   })
+   })
+  })
+
     return (
         <Layout>
             <div className="py-3 bg-white">

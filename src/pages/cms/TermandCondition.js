@@ -206,20 +206,20 @@ const TermandCondition = () => {
             </div>
             <div class="col-xl-9 col-lg-8 col-md-7 mb-1">
               <p class="text-gray">
-                <a href="#">Vegetable Oils,</a>
-                <a href="#">Wheat,</a>
-                <a href="#">Ghee,</a>
-                <a href="#">Dairy Products,</a>
-                <a href="#">Health Drinks,</a>
-                <a href="#">Cereals,</a>
-                <a href="#">Eggs,</a>
-                <a href="#">Juices,</a>
-                <a href="#">Vegetables,</a>
-                <a href="#">Eggs,</a>
-                <a href="#">Dry Fruits,</a>
-                <a href="#">Frozen Food</a>
-                <a href="#">Baby Essentials,</a>
-                <a href="#">Organic Food.</a>
+                <a href="/">Vegetable Oils,</a>
+                <a href="/">Wheat,</a>
+                <a href="/">Ghee,</a>
+                <a href="/">Dairy Products,</a>
+                <a href="/">Health Drinks,</a>
+                <a href="/">Cereals,</a>
+                <a href="/">Eggs,</a>
+                <a href="/">Juices,</a>
+                <a href="/">Vegetables,</a>
+                <a href="/">Eggs,</a>
+                <a href="/">Dry Fruits,</a>
+                <a href="/">Frozen Food</a>
+                <a href="/">Baby Essentials,</a>
+                <a href="/">Organic Food.</a>
               </p>
             </div>
             <div class="col-xl-3 col-lg-3 col-md-4">
@@ -227,22 +227,22 @@ const TermandCondition = () => {
             </div>
             <div class="col-xl-9 col-lg-8 col-md-7 mb-1">
               <p class="text-gray">
-                <a href="#">Sunflower,</a>
-                <a href="#">Nestle,</a>
-                <a href="#">Amul,</a>
-                <a href="#">Verka,</a>
-                <a href="#">Aashirwaad, </a>
-                <a href="#">Dabur, </a>
-                <a href="#">Cadbury, </a>
-                <a href="#">Lays, </a>
-                <a href="#">Horlicks, </a> 
-                <a href="#">Himalaya,</a> 
-                <a href="#">Sunpure, </a>
-                <a href="#">Fortune, </a> 
-                <a href="#">Saffola, </a> 
-                <a href="#">Nandini, </a> 
-                <a href="#">Milkfood, </a> 
-                <a href="#">Kellogs. </a>
+                <a href="/">Sunflower,</a>
+                <a href="/">Nestle,</a>
+                <a href="/">Amul,</a>
+                <a href="/">Verka,</a>
+                <a href="/">Aashirwaad, </a>
+                <a href="/">Dabur, </a>
+                <a href="/">Cadbury, </a>
+                <a href="/">Lays, </a>
+                <a href="/">Horlicks, </a> 
+                <a href="/">Himalaya,</a> 
+                <a href="/">Sunpure, </a>
+                <a href="/">Fortune, </a> 
+                <a href="/">Saffola, </a> 
+                <a href="/">Nandini, </a> 
+                <a href="/">Milkfood, </a> 
+                <a href="/">Kellogs. </a>
               </p>
             </div>
             <div class="col-xl-3 col-lg-3 col-md-4">
@@ -250,7 +250,7 @@ const TermandCondition = () => {
             </div>
             <div class="col-xl-9 col-lg-8 col-md-7 mb-1">
               <p class="text-gray">
-                <a href="#">Delhi-NCR</a>
+                <a href="/">Delhi-NCR</a>
               </p>
             </div>
             <div class="col-xl-3 col-lg-3 col-md-4">
@@ -258,7 +258,7 @@ const TermandCondition = () => {
             </div>
             <div class="col-xl-9 col-lg-8 col-md-7 mb-1">
               <p class="text-gray">
-               <img src="assets/images/cms/payment.png" alt="image"/>
+               <img src="assets/images/cms/payment.png" alt="payment"/>
               </p>
             </div>
           </div>

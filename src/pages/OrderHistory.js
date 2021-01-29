@@ -10,7 +10,7 @@ import '../style/css/custom.css'
 const OrderHistory = () => {
     return (
       
-      <div className="tab-pane fade h-100" id="order-history" role="tabpanel" aria-labelledby="order-history-tab">
+      <div className={localStorage.getItem("ActiveAccount")==="myOrder" ? "tab-pane fade show active h-100" : "tab-pane fade h-100"} id="order-history" role="tabpanel" aria-labelledby="order-history-tab">
         <div className="h-100 d-none">
           <div className="text-center h-100 d-flex justify-content-center align-items-center">
             <div className="card-body">
