@@ -1,7 +1,5 @@
-import React, {useState, useEffect} from 'react';
+import React, {useEffect} from 'react';
 import Layout from '../layout/LayoutOne';
-import Accordion from 'react-bootstrap/Accordion'
-import Card from 'react-bootstrap/Card';
 
 const ContactForm = () => {
    
@@ -76,10 +74,7 @@ const ContactForm = () => {
                 </aside>
                 
                 </form> 
-               
-
-
-
+              
             </div> 
 
 
@@ -89,9 +84,6 @@ const ContactForm = () => {
 
 
     </main>
-
-
-    
 
         </div>
 
@@ -121,10 +113,8 @@ const ContactForm = () => {
               </div>
           </div>
 
-
         </div>
-
-        
+     
         </div>
       </div>
            

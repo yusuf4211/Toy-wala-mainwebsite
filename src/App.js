@@ -21,6 +21,7 @@ import AboutUs from './pages/cms/AboutUs';
 import FAQuestion from './pages/cms/FAQuestion';
 import ContactUs from './pages/ContactUs';
 import ContactForm from './pages/ContactForm';
+import ResetPassword from './pages/ResetPassword';
 
 import MyAccount from './pages/MyAccount';
 import { store } from '../src/components/store';
@@ -141,6 +142,12 @@ function App() {
             component={ContactForm}
           />
 
+
+         <Route
+            exact
+            path={process.env.PUBLIC_URL + '/reset-password'}
+            component={ResetPassword}
+          />
           
         </Switch>
       </Router>
