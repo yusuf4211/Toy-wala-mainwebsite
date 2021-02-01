@@ -31,6 +31,7 @@ const LoginRegister = () => {
   });
   const handleChange = (name) => (event) => {
     setSignin({ ...signin, error: false, [name]: event.target.value });
+    setError2('');
   };
   const myRefname = useRef(null);
   const handleClick = () => {
