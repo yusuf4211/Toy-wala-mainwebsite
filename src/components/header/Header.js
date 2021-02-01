@@ -47,16 +47,34 @@ const Header = () => {
           <a className="btn btn-search rounded-0 nav-link d-md-none" data-toggle="collapse" href="#searchdrop" aria-expanded="false" aria-controls="searchdrop">
             <span className><i className="ti-search" /></span>
           </a>
-          <a class="btn text-dark btns rounded-0 nav-link signup-tab-open" data-backdrop="static" data-keyboard="false" data-toggle="modal" href="#login-signup-modal" aria-expanded="false" aria-controls="login-signup-modal-title"
+
+
+
+          <a class="btn btns rounded-0 nav-link d-flex align-items-center login-signup-tab-open" data-toggle="modal" href="#login-signup-modal" aria-expanded="false" aria-controls="login-signup-modal-title" data-href="#signup">
+            <span class="mr-1"><i class="fas fa-user"></i></span>
+            <span class="name">Sign up</span>
+          </a>
+          <a class="btn btns rounded-0 nav-link d-flex align-items-center login-signup-tab-open" data-toggle="modal" href="#login-signup-modal" aria-expanded="false" aria-controls="login-signup-modal-title" data-href="#login">
+            <span class="sprite-icon icon-sigin-alt w-20p"></span>
+            <span class="name">Login</span>
+          </a>
+
+
+
+
+          {/* <a class="btn text-dark btns rounded-0 nav-link signup-tab-open" data-backdrop="static" data-keyboard="false" data-toggle="modal" href="#login-signup-modal" aria-expanded="false" aria-controls="login-signup-modal-title"
            data-href="#signup">
             <span class="mr-1"><i class="fas fa-user"></i></span>
             <span class="name">Sign up</span>
           </a>
 
-          <a class="btn text-dark btns rounded-0 nav-link d-flex align-items-center signup-tab-open" data-backdrop="static" data-keyboard="false" data-toggle="modal" href="#login-signup-modal" aria-expanded="false" aria-controls="login-signup-modal-title" data-href="#login">
+          <a class="btn text-dark btns rounded-0 nav-link d-flex align-items-center signup-tab-open" data-backdrop="static" data-keyboard="false" data-toggle="modal" href="#login-signup-modal" aria-expanded="false" aria-controls="login-signup-modal-title"
+          data-href="#login">
             <span class="sprite-icon icon-sigin-alt w-20p"></span>
             <span class="name">Login</span>
-          </a>
+          </a> */}
+
+
           {/* <div class="dropdown-menu my-0" id="my-account-dropdown">
           <a class="dropdown-item" id="my-account-drop-tab" data-toggle="pill" href="#my-account" role="tab" aria-controls="my-account" aria-selected="true">My Account</a>
           <a class="dropdown-item" id="order-history-drop-tab" data-toggle="pill" href="#order-history" role="tab" aria-controls="order-history" aria-selected="true">Order History</a>

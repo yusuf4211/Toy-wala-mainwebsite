@@ -146,7 +146,7 @@ function App() {
          <Route
             exact
             path={process.env.PUBLIC_URL + '/reset-password'}
-            component={ResetPassword}
+            component={noRequireAuth(ResetPassword)}
           />
           
         </Switch>

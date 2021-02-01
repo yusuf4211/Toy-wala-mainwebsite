@@ -45,16 +45,21 @@ const LoginRegister = () => {
     );
   }
   const handleChange1 = (name) => (event) => {
-    if (name === "mobile") {
-      if (event.target.value.length <= 10) {
         setSignup({ ...signup, error: false, [name]: event.target.value });
-      }
-    }
-    else
-      setSignup({ ...signup, error: false, [name]: event.target.value });
+        setPhoneError("");
   };
+
+const [phoneError, setPhoneError]=useState("");
+
   const handleSubmit1 = (event) => {
     event.preventDefault();
+
+
+  if(mobile.length!==10){
+    setPhoneError("Mobile Number Should be 10 Digits")
+    return 0;
+  }
+
     let obj = {
       "userEmail": userEmail,
       "username": userName,
@@ -63,8 +68,8 @@ const LoginRegister = () => {
       "lastName": lastName,
        "gender":"male",
       "code": "+91",
-
       "mobile": mobile,
+      "role":"customer"
     }
     axios
       .post(REGISTER_NEW_USER, obj)
@@ -118,6 +123,14 @@ const LoginRegister = () => {
         console.log(error);
       });
   };
+
+const maxLengthCheck = (object) => {
+    if (object.target.value.length > object.target.maxLength) {
+      object.target.value = object.target.value.slice(0, object.target.maxLength)
+    }
+  }
+
+
   return (
     <div className="modal fade custom-modal" id="login-signup-modal" tabIndex={-1} role="dialog" aria-labelledby="login-signup-modal-title" aria-hidden="true">
       <div className="modal-dialog modal-dialog-centered" role="document">
@@ -223,8 +236,19 @@ const LoginRegister = () => {
                           <i className="fas fa-mobile" />
                         </div>
                       </div>
-                      <input maxLength={10} value={mobile} required={true} onChange={handleChange1('mobile')} type="number" className="form-control" placeholder="Mobile Number" />
+                      <input
+                      maxLength={10}
+                      value={mobile}
+                      required={true}
+                      onChange={handleChange1('mobile')}
+                      type="number"
+                      className="form-control"
+                      placeholder="Mobile Number"
+                      onInput={maxLengthCheck}
+                       onKeyDown={e => /[+\-.,]$/.test(e.key) && e.preventDefault()} 
+                      />
                     </div>
+                    <i style={{color:'red'}}>{phoneError}</i>
                   </div>
                   <div className="form-group col-11 mx-auto pt-3">
                     <div className="input-group mb-4">

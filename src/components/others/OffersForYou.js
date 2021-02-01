@@ -15,8 +15,7 @@ const OfferForYou = () => {
               <div className="card product product-simple">
                 <div className="product-simple-top pb-4">
                   <div className="d-flex justify-content-end"><span className="badge">-40%</span></div>
-                  
-                    <img src="assets/images/product/product1.jpg" alt="images" className="img-fluid w-100" />
+                    <img src="assets/images/product/product1.jpg" alt="images" className="img-fluid"  />
                
                 </div>
                 <div className="card-body text-center">
