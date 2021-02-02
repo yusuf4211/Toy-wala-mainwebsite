@@ -21,7 +21,7 @@ const Header = () => {
         <nav className="navbar container navbar-expand-xl px-md-0 py-0 navbar-dark">
           {/* <a  href="index.html"> */}
           <Link to="/" className="navbar-brand">
-            <img src="assets/images/logo_toyvala.png" alt="logo" class="logo toyvala-logo img-fluid"/>
+            <img src="assets/images/logo_toyvala.png" alt="logo" className="logo toyvala-logo img-fluid"/>
             {/* <h4 className="mb-0 logo">LOGO</h4> */}
             </Link>
           {/* </a> */}

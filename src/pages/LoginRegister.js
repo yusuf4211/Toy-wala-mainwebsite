@@ -5,8 +5,13 @@ import md5 from 'md5';
 import axios from '../Api/axios-auth'
 import { REGISTER_NEW_USER,LOGIN_USER } from '../Api/constants';
 import { loginSuccess, authenticated } from "../actions/login"
+import Modal from 'react-bootstrap/Modal'
+
 const LoginRegister = () => {
   const dispatch = useDispatch();
+  
+    const [isOpenModal, setIsOpenModal]=useState(false);
+    const [isOpenSignin, setIsOpenSignin]=useState(false);
   const [signup, setSignup] = useState({
     userEmail: '',
     userName: "",
@@ -81,9 +86,7 @@ const [phoneError, setPhoneError]=useState("");
           localStorage.setItem("accesstoken", res.sessionId)
           localStorage.setItem("userData", JSON.stringify(res.data.profile))
           handleClick()
-          dispatch(loginSuccess(true));
-          dispatch(authenticated(true));
-          window.location.reload()
+          setIsOpenModal(true);
         
         } else {
           setError1(res.message)
@@ -111,9 +114,7 @@ const [phoneError, setPhoneError]=useState("");
           localStorage.setItem("accesstoken", res.sessionId)
           localStorage.setItem("userData", JSON.stringify(res.data.profile))
           handleClick()
-          dispatch(loginSuccess(true));
-          dispatch(authenticated(true));
-          window.location.reload()
+          setIsOpenSignin(true);
         
         } else {
           setError2(res.message)
@@ -125,6 +126,22 @@ const [phoneError, setPhoneError]=useState("");
       });
   };
 
+ const closeModal = () => {
+        dispatch(loginSuccess(true));
+        dispatch(authenticated(true));
+        setIsOpenModal(false);
+        window.location.reload()
+    }
+
+  const closeModalSignin = () => {
+        dispatch(loginSuccess(true));
+        dispatch(authenticated(true));
+         setIsOpenSignin(false);
+        window.location.reload()
+    }
+
+
+
 const maxLengthCheck = (object) => {
     if (object.target.value.length > object.target.maxLength) {
       object.target.value = object.target.value.slice(0, object.target.maxLength)
@@ -133,6 +150,7 @@ const maxLengthCheck = (object) => {
 
 
   return (
+    <>
     <div className="modal fade custom-modal" id="login-signup-modal" tabIndex={-1} role="dialog" aria-labelledby="login-signup-modal-title" aria-hidden="true">
       <div className="modal-dialog modal-dialog-centered" role="document">
         <div className="modal-content custom-modal-content">
@@ -180,8 +198,8 @@ const maxLengthCheck = (object) => {
                         </div>
                       </div>
                       <input type={passwordHide ? "password" : "text"} onChange={handleChange('password')} required={true} className="form-control" placeholder="Password" />
-                      <div class="input-group-prepend" style={{ height: '45px' }}>
-                        <div class="input-group-text bg-white" style={{ borderLeft: 0 }}>{passwordHide ? <i className="fa fa-eye" style={{ color: '#a9a9a9', fontSize: '22px', cursor: 'pointer' }} onClick={passwordShow}></i> : <i className="fa fa-eye-slash" style={{ color: '#a9a9a9', fontSize: '22px', cursor: 'pointer' }} onClick={passwordShowHide}></i>}</div>
+                      <div className="input-group-prepend" style={{ height: '45px' }}>
+                        <div className="input-group-text bg-white" style={{ borderLeft: 0 }}>{passwordHide ? <i className="fa fa-eye" style={{ color: '#a9a9a9', fontSize: '22px', cursor: 'pointer' }} onClick={passwordShow}></i> : <i className="fa fa-eye-slash" style={{ color: '#a9a9a9', fontSize: '22px', cursor: 'pointer' }} onClick={passwordShowHide}></i>}</div>
                       </div>
                      
                     </div>
@@ -279,8 +297,8 @@ const maxLengthCheck = (object) => {
                         </div>
                       </div>
                       <input required={true} onChange={handleChange1("password")} type={passwordHide ? "password" : "text"} className="form-control" placeholder="Password" />
-                      <div class="input-group-prepend" style={{ height: '45px' }}>
-                        <div class="input-group-text bg-white" style={{ borderLeft: 0 }}>{passwordHide ? <i className="fa fa-eye" style={{ color: '#a9a9a9', fontSize: '22px', cursor: 'pointer' }} onClick={passwordShow}></i> : <i className="fa fa-eye-slash" style={{ color: '#a9a9a9', fontSize: '22px', cursor: 'pointer' }} onClick={passwordShowHide}></i>}</div>
+                      <div className="input-group-prepend" style={{ height: '45px' }}>
+                        <div className="input-group-text bg-white" style={{ borderLeft: 0 }}>{passwordHide ? <i className="fa fa-eye" style={{ color: '#a9a9a9', fontSize: '22px', cursor: 'pointer' }} onClick={passwordShow}></i> : <i className="fa fa-eye-slash" style={{ color: '#a9a9a9', fontSize: '22px', cursor: 'pointer' }} onClick={passwordShowHide}></i>}</div>
                       </div>
                     </div>
                   </div>
@@ -332,6 +350,61 @@ const maxLengthCheck = (object) => {
         </div>
       </div>
     </div>
+
+
+{/* Modal open after signup success */}
+
+<Modal
+        show={isOpenModal}
+        centered
+      >
+        <Modal.Body className="p-0">
+        
+        <div className="modal-content custom-modal-content">
+          <div className="modal-body custom-modal-body pt-0">
+            <div className="text-center my-4">
+              <p className="text-success h6-max-xxs font-weight-bold">
+                  Account Created successfully!
+                </p>
+              <h6 className="h6-max-xxs font-weight-medium">Verification link send on your email!</h6>
+            </div>
+          </div>
+          <div className="col-sm-8 mx-auto mb-4">
+             <button onClick={closeModal} className="btn btn-primary btn-block mb-4">Ok</button>
+          </div>
+        </div>
+        </Modal.Body>
+       
+      </Modal>
+
+      {/* Modal open after Signin success */}
+
+<Modal
+        show={isOpenSignin}
+        centered
+      >
+        <Modal.Body className="p-0">
+        
+        <div className="modal-content custom-modal-content">
+          <div className="modal-body custom-modal-body pt-0">
+            <div className="text-center my-4">
+              <p className="text-success h6-max-xxs font-weight-bold">
+                  Login success!
+                </p>
+              <h6 className="h6-max-xxs font-weight-medium">Thank You!</h6>
+            </div>
+          </div>
+          <div className="col-sm-8 mx-auto mb-4">
+             <button onClick={closeModalSignin} className="btn btn-primary btn-block mb-4">Ok</button>
+          </div>
+        </div>
+        </Modal.Body>
+       
+      </Modal>
+
+
+
+    </>
   )
 }
 

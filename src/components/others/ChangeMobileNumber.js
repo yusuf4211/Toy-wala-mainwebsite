@@ -25,12 +25,12 @@ const ChangeMobileNumber = () => {
                 </div>
                 <div className="form-group col-11 pt-3 mx-auto">
                   <div className="d-flex justify-content-center mb-4">
-                  <input class="form-control" type="text" id="digit-1" name="" data-next="digit-2" />
-                  <input class="form-control" type="text" id="digit-2" name="" data-next="digit-3" data-previous="digit-1" />
-                  <input class="form-control" type="text" id="digit-3" name="" data-next="digit-4" data-previous="digit-2" />
-                  <input class="form-control" type="text" id="digit-4" name="" data-next="digit-5" data-previous="digit-3" />
-                  <input class="form-control" type="text" id="digit-5" name="" data-next="digit-6" data-previous="digit-4" />
-                  <input class="form-control" type="text" id="digit-6" name="" data-previous="digit-5" />
+                  <input className="form-control" type="text" id="digit-1" name="" data-next="digit-2" />
+                  <input className="form-control" type="text" id="digit-2" name="" data-next="digit-3" data-previous="digit-1" />
+                  <input className="form-control" type="text" id="digit-3" name="" data-next="digit-4" data-previous="digit-2" />
+                  <input className="form-control" type="text" id="digit-4" name="" data-next="digit-5" data-previous="digit-3" />
+                  <input className="form-control" type="text" id="digit-5" name="" data-next="digit-6" data-previous="digit-4" />
+                  <input className="form-control" type="text" id="digit-6" name="" data-previous="digit-5" />
 
                   </div>
                 </div>

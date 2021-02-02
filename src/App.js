@@ -22,6 +22,7 @@ import FAQuestion from './pages/cms/FAQuestion';
 import ContactUs from './pages/ContactUs';
 import ContactForm from './pages/ContactForm';
 import ResetPassword from './pages/ResetPassword';
+import EmailVerify from './pages/EmailVerify';
 
 import MyAccount from './pages/MyAccount';
 import { store } from '../src/components/store';
@@ -147,6 +148,12 @@ function App() {
             exact
             path={process.env.PUBLIC_URL + '/reset-password'}
             component={noRequireAuth(ResetPassword)}
+          />
+
+          <Route
+            exact
+            path={process.env.PUBLIC_URL + '/activate-email'}
+            component={EmailVerify}
           />
           
         </Switch>

@@ -27,7 +27,7 @@ const Layout = (props) => {
     return (
         <>
            {authenticated?(<HeaderOne />):(<Header />)} 
-            <main class="page-wrapper home-page">
+            <main className="page-wrapper home-page">
             {props.children}
             <AboutTheCloth />
             {/* <Banner3/> */}
