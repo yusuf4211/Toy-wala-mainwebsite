@@ -6,7 +6,6 @@ import '../../style/css/custom.css';
 const AdditionalInformation = () => {
   const { PRODUCTBYSLUG} = useSelector(state => state);
 
-
     return (
      
       <div className="container">
@@ -23,11 +22,11 @@ const AdditionalInformation = () => {
               <ul className="list-group w-100">
                 <li className="list-group-item">
                   <span className="text-gray">Brand</span>
-                  <span>{PRODUCTBYSLUG!==null?(PRODUCTBYSLUG.brand.name):""}</span>
+                  {/* <span>{PRODUCTBYSLUG!==null?(PRODUCTBYSLUG.brand.name):""}</span> */}
                 </li>
                 <li className="list-group-item">
                   <span className="text-gray">Model Number</span>
-                  <span>{PRODUCTBYSLUG!==null?(PRODUCTBYSLUG.productCatalogue.hsnCode):""}pp</span>
+                  <span>{PRODUCTBYSLUG!==null?(PRODUCTBYSLUG.productCatalogue.hsnCode):""}</span>
                 </li><li className="list-group-item">
                   <span className="text-gray">Type</span>
                   <span>{PRODUCTBYSLUG!==null?(PRODUCTBYSLUG.productCatalogue.foodType):""}</span>
