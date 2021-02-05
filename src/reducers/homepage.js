@@ -1,5 +1,5 @@
 import {
-    NAVBARDATA,HOMESECTIONDATA
+  NAVBARDATA,HOMESECTIONDATA,CATEGORYSLUG,SUBCATEGORYSLUG,BRANDSLUG,EMAIL
   } from '../constants/types';
   
   
@@ -11,6 +11,16 @@ import {
         return state;
     }
   }
+
+  export function MAILS(state = [], action) {
+    switch (action.type) {
+      case EMAIL:
+        return action.email;
+      default:
+        return state;
+    }
+  }
+
   export function HOMEDATA(state = [], action) {
     switch (action.type) {
       case HOMESECTIONDATA:
@@ -20,4 +30,30 @@ import {
     }
   }
   
+ 
   
+export function CATSLUG(state = null, action) {
+  switch (action.type) {
+    case CATEGORYSLUG:
+      return action.catslug;
+    default:
+      return state;
+  }
+}
+export function BRASLUG(state = null, action) {
+  switch (action.type) {
+    case BRANDSLUG:
+      return action.braslug;
+    default:
+      return state;
+  }
+}
+
+export function SUBCATSLUG(state = null, action) {
+  switch (action.type) {
+    case SUBCATEGORYSLUG:
+      return action.subcatslug;
+    default:
+      return state;
+  }
+}

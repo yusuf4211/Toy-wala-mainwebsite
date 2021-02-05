@@ -1,9 +1,11 @@
 import React from 'react';
 
-
+import { useSelector } from "react-redux";
 import '../../style/css/custom.css';
 
 const AdditionalInformation = () => {
+  const { PRODUCTBYSLUG} = useSelector(state => state);
+
 
     return (
      
@@ -11,7 +13,7 @@ const AdditionalInformation = () => {
         <div className="row section pb-0 px-3 px-sm-0">
           <div className="product-detail-card">
             <h6>Product Details</h6>
-            <p>Bowling Set for kids .The ball has easy-insert finger holes that fit little fingers comfortably. This bowling set provides hours of fun and entertainment for children.</p>
+            <p>{PRODUCTBYSLUG!==null?(PRODUCTBYSLUG.productCatalogue.longDescription):""}</p>
           </div>
         </div>
         <div className="row pb-0 pb-0 px-3 px-sm-0 pt-3">
@@ -21,14 +23,14 @@ const AdditionalInformation = () => {
               <ul className="list-group w-100">
                 <li className="list-group-item">
                   <span className="text-gray">Brand</span>
-                  <span>Disney</span>
+                  <span>{PRODUCTBYSLUG!==null?(PRODUCTBYSLUG.brand.name):""}</span>
                 </li>
                 <li className="list-group-item">
                   <span className="text-gray">Model Number</span>
-                  <span>Mickey Bowling</span>
+                  <span>{PRODUCTBYSLUG!==null?(PRODUCTBYSLUG.productCatalogue.hsnCode):""}pp</span>
                 </li><li className="list-group-item">
                   <span className="text-gray">Type</span>
-                  <span>Bowling</span>
+                  <span>{PRODUCTBYSLUG!==null?(PRODUCTBYSLUG.productCatalogue.foodType):""}</span>
                 </li>
                 <li className="list-group-item">
                   <span className="text-gray">Color</span>

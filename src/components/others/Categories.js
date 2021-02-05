@@ -1,17 +1,28 @@
 import React,{useEffect} from 'react';
 import '../../style/css/custom.css';
 import {Link} from 'react-router-dom';
-import {  useSelector } from "react-redux";
+import {  useSelector,useDispatch } from "react-redux";
 import loadjs from 'loadjs';
-const Categories = () => {
 
+
+import{categoryslug} from '../../actions/homepage'
+import{loadbrand, loadSubcategorybycategory,loadProductbycategory} from '../../actions/product'
+
+const Categories = () => {
   
-  const {authenticated} = useSelector((state) => state);
+  const dispatch=useDispatch()
+  const [show, setShow] = React.useState(false)
+  const {
+    NAVDATA,CATSLUG,authenticated
+   } = useSelector((state) => state);
+   console.log("rjjjjj",CATSLUG)
 
   useEffect(() => {
     loadjs('/assets/js/jquery.min.js', function() {
         loadjs('/assets/plugins/slick/slick.min.js', function(){
-        loadjs('/assets/js/custom.min.js', function() {})
+        loadjs('/assets/js/custom.min.js', function() {
+          setShow(true)
+        })
    })
    })
   })
@@ -21,9 +32,52 @@ const Categories = () => {
       <section className="categories-product pt-0 pb-2 px-sm-3">
       <div className="container-fluid">
         <div className="row">
-          <div className="col-12 categories-product-slider">
+
+        {show===false?(  <div className='flone-preloader-wrapper'>
+            <div className='flone-preloader'>
+              <span></span>
+              <span></span>
+            </div>
+          </div>):(null)}
+
+
+          <div  style={{display:show?"":"none"}} className="col-12 categories-product-slider">
             <div className="categories-product-carousel"> 
-              <Link to="/toyvala-shop" className="card text-center col-auto py-4">
+
+            {NAVDATA && NAVDATA.length > 0
+                              ? NAVDATA.map((value, index) => {
+                                return (
+
+            <Link to={authenticated?process.env.PUBLIC_URL + '/toyvala-shop/'+value.slug:process.env.PUBLIC_URL + '/shop/'+value.slug} className="card text-center col-auto py-4">
+                
+                  <div className="card-body px-3">
+                  <span onClick={()=>{
+                      dispatch(categoryslug(value.slug))
+                      dispatch(loadSubcategorybycategory())
+                      dispatch(loadProductbycategory())
+
+                      dispatch(loadbrand())
+                    }} >
+                          {/* {value.image === "" ? <img src="/assets/images/no-image.jpg" className="img-fluid" alt="" style={{ height: 120, width: 100 }} />
+                      :
+                      <img src={value.image} className="img-fluid" alt="" style={{ height: 120, width: 100 }} />
+                  } */}
+                    <div className="card-body">
+                      <p>{value.name}</p>
+                    </div>
+                  </span>
+                </div>
+
+              </Link>
+
+              );
+            })
+            : null}
+
+
+
+
+              {/* <Link to="/toyvala-shop" className="card text-center col-auto py-4">
                 <div className="card-body px-3">
                   All
                 </div>
@@ -33,7 +87,7 @@ const Categories = () => {
                   Actions
                 </div>
               </Link>
-              {/* <Link to={authenticated?process.env.PUBLIC_URL + '/toyvala-shop':process.env.PUBLIC_URL + '/shop'}> */}
+             <Link to={authenticated?process.env.PUBLIC_URL + '/toyvala-shop':process.env.PUBLIC_URL + '/shop'}> 
               <Link to={authenticated?process.env.PUBLIC_URL + '/toyvala-shop':process.env.PUBLIC_URL + '/shop'} className="card text-center col-auto py-4">
                 <div className="card-body px-3">
                   Bath Toys
@@ -68,7 +122,7 @@ const Categories = () => {
                 <div className="card-body px-3">
                   Cars
                 </div>
-              </Link>
+              </Link> */}
             </div>
           </div>
         </div>

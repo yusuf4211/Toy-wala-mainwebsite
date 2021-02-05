@@ -1,28 +1,59 @@
 import React   from 'react';
 
+import { useToasts } from 'react-toast-notifications';
 
 import '../../style/css/custom.css';
+import { useSelector,useDispatch } from "react-redux";
+import {deletewishlist} from '../../actions/wishlist'
+import {addcart} from '../../actions/cart'
 
 const ProductInfoView = () => {
+  const { PRODUCTBYSLUG,WISHLIST} = useSelector(state => state);
+  const { addToast } = useToasts();
+  const dispatch=useDispatch()
+  const addToWishlist = (productId, addToast) => {
+    dispatch(deletewishlist(productId, addToast));
+  };
+  const addToCart = (productId, addToast) => {
+    dispatch(addcart(productId, addToast));
+  };
 
     return (
       <div className="col-lg-8 p-lg-5 p-4">
       <div className="product-view-details">
-        <h5 className="product-name" id="product-name">Disney Mickey &amp; Friends 6-Pin and Ball Set for Bowling</h5>
-        <p className="text-gray">ByITC</p>
-        <p className="text-gray">Product MRP: <span className="cross"><span> ₹</span>420</span></p>
+        <h5 className="product-name" id="product-name">
+            {PRODUCTBYSLUG!==null?(PRODUCTBYSLUG.catalogueName):""}
+        </h5>
+        {/* <p className="text-gray">{PRODUCTBYSLUG!==null?(" "+PRODUCTBYSLUG.postedBy.businessInfo.name):""}</p> */}
+        <p className="text-gray">Product MRP: <span className="cross"><span> ₹</span>{PRODUCTBYSLUG!==null?(PRODUCTBYSLUG.mrp):""}</span></p>
         <p>Offer price:
-          <span><span>₹</span>360</span> 
+          <span><span>₹</span>{PRODUCTBYSLUG!==null?(PRODUCTBYSLUG.mrp-PRODUCTBYSLUG.price):""}</span> 
           <small>(you save ₹60) </small>
         </p>
-        {/* <div>
-                <p class="mb-2">Available Sizes</p>
+
+            {/* <div>
+                <p class="mb-2">variants</p>
+                <small> {PRODUCTBYSLUG!==null&&PRODUCTBYSLUG.selectedVariant.variant[0]?PRODUCTBYSLUG.selectedVariant.variant[0].parentVariant.variantName:""}
+                    {PRODUCTBYSLUG.selectedVariant.variant[0]?"-":""}
+                {PRODUCTBYSLUG.selectedVariant.variant[0]?PRODUCTBYSLUG.selectedVariant.variant[0].value:""}</small><br></br>
+                <small>{PRODUCTBYSLUG.selectedVariant.variant[1]?" "+PRODUCTBYSLUG.selectedVariant.variant[1].parentVariant.variantName:""}
+                {PRODUCTBYSLUG.selectedVariant.variant[1]?"-":""}
+                {PRODUCTBYSLUG.selectedVariant.variant[1]?PRODUCTBYSLUG.selectedVariant.variant[1].value:""}</small>{PRODUCTBYSLUG.selectedVariant.variant[1]?(<br></br>):null}
+               <small> {PRODUCTBYSLUG.selectedVariant.variant[2]?" "+PRODUCTBYSLUG.selectedVariant.variant[2].parentVariant.variantName:""}
+                {PRODUCTBYSLUG.selectedVariant.variant[2]?"-":""}
+                {PRODUCTBYSLUG.selectedVariant.variant[2]?PRODUCTBYSLUG.selectedVariant.variant[2].value:""}</small>{PRODUCTBYSLUG.selectedVariant.variant[2]?(<br></br>):null}
+            </div> */}
+       
+       
+       
+       {/* <div>
+                 <p class="mb-2">Available Sizes</p>
                 <div class="btn-group-toggle custom-radio-btn" data-toggle="buttons">
                   <label class="btn">
-                    <input type="radio" name="options" id="option1" autocomplete="off" checked> 5 Kg
+                    <input type="radio" name="options" id="option1" autocomplete="off" checked/> 5 Kg
                   </label>
                   <label class="btn">
-                    <input type="radio" name="options" id="option2" autocomplete="off"> 10 Kg
+                    <input type="radio" name="options" id="option2" autocomplete="off"/> 10 Kg
                   </label>
                 </div>
               </div> */}
@@ -31,10 +62,15 @@ const ProductInfoView = () => {
             <a href="/" className="btn btn-block px-xl-5 btn-primary text-uppercase">Buy Now</a>
           </div>
           <div className="col-lg-6 col-md-6 col-max-xs-6 col-max-xxs-12 order-md-3 px-lg-0 mb-sm-4 mb-3">
-            <a href="/" className="btn btn-block px-xl-5 btn-outline-primary text-uppercase"><span className="fas fa-shopping-cart" /> Add to Cart</a>
+            <span onClick={()=>addToCart(PRODUCTBYSLUG._id,addToast)} className="btn btn-block px-xl-5 btn-outline-primary text-uppercase"><span className="fas fa-shopping-cart" /> Add to Cart</span>
           </div>
           <div className="col-lg-6 col-md-6 col-max-xs-12 order-md-2 px-lg-0 mb-sm-4 mb-3">
-            <a href="/" className="btn btn-block px-xl-5 text-warning text-uppercase"><i className="ti-heart" /> Add to Wishlist</a>
+            <span onClick={()=>addToWishlist(PRODUCTBYSLUG.productId,addToast)} className="btn btn-block px-xl-5 text-warning text-uppercase">
+            { WISHLIST.findIndex(
+                (x) => x.productId === PRODUCTBYSLUG.productId
+              )===-1?(<i className="ti-heart" />):(<i className="fa fa-heart" />)}
+            
+            Add to Wishlist</span>
           </div>
         </div>
       </div>

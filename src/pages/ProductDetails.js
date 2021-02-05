@@ -1,4 +1,4 @@
-import React from 'react'
+import React,{useEffect} from 'react'
 import Layout from '../layout/LayoutOne';
 // import '../style/product.scss';
 import '../style/css/custom.css'
@@ -8,7 +8,36 @@ import ProductInfoView from "../components/product/ProductInfoView";
 import ProductSimilar from "../components/others/ProductSimiliar";
 // import ReviewRating from "../components/others/ReviewRating";
 import AdditionalInformation from '../components/product/AdditionalInformation';
+import loadjs from 'loadjs';
+import {  useDispatch,useSelector } from "react-redux";
+import {productslug,loadProductDetails,loadSimilarProducts} from '../actions/product'
+
 const ProductDetails = () => {
+
+  const dispatch=useDispatch()
+  // eslint-disable-next-line
+  const { PRODUCTBYSLUG,PRODUCTSIMILAR} = useSelector(state => state);
+ 
+
+  useEffect(()=>{
+      dispatch(productslug((window.location.href.split("/"))[4]))
+      dispatch(loadProductDetails())
+      dispatch(loadSimilarProducts((window.location.href.split("/"))[4]))         
+
+      
+    loadjs('/assets/js/jquery.min.js', function() {
+    
+    
+      loadjs('/assets/plugins/slick/slick.min.js', function() {
+        loadjs('/assets/js/header.js', function() {
+          loadjs('/assets/js/product.js', function() {
+          });
+        });
+     
+
+})
+});
+  },[dispatch])
   
     return (
       <>
@@ -16,8 +45,10 @@ const ProductDetails = () => {
             <div>
         <section className="pt-4">
           <div className="container px-sm-0">
+
+
             <div className="row">
-              <ImageGallery/>
+            {PRODUCTBYSLUG!==null?(  <ImageGallery product={PRODUCTBYSLUG.productCatalogue.imageUrls}/>):null} 
               <ProductInfoView/>
          
             </div>
@@ -27,7 +58,8 @@ const ProductDetails = () => {
        
       
         </section>
-       <ProductSimilar/>
+        {PRODUCTSIMILAR&&PRODUCTSIMILAR.length>2?( <ProductSimilar product={PRODUCTSIMILAR}/>):null} 
+       {/* <ProductSimilar/>s */}
       </div>
         </Layout>
         <div className="modal fade" id="product-item-show-modal" tabIndex={-1} role="dialog" aria-labelledby="product-item-show-modalTitle" aria-hidden="true">

@@ -19,7 +19,7 @@ const Header = () => {
       <header id="top-header" className="site-header"> 
       <nav className="navbar container navbar-expand-xl px-md-0 py-0 navbar-dark">
         <Link className="navbar-brand" to="/">
-          <img src="assets/images/logo_toyvala.png" alt="logo" class="logo toyvala-logo img-fluid"/>
+          <img src="/assets/images/logo_toyvala.png" alt="logo" class="logo toyvala-logo img-fluid"/>
           {/* <h4 className="mb-0 logo">LOGO</h4> */}
         </Link>
         <div className="nav-btns nav-item ml-auto col px-0 px-ms-3 d-flex align-items-center justify-content-end">

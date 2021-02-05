@@ -1,5 +1,9 @@
 import {
-    NAVBARDATA,HOMESECTIONDATA
+    NAVBARDATA,HOMESECTIONDATA,
+    CATEGORYSLUG,
+    SUBCATEGORYSLUG,
+    BRANDSLUG,
+    EMAIL
   } from '../constants/types';
   
   import { HOME_PAGE_DATA } from '../Api/constants';
@@ -18,6 +22,34 @@ import {
       navbardata: data,
     };
   }
+
+  export function mail(data) {
+    return {
+      type: EMAIL,
+      email: data,
+    };
+  }
+
+  export function categoryslug(data) {
+    return {
+      type: CATEGORYSLUG,
+      catslug: data,
+    };
+  }
+
+  export function brandslug(data) {
+    return {
+      type: BRANDSLUG,
+      braslug: data,
+    };
+  }
+  export function subcategoryslug(data) {
+    return {
+      type: SUBCATEGORYSLUG,
+      subcatslug: data,
+    };
+  }
+
   export function homesectiondata(data) {
     return {
       type: HOMESECTIONDATA,
@@ -118,34 +150,57 @@ import {
     };
   }
   export function loadNavBarData() {
-    return async(dispatch) => {
-  
-      try {
-        // var response = await GETDATA(HOME_PAGE_DATA)
-        axiosauth.get(CATEGORY_URL).then(response => {
-            console.log(response.data);
-            let res = JSON.parse(response.data)
-            if (res.status === true) {  
-                dispatch(navData(res.data))           
-            }
-            else {
-            }
-        }).catch((error) => {
-            console.log(error);
-        }).then(() => {
-            console.log("-----always executes");
-        })
-        // var category = await GETDATA(CATEGORY_URL)
+  return async(dispatch) => {
 
+    try {
+      // // var response = await GETDATA(HOME_PAGE_DATA)
+      // axiosauth.get(CATEGORY_URL).then(response => {
+      //     console.log(response.data);
+      //     let res = JSON.parse(response.data)
+      //     if (res.status === true) {  
+      //         dispatch(navData(res.data))           
+      //     }
+      //     else {
+      //     }
+      let obj = {
+        "count":0,
+        "limit":30,
+        filters: {
+          type: "category",
+        },
+        "sortBy":{
+             type:"createdOn",
+             order:-1
+        }
+      };
+      axiosauth
+        .post(CATEGORY_URL, obj)
+        .then((response) => {
+          const res = JSON.parse(response.data);
+          if (res.success === true) {
+            dispatch(navData(res.data.categories))   
+            // setMessage(catMsg)
 
-        // dispatch(navData(category));
-        // dispatch()
+           
+            // setSubDropdown(categoryUseList);
+          } else {
+            console.log(res.message);
+          }
      
-      } catch(e) {
-       
-      }
-    };
-  }
-  
-  
+      }).catch((error) => {
+          console.log(error);
+      }).then(() => {
+          console.log("-----always executes");
+      })
+      // var category = await GETDATA(CATEGORY_URL)
+
+
+      // dispatch(navData(category));
+      // dispatch()
+   
+    } catch(e) {
+     
+    }
+  };
+}
  

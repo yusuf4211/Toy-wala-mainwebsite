@@ -1,33 +1,61 @@
-import React from 'react';
+import React,{lazy,Suspense,useEffect } from 'react';
 // import logo from './logo.svg';
 // import './style/common.scss';
 import './style/css/custom2.scss';
+// import './style/css/_preloader.scss'
+import { ToastProvider } from 'react-toast-notifications';
+import loadjs from 'loadjs';
 
 import { BrowserRouter as Router, Switch, Route } from 'react-router-dom';
 import { authenticated } from './actions/login';
 import{loadNavBarData,loadHomePageData} from './actions/homepage'
 // ######  pages   ##### 
-import Home from './pages/Home';
-import Cart from './pages/Cart';
-import Order from './pages/Order';
-import Wishlist from './pages/Wishlist';
-import ProductDetails from './pages/ProductDetails';
-import Shop from './pages/Shop';
-import Faq from './pages/Premium';
-import TermandCondition from './pages/cms/TermandCondition';
-import DeliveryInfo from './pages/cms/DeliveryInfo';
-import Privacy from './pages/cms/Privacy';
-import AboutUs from './pages/cms/AboutUs';
-import FAQuestion from './pages/cms/FAQuestion';
-import ContactUs from './pages/ContactUs';
-import ContactForm from './pages/ContactForm';
-import ResetPassword from './pages/ResetPassword';
-import EmailVerify from './pages/EmailVerify';
+// import Home from './pages/Home';
+// import Cart from './pages/Cart';
+// import Order from './pages/Order';
+// import Wishlist from './pages/Wishlist';
+// import ProductDetails from './pages/ProductDetails';
+// import Shop from './pages/Shop';
+// import Faq from './pages/Premium';
+// import TermandCondition from './pages/cms/TermandCondition';
+// import DeliveryInfo from './pages/cms/DeliveryInfo';
+// import Privacy from './pages/cms/Privacy';
+// import AboutUs from './pages/cms/AboutUs';
+// import FAQuestion from './pages/cms/FAQuestion';
+// import ContactUs from './pages/ContactUs';
+// import ContactForm from './pages/ContactForm';
+// import ResetPassword from './pages/ResetPassword';
+// import EmailVerify from './pages/EmailVerify';
+
+
 
 import MyAccount from './pages/MyAccount';
 import { store } from '../src/components/store';
 import requireAuth from './components/hoc/require_auth';
 import noRequireAuth from './components/hoc/no_require_auth';
+
+
+// lazy loader
+const Home = lazy(() => import('./pages/Home'));
+const Cart = lazy(() => import('./pages/Cart'));
+const Order = lazy(() => import('./pages/Order'));
+const Wishlist = lazy(() => import('./pages/Wishlist'));
+const ProductDetails = lazy(() => import('./pages/ProductDetails'));
+const Shop = lazy(() => import('./pages/Shop'));
+const Faq = lazy(() => import('./pages/Premium'));
+const TermandCondition = lazy(() => import('./pages/cms/TermandCondition'));
+const DeliveryInfo = lazy(() => import('./pages/cms/DeliveryInfo'));
+const Privacy = lazy(() => import('./pages/cms/Privacy'));
+const AboutUs = lazy(() => import('./pages/cms/AboutUs'));
+const FAQuestion = lazy(() => import('./pages/cms/FAQuestion'));
+const ContactUs = lazy(() => import('./pages/ContactUs'));
+const ContactForm = lazy(() => import('./pages/ContactForm'));
+const ResetPassword = lazy(() => import('./pages/ResetPassword'));
+const EmailVerify = lazy(() => import('./pages/EmailVerify'));
+
+
+
+
 /*
  Check if user token exists
  then dispatch AUTHENTICATED Action
@@ -43,12 +71,43 @@ if(user)
 }
 // }
 function App() {
+
+  useEffect(() => {
+
+    loadjs('/assets/js/jquery.min.js', function() {
+    
+        loadjs('/assets/js/header.js', function() {
+          
+          loadjs('/assets/js/product.js', function() {
+          
+
+          
+        });
+      
+ })
+ });
+     
+});
+
+
   return (
   
     <div className="App">
-
+  <ToastProvider placement='bottom-right'>
   
       <Router>
+
+      <Suspense
+         fallback={
+          <div className='flone-preloader-wrapper'>
+            <div className='flone-preloader'>
+              <span></span>
+              <span></span>
+            </div>
+          </div>
+        }>
+
+
         <Switch>
           <Route
             exact
@@ -87,12 +146,17 @@ function App() {
           />
           <Route
             exact
-            path={process.env.PUBLIC_URL + '/shop'}
+            path={process.env.PUBLIC_URL + '/product-details/:slug'}
+            component={ProductDetails}
+          />
+          <Route
+            exact
+            path={process.env.PUBLIC_URL + '/shop/:slug'}
             component={noRequireAuth(Shop)}
           />
           <Route
             exact
-            path={process.env.PUBLIC_URL + '/toyvala-shop'}
+            path={process.env.PUBLIC_URL + '/toyvala-shop/:slug'}
             component={requireAuth(Shop)}
           />
            <Route
@@ -157,7 +221,9 @@ function App() {
           />
           
         </Switch>
+        </Suspense>
       </Router>
+      </ToastProvider>
       </div>
       // </Provider>
     

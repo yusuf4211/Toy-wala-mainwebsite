@@ -12,16 +12,26 @@ export const LOGIN_USER = '/login/login'
 export const HOME_PAGE_DATA = ''
 
 // Category URLS
-export const CATEGORY_URL = ''
+export const CATEGORY_URL = '/categories/load'
+
+export const SUB_CATEGORY_URL = '/categories/load-by-slug'
+export const BRAND_URL = '/brand/load'
 
 //  Product Data
-export const PRODUCT_URL = ''
+export const PRODUCT_URL = '/products/load'
+export const PRODUCT_BY_SLUG = '/products/load-by-slug'
 
 // Filter Data
 export const FILTER_URL = ''
+export const SIMILAR_PRODUCTS = '/products/load-similar-by-slug'
 
 //  WishList Data 
-export const WISHLIST_URL = ''
+export const WISHLIST_URL = '/products/favorite'
+export const LOAD_WISHLIST_URL='/products/load-favorite'
 
 //  Filter Sorting 
 export const WISHLIST_SORTING_URL = ''
+export const ADD_CART_URL = '/products/add-cart'
+export const REMOVE_CART_URL = '/products/remove-cart'
+export const UPDATE_CART_URL = '/products/remove-cart'
+export const LOAD_CART_URL = '/products/load-cart'

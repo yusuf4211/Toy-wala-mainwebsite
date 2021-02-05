@@ -1,18 +1,47 @@
 import React from 'react';
 import '../../style/css/custom.css';
+import{sortproduct,loadProductbycategory} from '../../actions/product'
+import {  useDispatch } from "react-redux";
 
 const Sorting = () => {
+  const dispatch=useDispatch()
+
     return (
       <div className="row justify-content-end align-items-center pt-1 mx-0">
       <div className="d-flex p-2 align-items-center pr-xl-0">
         <span className="sprite-icon icon-sort-alt-dark w-20p" />
         <div><h6 className="text-uppercase mb-0 ml-1"> Sort By</h6></div>
         <div className="col pr-xl-0">
-          <select className="custom-select select-arrow-warning bg-light">
+          <select
+           onChange={(e)=>{
+              if(parseInt(e.target.value)===1)
+              {
+                dispatch(sortproduct(0,10000000,"price",1))
+                return 0
+              }
+              if(parseInt(e.target.value)===2)
+              {
+                dispatch(sortproduct(0,10000000,"price",-1))
+                return 0
+              }
+              if(parseInt(e.target.value)===3)
+              {
+                dispatch(sortproduct(0,10000000,"datePosted",-1))
+                return 0
+              }
+              if(parseInt(e.target.value)===4)
+              {
+                dispatch(sortproduct(0,10000000,"views",-1))
+                return 0
+              }
+              dispatch(loadProductbycategory())
+            }}
+           className="custom-select select-arrow-warning bg-light">
             <option selected>Most Relevent</option>
-            <option value={1}>One</option>
-            <option value={2}>Two</option>
-            <option value={3}>Three</option>
+            <option value={4} >Popularity</option>
+              <option value={1}>Price -- Low to High</option>
+              <option value={2}>Price -- High to Low</option>
+              <option value={3}>Newest First</option>
           </select>
         </div>
       </div>

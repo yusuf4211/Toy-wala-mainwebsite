@@ -7,13 +7,17 @@ import ProductCard from '../components/others/ProductCard';
 
 import Sidebar from '../components/others/Sidebar'
 import Sorting from '../components/others/Sorting'
+import {  useSelector } from "react-redux";
 const Shop = () => {
+
+  const {
+    CATSLUG,GLOBALTITLE
+      } = useSelector((state) => state);
+
+
     return (
         <Layout>
-
-        
-
-
+       
              <section className="pt-0">
         <div className="container-fluid px-md-5 mx-sm-3">
 
@@ -21,7 +25,7 @@ const Shop = () => {
             <nav aria-label="breadcrumb">
               <ol class="breadcrumb h5 custom-breadcrumb">
                 <li class="breadcrumb-item"><Link to="/">Home</Link></li>
-                <li class="breadcrumb-item active" aria-current="page">Puzzle</li>
+                <li class="breadcrumb-item active" aria-current="page">{GLOBALTITLE!==null?"STORE":CATSLUG}</li>
               </ol>
             </nav>
           </div>

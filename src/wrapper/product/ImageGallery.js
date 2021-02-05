@@ -2,19 +2,22 @@ import React,{useEffect} from 'react';
 import loadjs from 'loadjs';
 import '../../style/css/custom.css';
 
-const ImageGallery = () => {
+const ImageGallery = ({product}) => {
 
-  useEffect(() => {
-   
-  }, []);
-
-    useEffect(() => {
+  useEffect(()=>{
+      
     loadjs('/assets/js/jquery.min.js', function() {
-        loadjs('/assets/plugins/slick/slick.min.js', function(){
-        loadjs('/assets/js/custom.min.js', function() {})
-   })
-   })
-  })
+    
+    
+        loadjs('/assets/plugins/slick/slick.min.js', function() {
+          loadjs('/assets/js/header.js', function() {
+            loadjs('/assets/js/product.js', function() {
+            });
+          });  
+
+ })
+ });
+  },[])
    
     return (
        
@@ -31,23 +34,41 @@ const ImageGallery = () => {
                     </button>
                   </div>
                   <div className="img-holer">
-                    <img src="assets/images/product/product4.jpg" alt="" className="img-fluid w-100" />
+                    <img src={product[0]? product[0].url:"/assets/images/no-image.jpg"} alt="" className="img-fluid w-100" style={{height:'300px'}} />
                   </div>
                 </div>
               </div>
               <div className="product-item-images">
-                <div className="product-item-images-holer">
-                  <img src="assets/images/product/product4.jpg" alt="" className="img-fluid w-100" />
+
+
+              {product && product.length > 0
+                ? product.map((value, index) => {
+                 
+                  return (
+                    <div className="product-item-images-holer">
+                      <img src={value.url} alt="" className="img-fluid w-100" style={{height:'100px'}} />
+                    </div>
+                        )
+                      })
+                      : (    <div>
+                                  <img src="/assets/images/no-image.jpg" alt="" className="img-fluid" />
+                                </div>    )}
+
+
+
+
+                {/* <div className="product-item-images-holer">
+                  <img src="/assets/images/product/product4.jpg" alt="" className="img-fluid w-100" />
                 </div>
                 <div className="product-item-images-holer">
-                  <img src="assets/images/product/product4.jpg" alt="" className="img-fluid w-100" />
+                  <img src="/assets/images/product/product4.jpg" alt="" className="img-fluid w-100" />
                 </div>
                 <div className="product-item-images-holer">
-                  <img src="assets/images/product/product5.jpg" alt="" className="img-fluid w-100" />
+                  <img src="/assets/images/product/product5.jpg" alt="" className="img-fluid w-100" />
                 </div>
                 <div className="product-item-images-holer">
-                  <img src="assets/images/product/product5.jpg" alt="" className="img-fluid w-100" />
-                </div>
+                  <img src="/assets/images/product/product5.jpg" alt="" className="img-fluid w-100" />
+                </div> */}
               </div>
             </div>
           </div>

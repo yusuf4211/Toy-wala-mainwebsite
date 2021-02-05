@@ -1,7 +1,24 @@
 import {
-  LOGIN_SUCCESS,SESSIONEXPIRED
+  LOGIN_SUCCESS,SESSIONEXPIRED,SIGNUP_MOBILE,LOGIN_STATE
 } from '../constants/types';
 
+export function Mobile(state = null, action) {
+  switch (action.type) {
+    case SIGNUP_MOBILE:
+      return action.mobile;
+    default:
+      return state;
+  }
+}
+
+export function loginstate(state = false, action) {
+  switch (action.type) {
+    case LOGIN_STATE:
+      return action.loginSuccess;
+    default:
+      return state;
+  }
+}
 
 export function loginSuccess(state = {}, action) {
   switch (action.type) {
