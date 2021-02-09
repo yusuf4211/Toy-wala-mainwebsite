@@ -5,11 +5,11 @@ const AboutTheCloth = () => {
     return (
       <section className="banner pt-0">
       <div id="carouselExampleFade" className="carousel slide" data-ride="carousel">
-        {/* <ol class="carousel-indicators">
+        <ol class="carousel-indicators">
           <li data-target="#carouselExampleFade" data-slide-to="0" class="active"></li>
           <li data-target="#carouselExampleFade" data-slide-to="1"></li>
-          <li data-target="#carouselExampleFade" data-slide-to="2"></li>
-        </ol> */}
+          {/* <li data-target="#carouselExampleFade" data-slide-to="2"></li> */}
+        </ol>
         <div className="carousel-inner">
           <div className="carousel-item active">
             <picture>
@@ -22,15 +22,30 @@ const AboutTheCloth = () => {
               <img src="assets/images/banners/320x300.jpg" alt="" className="img-fluid w-100" />
             </picture>
           </div>
+
+
+          <div className="carousel-item" style={{height:'400px'}}>
+            <picture>
+              <source media="(min-width:1440px)" srcSet="assets/images/banners/bn.jpg" />
+              <source media="(min-width:1200px)" srcSet="assets/images/banners/bn.jpg" />
+              <source media="(min-width:992px)" srcSet="assets/images/banners/bn.jpg" />
+              <source media="(min-width:768px)" srcSet="assets/images/banners/bn.jpg" />
+              <source media="(min-width:576px)" srcSet="assets/images/banners/bn.jpg" />
+              <source media="(min-width:425px)" srcSet="assets/images/banners/bn.jpg" />
+              <img src="assets/images/banners/bn.jpg" alt="" className="img-fluid w-100" />
+            </picture>
+          </div>
         </div>
-        {/* <a class="carousel-control-prev" href="#carouselExampleFade" role="button" data-slide="prev">
+
+        
+        <a class="carousel-control-prev" href="#carouselExampleFade" role="button" data-slide="prev">
           <span class="carousel-control-prev-icon" aria-hidden="true"></span>
           <span class="sr-only">Previous</span>
         </a>
         <a class="carousel-control-next" href="#carouselExampleFade" role="button" data-slide="next">
           <span class="carousel-control-next-icon" aria-hidden="true"></span>
           <span class="sr-only">Next</span>
-        </a> */}
+        </a>
       </div> 
     </section>
     )

@@ -4,7 +4,7 @@ import '../../style/css/custom.css';
 import {logoutUser} from "../../actions/login"
 import { useDispatch } from 'react-redux';
 import {Link} from 'react-router-dom';
-
+import Cart from '../../pages/Cart'
 
 const Header = () => {
   const[fullname,setfullname]=useState("")
@@ -69,11 +69,18 @@ const Header = () => {
               {/* </Link> */}
              
             </Link>
-            <Link to="/order" className="btn btns px-0 nav-link d-flex">
+
+            <a className="btn btns px-0 nav-link d-flex" data-toggle="collapse" href="#sidebar-cart" aria-expanded="false" aria-controls="searchdrop">
               <div className="btn-cart rounded">
                 <span className="sprite-icon icon-shopping-cart-alt w-20p" />
               </div>
-            </Link>
+            </a>
+            <Cart/>
+            {/* <Link to="/order" className="btn btns px-0 nav-link d-flex">
+              <div className="btn-cart rounded">
+                <span className="sprite-icon icon-shopping-cart-alt w-20p" />
+              </div>
+            </Link> */}
           </div> 
         </nav>
       </header>

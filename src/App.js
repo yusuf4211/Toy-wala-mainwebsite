@@ -37,7 +37,7 @@ import noRequireAuth from './components/hoc/no_require_auth';
 
 // lazy loader
 const Home = lazy(() => import('./pages/Home'));
-const Cart = lazy(() => import('./pages/Cart'));
+// const Cart = lazy(() => import('./pages/Cart'));
 const Order = lazy(() => import('./pages/Order'));
 const Wishlist = lazy(() => import('./pages/Wishlist'));
 const ProductDetails = lazy(() => import('./pages/ProductDetails'));
@@ -119,11 +119,11 @@ function App() {
             path={process.env.PUBLIC_URL + '/home'}
             component={requireAuth(Home)}
           />
-          <Route
+          {/* <Route
             exact
             path={process.env.PUBLIC_URL + '/cart'}
             component={requireAuth(Cart)}
-          />
+          /> */}
             <Route
             exact
             path={process.env.PUBLIC_URL + '/my-account'}

@@ -52,13 +52,14 @@ export const deleteFromCart = (item, addToast) => {
         let obj = {
             
          }; 
+
         axiosauth
           .post(LOAD_CART_URL, obj)
           .then((response) => {
             const res = JSON.parse(response.data);
             if (res.status === true) {
                 dispatch(fetchcarts(res.products));
-                dispatch(fetchcartdetail(res.cart_details))    
+                dispatch(fetchcartdetail(res.cart_details))  
              
             } else {
               console.log(res.message);
@@ -85,6 +86,7 @@ export const deleteFromCart = (item, addToast) => {
             "productId": productId,
             "quantity":1
          }; 
+
         axiosauth
           .post(ADD_CART_URL, obj)
           .then((response) => {
