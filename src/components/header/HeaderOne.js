@@ -1,10 +1,12 @@
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useState } from 'react';
+import '../../style/css/plugins.css'
 import '../../style/css/custom.css';
-// import Cart from '../../pages/Cart'
 import {logoutUser} from "../../actions/login"
 import { useDispatch } from 'react-redux';
 import {Link} from 'react-router-dom';
 import Cart from '../../pages/Cart'
+import loadjs from 'loadjs';
+import { fetchcart } from '../../actions/cart';
 
 const Header = () => {
   const[fullname,setfullname]=useState("")
@@ -14,6 +16,15 @@ const Header = () => {
       if(userData!==null)
       setfullname(userData.firstName+userData.lastName)
     },[])
+
+    useEffect(()=>{
+      
+      loadjs('/assets/js/jquery.min.js', function() {
+        loadjs('/assets/js/header.js', function() {
+      })
+      });
+    },[])
+
    
     return (
 
@@ -70,7 +81,7 @@ const Header = () => {
              
             </Link>
 
-            <a className="btn btns px-0 nav-link d-flex" data-toggle="collapse" href="#sidebar-cart" aria-expanded="false" aria-controls="searchdrop">
+            <a onClick={()=>dispatch(fetchcart())} className="btn btns px-0 nav-link d-flex" data-toggle="collapse" href="#sidebar-cart" aria-expanded="false" aria-controls="searchdrop">
               <div className="btn-cart rounded">
                 <span className="sprite-icon icon-shopping-cart-alt w-20p" />
               </div>

@@ -6,11 +6,15 @@ import { registerSuccess } from './register';
 import{PRODUCTLIST,PRODUCTBYSLUG,SUBCATEGORY,BRAND,GLOBALTITLE,SLUG,LAT,LONG,VAL,PRODUCTSIMILAR} from './product'
 import{WISHLIST} from './wishlist'
 import{CARTITEMS,CARTDETAIL} from './cart'
+import{LOADADDRESS,LOADADDRESSBYID,ADDRESSID} from './address'
 
 export default combineReducers({
   isError,
   isLoading,
   errorMessage,
+  LOADADDRESS,
+  LOADADDRESSBYID,
+  ADDRESSID,
   loginstate,
   CARTDETAIL,
   MAILS,

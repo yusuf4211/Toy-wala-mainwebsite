@@ -9,8 +9,7 @@ import {fetchcart,updatecart,deletecart} from '../actions/cart'
 
 const Cart = () => {
   const { CARTITEMS,CARTDETAIL} = useSelector(state => state);
-console.log("rjha----->",CARTITEMS,CARTDETAIL)
-
+// console.log("rjha----->",CARTITEMS,CARTDETAIL)
 const { addToast } = useToasts();
 
 useEffect(() => {
@@ -142,7 +141,7 @@ useEffect(() => {
                     <div className="col-auto">
                       <div className="custom-control custom-checkbox">
                         <input type="checkbox" className="custom-checkbox-input" id="arjoi points" />
-                        <label className="custom-checkbox-label text-dark" htmlFor="arjoi points">Use Arjoi Points</label>
+                        <label className="custom-checkbox-label text-dark" htmlFor="arjoi points">Use Toyvala Points</label>
                       </div>
                     </div>
                   </div>

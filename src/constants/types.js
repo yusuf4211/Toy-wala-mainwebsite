@@ -36,13 +36,19 @@ export const REGISTER_SUCCESS = 'REGISTER_SUCCESS';
 
 export const ADD_TO_CART = 'ADD_TO_CART';
 export const DECREASE_QUANTITY = 'DECREASE_QUANTITY';
-export const CART_DETAILS = 'LOAD_CART';
+export const CART_DETAILS = 'CART_DETAILS';
 
 export const LOAD_CART = 'LOAD_CART';
 export const REMOVE_FROM_CART = 'REMOVE_FROM_CART';
 export const CART_PRICE = 'CART_PRICE';
 export const INC_CART_LENGTH = 'INC_CART_LENGTH';
+export const ADDRESS_ID = 'ADDRESS_ID';
 
+export const ADD_ADDRESS = 'ADD_ADDRESS';
+export const REMOVE_ADDRESS = 'REMOVE_ADDRESS';
+export const UPDATE_ADDRESS = 'UPDATE_ADDRESS';
+export const LOAD_ADDRESS = 'LOAD_ADDRESS';
+export const LOAD_ADDRESS_BY_ID = 'LOAD_ADDRESS_BY_ID';
 
 
 

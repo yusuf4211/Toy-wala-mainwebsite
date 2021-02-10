@@ -8,7 +8,7 @@ const AboutTheCloth = () => {
         <ol class="carousel-indicators">
           <li data-target="#carouselExampleFade" data-slide-to="0" class="active"></li>
           <li data-target="#carouselExampleFade" data-slide-to="1"></li>
-          {/* <li data-target="#carouselExampleFade" data-slide-to="2"></li> */}
+          <li data-target="#carouselExampleFade" data-slide-to="2"></li>
         </ol>
         <div className="carousel-inner">
           <div className="carousel-item active">
@@ -26,15 +26,28 @@ const AboutTheCloth = () => {
 
           <div className="carousel-item" style={{height:'400px'}}>
             <picture>
-              <source media="(min-width:1440px)" srcSet="assets/images/banners/bn.jpg" />
-              <source media="(min-width:1200px)" srcSet="assets/images/banners/bn.jpg" />
-              <source media="(min-width:992px)" srcSet="assets/images/banners/bn.jpg" />
-              <source media="(min-width:768px)" srcSet="assets/images/banners/bn.jpg" />
-              <source media="(min-width:576px)" srcSet="assets/images/banners/bn.jpg" />
-              <source media="(min-width:425px)" srcSet="assets/images/banners/bn.jpg" />
-              <img src="assets/images/banners/bn.jpg" alt="" className="img-fluid w-100" />
+              <source media="(min-width:1440px)" srcSet="assets/images/banners/banner3.png" />
+              <source media="(min-width:1200px)" srcSet="assets/images/banners/banner3.png" />
+              <source media="(min-width:992px)" srcSet="assets/images/banners/banner3.png" />
+              <source media="(min-width:768px)" srcSet="assets/images/banners/banner3.png" />
+              <source media="(min-width:576px)" srcSet="assets/images/banners/banner3.png" />
+              <source media="(min-width:425px)" srcSet="assets/images/banners/banner3.png" />
+              <img src="assets/images/banners/banner3.png" alt="" className="img-fluid w-100" />
             </picture>
           </div>
+
+          <div className="carousel-item" style={{height:'400px'}}>
+            <picture>
+              <source media="(min-width:1440px)" srcSet="assets/images/banners/banner2.png" />
+              <source media="(min-width:1200px)" srcSet="assets/images/banners/banner2.png" />
+              <source media="(min-width:992px)" srcSet="assets/images/banners/banner2.png" />
+              <source media="(min-width:768px)" srcSet="assets/images/banners/banner2.png" />
+              <source media="(min-width:576px)" srcSet="assets/images/banners/banner2.png" />
+              <source media="(min-width:425px)" srcSet="assets/images/banners/banner2.png" />
+              <img src="assets/images/banners/banner2.png" alt="" className="img-fluid w-100" />
+            </picture>
+          </div>
+
         </div>
 
         

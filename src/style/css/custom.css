@@ -2836,6 +2836,63 @@ html {
   display: inline-block;
 }
 
+
+/*--------------------------------------------------------------
+# checkout
+--------------------------------------------------------------*/
+.checkout .add-icon-btn {
+  width: 20px;
+  height: 20px;
+  border-width: 2px;
+}
+
+.checkout .add-icon-btn i {
+  color: #D94645;
+  font-size: 9px;
+}
+
+.checkout .address-radio label:before {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  -ms-transform: translateY(-50%);
+  -o-transform: translateY(-50%);
+  -moz-transform: translateY(-50%);
+  -webkit-transform: translateY(-50%);
+  transform: translateY(-50%);
+}
+
+.checkout .address-radio label:after {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  -ms-transform: translateY(-50%) scale(0.8);
+  -o-transform: translateY(-50%) scale(0.8);
+  -moz-transform: translateY(-50%) scale(0.8);
+  -webkit-transform: translateY(-50%) scale(0.8);
+  transform: translateY(-50%) scale(0.8);
+}
+
+.checkout .card {
+  background-color: #FAF8F8;
+}
+
+.checkout .card .edit-right-top {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  z-index: 100;
+}
+
+.checkout .my-cart-box .product-card {
+  border-bottom: 1px solid #EAEEF3;
+}
+
+.checkout .my-cart-box .product-card:last-of-type {
+  border-bottom-color: transparent;
+}
+
+
 /*--------------------------------------------------------------
 # index page 
 --------------------------------------------------------------*/

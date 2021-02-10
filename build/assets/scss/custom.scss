@@ -970,6 +970,56 @@ main {
 	}
 }
 
+
+/*--------------------------------------------------------------
+# checkout
+--------------------------------------------------------------*/
+.checkout {
+	.add-icon-btn {
+		@include size(20px);
+		border-width: 2px;
+
+		i {
+			color: $warning;
+			font-size: 9px;
+		}
+	}
+
+	.address-radio {
+		label {
+			&:before {
+				@include position(absolute, 50% null null 0);
+				@include transform(translateY(-50%));
+			}
+
+			&:after {
+				@include position(absolute, 50% null null 0);
+				@include transform(translateY(-50%) scale(0.8));
+			}
+		}
+	}
+
+	.card {
+		background-color: #FAF8F8;
+
+		.edit-right-top {
+			@include position(absolute, 15px 15px null null);
+			z-index: 100;
+		}
+	}
+
+	.my-cart-box {
+		.product-card {
+			border-bottom: 1px solid $lighter-light;
+
+			@include last-child() {
+				border-bottom-color: transparent;
+			}
+		}
+	}
+}
+
+
 /*--------------------------------------------------------------
 # index page 
 --------------------------------------------------------------*/

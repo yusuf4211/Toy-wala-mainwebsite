@@ -2,10 +2,8 @@
 	All css
   ======================== */
 
-@import url("../plugins/bootstrap/css/bootstrap.min.css");
-@import url("../plugins/slick/slick.css");
-@import url("../plugins/slick/slick-theme.css");
-@import url("../plugins/fontawesome/css/font-awesome.min.css");
-@import url("../plugins/themify/themify-icons.css");
-
-  
+@import url("/assets/plugins/bootstrap/css/bootstrap.min.css");
+@import url("/assets/plugins/slick/slick.css");
+@import url("/assets/plugins/slick/slick-theme.css");
+@import url("/assets/plugins/fontawesome/css/font-awesome.min.css");
+@import url("/assets/plugins/themify/themify-icons.css");

@@ -1,6 +1,6 @@
 import React,{lazy,Suspense,useEffect } from 'react';
 // import logo from './logo.svg';
-// import './style/common.scss';
+import './style/common.scss';
 import './style/css/custom2.scss';
 // import './style/css/_preloader.scss'
 import { ToastProvider } from 'react-toast-notifications';
@@ -134,6 +134,13 @@ function App() {
             path={process.env.PUBLIC_URL + '/order'}
             component={requireAuth(Order)}
           />
+
+          <Route
+            exact
+            path={process.env.PUBLIC_URL + '/checkout'}
+            component={requireAuth(Order)}
+          />
+
           <Route
             exact
             path={process.env.PUBLIC_URL + '/wishlist'}

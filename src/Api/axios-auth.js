@@ -15,10 +15,13 @@ const axiosInstance =  axios.create({
 // Add a request interceptor
 axiosInstance.interceptors.request.use(function (config) {
     // Do something before request is sent
-    var accessToken="47917560db01dc9347b111d27f7f986da81d2f8e"
+    var accessToken = localStorage.getItem("accesstoken")
     console.log("inside request interceptors-->");
-    // config.headers.Authorization = accessToken ? `Bearer ${accessToken}` : '';
-    config.headers.Authorization ="token " + accessToken;
+// config.headers.Authorization = accessToken ? `Bearer ${accessToken}` : '';
+config.headers.Authorization = "Bearer " + accessToken;
+    // console.log("inside request interceptors-->");
+    // // config.headers.Authorization = accessToken ? `Bearer ${accessToken}` : '';
+    // config.headers.Authorization ="token " + accessToken;
 
       
     console.log(config);

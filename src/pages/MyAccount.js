@@ -1,4 +1,4 @@
-import React, {useEffect} from 'react';
+import React, {useState,useEffect} from 'react';
 // import shopList from '../wrapper/shop/ShopList';
 import Layout from '../layout/LayoutTwo';
 import '../style/css/custom.css'
@@ -8,6 +8,7 @@ import Account from './Account'
 // import Wallet from './Wallet'
 import OrderHistory from './OrderHistory'
 import Address from './Address';
+import axios from '../Api/axios-auth'
 // import Account from './Account'
 import AddMobileNumber from '../components/others/AddMobileNumber'
 import ChangeMobileNumber from '../components/others/ChangeMobileNumber'
@@ -26,7 +27,35 @@ const MyAccount = () => {
    })
    })
   })
+  
 
+  const[orders,setorders]=useState([])
+  useEffect(()=>{
+    const loadOrders=()=>{
+
+      let obj = {}
+      
+        axios.post('/order/load-orders', obj).then(response => {
+          let res = JSON.parse(response.data)
+  
+          if (res.success === true) {
+            setorders(res.data.orders.reverse())
+          
+             
+  
+          }
+          else {
+          
+          }
+  
+      }).catch((error) => {
+          console.log(error);
+      }).then(() => {
+          console.log("-----always executes");
+      })
+    }
+    loadOrders()
+  },[])
     return (
         <Layout>
             <div className="py-3 bg-white">
@@ -50,7 +79,7 @@ const MyAccount = () => {
               <Account />
               <Address />
                {/* <Wallet /> */}
-               <OrderHistory/>
+               <OrderHistory orders={orders} />
                 <div className="tab-pane fade" id="logout" role="tabpanel" aria-labelledby="logout-tab">...</div>
               </div>
             </div>
