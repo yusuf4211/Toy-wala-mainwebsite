@@ -1,23 +1,157 @@
-import React from 'react';
+import React,{useEffect,useState} from 'react';
 // import shopList from '../wrapper/shop/ShopList';
+import '../style/css/plugins.css'
 
 import '../style/css/custom.css'
 
 // import '../style/scss/custom.scss'
+import loadjs from 'loadjs';
+
+import md5 from "md5";
+import { useToasts } from "react-toast-notifications";
+import axios from '../Api/axios-auth'
+import {  useDispatch,useSelector } from "react-redux";
+import { updateprofile } from '../actions/address';
+
+const Account = ({order}) => {
+  const dispatch=useDispatch()
+  const {LOADPROFILE} = useSelector(state => state);
+
+  console.log("orderdd",order)
+  const [resetpassword, setResetPassword] = useState({
+    OldPassword:'',
+    newPassword: '',
+    confirmPassword: ""
+  });
+  const { addToast } = useToasts();
+  const[profile,setprofile]=useState({
+    "firstName":"",
+    "lastName":"",
+    "bio":""
+  })
+  const {OldPassword,newPassword, confirmPassword } = resetpassword;
+
+  const handleChange = name => event => {
+    setResetPassword({ ...resetpassword, error: false, [name]: event.target.value });
+  };
+  const handleChange1 = name => event => {
+    setprofile({ ...profile, error: false, [name]: event.target.value });
+  };
+  const showDate = (data) => {
+    var d = new Date(data);
+    var date = d.getDate();
+    var months = [
+      "Jan",
+      "Feb",
+      "Mar",
+      "Apr",
+      "May",
+      "June",
+      "July",
+      "Aug",
+      "Sept",
+      "Oct",
+      "Nov",
+      "Dec",
+    ];
+    var month = d.getMonth(); // Since getMonth() returns month from 0-11 not 1-12
+    var year = d.getFullYear();
+    var dateStr = date + " " + months[month] + " " + year;
+    // var res =
+    return dateStr;
+  };
+  const handleSubmit = event => {
+    event.preventDefault();
+    setResetPassword({ ...resetpassword, error: false, loading: true });
+    if (newPassword.toString() !== confirmPassword.toString()) {
+      addToast('Password do not match', {
+        appearance: 'error',
+        autoDismiss: true,
+      });
+    }
+    else if (newPassword.length < 6) {
+      addToast('Password too short', {
+        appearance: 'error',
+        autoDismiss: true,
+      });
+    
+      
+    }
+    else {
+      let obj = {
+        "OldPassword": md5(OldPassword),
+        "newPassword": md5(newPassword)
+      }
+      axios.post('/profile/set-new-password', obj).then(response => {
+        let res = JSON.parse(response.data)
+
+        if (res.success === true) {
+          addToast('Password Reset Successful', {
+            appearance: 'error',
+            autoDismiss: true,
+          });
+        
+           
+
+        }
+        else {
+          addToast(res.message, { appearance: "error", autoDismiss: true });
+        }
+
+    }).catch((error) => {
+        console.log(error);
+    }).then(() => {
+        console.log("-----always executes");
+    })
+    
+
+    }
 
 
+  };
+  useEffect(()=>{
+    loadjs('/assets/js/jquery.min.js', function() {
+    
+    
+      loadjs('/assets/js/myaccount.js', function() {
+     
+        
+     
 
-const Account = () => {
+})
+
+
+});
+
+    
+
+},[])
+useEffect(()=>{
+ setprofile({
+   firstName:LOADPROFILE.firstName,
+   lastName:LOADPROFILE.lastName,
+   bio:LOADPROFILE.bio
+ })
+  
+
+},[LOADPROFILE])
     return (
-        <div className={localStorage.getItem("ActiveAccount")==="myAccount" ? "tab-pane fade show active" : "tab-pane fade "} id="my-account" role="tabpanel" aria-labelledby="my-account-tab">
+        <div  className={localStorage.getItem("ActiveAccount")==="myAccount" ? "tab-pane fade show active" : "tab-pane fade "} id="my-account" role="tabpanel" aria-labelledby="my-account-tab">
         <div className="details" id="user-details">
           <div className="row">
             <div className="form-group col-auto order-max-xs-2">
               <div className="input-group input-group-lg disabled-true inputs user-name">
-                <input type="text" className="form-control bg-none p-0" defaultValue="Shashank Mishra" size={18} aria-describedby="basic-addon1" />
+                <input onChange={handleChange1("firstName")} required={true} type="text" className="form-control bg-none p-0" value={profile.firstName} size={18} aria-describedby="basic-addon1" />
                 <div className="input-group-append">
                   <button type className="bg-none pb-1 border-0 text-danger save-details cancel"><i className="ti-close" /></button>
-                  <button type className="bg-none pb-1 border-0 text-success save-details"><i className="ti-check" /></button>
+                  <button onClick={()=>{
+                    if(profile.firstName==="")
+                    addToast("Please Enter Your Name", { appearance: "warning", autoDismiss: true });
+
+                    let obj={firstName:profile.firstName,
+                      lastName:"",
+                  bio:LOADPROFILE.bio}
+                    dispatch(updateprofile(obj,addToast))}} type className="bg-none pb-1 border-0 text-success save-details"><i className="ti-check" /></button>
                   <button type className="bg-none pb-1 border-0 text-warning edit-details"><i className="fas fa-edit" /></button>
                 </div>
               </div>
@@ -34,7 +168,7 @@ const Account = () => {
                     <i className="fas fa-mobile-alt" />
                   </span>
                 </div>
-                <input type="tel" className="form-control bg-none p-0" defaultValue="+91 9899899890" maxLength={13} size={12} />
+                <input type="tel" className="form-control bg-none p-0" value={LOADPROFILE.mobile} maxLength={13} size={12} />
                 <div className="input-group-append">
                   <button className="input-group-text bg-none pb-1 pl-2 p-0 text-warning" data-target="#add-mobile-number-modal" data-toggle="modal" aria-expanded="false" aria-controls="add-mobile-number-modal-title">
                     <i className="fas fa-edit" />
@@ -51,7 +185,7 @@ const Account = () => {
                     <i className="fas fa-envelope" />
                   </span>
                 </div>
-                <input type="email" className="form-control bg-none p-0" defaultValue="shashankmishra@abc.com" /> 
+                <input type="email" className="form-control bg-none p-0" value={LOADPROFILE.userEmail} /> 
               </div>
             </div>
           </div>
@@ -59,10 +193,21 @@ const Account = () => {
             <div className="form-group col-12 inputs disabled-true user-bio">
               <label className="d-flex align-items-center"><span>Bio</span> 
                 <button type className="bg-none pb-1 border-0 text-danger save-details cancel"><i className="ti-close" /></button>
-                <button type className="bg-none pb-1 border-0 text-success save-details"><i className="ti-check" /></button>
+                <button  onClick={()=>{
+                   if(profile.bio==="")
+                   {
+                   addToast("Please Enter Bio", { appearance: "warning", autoDismiss: true });
+                setprofile({...profile,
+                bio:LOADPROFILE.bio
+                })
+                   return 0
+                   }
+                    let obj={firstName:LOADPROFILE.firstName,
+                  bio:profile.bio}
+                    dispatch(updateprofile(obj,addToast))}}  type className="bg-none pb-1 border-0 text-success save-details"><i className="ti-check" /></button>
                 <button type className="bg-none pb-1 border-0 text-warning edit-details"><i className="fas fa-edit" /></button>
               </label>
-              <textarea className="form-control bg-none px-4" rows={3} defaultValue={"Hi, I am Shanshank Mishra. I am a Software developer."} />
+              <textarea onChange={handleChange1("bio")} className="form-control bg-none px-4" rows={3} value={profile.bio} />
             </div>
           </div>
           <div className="row">
@@ -71,9 +216,125 @@ const Account = () => {
                 <div className="card-header bg-light-gray border-bottom-0">
                   Current Order
                 </div>
-                <div className="card-body">
-                  <p className="text-gray">You have not placed any order yet. <a href="puzzle.html" className="text-warning">Start Shopping!</a></p>
+                {order===undefined?( <div className="card-body">
+                  <p className="text-gray">You have not placed any order yet. <a href="/" className="text-warning">Start Shopping!</a></p>
                 </div>
+):null}
+                <div className="w-100">
+  {order&&order!==undefined?( <div className="row mx-0 border  history-card-holder">
+            <div className="history-card col-12 px-0">
+              <div className="card border-bottom border-top-0 border-left-0 border-right-0 g-none mx-auto">
+                <div className="card-body ">
+                  <div className="row justify-content-sm-between text-center">
+                    <div className="col font-weight-medium">
+                      Order Id
+                    </div>
+                    <div className="col font-weight-medium">
+                      Date
+                    </div>
+                    <div className="col font-weight-medium">
+                      Order Total
+                    </div>
+                  
+                    <div className="col font-weight-medium">
+                      Action
+                    </div>
+                    <div className="col font-weight-medium invisible">
+                      REORDER
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div className="history-card col-12 px-0">
+              <div className="card border-0 bg-none mx-auto">
+                <div className="card-body">
+                {/* <p className="text-gray">You have not placed any order yet. <a href="/" className="text-warning">Start Shopping!</a></p> */}
+                  <div className="row justify-content-sm-between text-center">
+                    <div className="col">
+                      {order.orderId}
+                    </div>
+                    <div className="col">
+                    {showDate(order.products[0].addedOn)}
+                    </div>
+                    <div className="col">
+                      Rs.{order.total}
+                    </div>
+                 
+                    <div className="col">
+                      <div className="btn btn-group btn-drop p-0 ml-sm-3">
+                            {/* eslint-disable-next-line */}
+                        <button type="button" className="btn p-0 btn-sm btn-link text-warning bg-none border-0 dropdown-toggle mb-0" data-toggle="collapse" href="#view-detail1" role="button" aria-expanded="false" aria-controls="view-detail1">
+                          <span className="name">VIEW ITEMS</span>
+                        </button>
+                      </div>
+                    </div>
+                    <div className="col text-primary">
+                      REORDER
+                    </div>
+                    {order.products && order.products.length > 0
+                              ? order.products.map((value, index) => {
+                                return (
+                                  <div className="col-12">
+                                  <div className="collapse pt-3" id="view-detail1">
+                                    <div className="card card-body border-0 bg-white p-0">
+                                      <div className="row col-xl-11 px-0">
+                                        <div className="col-md-20 col-12 py-sm-3 pb-3 d-md-flex justify-content-center align-items-center">
+                                          <div className="img-holder product-image d-flex">
+                                          {value.productId.productCatalogue!==undefined&&value.productId.productCatalogue.imageUrls[0]?(                                     <img src={value.productId.productCatalogue.imageUrls[0].url} alt="" className="img-fluid w-100" />
+):(                                     <img src="/assets/images/no-image.jpg" alt="" className="img-fluid w-100" />
+)}
+                                            {/* <img src="assets/images/product/organic-green-tea.png" alt="" className="img-fluid w-100" /> */}
+                                            </div>
+                                        </div>
+                                        <div className="col-md-20 col-9 py-md-3 py-1 d-md-flex justify-content-center align-items-center">
+                                          <div className="col-12 text-left px-0">
+                                            <p className="font-weight-medium mb-0">{value.productId.productCatalogue.name}</p>
+                                            <p className="text-gray"><span className="text-gray d-block text-uppercase">  <small> 
+                                                {value.productId.selectedVariant.variant[0]?value.productId.selectedVariant.variant[0].parentVariant.variantName:""}
+                    {value.productId.selectedVariant.variant[0]?"-":""}
+                {value.productId.selectedVariant.variant[0]?value.productId.selectedVariant.variant[0].value:""}</small><br></br>
+                <small>{value.productId.selectedVariant.variant[1]?" "+value.productId.selectedVariant.variant[1].parentVariant.variantName:""}
+                {value.productId.selectedVariant.variant[1]?"-":""}
+                {value.productId.selectedVariant.variant[1]?value.productId.selectedVariant.variant[1].value:""}</small>{value.productId.selectedVariant.variant[1]?(<br></br>):null}
+               <small> {value.productId.selectedVariant.variant[2]?" "+value.productId.selectedVariant.variant[2].parentVariant.variantName:""}
+                {value.productId.selectedVariant.variant[2]?"-":""}
+                {value.productId.selectedVariant.variant[2]?value.selectedVariant.variant[2].value:""}</small>{value.productId.selectedVariant.variant[2]?(<br></br>):null}</span></p>
+                                          </div>
+                                        </div>
+                                        <div className="col-md-20 col-auto order-4 order-md-3 py-sm-3 mb-3 py-1 d-flex justify-content-center align-items-center">
+                                          <p className="font-weight-medium text-light-success">₹<span>{value.price}</span><span className="text-gray ml-1">x {value.quantity}</span></p>
+                                        </div>
+                                        <div className="col-lg-20 col order-5 order-md-4 py-md-3 pl-md-3 pl-sm-0 py-2 d-md-flex justify-content-center align-items-center">
+                                          <div className="mb-4 pb-2">
+                                          Ordered
+
+                                          </div>
+                                        </div>
+                                
+                                      </div>
+                                  
+                                   
+                                    </div>
+                                  </div>
+                                </div>
+                                )
+                              })
+                              : (    <div>
+                                  
+                                </div>    )}
+              
+                  </div>
+                </div>
+              </div>
+            </div>
+         
+      
+          
+          </div>):null}     
+    
+        </div>
+              
               </div>  
             </div>
           </div>
@@ -89,15 +350,15 @@ const Account = () => {
               <div className="col-12 pb-3 pt-2">
                 <h6>Reset Password</h6>
               </div>
-              <form className>
-                <div className="form-group col-12 pt-3 mx-auto">
+              <form  onSubmit={handleSubmit} className>
+              <div className="form-group col-12 pt-3 mx-auto">
                   <div className="input-group mb-4">
                     <div className="input-group-prepend">
                       <div className="input-group-text">
                         <i className="fas fa-lock" />
                       </div>
                     </div>
-                    <input type="password" className="form-control" placeholder="New Password" />
+                    <input onChange={handleChange("OldPassword")} required={true} type="password" className="form-control" placeholder="Old Password" />
                   </div>
                 </div>
                 <div className="form-group col-12 pt-3 mx-auto">
@@ -107,7 +368,17 @@ const Account = () => {
                         <i className="fas fa-lock" />
                       </div>
                     </div>
-                    <input type="password" className="form-control" placeholder="Confirm Password" />
+                    <input onChange={handleChange("newPassword")} required={true} type="password" className="form-control" placeholder="New Password" />
+                  </div>
+                </div>
+                <div className="form-group col-12 pt-3 mx-auto">
+                  <div className="input-group mb-4">
+                    <div className="input-group-prepend">
+                      <div className="input-group-text">
+                        <i className="fas fa-lock" />
+                      </div>
+                    </div>
+                    <input onChange={handleChange("confirmPassword")} required={true} type="password" className="form-control" placeholder="Confirm Password" />
                   </div>
                 </div>
                 <div className="col-sm-8 mx-auto pt-4">

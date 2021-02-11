@@ -138,12 +138,12 @@ useEffect(() => {
             {CARTITEMS&&CARTITEMS.length>0&&CARTDETAIL!==null?( <div className="card pt-0 billing font-weight-medium">
                   <div className="row justify-content-between align-items-center">
                     <div className="col">Billing</div>
-                    <div className="col-auto">
+                    {/* <div className="col-auto">
                       <div className="custom-control custom-checkbox">
                         <input type="checkbox" className="custom-checkbox-input" id="arjoi points" />
                         <label className="custom-checkbox-label text-dark" htmlFor="arjoi points">Use Toyvala Points</label>
                       </div>
-                    </div>
+                    </div> */}
                   </div>
                 </div>):null}   
                 {CARTITEMS&&CARTITEMS.length>0&&CARTDETAIL!==null?(<>

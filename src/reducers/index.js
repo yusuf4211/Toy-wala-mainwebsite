@@ -6,7 +6,7 @@ import { registerSuccess } from './register';
 import{PRODUCTLIST,PRODUCTBYSLUG,SUBCATEGORY,BRAND,GLOBALTITLE,SLUG,LAT,LONG,VAL,PRODUCTSIMILAR} from './product'
 import{WISHLIST} from './wishlist'
 import{CARTITEMS,CARTDETAIL} from './cart'
-import{LOADADDRESS,LOADADDRESSBYID,ADDRESSID} from './address'
+import{LOADADDRESS,LOADADDRESSBYID,ADDRESSID, LOADPROFILE} from './address'
 
 export default combineReducers({
   isError,
@@ -37,6 +37,8 @@ export default combineReducers({
   PRODUCTLIST,
   SUBCATSLUG,
   sessionExpiry,
+
+  LOADPROFILE,
   
   loginSuccess,
   authenticated,

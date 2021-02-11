@@ -393,9 +393,9 @@ const Order = () => {
 
                                   style={{ marginLeft: "auto" }}
 
-                                  src="/assets/images/Vector.png"
+                                  src="/assets/images/icons/arrdown.png"
                                   alt=""
-                                  className="img-style"
+                                  className="img-style arrup"
                                 />
                               )}
 
@@ -443,7 +443,7 @@ const Order = () => {
                         ? LOADADDRESS.map((value, index) => {
                           return (
                             <div className="row ml-0">
-                              <div className="custom-radio address-radio mb-3">
+                              <div className="custom-radio address-radio mb-3 w-100">
                                 {/* <input onChange={() => handleToggle1(value)} 
                                   defaultChecked={index === LOADADDRESS.length - 1}
                                   className="custom-radio-input" type="radio" name="delivery-address" id="delivery-address2" defaultValue="option1" hidden /> */}
@@ -500,7 +500,7 @@ const Order = () => {
                       <span className="font-weight-medium">Payment</span>
                     </div>
                   </div>
-                  <div style={{ marginTop: "20px" }} className='row'>
+                  {/* <div style={{ marginTop: "20px" }} className='row'>
 
                     <div className='col ml-4'>
 
@@ -512,7 +512,7 @@ const Order = () => {
                         <span style={{ lineHeight: '3.2', paddingLeft: '5px', flex: '1', marginTop: "-15px", fontWeight: 600 }}>Use Toyvala Points</span>
                       </label>
                     </div>
-                  </div>
+                  </div> */}
                   <div className="card-body">
                     <div className="row">
                       <div className="col-md-12 col-12 px-0">

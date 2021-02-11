@@ -2,14 +2,15 @@ import React, { useEffect, useState } from 'react';
 import '../../style/css/plugins.css'
 import '../../style/css/custom.css';
 import {logoutUser} from "../../actions/login"
-import { useDispatch } from 'react-redux';
+import { useDispatch,useSelector } from 'react-redux';
 import {Link} from 'react-router-dom';
 import Cart from '../../pages/Cart'
 import loadjs from 'loadjs';
 import { fetchcart } from '../../actions/cart';
 
 const Header = () => {
-  const[fullname,setfullname]=useState("")
+  const[fullname,setfullname]=useState("");
+  const { CARTITEMS} = useSelector(state => state);
   const dispatch = useDispatch();
     useEffect(()=>{
       var userData=JSON.parse(localStorage.getItem("userData"))
@@ -85,6 +86,11 @@ const Header = () => {
               <div className="btn-cart rounded">
                 <span className="sprite-icon icon-shopping-cart-alt w-20p" />
               </div>
+              <span className='count-style'>
+                {CARTITEMS.length > 0
+                  ? CARTITEMS.length
+                  : 0}
+              </span>
             </a>
             <Cart/>
             {/* <Link to="/order" className="btn btns px-0 nav-link d-flex">

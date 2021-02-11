@@ -1,56 +1,46 @@
-import React,{useEffect} from 'react'
+import React,{useEffect,lazy} from 'react'
 import Layout from '../layout/LayoutOne';
 // import '../style/product.scss';
 import '../style/css/custom.css'
-import ImageGallery from '../wrapper/product/ImageGallery';
+// import '../style/css/_preloader.scss'
 
-import ProductInfoView from "../components/product/ProductInfoView";
-import ProductSimilar from "../components/others/ProductSimiliar";
-// import ReviewRating from "../components/others/ReviewRating";
-import AdditionalInformation from '../components/product/AdditionalInformation';
-import loadjs from 'loadjs';
+// eslint-disable-next-line
+// import ImageGallery from '../wrapper/product/ImageGallery';
 import {  useDispatch,useSelector } from "react-redux";
 import {productslug,loadProductDetails,loadSimilarProducts} from '../actions/product'
 
-const ProductDetails = () => {
+import ProductInfoView from "../components/product/ProductInfoView";
+// import ProductSimilar from "../components/others/ProductSimiliar";
+// import ReviewRating from "../components/others/ReviewRating";
+import AdditionalInformation from '../components/product/AdditionalInformation';
+const ImageGallery = lazy(() => import('../wrapper/product/ImageGallery'));
+const ProductSimilar = lazy(() => import('../components/others/ProductSimiliar'));
 
+const ProductDetails = () => {
   const dispatch=useDispatch()
   // eslint-disable-next-line
   const { PRODUCTBYSLUG,PRODUCTSIMILAR} = useSelector(state => state);
- 
-
+  const slug=window.location.href.split("/")[4]
   useEffect(()=>{
       dispatch(productslug((window.location.href.split("/"))[4]))
       dispatch(loadProductDetails())
       dispatch(loadSimilarProducts((window.location.href.split("/"))[4]))         
 
       
-    loadjs('/assets/js/jquery.min.js', function() {
-    
-    
-      loadjs('/assets/plugins/slick/slick.min.js', function() {
-        loadjs('/assets/js/header.js', function() {
-          loadjs('/assets/js/product.js', function() {
-          });
-        });
-     
 
-})
-});
-  },[dispatch])
-  
+  },[dispatch,slug])
     return (
       <>
-        <Layout>
+      {PRODUCTBYSLUG!==null?( <Layout>
             <div>
+          
         <section className="pt-4">
           <div className="container px-sm-0">
-
-
             <div className="row">
-            {PRODUCTBYSLUG!==null?(  <ImageGallery product={PRODUCTBYSLUG.productCatalogue.imageUrls}/>):null} 
-              <ProductInfoView/>
-         
+           
+          <ImageGallery product={PRODUCTBYSLUG.productCatalogue.imageUrls}/>
+             <ProductInfoView/>
+      
             </div>
             <AdditionalInformation/>
             {/* <ReviewRating/> */}
@@ -58,27 +48,17 @@ const ProductDetails = () => {
        
       
         </section>
-        {PRODUCTSIMILAR&&PRODUCTSIMILAR.length>2?( <ProductSimilar product={PRODUCTSIMILAR}/>):null} 
-       {/* <ProductSimilar/>s */}
+        
+     {PRODUCTSIMILAR&&PRODUCTSIMILAR.length>2?( <ProductSimilar product={PRODUCTSIMILAR}/>):null} 
       </div>
-        </Layout>
-        <div className="modal fade" id="product-item-show-modal" tabIndex={-1} role="dialog" aria-labelledby="product-item-show-modalTitle" aria-hidden="true">
-        <div className="modal-dialog modal-lg modal-dialog-centered" role="document">
-          <div className="modal-content">
-            <div className="modal-header bg-light-primary">
-              <h5 className="modal-title" id="product-item-show-modalTitle">Modal title</h5>
-              <button type="button" className="close" data-dismiss="modal" aria-label="Close">
-                <span className="text-warning fa" aria-hidden="true">×</span>
-              </button>
+        </Layout>):(  <div className='flone-preloader-wrapper'>
+            <div className='flone-preloader'>
+              <span></span>
+              <span></span>
             </div>
-            <div className="modal-body bg-light-primary">
-              <div className="img-holder">
-                <img src alt="product-img" id="product-item-show-large" className="img-fluid w-100" />
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
+          </div>)}
+       
+        
 
         </>
     )

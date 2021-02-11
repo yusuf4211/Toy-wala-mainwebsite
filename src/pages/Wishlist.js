@@ -2,8 +2,11 @@ import React from 'react'
 import Layout from '../layout/LayoutTwo';
 // import '../style/product.scss';
 import WishListCard from '../wrapper/product/WishListCard';
+import { useSelector } from "react-redux";
 
 const Wishlist = () => {
+  const { WISHLIST} = useSelector(state => state);
+
     return (
         <Layout>
                  <div class="py-3 border-top border-light-primary bg-white">
@@ -19,7 +22,7 @@ const Wishlist = () => {
         </div>
       </div>
             <div>
-                <WishListCard />
+            <WishListCard wishlist={WISHLIST} />
             </div>
         </Layout>
     )

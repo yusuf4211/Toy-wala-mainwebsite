@@ -1,4 +1,4 @@
-import React   from 'react';
+import React, {useEffect}   from 'react';
 
 import { useToasts } from 'react-toast-notifications';
 
@@ -9,6 +9,7 @@ import {addcart} from '../../actions/cart'
 
 const ProductInfoView = () => {
   const { PRODUCTBYSLUG,WISHLIST} = useSelector(state => state);
+  console.log("PRODUCTBYSLUG",)
   const { addToast } = useToasts();
   const dispatch=useDispatch()
   const addToWishlist = (productId, addToast) => {
@@ -17,6 +18,12 @@ const ProductInfoView = () => {
   const addToCart = (productId, addToast) => {
     dispatch(addcart(productId, addToast));
   };
+
+  useEffect(() => {
+   if(PRODUCTBYSLUG !== null){
+     
+   }
+  }, [PRODUCTBYSLUG]);
 
     return (
       <div className="col-lg-8 p-lg-5 p-4">

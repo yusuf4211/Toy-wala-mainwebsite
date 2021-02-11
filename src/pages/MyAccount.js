@@ -14,26 +14,23 @@ import AddMobileNumber from '../components/others/AddMobileNumber'
 import ChangeMobileNumber from '../components/others/ChangeMobileNumber'
 import DeliveryAddressModal from '../components/others/DeliveryAddressModal'
 import BillingAddressModal from '../components/others/BillingAddressModal';
-import loadjs from 'loadjs';
+// import loadjs from 'loadjs';
 
+import { useDispatch } from 'react-redux';
+import { loadaddress, loadprofile } from "../actions/address"
+import {Link} from 'react-router-dom';
 
 const MyAccount = () => {
-  console.log("my account-----")
-
-  useEffect(() => {
-    loadjs('/assets/js/jquery.min.js', function() {
-        loadjs('/assets/plugins/slick/slick.min.js', function(){
-        loadjs('/assets/js/custom.min.js', function() {})
-   })
-   })
-  })
-  
+  const dispatch = useDispatch();
 
   const[orders,setorders]=useState([])
   useEffect(()=>{
+    dispatch(loadaddress())
+  dispatch(loadprofile())
     const loadOrders=()=>{
 
-      let obj = {}
+      let obj = {count:0,
+      limit:1000}
       
         axios.post('/order/load-orders', obj).then(response => {
           let res = JSON.parse(response.data)
@@ -55,7 +52,7 @@ const MyAccount = () => {
       })
     }
     loadOrders()
-  },[])
+  },[dispatch])
     return (
         <Layout>
             <div className="py-3 bg-white">
@@ -63,7 +60,7 @@ const MyAccount = () => {
           <div className="row">
             <nav aria-label="breadcrumb">
               <ol className="breadcrumb pl-sm-0 h5 main-heading custom-breadcrumb">
-                <li className="breadcrumb-item"><a href="index.html">Home</a></li>
+                <li className="breadcrumb-item"><Link hreto="/">Home</Link></li>
                 <li className="breadcrumb-item active" aria-current="page">My Account</li>
               </ol>
             </nav>
@@ -76,7 +73,7 @@ const MyAccount = () => {
            <SideTab/>
             <div className="col-xl-10 col-lg-9 py-3 pl-lg-5">
               <div className="tab-content h-100" id="v-pills-tabContent">
-              <Account />
+              <Account order={orders[0]} />
               <Address />
                {/* <Wallet /> */}
                <OrderHistory orders={orders} />

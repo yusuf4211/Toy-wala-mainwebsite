@@ -50,6 +50,6 @@ export const UPDATE_ADDRESS = 'UPDATE_ADDRESS';
 export const LOAD_ADDRESS = 'LOAD_ADDRESS';
 export const LOAD_ADDRESS_BY_ID = 'LOAD_ADDRESS_BY_ID';
 
-
+export const LOAD_PROFILE = 'LOAD_PROFILE';
 
 
