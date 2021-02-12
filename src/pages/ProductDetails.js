@@ -2,7 +2,7 @@ import React,{useEffect,lazy} from 'react'
 import Layout from '../layout/LayoutOne';
 // import '../style/product.scss';
 import '../style/css/custom.css'
-// import '../style/css/_preloader.scss'
+import '../style/css/_preloader.scss'
 
 // eslint-disable-next-line
 // import ImageGallery from '../wrapper/product/ImageGallery';

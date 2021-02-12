@@ -1,5 +1,8 @@
 import axios from 'axios';
 import { BASE_URL } from './constants';
+import { logoutUser,sessionexpire } from '../actions/login';
+import { store } from '../components/store';
+const { dispatch } = store; 
 
 
 const axiosInstance =  axios.create({
@@ -39,7 +42,8 @@ axiosInstance.interceptors.response.use(function (response) {
     console.log(JSON.parse(response.data));
     if(JSON.parse(response.data).code===401)
     {
-    
+    dispatch(logoutUser())
+    dispatch(sessionexpire(true))
       // window.location.reload()
     }
     return response;
