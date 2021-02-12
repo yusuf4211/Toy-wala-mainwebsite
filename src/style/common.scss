@@ -34,3 +34,10 @@ span.count-style {
     background-color: #E56C25 !important;
     font-weight: bold;
 }
+
+
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}

@@ -10,7 +10,6 @@ export function Mobile(state = null, action) {
       return state;
   }
 }
-
 export function loginstate(state = false, action) {
   switch (action.type) {
     case LOGIN_STATE:
@@ -19,7 +18,6 @@ export function loginstate(state = false, action) {
       return state;
   }
 }
-
 export function loginSuccess(state = {}, action) {
   switch (action.type) {
     case LOGIN_SUCCESS:

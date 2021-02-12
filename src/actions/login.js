@@ -1,5 +1,5 @@
 import {
-  LOGIN_SUCCESS,SESSIONEXPIRED
+  LOGIN_SUCCESS,SESSIONEXPIRED,SIGNUP_MOBILE,LOGIN_STATE
 } from '../constants/types';
 
 
@@ -8,11 +8,22 @@ import { isLoading, isError, errorMessage } from './utils';
 
 // import * as Api from '../api';
 
-
+export function loginState(user) {
+  return {
+    type: LOGIN_STATE,
+    loginSuccess: user,
+  };
+}
 export function loginSuccess(user) {
   return {
     type: LOGIN_SUCCESS,
     loginSuccess: user,
+  };
+}
+export function signupmobile(user) {
+  return {
+    type: SIGNUP_MOBILE,
+    mobile: user,
   };
 }
 export function sessionexpire(user) {
