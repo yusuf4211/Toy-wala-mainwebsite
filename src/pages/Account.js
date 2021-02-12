@@ -79,8 +79,8 @@ const Account = ({order}) => {
     }
     else {
       let obj = {
-        "OldPassword": md5(OldPassword),
-        "newPassword": md5(newPassword)
+        "oldPassword": md5(OldPassword),
+        "password": md5(newPassword)
       }
       axios.post('/profile/set-new-password', obj).then(response => {
         let res = JSON.parse(response.data)
@@ -104,11 +104,9 @@ const Account = ({order}) => {
         console.log("-----always executes");
     })
     
-
     }
-
-
   };
+
   useEffect(()=>{
     loadjs('/assets/js/jquery.min.js', function() {
     

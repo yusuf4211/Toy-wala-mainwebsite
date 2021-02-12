@@ -3,13 +3,13 @@ import '../../style/css/custom.css';
 import '../../pages/LoginRegister'
 import {Link} from 'react-router-dom';
 
-
+import { useToasts } from 'react-toast-notifications';
 
 
 
 const Header = () => {
+   const { addToast } = useToasts();
   
-
     useEffect(()=>{
       
     },[])
@@ -85,13 +85,20 @@ const Header = () => {
             <span className="mr-1"><i className="fas fa-heart" /></span>
             <span className="name">Wishlist</span>
           </Link>
-          <a className="btn btns px-0 nav-link d-flex" data-toggle="collapse" href="#sidebar-cart" aria-expanded="false" aria-controls="sidebar-cart">
+          <span 
+          onClick={()=>{
+                 addToast('Please Login', {
+                  appearance: 'warning',
+                  autoDismiss: true,
+                });
+            }}
+          className="btn btns px-0 nav-link d-flex" data-toggle="collapse" href="#sidebar-cart" aria-expanded="false" aria-controls="sidebar-cart">
             <div className="btn-cart rounded">
               <span className="sprite-icon icon-shopping-cart-alt w-20p" />
             </div>
-          </a>
+          </span>
           {/* CART START */}
-          <div className="collapse sidebar-cart" id="sidebar-cart">
+          {/* <div className="collapse sidebar-cart" id="sidebar-cart">
             <div className="sidebar-cart-content">
               <div className="d-flex align-items-center justify-content-between sidebar-cart-header">
                 <div className="h5">
@@ -261,7 +268,7 @@ const Header = () => {
                 <div className="card mt-3"><a href className="btn btn-primary btn-block">Proceed to Pay <span>₹</span><span>450</span></a></div>
               </div>
             </div>
-          </div>
+          </div> */}
           {/* CART CLOSED */}
           <div className="collapse fade" id="searchdrop">
             <a className="close p-4" data-toggle="collapse" href="#searchdrop" aria-expanded="false" aria-controls="searchdrop">

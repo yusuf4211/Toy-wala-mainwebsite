@@ -2,7 +2,8 @@ import React,{lazy,Suspense,useEffect } from 'react';
 // import logo from './logo.svg';
 import './style/common.scss';
 import './style/css/custom2.scss';
-// import './style/css/_preloader.scss'
+import 'react-confirm-alert/src/react-confirm-alert.css';
+import './style/css/_preloader.scss'
 import { ToastProvider } from 'react-toast-notifications';
 import loadjs from 'loadjs';
 
@@ -52,6 +53,7 @@ const ContactUs = lazy(() => import('./pages/ContactUs'));
 const ContactForm = lazy(() => import('./pages/ContactForm'));
 const ResetPassword = lazy(() => import('./pages/ResetPassword'));
 const EmailVerify = lazy(() => import('./pages/EmailVerify'));
+const NotFound = lazy(() => import('./pages/NotFound'));
 
 
 
@@ -233,9 +235,11 @@ function App() {
 
           <Route
             exact
-            path={process.env.PUBLIC_URL + '/activate-email'}
+            path={process.env.PUBLIC_URL + '/activate/email'}
             component={EmailVerify}
           />
+
+           <Route exact component={NotFound} />
           
         </Switch>
         </Suspense>

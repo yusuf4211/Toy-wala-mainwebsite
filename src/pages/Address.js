@@ -8,17 +8,25 @@ import { useDispatch } from 'react-redux';
 import { useSelector } from "react-redux";
 import { removeaddress,loadaddressbyid,loadaddress } from "../actions/address"
 import { useToasts } from "react-toast-notifications";
+import { confirmAlert } from 'react-confirm-alert';
+
 
 
 
 const Address = () => {
   const dispatch = useDispatch();
   const { addToast } = useToasts();
+
+
   useEffect(()=>{
      dispatch(loadaddress())
     },[dispatch])
+
+
       const { LOADADDRESS} = useSelector(state => state);
     console.log("rjssssss",LOADADDRESS)
+
+
     return (
         <div
         className={localStorage.getItem("ActiveAccount")==="myAddress" ? "tab-pane fade h-100 show active" : "tab-pane fade h-100"}
@@ -59,7 +67,26 @@ const Address = () => {
                                         <button className="d-none"></button>
 
                                           <button  onClick={()=>dispatch(loadaddressbyid(value.addressId,addToast))} id="btn-go-to-billing-adress" data-target="#add-billing-address-modal" data-toggle="modal" data-dismiss="modal" aria-expanded="false" aria-controls="add-billing-address-modal-title" className="btn px-sm-3 p-1"><i className="fas fa-edit brand-color" /></button>
-                                          <button onClick={()=>dispatch(removeaddress(value.addressId,addToast))} className="btn px-sm-3 p-1"><i  className="fas fa-trash-alt brand-color" /></button>
+                                          <button onClick={()=>{
+                                              confirmAlert({
+                                                // title: 'Change Status',
+                                                message: 'Are you sure you want to delete this address ?',
+                                                buttons: [
+                                                    {
+                                                        label: 'Yes',
+                                                        onClick: () => {
+                                                          dispatch(removeaddress(value.addressId,addToast))
+                                                        }
+                                                    },
+                                                    {
+                                                        label: 'No',
+                                                        onClick: () => console.log("Hello")
+                                                    }
+                                                ]
+                                            });
+                                            }} className="btn px-sm-3 p-1"><i  className="fas fa-trash-alt brand-color" /></button>
+
+
                                         </div>
                                         <div className="address-card-content col-sm col-12 px-sm-0">
                                           <p className="font-weight-medium">Address <span className="font-weight-normal">({value.type})</span></p>
