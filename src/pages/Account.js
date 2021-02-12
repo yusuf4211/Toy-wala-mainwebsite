@@ -112,18 +112,11 @@ const Account = ({order}) => {
   useEffect(()=>{
     loadjs('/assets/js/jquery.min.js', function() {
     
-    
       loadjs('/assets/js/myaccount.js', function() {
-     
-        
-     
 
 })
 
-
 });
-
-    
 
 },[])
 useEffect(()=>{

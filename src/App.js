@@ -72,22 +72,32 @@ if(user)
 // }
 function App() {
 
-  useEffect(() => {
+
+ useEffect(() => {
 
     loadjs('/assets/js/jquery.min.js', function() {
-    
+   
         loadjs('/assets/js/header.js', function() {
           
           loadjs('/assets/js/product.js', function() {
           
-
+  
+            loadjs('/assets/plugins/bootstrap/js/bootstrap.bundle.min.js', function() {
           
+
+         
+
+            });
+         
+
         });
       
  })
  });
      
+  
 });
+
 
 
   return (
