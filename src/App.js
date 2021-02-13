@@ -174,9 +174,21 @@ function App() {
             path={process.env.PUBLIC_URL + '/shop/:slug'}
             component={noRequireAuth(Shop)}
           />
+           <Route
+            exact
+            path={process.env.PUBLIC_URL + '/shop/:slug/:slug'}
+            component={noRequireAuth(Shop)}
+          />
+
           <Route
             exact
             path={process.env.PUBLIC_URL + '/toyvala-shop/:slug'}
+            component={requireAuth(Shop)}
+          />
+
+         <Route
+            exact
+            path={process.env.PUBLIC_URL + '/toyvala-shop/:slug/:slug'}
             component={requireAuth(Shop)}
           />
 

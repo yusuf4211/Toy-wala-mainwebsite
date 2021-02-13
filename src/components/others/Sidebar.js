@@ -1,12 +1,23 @@
-import React from 'react';
+import React,{useState} from 'react';
 import '../../style/css/custom.css';
 import { createMuiTheme } from '@material-ui/core/styles';
 import { ThemeProvider } from '@material-ui/styles';
 import Slider from '@material-ui/core/Slider';
-import {  useDispatch } from "react-redux";
-import{pricefilter} from '../../actions/product'
+import {  useSelector,useDispatch } from "react-redux";
+import { useHistory } from 'react-router-dom';
+import{subcategoryslug} from '../../actions/homepage'
+import{loadProductbycategory, pricefilter} from '../../actions/product'
 
 const Sidebar = () => {
+
+  const {
+    SUBCATEGORY,CATSLUG,authenticated
+   } = useSelector((state) => state);
+
+   const[active,setActive]=useState(null)
+   const history = useHistory();
+
+
   const dispatch=useDispatch()
   const [value, setValue] = React.useState([0, 1000000]);
   const muiTheme = createMuiTheme({
@@ -39,7 +50,7 @@ const Sidebar = () => {
     return `${value}°C`;
   }
   
-
+  // const [active5, setActive5]=useState(true);
 
     return (
       <div className="col-xxxl-2 col-xl-2">
@@ -58,7 +69,87 @@ const Sidebar = () => {
           <div className="sidebar-filter-body">
             <div className="pt-3 product-categories">
               <p className="text-dark font-weight-medium mb-0 py-2 text-uppercase pb-4 mt-2">Category</p>
-              <div className="custom-control custom-checkbox mb-3">
+
+
+
+{SUBCATEGORY && SUBCATEGORY.length > 0
+                              ? SUBCATEGORY.map((value, index) => {
+                                console.log(("value---->", value))
+                                return (
+                                  <>
+                               
+                                  <div key={index} className="custom-control custom-checkbox mb-3">
+                                  <input type="checkbox"
+                                    className="custom-checkbox-input"
+                                    id={index} 
+                                    value={active}
+                                    checked={active===value.name}
+                                    onClick={(e)=>{
+                                      if(active===value.name){
+                                        setActive(null)
+                                      }else{
+                                        setActive(value.name)
+                                      }                                    
+                                     dispatch(subcategoryslug(value.slug))
+                                     if(authenticated===true)
+                                     history.replace("/arjoishop/"+CATSLUG+"/"+ value.slug, CATSLUG+"/"+ value.slug);
+                                     else
+                                     history.replace("/shop/"+CATSLUG+"/"+ value.slug, CATSLUG+"/"+ value.slug);
+                                     dispatch(loadProductbycategory())
+                                  
+                                    }}
+                                  
+                                  />
+                                  <label className="custom-checkbox-label" htmlFor={index}>{value.name}</label>
+                                </div>
+
+
+             
+                  </>
+                                );
+                              })
+                              : null}
+
+
+
+                              {/* {SUBCATEGORY && SUBCATEGORY.length > 0
+                              ? SUBCATEGORY.map((value, index) => {
+                                return (
+                                  <>
+                                {active===value.name?( 
+                                  <li onClick={()=>{
+                                  setActive(null)
+                                   dispatch(subcategoryslug(null))
+                                   if(authenticated===true)
+                                   history.replace("/arjoishop/"+CATSLUG, CATSLUG+"/"+ value.slug);
+                                    else
+                                   history.replace("/shop/"+CATSLUG, CATSLUG+"/"+ value.slug);
+                                   dispatch(loadProductbycategory())
+                                
+                                  }}  style={{cursor:"pointer",textTransform: "capitalize"}} className="list-group-item active ">{value.name}
+                                  </li>
+                                  ):( 
+                                    <li  onClick={()=>{
+                                    setActive(value.name)
+                                     dispatch(subcategoryslug(value.slug))
+                                     if(authenticated===true)
+                                     history.replace("/arjoishop/"+CATSLUG+"/"+ value.slug, CATSLUG+"/"+ value.slug);
+                                     else
+                                     history.replace("/shop/"+CATSLUG+"/"+ value.slug, CATSLUG+"/"+ value.slug);
+                                     dispatch(loadProductbycategory())
+                                  
+                                    }} style={{cursor:"pointer",textTransform: "capitalize"}} className="list-group-item ">{value.name}
+                                    </li>
+                                    )} 
+             
+                  </>
+                                );
+                              })
+                              : null} */}
+
+
+
+              {/* <div className="custom-control custom-checkbox mb-3">
                 <input type="checkbox" className="custom-checkbox-input" id="category-name1" />
                 <label className="custom-checkbox-label" htmlFor="category-name1">Kids Puzzle (120)</label>
               </div>
@@ -85,7 +176,7 @@ const Sidebar = () => {
               <div className="custom-control custom-checkbox mb-3">
                 <input type="checkbox" className="custom-checkbox-input" id="category-name7" />
                 <label className="custom-checkbox-label" htmlFor="category-name7">Kids Room Decore (12)</label>
-              </div>
+              </div> */}
             </div>
 
 
