@@ -2,17 +2,17 @@ import React from 'react';
 // import shopList from '../wrapper/shop/ShopList';
 import Layout from '../layout/LayoutOne';
 // import '../style/shop.scss';
-import {Link} from 'react-router-dom';
+// import {Link} from 'react-router-dom';
 import ProductCard from '../components/others/ProductCard';
 
 import Sidebar from '../components/others/Sidebar'
 import Sorting from '../components/others/Sorting'
-import {  useSelector } from "react-redux";
+// import {  useSelector } from "react-redux";
 const Shop = () => {
 
-  const {
-    CATSLUG,GLOBALTITLE
-      } = useSelector((state) => state);
+  // const {
+  //   CATSLUG,GLOBALTITLE
+  //     } = useSelector((state) => state);
 
 
     return (
