@@ -3,7 +3,7 @@ import Header from '../components/header/Header';
 import HeaderOne from '../components/header/HeaderOne';
 import '../style/css/_preloader.scss'
 
-import ImportantDetails from '../components/others/ImportantDetails';
+// import ImportantDetails from '../components/others/ImportantDetails';
 import Footer from '../components/footer/Footer';
 // import Categories from '../components/others/Categories';
 import {  useSelector } from "react-redux";
@@ -51,7 +51,7 @@ const Layout = (props) => {
       </section>
             {props.children}
             <Cart/>
-            <ImportantDetails/>
+            {/* <ImportantDetails/> */}
             <LoginRegister/>
             <ForgotPassword/>
             <ResetPasswordModal/>

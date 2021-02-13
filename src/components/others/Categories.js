@@ -43,12 +43,13 @@ const Categories = () => {
 
           <div  style={{display:show?"":"none"}} className="col-12 categories-product-slider">
             <div className="categories-product-carousel"> 
+        
 
             {NAVDATA && NAVDATA.length > 0
                               ? NAVDATA.map((value, index) => {
                                 return (
 
-            <Link to={authenticated?process.env.PUBLIC_URL + '/toyvala-shop/'+value.slug:process.env.PUBLIC_URL + '/shop/'+value.slug} className="card text-center col-auto py-4">
+            <Link activeClassName="active"  to={authenticated?process.env.PUBLIC_URL + '/toyvala-shop/'+value.slug:process.env.PUBLIC_URL + '/shop/'+value.slug} className="card text-center col-auto py-4">
                 
                   <div className="card-body px-3">
                   <span onClick={()=>{
@@ -77,17 +78,17 @@ const Categories = () => {
 
 
 
-              {/* <Link to="/toyvala-shop" className="card text-center col-auto py-4">
+               {/* <Link to="/toyvala-shop" className="card text-center col-auto py-4">
                 <div className="card-body px-3">
                   All
                 </div>
-              </Link>
-              <Link to={authenticated?process.env.PUBLIC_URL + '/toyvala-shop':process.env.PUBLIC_URL + '/shop'} className="card text-center col-auto py-4">
+              </Link> */}
+              {/* <Link to={authenticated?process.env.PUBLIC_URL + '/toyvala-shop':process.env.PUBLIC_URL + '/shop'} className="card text-center col-auto py-4">
                 <div className="card-body px-3">
                   Actions
                 </div>
-              </Link>
-             <Link to={authenticated?process.env.PUBLIC_URL + '/toyvala-shop':process.env.PUBLIC_URL + '/shop'}> 
+              </Link> */}
+             {/*<Link to={authenticated?process.env.PUBLIC_URL + '/toyvala-shop':process.env.PUBLIC_URL + '/shop'}> 
               <Link to={authenticated?process.env.PUBLIC_URL + '/toyvala-shop':process.env.PUBLIC_URL + '/shop'} className="card text-center col-auto py-4">
                 <div className="card-body px-3">
                   Bath Toys
@@ -123,6 +124,8 @@ const Categories = () => {
                   Cars
                 </div>
               </Link> */}
+
+
             </div>
           </div>
         </div>

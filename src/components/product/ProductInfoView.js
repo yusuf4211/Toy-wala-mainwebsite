@@ -5,7 +5,8 @@ import { useToasts } from 'react-toast-notifications';
 import '../../style/css/custom.css';
 import { useSelector,useDispatch } from "react-redux";
 import {deletewishlist} from '../../actions/wishlist'
-import {addcart} from '../../actions/cart'
+import {addcart} from '../../actions/cart';
+import {Link} from 'react-router-dom';
 
 const ProductInfoView = () => {
   const { PRODUCTBYSLUG,WISHLIST} = useSelector(state => state);
@@ -26,14 +27,13 @@ const ProductInfoView = () => {
   }, [PRODUCTBYSLUG]);
 
     return (
-      <div className="col-lg-8 p-lg-5 p-4">
+      <div className="col-lg-7 p-lg-5 p-4">
       <div className="product-view-details">
         <h5 className="product-name" id="product-name">
             {PRODUCTBYSLUG!==null?(PRODUCTBYSLUG.catalogueName):""}
         </h5>
-        <p className="text-gray">By {PRODUCTBYSLUG!==null?(" "+PRODUCTBYSLUG.postedBy.owner):""}</p>
+        <p className="text-gray">By {PRODUCTBYSLUG!==null?(" "+PRODUCTBYSLUG.postedBy.owner):""}</p><br/>
         <p className="text-gray">Product MRP: <span className="cross"><span> ₹</span>{PRODUCTBYSLUG!==null?(PRODUCTBYSLUG.mrp):""}</span></p>
-        <br/>
         <p>Offer price:
           <span><span>₹</span>{PRODUCTBYSLUG!==null?PRODUCTBYSLUG.price:""}</span> 
           <small>(you save ₹{PRODUCTBYSLUG!==null?(PRODUCTBYSLUG.mrp-PRODUCTBYSLUG.price):""}) </small>
@@ -67,7 +67,7 @@ const ProductInfoView = () => {
               </div> */}
         <div className="pt-sm-5 pt-4 row mx-lg-0">
           <div className="col-lg-6 col-md-6 col-max-xs-6 col-max-xxs-12 order-md-1 px-lg-0 mb-sm-4 mb-3">
-            <a href="/" className="btn btn-block px-xl-5 btn-primary text-uppercase">Buy Now</a>
+            <Link to="/" className="btn btn-block px-xl-5 btn-primary text-uppercase">Buy Now</Link>
           </div>
           <div className="col-lg-6 col-md-6 col-max-xs-6 col-max-xxs-12 order-md-3 px-lg-0 mb-sm-4 mb-3">
             <span onClick={()=>addToCart(PRODUCTBYSLUG._id,addToast)} className="btn btn-block px-xl-5 btn-outline-primary text-uppercase"><span className="fas fa-shopping-cart" /> Add to Cart</span>

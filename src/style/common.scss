@@ -43,22 +43,10 @@ input::-webkit-inner-spin-button {
 }
 
 
-.trunc-text {
 
-    // width: 400px;
-    // overflow: hidden;
-    // white-space: nowrap;
-    // text-overflow: ellipsis;
-//   width:400px;
-  
-  /**Major Properties**/
-  overflow:hidden;
-//   max-height: 8rem;
-  -webkit-box-orient: vertical;
-  display: block;
-  display: -webkit-box;
-  overflow: hidden !important;
-  text-overflow: ellipsis;
-  -webkit-line-clamp: 2;
 
+// arrow hover
+
+.slick-slider .slick-arrow {
+    cursor: pointer;
 }

@@ -20,19 +20,21 @@ const ProductDetails = () => {
   const dispatch=useDispatch()
   // eslint-disable-next-line
   const { PRODUCTBYSLUG,PRODUCTSIMILAR} = useSelector(state => state);
+ 
+
   const slug=window.location.href.split("/")[4]
   useEffect(()=>{
       dispatch(productslug((window.location.href.split("/"))[4]))
       dispatch(loadProductDetails())
       dispatch(loadSimilarProducts((window.location.href.split("/"))[4]))         
-
-      
+  
 
   },[dispatch,slug])
     return (
       <>
       {PRODUCTBYSLUG!==null?( <Layout>
             <div>
+
           
         <section className="pt-4">
           <div className="container px-sm-0">

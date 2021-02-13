@@ -18,6 +18,7 @@ const AdditionalInformation = () => {
       <div className="container">
         <div className="row section pb-0 px-3 px-sm-0">
         <div className="product-detail-card">
+        <h6>Product Details:-</h6><br/>
             <h6>Product Short Description</h6>
 
 
@@ -35,12 +36,11 @@ const AdditionalInformation = () => {
                  <p>{PRODUCTBYSLUG!==null?(PRODUCTBYSLUG.productCatalogue.shortDescription):""} </p>
             </ShowMoreText>
 
-
           </div>
         </div>
         <div className="row section pb-0 px-3 px-sm-0">
           <div className="product-detail-card">
-            <h6>Product Details</h6>
+            <h6>Product Long Description</h6>
 
             <ShowMoreText
                 /* Default options */
@@ -95,7 +95,7 @@ const AdditionalInformation = () => {
                     ):""}
                  
 
-
+{/* 
                 <li className="list-group-item">
                   <span className="text-gray">Minimum Age</span>
                   <span>4 years</span>
@@ -103,7 +103,7 @@ const AdditionalInformation = () => {
                 <li className="list-group-item">
                   <span className="text-gray">Suitable For</span>
                   <span>Indoor, Outdoor</span>
-                </li>
+                </li> */}
               </ul>
             </div>
           </div>
