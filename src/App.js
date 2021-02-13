@@ -54,6 +54,7 @@ const ContactForm = lazy(() => import('./pages/ContactForm'));
 const ResetPassword = lazy(() => import('./pages/ResetPassword'));
 const EmailVerify = lazy(() => import('./pages/EmailVerify'));
 const NotFound = lazy(() => import('./pages/NotFound'));
+const ShopSearch = lazy(() => import('./pages/ShopSearch'));
 
 
 
@@ -178,6 +179,17 @@ function App() {
             path={process.env.PUBLIC_URL + '/toyvala-shop/:slug'}
             component={requireAuth(Shop)}
           />
+
+         <Route
+                  path={process.env.PUBLIC_URL + '/store'}
+                  component={noRequireAuth(ShopSearch)}
+                />
+                 <Route
+                  path={process.env.PUBLIC_URL + '/toystore'}
+                  component={requireAuth(ShopSearch)}
+                />
+
+
            <Route
             exact
             path={process.env.PUBLIC_URL + '/premium'}

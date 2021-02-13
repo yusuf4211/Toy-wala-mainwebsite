@@ -1,18 +1,84 @@
-import React, { useEffect } from 'react'
+import React, { useEffect, useState } from 'react';
+import '../../style/css/plugins.css'
 import '../../style/css/custom.css';
 import '../../pages/LoginRegister'
-import {Link} from 'react-router-dom';
-
+import { Link,Redirect} from 'react-router-dom';
+import{brandslug} from '../../actions/homepage'
+import loadjs from 'loadjs';
 import { useToasts } from 'react-toast-notifications';
 
+import {  useDispatch,useSelector } from "react-redux";
+
+// import { useToasts } from 'react-toast-notifications';
+import {searchproduct,title,searchbylocation,latitude,longitude,value} from '../../actions/product'
 
 
 const Header = () => {
-   const { addToast } = useToasts();
-  
+  const { addToast } = useToasts();
+  const {
+    VAL
+    } = useSelector((state) => state);
+  const dispatch=useDispatch()
+  const [redirect, setRedirect] = useState(false);
+ 
+
+  const [search, setSearch] = useState('');
+  const search1 = () => {
+    if (search.length < 3) {
+      alert('Title Length should be greater than or equal to 3')
+      // addToast('Title Length should be greater than or equal to 3', {
+      //   appearance: 'warning',
+      //   autoDismiss: true,
+      // });
+    } else {
+      dispatch(title(search))
+      dispatch(brandslug(null))
+
+      dispatch(searchproduct(0,1000000));
+      if(window.location.href.includes("store"))
+      return 0
+      setRedirect(true);
+
+      // setRedirect(true);
+    }
+  };
     useEffect(()=>{
       
+      loadjs('/assets/js/jquery.min.js', function() {
+       
+      
+            loadjs('/assets/js/header.js', function() {
+         
+ 
+   })
+   });
     },[])
+    const handleChange=(e)=>{
+      console.log("rojam",e.target.value)
+      if(parseInt(e.target.value)===0)
+      {
+        dispatch(latitude(28.4595))
+        dispatch(longitude(77.0266))
+        dispatch(value(0))
+        dispatch(searchbylocation(28.4595,77.0266))
+        if(window.location.href.includes("store"))
+        return 0
+        setRedirect(true)
+      }
+      if(parseInt(e.target.value)===1)
+      {
+        dispatch(latitude(28.5355))
+        dispatch(longitude(77.3910))
+        dispatch(value(1))
+        dispatch(searchbylocation(28.5355,77.3910))
+        if(window.location.href.includes("store"))
+        return 0
+        setRedirect(true)
+      }
+    }
+    if (redirect === true) {
+      return <Redirect to={process.env.PUBLIC_URL + `/store`}/>
+    }
    
     return (
 
@@ -27,18 +93,56 @@ const Header = () => {
             <div className="input-group-prepend bg-none">
               <label className="input-group-text bg-none border-0 text-white" htmlFor="inputGroupSelect01"><i className="fas fa-map-marker-alt" /></label>
             </div>
-            <select className="custom-select border-0  font-weight-medium" id="inputGroupSelect01">
-              <option selected>Gurgaon</option>
-              <option value={1}>One</option>
-              <option value={2}>Two</option>
-              <option value={3}>Three</option>
+            <select value={VAL} onChange={handleChange} className="custom-select border-0  font-weight-medium" id="inputGroupSelect01">
+            <option  selected>Select Location</option>
+              <option value={0}>Gurugram</option>
+                <option value={1}>Noida</option>
             </select>
           </div>
           <div className="col d-none d-md-block">
             <div className="input-group">
-              <input type="search" className="form-control border-0" placeholder="Search Products..." />
+              <input type="search"
+              onKeyPress={event => {
+                if (event.key === 'Enter') {
+                  if(search.length===1)
+                  {
+                    // dispatch(title(null))
+                    // dispatch(searchproduct(0,1000000));
+
+                  }
+                  if(search.length<3)
+                  {
+                    alert('Title Length should be greater than or equal to 3')
+
+                  }
+                  else
+                  {
+                    dispatch(title(search))
+      dispatch(brandslug(null))
+
+      dispatch(searchproduct(0,1000000));
+      if(window.location.href.includes("store"))
+      return 0
+      setRedirect(true);
+  
+                  }
+
+                
+                }
+              }}        onChange={(e) => {
+                if(e.target.value.length===1)
+                {
+                  // dispatch(title(null))
+                  // dispatch(searchproduct(0,1000000));
+
+
+                }
+                setSearch(e.target.value)}}
+              
+              
+               className="form-control border-0" placeholder="Search Products..." />
               <div className="input-group-append">
-                <span className="input-group-text border-0 bg-white">
+                <span  style={{cursor:"pointer"}}  onClick={() => search1()} className="input-group-text border-0 bg-white">
                   <i className="ti-search" />
                 </span>
               </div>

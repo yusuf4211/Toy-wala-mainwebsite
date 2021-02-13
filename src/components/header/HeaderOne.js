@@ -3,13 +3,18 @@ import '../../style/css/plugins.css'
 import '../../style/css/custom.css';
 import {logoutUser} from "../../actions/login"
 import { useDispatch,useSelector } from 'react-redux';
-import {Link} from 'react-router-dom';
 import Cart from '../../pages/Cart'
 import loadjs from 'loadjs';
 import { fetchcart } from '../../actions/cart';
+import {searchproduct,title} from '../../actions/product'
+import{brandslug} from '../../actions/homepage'
+import { Redirect,Link} from 'react-router-dom';
 
 const Header = () => {
   const[fullname,setfullname]=useState("");
+  const [search, setSearch] = useState('');
+  const [redirect, setRedirect] = useState(false);
+
   const { CARTITEMS} = useSelector(state => state);
   const dispatch = useDispatch();
     useEffect(()=>{
@@ -26,6 +31,28 @@ const Header = () => {
       });
     },[])
 
+
+    const search1 = () => {
+      if (search.length < 3) {
+        alert('Title Length should be greater than or equal to 3')
+        // addToast('Title Length should be greater than or equal to 3', {
+        //   appearance: 'warning',
+        //   autoDismiss: true,
+        // });
+      } else {
+        dispatch(title(search))
+        dispatch(brandslug(null))
+  
+        dispatch(searchproduct(0,1000000));
+        setRedirect(true);
+  
+        // setRedirect(true);
+      }
+    };
+
+    if (redirect === true) {
+      return <Redirect to={process.env.PUBLIC_URL + `/toystore`}/>
+    }
    
     return (
 
@@ -51,9 +78,30 @@ const Header = () => {
             </div>
             <div className="col d-none d-md-block">
               <div className="input-group">
-                <input type="search" className="form-control border-0" placeholder="Search Products..." />
+                <input type="search"
+                 onKeyPress={event => {
+                    if (event.key === 'Enter') {
+                      if(search.length<3)
+                      {
+                        alert('Title Length should be greater than or equal to 3')
+
+                      }
+                      else
+                      {
+                        dispatch(title(search))
+                        dispatch(brandslug(null))
+                  
+                        dispatch(searchproduct(0,1000000));
+                        setRedirect(true);
+      
+                      }
+                        
+                        }
+                      }} 
+                      onChange={(e) => setSearch(e.target.value)}
+                className="form-control border-0" placeholder="Search Products..." />
                 <div className="input-group-append">
-                  <span className="input-group-text border-0 bg-white">
+                  <span style={{cursor:"pointer"}}  onClick={() => search1()} className="input-group-text border-0 bg-white">
                     <i className="ti-search" />
                   </span>
                 </div>
