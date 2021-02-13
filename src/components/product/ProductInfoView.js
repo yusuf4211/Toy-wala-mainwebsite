@@ -9,7 +9,7 @@ import {addcart} from '../../actions/cart'
 
 const ProductInfoView = () => {
   const { PRODUCTBYSLUG,WISHLIST} = useSelector(state => state);
-  console.log("PRODUCTBYSLUG",)
+  console.log("PRODUCTBYSLUG --->",PRODUCTBYSLUG)
   const { addToast } = useToasts();
   const dispatch=useDispatch()
   const addToWishlist = (productId, addToast) => {
@@ -31,14 +31,15 @@ const ProductInfoView = () => {
         <h5 className="product-name" id="product-name">
             {PRODUCTBYSLUG!==null?(PRODUCTBYSLUG.catalogueName):""}
         </h5>
-        {/* <p className="text-gray">{PRODUCTBYSLUG!==null?(" "+PRODUCTBYSLUG.postedBy.businessInfo.name):""}</p> */}
+        <p className="text-gray">By {PRODUCTBYSLUG!==null?(" "+PRODUCTBYSLUG.postedBy.owner):""}</p>
         <p className="text-gray">Product MRP: <span className="cross"><span> ₹</span>{PRODUCTBYSLUG!==null?(PRODUCTBYSLUG.mrp):""}</span></p>
+        <br/>
         <p>Offer price:
-          <span><span>₹</span>{PRODUCTBYSLUG!==null?(PRODUCTBYSLUG.mrp-PRODUCTBYSLUG.price):""}</span> 
-          <small>(you save ₹60) </small>
+          <span><span>₹</span>{PRODUCTBYSLUG!==null?PRODUCTBYSLUG.price:""}</span> 
+          <small>(you save ₹{PRODUCTBYSLUG!==null?(PRODUCTBYSLUG.mrp-PRODUCTBYSLUG.price):""}) </small>
         </p>
 
-            {/* <div>
+            <div>
                 <p class="mb-2">variants</p>
                 <small> {PRODUCTBYSLUG!==null&&PRODUCTBYSLUG.selectedVariant.variant[0]?PRODUCTBYSLUG.selectedVariant.variant[0].parentVariant.variantName:""}
                     {PRODUCTBYSLUG.selectedVariant.variant[0]?"-":""}
@@ -49,7 +50,7 @@ const ProductInfoView = () => {
                <small> {PRODUCTBYSLUG.selectedVariant.variant[2]?" "+PRODUCTBYSLUG.selectedVariant.variant[2].parentVariant.variantName:""}
                 {PRODUCTBYSLUG.selectedVariant.variant[2]?"-":""}
                 {PRODUCTBYSLUG.selectedVariant.variant[2]?PRODUCTBYSLUG.selectedVariant.variant[2].value:""}</small>{PRODUCTBYSLUG.selectedVariant.variant[2]?(<br></br>):null}
-            </div> */}
+            </div>
        
        
        

@@ -25,6 +25,7 @@
     "react-scripts": "3.4.3",
     "react-scroll": "^1.8.1",
     "react-select": "^4.1.0",
+    "react-show-more-text": "^1.4.6",
     "react-slick": "^0.27.11",
     "react-toast-notifications": "^2.4.0",
     "redux": "^4.0.5",

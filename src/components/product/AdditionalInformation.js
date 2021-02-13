@@ -1,18 +1,67 @@
-import React from 'react';
+import React,{useState} from 'react';
 
 import { useSelector } from "react-redux";
 import '../../style/css/custom.css';
 
+import ShowMoreText from 'react-show-more-text';
+
 const AdditionalInformation = () => {
   const { PRODUCTBYSLUG} = useSelector(state => state);
+
+  // const [ifYes, setIfYes]=useState(true);
+  const executeOnClick = (isExpanded)=> {
+    console.log(isExpanded);
+}
 
     return (
      
       <div className="container">
         <div className="row section pb-0 px-3 px-sm-0">
+        <div className="product-detail-card">
+            <h6>Product Short Description</h6>
+
+
+            <ShowMoreText
+                /* Default options */
+                lines={3}
+                more='Show more'
+                less='Show less'
+                className='content-css'
+                anchorClass='my-anchor-css-class'
+                // onClick={executeOnClick}
+                expanded={false}
+                width={300}
+            >
+                 <p>{PRODUCTBYSLUG!==null?(PRODUCTBYSLUG.productCatalogue.shortDescription):""} </p>
+            </ShowMoreText>
+
+
+          </div>
+        </div>
+        <div className="row section pb-0 px-3 px-sm-0">
           <div className="product-detail-card">
             <h6>Product Details</h6>
-            <p>{PRODUCTBYSLUG!==null?(PRODUCTBYSLUG.productCatalogue.longDescription):""}</p>
+
+            <ShowMoreText
+                /* Default options */
+                lines={3}
+                more='Show more'
+                less='Show less'
+                className='content-css'
+                anchorClass='my-anchor-css-class'
+                onClick={executeOnClick}
+                expanded={false}
+                width={300}
+            >
+                 <p>{PRODUCTBYSLUG!==null?(PRODUCTBYSLUG.productCatalogue.longDescription):""}</p>
+            </ShowMoreText>
+           
+          </div>
+        </div>
+        <div className="row section pb-0 px-3 px-sm-0">
+          <div className="product-detail-card">
+            <h6>Brand Details</h6>
+            <p>{PRODUCTBYSLUG!==null?(PRODUCTBYSLUG.brand.description):""}</p>
           </div>
         </div>
         <div className="row pb-0 pb-0 px-3 px-sm-0 pt-3">
@@ -22,19 +71,31 @@ const AdditionalInformation = () => {
               <ul className="list-group w-100">
                 <li className="list-group-item">
                   <span className="text-gray">Brand</span>
-                  {/* <span>{PRODUCTBYSLUG!==null?(PRODUCTBYSLUG.brand.name):""}</span> */}
+                  <span>{PRODUCTBYSLUG!==null?(PRODUCTBYSLUG.brand.name):""}</span>
                 </li>
                 <li className="list-group-item">
                   <span className="text-gray">Model Number</span>
-                  <span>{PRODUCTBYSLUG!==null?(PRODUCTBYSLUG.productCatalogue.hsnCode):""}</span>
+                  <span>{PRODUCTBYSLUG!==null?(PRODUCTBYSLUG.sku):""}</span>
                 </li><li className="list-group-item">
                   <span className="text-gray">Type</span>
                   <span>{PRODUCTBYSLUG!==null?(PRODUCTBYSLUG.productCatalogue.foodType):""}</span>
                 </li>
-                <li className="list-group-item">
-                  <span className="text-gray">Color</span>
-                  <span>Multicolor</span>
-                </li>
+                             
+                  {PRODUCTBYSLUG!==null?(
+                    PRODUCTBYSLUG.selectedVariant.variant.map((varValue, index)=>{
+                      return(
+                        <li className="list-group-item">
+                        <span className="text-gray">{varValue.parentVariant.variantName}</span>
+                        <span>{varValue.value}</span>
+                      </li>
+                      )
+                    })
+                    
+                    
+                    ):""}
+                 
+
+
                 <li className="list-group-item">
                   <span className="text-gray">Minimum Age</span>
                   <span>4 years</span>
