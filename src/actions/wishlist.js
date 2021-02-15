@@ -80,6 +80,7 @@ try {
     .post(WISHLIST_URL, obj)
     .then((response) => {
       const res = JSON.parse(response.data);
+      console.log("rrrrres--->", res)
       if (res.success === true) {
            if (res.message === "Product unfavorite") {
               addToast("Products Removed From Wishlist", { appearance: "error", autoDismiss: true });
@@ -88,8 +89,6 @@ try {
               dispatch(fetchwishlists(addToast));
               addToast("Product Added To Wishlist", { appearance: "success", autoDismiss: true });
              }
-               
-       
       } else {
         console.log(res.message);
       }

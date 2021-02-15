@@ -11,11 +11,13 @@ const WishListCard = ({wishlist}) => {
   const dispatch=useDispatch()
 
   const addToWishlist = (productId, addToast) => {
-    dispatch(deletewishlist(productId, addToast));
+    dispatch(deletewishlist([productId], addToast));
   };
   const addToCart = (productId, addToast) => {
     dispatch(addcart(productId,1, addToast));
   };
+
+
     return (
         <section className="pt-4 px-lg-5 px-md-4 px-3">
         <div className="container-fluid pb-4 px-md-0 pl-sm-3">

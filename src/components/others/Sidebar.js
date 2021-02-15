@@ -84,7 +84,7 @@ const Sidebar = () => {
                                     id={index} 
                                     value={active}
                                     checked={active===value.name}
-                                    onClick={(e)=>{
+                                    onClick={()=>{
                                       if(active===value.name){
                                         setActive(null)
                                       }else{
