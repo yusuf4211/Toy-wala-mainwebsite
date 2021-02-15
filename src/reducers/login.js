@@ -1,11 +1,19 @@
 import {
-  LOGIN_SUCCESS,SESSIONEXPIRED,SIGNUP_MOBILE,LOGIN_STATE
+  LOGIN_SUCCESS,SESSIONEXPIRED,SIGNUP_MOBILE,LOGIN_STATE,VERIFY_STATE
 } from '../constants/types';
 
 export function Mobile(state = null, action) {
   switch (action.type) {
     case SIGNUP_MOBILE:
       return action.mobile;
+    default:
+      return state;
+  }
+}
+export function verifystate(state = false, action) {
+  switch (action.type) {
+    case VERIFY_STATE:
+      return action.Verify;
     default:
       return state;
   }

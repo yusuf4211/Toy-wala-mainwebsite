@@ -14,7 +14,7 @@ const WishListCard = ({wishlist}) => {
     dispatch(deletewishlist(productId, addToast));
   };
   const addToCart = (productId, addToast) => {
-    dispatch(addcart(productId, addToast));
+    dispatch(addcart(productId,1, addToast));
   };
     return (
         <section className="pt-4 px-lg-5 px-md-4 px-3">

@@ -1,11 +1,16 @@
 import React from 'react';
 import '../../style/css/custom.css';
+import {  useDispatch,useSelector } from "react-redux";
+import {loadProductReviews
+} from '../../actions/product'
 
+const ReviewRating = ({review,product}) => {
+  const {REVIEWS} = useSelector(state => state);
+  const dispatch=useDispatch()
 
-const ReviewRating = () => {
         return (
         <>
-            <div className="row section pb-0 pb-0 px-3 px-sm-0">
+            <div style={{display:review.length===0?"none":""}} className="row section pb-0 pb-0 px-3 px-sm-0">
         <div className="product-detail-card col-12 px-0">
           <h6 className>Ratings &amp; Reviews</h6>
         </div>
@@ -15,8 +20,8 @@ const ReviewRating = () => {
               <div className="card rating-card">
                 <div className="card-header pb-0">
                   <div className="card-header-content pb-3">
-                    <h5 className="text-success"><i className="fas fa-star mr-1" /><span>4.2</span></h5>
-                    <span className="font-weight-medium">1,112 ratings &amp; Reviews</span>
+                    <h5 className="text-success"><i className="fas fa-star mr-1" /><span>{product.ratingsAverage}</span></h5>
+                    <span className="font-weight-medium">{product.reviewCount} ratings &amp; Reviews</span>
                   </div>
                 </div>
                 <div className="card-body">
@@ -33,7 +38,7 @@ const ReviewRating = () => {
                       </div>
                     </div>
                     <div className="col-auto px-0">
-                      <p className="small text-gray pl-2 m-0">344</p>
+                      <p className="small text-gray pl-2 m-0">{product.reviewStat.five}</p>
                     </div>
                   </div>
                   <div className="d-flex progress-bars align-items-center">
@@ -49,7 +54,7 @@ const ReviewRating = () => {
                       </div>
                     </div>
                     <div className="col-auto px-0">
-                      <p className="small text-gray pl-2 m-0">144</p>
+                      <p className="small text-gray pl-2 m-0">{product.reviewStat.four}</p>
                     </div>
                   </div>
                   <div className="d-flex progress-bars align-items-center">
@@ -65,7 +70,7 @@ const ReviewRating = () => {
                       </div>
                     </div>
                     <div className="col-auto px-0">
-                      <p className="small text-gray pl-2 m-0">192</p>
+                      <p className="small text-gray pl-2 m-0">{product.reviewStat.three}</p>
                     </div>
                   </div>
                   <div className="d-flex progress-bars align-items-center">
@@ -81,7 +86,7 @@ const ReviewRating = () => {
                       </div>
                     </div>
                     <div className="col-auto px-0">
-                      <p className="small text-gray pl-2 m-0">13</p>
+                      <p className="small text-gray pl-2 m-0">{product.reviewStat.two}</p>
                     </div>
                   </div>
                   <div className="d-flex progress-bars align-items-center">
@@ -97,7 +102,7 @@ const ReviewRating = () => {
                       </div>
                     </div>
                     <div className="col-auto px-0">
-                      <p className="small text-gray pl-2 m-0">10</p>
+                      <p className="small text-gray pl-2 m-0">{product.reviewStat.one}</p>
                     </div>
                   </div>
                 </div>
@@ -106,94 +111,43 @@ const ReviewRating = () => {
             <div className="col-xl-9 col-lg-8 col-md-6 pl-md-0 pt-2">
               <div className="card review-card">
                 <ul className="list-group list-group-flush border-0 w-100">
-                  <li className="list-group-item p-4">
-                    <div className="row">
-                      <div className="col">
-                        <div className="mb-2">
-                          <span className="badge px-2 py-1">
-                            <i className="fas fa-star mr-1" />
-                            <span className="font-weight-medium">4.2</span>
-                          </span>
-                          <span className="font-weight-medium ml-2">Good Product</span>
-                        </div>
-                        <div className="mb-2">Very Good Product. Highly recommend it!</div>
-                        <div className="text-gray">Prashant Singh, Gurgaon</div>
-                      </div>
-                      <div className="col-sm-auto pt-2 d-flex align-items-end">
-                        <div>
-                          <button className="btn"><span className="sprite-icon w-25p icon-thumb-up" /></button>
-                          <button className="btn"><span className="sprite-icon w-25p icon-flag" /></button>
-                        </div>
-                      </div>
-                    </div>
-                  </li>
-                  <li className="list-group-item p-4">
-                    <div className="row">
-                      <div className="col">
-                        <div className="mb-2">
-                          <span className="badge px-2 py-1">
-                            <i className="fas fa-star mr-1" />
-                            <span className="font-weight-medium">4.2</span>
-                          </span>
-                          <span className="font-weight-medium ml-2">Good Product</span>
-                        </div>
-                        <div className="mb-2">Very Good Product. Highly recommend it!</div>
-                        <div className="text-gray">Prashant Singh, Gurgaon</div>
-                      </div>
-                      <div className="col-sm-auto pt-2 d-flex align-items-end">
-                        <div>
-                          <button className="btn"><span className="sprite-icon w-25p icon-thumb-up" /></button>
-                          <button className="btn"><span className="sprite-icon w-25p icon-flag" /></button>
-                        </div>
-                      </div>
-                    </div>
-                  </li>
-                  <li className="list-group-item p-4">
-                    <div className="row">
-                      <div className="col">
-                        <div className="mb-2">
-                          <span className="badge px-2 py-1">
-                            <i className="fas fa-star mr-1" />
-                            <span className="font-weight-medium">4.2</span>
-                          </span>
-                          <span className="font-weight-medium ml-2">Good Product</span>
-                        </div>
-                        <div className="mb-2">Very Good Product. Highly recommend it!</div>
-                        <div className="text-gray">Prashant Singh, Gurgaon</div>
-                      </div>
-                      <div className="col-sm-auto pt-2 d-flex align-items-end">
-                        <div>
-                          <button className="btn"><span className="sprite-icon w-25p icon-thumb-up" /></button>
-                          <button className="btn"><span className="sprite-icon w-25p icon-flag" /></button>
-                        </div>
-                      </div>
-                    </div>
-                  </li>
-                  <li className="list-group-item p-4">
-                    <div className="row">
-                      <div className="col">
-                        <div className="mb-2">
-                          <span className="badge px-2 py-1">
-                            <i className="fas fa-star mr-1" />
-                            <span className="font-weight-medium">4.2</span>
-                          </span>
-                          <span className="font-weight-medium ml-2">Good Product</span>
-                        </div>
-                        <div className="mb-2">Very Good Product. Highly recommend it!</div>
-                        <div className="text-gray">Prashant Singh, Gurgaon</div>
-                      </div>
-                      <div className="col-sm-auto pt-2 d-flex align-items-end">
-                        <div>
-                          <button className="btn"><span className="sprite-icon w-25p icon-thumb-up" /></button>
-                          <button className="btn"><span className="sprite-icon w-25p icon-flag" /></button>
-                        </div>
-                      </div>
-                    </div>
-                  </li>
+                {REVIEWS && REVIEWS.length > 0
+                              ? REVIEWS.map((value, index) => {
+                                return (
+                                  <li className="list-group-item p-4">
+                                  <div className="row">
+                                    <div className="col">
+                                      <div className="mb-2">
+                                        <span className="badge px-2 py-1">
+                                          <i className="fas fa-star mr-1" />
+                                          <span className="font-weight-medium">{value.rating}</span>
+                                        </span>
+                                        {/* <span className="font-weight-medium ml-2">{value.review}</span> */}
+                                      </div>
+                                      <div className="mb-2">{value.review}</div>
+                                      <div className="text-gray">{value.username}</div>
+                                    </div>
+                                    <div className="col-sm-auto pt-2 d-flex align-items-end">
+                                      <div>
+                                        <button className="btn"><span className="sprite-icon w-25p icon-thumb-up" /></button>
+                                        {/* <button className="btn"><span className="sprite-icon w-25p icon-flag" /></button> */}
+                                      </div>
+                                    </div>
+                                  </div>
+                                </li>
+                                )
+                              })
+                              : (    null    )}
+           
+              
+               
+                  
                 </ul>
               </div>
-              <div className="text-center my-3">
-                <button className="btn btn-outline-primary px-sm-5 px-4">View All</button>
+              <div style={{display:REVIEWS.length<review.length?"":"none"}} className="text-center my-3">
+                <button onClick={()=>{
+                  dispatch(loadProductReviews(product.slug,4))
+                }} className="btn btn-outline-primary px-sm-5 px-4">View More</button>
               </div>
             </div>
           </div>

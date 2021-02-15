@@ -20,6 +20,9 @@ export const BRAND_URL = '/brand/load'
 //  Product Data
 export const PRODUCT_URL = '/products/load'
 export const PRODUCT_BY_SLUG = '/products/load-by-slug'
+export const PRODUCT_REVIEW_URL = '/products/load-product-reviews'
+export const SMART_BUY_URL = '/products/smart-buy'
+export const EMPTY_CART_URL = '/products/empty-cart'
 
 // Filter Data
 export const FILTER_URL = ''

@@ -30,7 +30,7 @@ const ProductCard = () => {
        
    const addToCart = (productId, addToast) => {
     if(authenticated===true)
-    dispatch(addcart(productId, addToast));
+    dispatch(addcart(productId,1, addToast));
     else
     addToast("Please Login", { appearance: "error", autoDismiss: true });
 
@@ -70,8 +70,47 @@ const ProductCard = () => {
                {/* </Link> */}
               <div className="d-flex justify-content-between py-2 mb-3">
                 <p className="product-name">{value.catalogueName}<br /></p>
+
                 <div><span className="badge badge-info">-{Math.abs(parseInt(((value.mrp - value.price) / value.mrp) * 100))}%</span></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
               </div>
+
+
+
+
+
+              <span className="product-name">
+                                      <small> {value.selectedVariant.variant[0]?value.selectedVariant.variant[0].parentVariant.variantName:""}
+                    {value.selectedVariant.variant[0]?"-":""}
+                {value.selectedVariant.variant[0]?value.selectedVariant.variant[0].value:""}</small><br></br>
+                <small>{value.selectedVariant.variant[1]?" "+value.selectedVariant.variant[1].parentVariant.variantName:""}
+                {value.selectedVariant.variant[1]?"-":""}
+                {value.selectedVariant.variant[1]?value.selectedVariant.variant[1].value:""}</small>{value.selectedVariant.variant[1]?(<br></br>):null}
+               <small> {value.selectedVariant.variant[2]?" "+value.selectedVariant.variant[2].parentVariant.variantName:""}
+                {value.selectedVariant.variant[2]?"-":""}
+                {value.selectedVariant.variant[2]?value.selectedVariant.variant[2].value:""}</small>{value.selectedVariant.variant[2]?(<br></br>):null}
+                                       </span>
+
+
+
+
+
+
+
               <div className="d-flex justify-content-between align-items-end pb-2">
                 <div onClick={()=>{
                                     dispatch(productdetail(null))

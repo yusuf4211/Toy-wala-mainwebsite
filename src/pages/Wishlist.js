@@ -1,11 +1,18 @@
-import React from 'react'
+import React, {useEffect} from 'react'
 import Layout from '../layout/LayoutTwo';
 // import '../style/product.scss';
 import WishListCard from '../wrapper/product/WishListCard';
-import { useSelector } from "react-redux";
+import { useSelector, useDispatch } from "react-redux";
+import {fetchwishlists} from '../actions/wishlist'
 
 const Wishlist = () => {
+  const dispatch= useDispatch();
   const { WISHLIST} = useSelector(state => state);
+
+
+  useEffect(() => {
+   dispatch(fetchwishlists())
+  }, [dispatch])
 
     return (
         <Layout>

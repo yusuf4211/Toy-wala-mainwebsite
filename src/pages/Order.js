@@ -11,6 +11,7 @@ import axios from '../Api/axios-auth'
 import { useToasts } from "react-toast-notifications";
 import {  Modal } from 'react-bootstrap';
 import { Link} from 'react-router-dom';
+import {deletewishlist} from '../actions/wishlist'
 
 // import '../style/scss/custom.scss'
 import DeliveryAddressModal from '../components/others/DeliveryAddressModal'
@@ -93,8 +94,7 @@ const Order = () => {
   const orderNow=(event)=>{
     event.preventDefault();
 
-    let obj = {}
-      // [address,address1]
+    let obj = {address:[address,address1]}
     
       axios.post('/order/create-orders', obj).then(response => {
         let res = JSON.parse(response.data)
@@ -120,37 +120,32 @@ const Order = () => {
     })
   }
   useEffect(() => {
-    
-    setAddress({
-      addressId:LOADADDRESS[LOADADDRESS.length-1].addressId,
-      firstName: LOADADDRESS[LOADADDRESS.length-1].firstName,
-      lastName:  LOADADDRESS[LOADADDRESS.length-1].lastName,
-      landmark:  LOADADDRESS[LOADADDRESS.length-1].landmark,
-      type:  LOADADDRESS[LOADADDRESS.length-1].type,
-      country:  LOADADDRESS[LOADADDRESS.length-1].country,
-      pincode:  LOADADDRESS[LOADADDRESS.length-1].pincode,
-      state:  LOADADDRESS[LOADADDRESS.length-1].state,
-      city: LOADADDRESS[LOADADDRESS.length-1].city,
-      area: LOADADDRESS[LOADADDRESS.length-1].area,
-      orderAddressType:"shipping"
-
-    });
-    setAddress1({
-      addressId:LOADADDRESS[LOADADDRESS.length-1].addressId,
-
-      firstName: LOADADDRESS[LOADADDRESS.length-1].firstName,
-      lastName:  LOADADDRESS[LOADADDRESS.length-1].lastName,
-      landmark:  LOADADDRESS[LOADADDRESS.length-1].landmark,
-      type:  LOADADDRESS[LOADADDRESS.length-1].type,
-      country:  LOADADDRESS[LOADADDRESS.length-1].country,
-      pincode:  LOADADDRESS[LOADADDRESS.length-1].pincode,
-      state:  LOADADDRESS[LOADADDRESS.length-1].state,
-      city: LOADADDRESS[LOADADDRESS.length-1].city,
-      area: LOADADDRESS[LOADADDRESS.length-1].area,
-      orderAddressType:"billing"
-
-    });
-  }, [dispatch,LOADADDRESS])
+    if(LOADADDRESS.length!==0)
+    {
+      setAddress({
+        addressId:LOADADDRESS[LOADADDRESS.length-1].addressId,
+        firstName: LOADADDRESS[LOADADDRESS.length-1].firstName,
+        lastName:  LOADADDRESS[LOADADDRESS.length-1].lastName,
+        landmark:  LOADADDRESS[LOADADDRESS.length-1].landmark,
+        type:  LOADADDRESS[LOADADDRESS.length-1].type,
+        country:  LOADADDRESS[LOADADDRESS.length-1].country,
+        pincode:  LOADADDRESS[LOADADDRESS.length-1].pincode,
+        state:  LOADADDRESS[LOADADDRESS.length-1].state,
+        city: LOADADDRESS[LOADADDRESS.length-1].city,
+        area: LOADADDRESS[LOADADDRESS.length-1].area,
+        orderAddressType:"shipping"      });
+      setAddress1({
+        addressId:LOADADDRESS[LOADADDRESS.length-1].addressId,        firstName: LOADADDRESS[LOADADDRESS.length-1].firstName,
+        lastName:  LOADADDRESS[LOADADDRESS.length-1].lastName,
+        landmark:  LOADADDRESS[LOADADDRESS.length-1].landmark,
+        type:  LOADADDRESS[LOADADDRESS.length-1].type,
+        country:  LOADADDRESS[LOADADDRESS.length-1].country,
+        pincode:  LOADADDRESS[LOADADDRESS.length-1].pincode,
+        state:  LOADADDRESS[LOADADDRESS.length-1].state,
+        city: LOADADDRESS[LOADADDRESS.length-1].city,
+        area: LOADADDRESS[LOADADDRESS.length-1].area,
+        orderAddressType:"billing"      });
+    }  }, [dispatch,LOADADDRESS])
   return (
     <Layout>
        {/* {modalShow===true?( <div className="modal-bg">
@@ -270,7 +265,7 @@ const Order = () => {
                         </button>
                       </div>
 
-                      <div className="row mx-0">
+                      <div className="row mx-0"  style={{display:LOADADDRESS.length>0?"":"none"}}>
                         <div className=" col-12 mb-2">
                           <div className="">
                             <div className="card-body d-sm-flex">
@@ -629,7 +624,17 @@ const Order = () => {
                               : (   null    )}
                  
                   </div>
-                  {/* <div className="card-footer px-0 bg-none"><button className="btn text-warning btn-block"><i className="fas fa-heart mr-2" /><span>Move to Wishlist</span></button></div> */}
+                  <div className="card-footer px-0 bg-none"><button 
+                  onClick={()=>{
+                    let productId=[]
+                    for(var i=0;i<CARTITEMS.length;i++)
+                    {
+                      productId.push(CARTITEMS[i].productId)
+                    }
+                    dispatch(deletewishlist(productId,addToast))
+                  }}
+
+                  className="btn text-warning btn-block"><i className="fas fa-heart mr-2" /><span>Move to Wishlist</span></button></div>
                 </div>
               </div>
             </div>

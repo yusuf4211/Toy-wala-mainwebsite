@@ -1,146 +1,118 @@
-import React from 'react';
-import '../../style/css/custom.css';
-import {Link} from 'react-router-dom';
+import React,{useEffect,useState} from 'react';
+import '../../style/css/plugins.css'
+import {useSelector,useDispatch } from 'react-redux';
+import { Redirect} from 'react-router-dom';
 
+import '../../style/css/custom.css';
+import loadjs from 'loadjs';
+import '../../style/css/_preloader.scss'
+
+import {productdetail,similarproduct} from '../../actions/product'
+import { useToasts } from 'react-toast-notifications';
+import {addcart} from '../../actions/cart'
 const MostSoldProducts = () => {
+  const { MOSTSOLD } = useSelector(state => state);
+  const [show, setShow] = React.useState(false)
+
+  useEffect(() => {
+
+    loadjs('/assets/js/jquery.min.js', function() {
+      loadjs('/assets/plugins/slick/slick.min.js', function(){
+      loadjs('/assets/js/productcarousel.js', function() {
+        setShow(true)
+
+    
+ });
+ })
+ });
+}); 
+const { authenticated} = useSelector(state => state);
+const[slug,setslug]=useState(null)
+const [redirect, setRedirect] = useState(false);
+const dispatch=useDispatch()
+const { addToast } = useToasts();
+
+
+if(redirect===true)
+{
+return <Redirect to={process.env.PUBLIC_URL + `/product-details/`+slug}/>
+
+}
+
+const addToCart = (productId, addToast) => {
+if(authenticated===true)
+dispatch(addcart(productId,1, addToast));
+else
+addToast("Please Login", { appearance: "error", autoDismiss: true });
+
+};
     return (
-      <section className="sold-product">
-      <div className="container">
-        <div className="row section-heading text-center justify-content-center">
-          <h4 className="main-heading">Most Sold Toys</h4>
+        <section style={{display:MOSTSOLD.length>0?"":"none"}} className="sold-product">
+           {show===false?(  <div className='flone-preloader-wrapper'>
+            <div className='flone-preloader'>
+              <span></span>
+              <span></span>
+            </div>
+          </div>):(null)}
+        <div style={{display:show?"":"none"}}  className="container">
+          <div className="row section-heading text-center justify-content-center">
+            <h2 className="main-heading">Most Sold Products</h2>
+          </div>
+          <div className="product-items-carousel">
+          {MOSTSOLD && MOSTSOLD.length > 0
+                              ? MOSTSOLD.map((value, index) => {
+                                return (
+                                  <div  style={{cursor:"pointer"}} className="col-md-3 col-sm-6"> 
+              <div href="/" className="card product product-simple">
+                <div className="product-simple-top pb-4">
+                  <div className="d-flex justify-content-end"><span  onClick={()=>{
+                                    dispatch(productdetail(null))
+                                    dispatch(similarproduct([]))
+                                    setslug(value.slug)
+                                
+                                  setRedirect(true)}}  className="badge badge-info">-{Math.abs(parseInt(((value.mrp - value.price) / value.mrp) * 100))}%</span></div>
+                  {value.productCatalogue!==null&&value.productCatalogue.imageUrls[0]?(                                     <img  onClick={()=>{
+                                    dispatch(productdetail(null))
+                                    dispatch(similarproduct([]))
+                                    setslug(value.slug)
+                                
+                                  setRedirect(true)}}  src={value.productCatalogue.imageUrls[0].url} alt="" className="img-fluid w-100" />
+):(                                     <img  onClick={()=>{
+  dispatch(productdetail(null))
+  dispatch(similarproduct([]))
+  setslug(value.slug)
+
+setRedirect(true)}}  src="/assets/images/no-image.jpg" alt="" className="img-fluid w-100" />
+)}
+                  {/* <img src="assets/images/product/ferrero-rocher.png" alt="" className="img-fluid w-100" /> */}
+                  <div className="text-center px-sm-3 mt-4"><button onClick={()=>addToCart(value._id,addToast)} className="btn btn-outline-primary rounded-pill btn-block">Add to Cart</button></div>
+                </div>
+              </div><div  onClick={()=>{
+                                    dispatch(productdetail(null))
+                                    dispatch(similarproduct([]))
+                                    setslug(value.slug)
+                                
+                                  setRedirect(true)}}  className="card-body text-center"><span href="/" className="card product product-simple">
+                </span><span href="/" className="mb-3 product-name">{value.catalogueName}</span>
+                <small> {value.selectedVariant.variant[0]?value.selectedVariant.variant[0].parentVariant.variantName:""}
+                    {value.selectedVariant.variant[0]?"-":""}
+                {value.selectedVariant.variant[0]?value.selectedVariant.variant[0].value:""}</small><br></br>
+                <small>{value.selectedVariant.variant[1]?" "+value.selectedVariant.variant[1].parentVariant.variantName:""}
+                {value.selectedVariant.variant[1]?"-":""}
+                {value.selectedVariant.variant[1]?value.selectedVariant.variant[1].value:""}</small>{value.selectedVariant.variant[1]?(<br></br>):null}
+               <small> {value.selectedVariant.variant[2]?" "+value.selectedVariant.variant[2].parentVariant.variantName:""}
+                {value.selectedVariant.variant[2]?"-":""}
+                {value.selectedVariant.variant[2]?value.selectedVariant.variant[2].value:""}</small>{value.selectedVariant.variant[2]?(<br></br>):null}
+                <p className="product-price"><i className="fas fa-rupee-sign" /> {value.price}</p>
+              </div>
+            </div>
+                                )
+                              })
+                              : (    null   )}
+            
+          </div> 
         </div>
-        <div className="product-items-carousel">
-          <div className="col-md-3 col-sm-6"> 
-          <Link to="/product-details">
-            <div className="card product product-simple">
-              <div className="product-simple-top pb-4">
-                <div className="d-flex justify-content-end"><span className="badge">-40%</span></div>
-               
-                  <img src="assets/images/product/product9.jpg" alt="" className="img-fluid w-100" />
-             
-              </div>
-              <div className="card-body text-center">
-                <p className="mb-2 h6 product-name">Toys Name</p>
-                <p className="product-price"><i className="fas fa-rupee-sign" /> 900</p>
-              </div>
-            </div> 
-            </Link>
-          </div>
-          <div className="col-md-3 col-sm-6"> 
-          <Link to="/product-details">
-            <div className="card product product-simple">
-              <div className="product-simple-top pb-4">
-                <div className="d-flex justify-content-end"><span className="badge">-40%</span></div>
-            
-                  <img src="assets/images/product/product10.jpg" alt="" className="img-fluid w-100" />
-              
-              </div>
-              <div className="card-body text-center">
-                 <p className="mb-2 h6 product-name">Toys Name</p>
-                <p className="product-price"><i className="fas fa-rupee-sign" /> 450</p>
-              </div>
-            </div> 
-            </Link>
-          </div>
-          <div className="col-md-3 col-sm-6"> 
-          <Link to="/product-details">
-            <div className="card product product-simple">
-              <div className="product-simple-top pb-4">
-                <div className="d-flex justify-content-end"><span className="badge">-40%</span></div>
-              
-                  <img src="assets/images/product/product11.jpg" alt="" className="img-fluid w-100" />
-              
-              </div>
-              <div className="card-body text-center">
-                <p className="mb-2 h6 product-name">Toys Name</p>
-                <p className="product-price"><i className="fas fa-rupee-sign" /> 200</p>
-              </div>
-            </div> 
-            </Link>
-          </div>
-          <div className="col-md-3 col-sm-6"> 
-          <Link to="/product-details">
-            <div className="card product product-simple">
-              <div className="product-simple-top pb-4">
-                <div className="d-flex justify-content-end"><span className="badge">-40%</span></div>
-              
-                  <img src="assets/images/product/product12.jpg" alt="" className="img-fluid w-100" />
-              
-              </div>
-              <div className="card-body text-center">
-               <p className="mb-2 h6 product-name">Toys Name</p>
-                <p className="product-price"><i className="fas fa-rupee-sign" /> 980</p>
-              </div>
-            </div> 
-            </Link>
-          </div>
-          <div className="col-md-3 col-sm-6"> 
-          <Link to="/product-details">
-            <div className="card product product-simple">
-              <div className="product-simple-top pb-4">
-                <div className="d-flex justify-content-end"><span className="badge">-40%</span></div>
-               
-                  <img src="assets/images/product/product9.jpg" alt="" className="img-fluid w-100" />
-              
-              </div>
-              <div className="card-body text-center">
-               <p className="mb-2 h6 product-name">Toys Name</p>
-                <p className="product-price"><i className="fas fa-rupee-sign" /> 900</p>
-              </div>
-            </div> 
-            </Link>
-          </div>
-          <div className="col-md-3 col-sm-6"> 
-          <Link to="/product-details">
-            <div className="card product product-simple">
-              <div className="product-simple-top pb-4">
-                <div className="d-flex justify-content-end"><span className="badge">-40%</span></div>
-               
-                  <img src="assets/images/product/product10.jpg" alt="" className="img-fluid w-100" />
-               
-              </div>
-              <div className="card-body text-center">
-                 <p className="mb-2 h6 product-name">Toys Name</p>
-                <p className="product-price"><i className="fas fa-rupee-sign" /> 450</p>
-              </div>
-            </div> 
-            </Link>
-          </div>
-          <div className="col-md-3 col-sm-6"> 
-          <Link to="/product-details">
-            <div className="card product product-simple">
-              <div className="product-simple-top pb-4">
-                <div className="d-flex justify-content-end"><span className="badge">-40%</span></div>
-               
-                  <img src="assets/images/product/product11.jpg" alt="" className="img-fluid w-100" />
-             
-              </div>
-              <div className="card-body text-center">
-                <p className="mb-2 h6 product-name">Toys Name</p>
-                <p className="product-price"><i className="fas fa-rupee-sign" /> 200</p>
-              </div>
-            </div>
-            </Link> 
-          </div>
-          <div className="col-md-3 col-sm-6"> 
-          <Link to="/product-details">
-            <div className="card product product-simple">
-              <div className="product-simple-top pb-4">
-                <div className="d-flex justify-content-end"><span className="badge">-40%</span></div>
-              
-                  <img src="assets/images/product/product12.jpg" alt="" className="img-fluid w-100" />
-            
-              </div>
-              <div className="card-body text-center">
-                 <p className="mb-2 h6 product-name">Toys Name</p>
-                <p className="product-price"><i className="fas fa-rupee-sign" /> 980</p>
-              </div>
-            </div>
-            </Link> 
-          </div>
-        </div> 
-      </div>
-    </section>
+      </section>
 
 
 

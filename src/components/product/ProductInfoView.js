@@ -9,15 +9,23 @@ import {addcart} from '../../actions/cart';
 import {Link} from 'react-router-dom';
 
 const ProductInfoView = () => {
-  const { PRODUCTBYSLUG,WISHLIST} = useSelector(state => state);
+  const { PRODUCTBYSLUG,authenticated,WISHLIST} = useSelector(state => state);
   console.log("PRODUCTBYSLUG --->",PRODUCTBYSLUG)
   const { addToast } = useToasts();
   const dispatch=useDispatch()
   const addToWishlist = (productId, addToast) => {
-    dispatch(deletewishlist(productId, addToast));
+    if(authenticated===true)
+    dispatch(deletewishlist([productId], addToast));
+    else
+    addToast("Please Login", { appearance: "error", autoDismiss: true });
+
   };
   const addToCart = (productId, addToast) => {
-    dispatch(addcart(productId, addToast));
+    if(authenticated===true)
+    dispatch(addcart(productId,1, addToast));
+    else
+    addToast("Please Login", { appearance: "error", autoDismiss: true });
+
   };
 
   useEffect(() => {

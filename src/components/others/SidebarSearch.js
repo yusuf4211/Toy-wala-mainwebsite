@@ -109,7 +109,7 @@ const Sidebar = () => {
                   // style={{ width: 120, marginRight: 20, marginLeft: 7 }}
                   className='sliderWrapper'
                   getAriaValueText={valuetext}
-                  step={100}
+                  step={10}
                   min={0}
                   max={1000000}
                 />

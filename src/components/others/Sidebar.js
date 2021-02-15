@@ -92,7 +92,7 @@ const Sidebar = () => {
                                       }                                    
                                      dispatch(subcategoryslug(value.slug))
                                      if(authenticated===true)
-                                     history.replace("/arjoishop/"+CATSLUG+"/"+ value.slug, CATSLUG+"/"+ value.slug);
+                                     history.replace("/toyvala-shop/"+CATSLUG+"/"+ value.slug, CATSLUG+"/"+ value.slug);
                                      else
                                      history.replace("/shop/"+CATSLUG+"/"+ value.slug, CATSLUG+"/"+ value.slug);
                                      dispatch(loadProductbycategory())
@@ -200,7 +200,7 @@ const Sidebar = () => {
                   // style={{ width: 120, marginRight: 20, marginLeft: 7 }}
                   className='sliderWrapper'
                   getAriaValueText={valuetext}
-                  step={100}
+                  step={10}
                   min={0}
                   max={1000000}
                 />
