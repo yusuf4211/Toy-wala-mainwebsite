@@ -104,15 +104,18 @@ const BillingAddressModal = () => {
        type:""
      })
      var productIndex = options.findIndex(x => x.label === LOADADDRESSBYID.state);
-     setSelectedOption({
+     if(productIndex!==undefined)
+     {
+      setSelectedOption({
+        "value":options[productIndex].value,
+        "label":LOADADDRESSBYID.state
+      })
+    
+      handleChange54565({
        "value":options[productIndex].value,
        "label":LOADADDRESSBYID.state
-     })
-   
-     handleChange54565({
-      "value":options[productIndex].value,
-      "label":LOADADDRESSBYID.state
-    },LOADADDRESSBYID.city)
+     },LOADADDRESSBYID.city)
+     }
      setaddressType(LOADADDRESSBYID.type)
     }
   

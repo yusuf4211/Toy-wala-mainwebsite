@@ -2,12 +2,20 @@ import React,{useState} from 'react';
 // import shopList from '../wrapper/shop/ShopList';
 
 import '../style/css/custom.css'
+import {  useSelector } from "react-redux";
 
 // import '../style/scss/custom.scss'
 import OrderItems from './OrderItems'
+import { Redirect} from 'react-router-dom';
+import { useDispatch } from "react-redux";
+import { reorder } from '../actions/cart';
 
 
-const OrderHistory = ({orders}) => {
+const OrderHistory = ({orders,load}) => {
+  const {ACTIVEACCOUNT} = useSelector(state => state);
+  const [redirect, setRedirect] = useState(false);
+  const dispatch=useDispatch()
+
      const[i,seti]=useState(null)
   const showDate = (data) => {
     var d = new Date(data);
@@ -32,10 +40,12 @@ const OrderHistory = ({orders}) => {
     // var res =
     return dateStr;
   };
-
+  if (redirect === true) {
+    return <Redirect to={process.env.PUBLIC_URL + `/reorder`}/>
+  }
     return (
         <div
-        className={localStorage.getItem("ActiveAccount")==="myOrder" ? "tab-pane fade h-100 show active" : "tab-pane fade h-100"}
+        className={ACTIVEACCOUNT==="myOrder" ? "tab-pane fade h-100 show active" : "tab-pane fade h-100"}
          id="order-history" role="tabpanel" aria-labelledby="order-history-tab">
         <div className="h-100 d-none">
           <div className="text-center h-100 d-flex justify-content-center align-items-center">
@@ -47,7 +57,7 @@ const OrderHistory = ({orders}) => {
         </div>
         <div className="w-100">
           <div className="row mx-0 border  history-card-holder">
-            <div className="history-card col-12 px-0">
+         {orders&&orders.length>0?(     <div className="history-card col-12 px-0">
               <div className="card border-bottom border-top-0 border-left-0 border-right-0 g-none mx-auto">
                 <div className="card-body ">
                   <div className="row justify-content-sm-between text-center">
@@ -70,7 +80,8 @@ const OrderHistory = ({orders}) => {
                   </div>
                 </div>
               </div>
-            </div>
+            </div>):null}
+       
             {orders && orders.length > 0
                               ? orders.map((value, index) => {
                                 return (
@@ -82,10 +93,11 @@ const OrderHistory = ({orders}) => {
                                           {value.orderId}
                                         </div>
                                         <div className="col">
-                                         {showDate(value.products[0].addedOn)}
+                                         {showDate(value.createdOn)}
                                         </div>
                                         <div className="col">
                                           Rs.{value.total}
+                                           {/* x{value.products[0].quantity} */}
                                         </div>
                                      
                                         <div className="col">
@@ -105,10 +117,11 @@ const OrderHistory = ({orders}) => {
                                             </button>
                                           </div>
                                         </div>
-                                        <div className="col text-primary">
+                                        <div onClick={()=>{dispatch(reorder(value.orderId))
+                                        setRedirect(true)}} style={{cursor:"pointer"}} className="col text-primary">
                                           REORDER
                                         </div>
-                                    {i===index?( <OrderItems items={value.products}/>):null}   
+                                    {i===index?( <OrderItems load={load} items={value.products}/>):null}   
                                    {//orderitems}
                               }
                                       </div>
@@ -118,9 +131,15 @@ const OrderHistory = ({orders}) => {
                                 )
                               })
                               : (    <div>
-                                  <img src="/assets/images/no-product.jpg" alt="" className="img-fluid" />
+                                 <div className="card-body">
+                  <p className="text-gray">You have not placed any order yet. <a href="/" className="text-warning">Start Shopping!</a></p>
+                </div>
+
                                 </div>    )}
       
+         
+      
+          
           </div>
         </div>
       </div>

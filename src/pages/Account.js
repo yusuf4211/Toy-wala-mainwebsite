@@ -12,10 +12,13 @@ import { useToasts } from "react-toast-notifications";
 import axios from '../Api/axios-auth'
 import {  useDispatch,useSelector } from "react-redux";
 import { updateprofile } from '../actions/address';
+import { reorder } from '../actions/cart';
+import { Redirect} from 'react-router-dom'
 
 const Account = ({order}) => {
   const dispatch=useDispatch()
-  const {LOADPROFILE} = useSelector(state => state);
+  const {LOADPROFILE, ACTIVEACCOUNT} = useSelector(state => state);
+  const [redirect, setRedirect] = useState(false);
 
   console.log("orderdd",order)
   const [resetpassword, setResetPassword] = useState({
@@ -87,7 +90,7 @@ const Account = ({order}) => {
 
         if (res.success === true) {
           addToast('Password Reset Successful', {
-            appearance: 'error',
+            appearance: 'success',
             autoDismiss: true,
           });
         
@@ -119,15 +122,21 @@ const Account = ({order}) => {
 },[])
 useEffect(()=>{
  setprofile({
-   firstName:LOADPROFILE.firstName,
+   firstName:LOADPROFILE.firstName+" "+LOADPROFILE.lastName,
    lastName:LOADPROFILE.lastName,
    bio:LOADPROFILE.bio
  })
   
 
 },[LOADPROFILE])
+
+if (redirect === true) {
+  return <Redirect to={process.env.PUBLIC_URL + `/reorder`}/>
+}
+
+
     return (
-        <div  className={localStorage.getItem("ActiveAccount")==="myAccount" ? "tab-pane fade show active" : "tab-pane fade "} id="my-account" role="tabpanel" aria-labelledby="my-account-tab">
+        <div  className={ACTIVEACCOUNT==="myAccount" ? "tab-pane fade show active" : "tab-pane fade "} id="my-account" role="tabpanel" aria-labelledby="my-account-tab">
         <div className="details" id="user-details">
           <div className="row">
             <div className="form-group col-auto order-max-xs-2">
@@ -272,7 +281,10 @@ useEffect(()=>{
                         </button>
                       </div>
                     </div>
-                    <div className="col text-primary">
+                    <div
+                    onClick={()=>{dispatch(reorder(order.orderId))
+                                        setRedirect(true)}} style={{cursor:"pointer"}}
+                    className="col text-primary">
                       REORDER
                     </div>
                     {order.products && order.products.length > 0

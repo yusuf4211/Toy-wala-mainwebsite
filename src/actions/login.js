@@ -1,5 +1,5 @@
 import {
-  LOGIN_SUCCESS,SESSIONEXPIRED,SIGNUP_MOBILE,LOGIN_STATE
+  LOGIN_SUCCESS,SESSIONEXPIRED,SIGNUP_MOBILE,LOGIN_STATE,VERIFY_STATE
 } from '../constants/types';
 
 
@@ -12,6 +12,12 @@ export function loginState(user) {
   return {
     type: LOGIN_STATE,
     loginSuccess: user,
+  };
+}
+export function verifyState(user) {
+  return {
+    type: VERIFY_STATE,
+    Verify: user,
   };
 }
 export function loginSuccess(user) {

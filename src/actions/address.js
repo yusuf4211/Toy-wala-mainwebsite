@@ -5,7 +5,9 @@ import {
   UPDATE_ADDRESS,
   LOAD_ADDRESS_BY_ID,
   ADDRESS_ID,
-  LOAD_PROFILE
+  LOAD_PROFILE,
+  LOAD_WALLET,
+  ACTIVE_ACCOUNT
 } from '../constants/types';
 import { ADD_ADDRESS_URL,LOAD_ADDRESS_URL,UPDATE_ADDRESS_URL,REMOVE_ADDRESS_URL,LOAD_ADDRESS_BY_ID_URL } from '../Api/constants';
 
@@ -19,10 +21,22 @@ export function fetchAddressApi(data) {
     address: data,
   };
 }
+export function ActiveAccount(data) {
+  return {
+    type: ACTIVE_ACCOUNT,
+    active: data,
+  };
+}
 export function fetchProfileApi(data) {
   return {
     type: LOAD_PROFILE,
     profile: data,
+  };
+}
+export function fetchWalletApi(data) {
+  return {
+    type: LOAD_WALLET,
+    wallet: data,
   };
 }
 export function addressID(data) {
@@ -68,6 +82,58 @@ export const loadprofile= (addToast) => (async dispatch => {
       
       } else {
         console.log("No data");
+      }
+    })
+    .catch((error) => {
+      console.log(error);
+    });
+    } catch(e) {
+    
+    } 
+ 
+
+}) 
+export const loadwallet= (addToast) => (async dispatch => { 
+  try {
+    axiosauth
+    .post('/wallet/load-wallet-txn')
+    .then((Response) => {
+      let res = JSON.parse(Response.data);
+      console.log("rohanjha", res);
+      if (res.success === true) {
+        dispatch(fetchWalletApi(res.vouchers.result))
+      
+      
+      } else {
+        console.log("No data");
+        dispatch(fetchWalletApi([]))
+
+      }
+    })
+    .catch((error) => {
+      console.log(error);
+    });
+    } catch(e) {
+    
+    } 
+ 
+
+}) 
+export const datefilterwallet= (obj) => (async dispatch => { 
+  try {
+    axiosauth
+    .post('/wallet/load-wallet-txn',obj)
+    .then((Response) => {
+      let res = JSON.parse(Response.data);
+      console.log("rohanjha", res);
+      if (res.success === true) {
+        dispatch(fetchWalletApi(res.vouchers.result))
+      
+      
+      } else {
+        console.log("No data");
+        dispatch(fetchWalletApi([]))
+
       }
     })
     .catch((error) => {

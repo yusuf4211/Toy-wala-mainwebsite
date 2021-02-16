@@ -5,8 +5,9 @@ import {useSelector,useDispatch } from 'react-redux';
 import axios from '../../Api/axios-auth'
 import { useToasts } from "react-toast-notifications";
 import { NavLink } from "react-router-dom";
-import { loginState , loginSuccess, authenticated} from "../../actions/login"
+import { loginState , loginSuccess, authenticated,verifyState} from "../../actions/login"
 import { BASE_URL } from '../../Api/constants';
+import {  loadprofile } from "../../actions/address"
 
 const ChangeMobileNumber = () => {
   const { addToast } = useToasts();
@@ -14,6 +15,8 @@ const ChangeMobileNumber = () => {
   const[message,setMessage]=useState("")
   const[modalShow,setModalShow]=useState("")
   const[modalShow1,setModalShow1]=useState("")
+  const[modalShow2,setModalShow2]=useState("")
+  const[modalShow4,setModalShow4]=useState("")
 
   const[code,setcode]=useState({
     code1:"",
@@ -27,7 +30,18 @@ const ChangeMobileNumber = () => {
   const { code1, code2, code3, code4, code5, code6} = code;
   const myRefname = useRef(null);
   const myRefname1 = useRef(null);
-  
+  const myRefname3 = useRef(null);
+  const handleClick3 = () => {
+    // myRefname.current.focus();
+    myRefname.current.dispatchEvent(
+      new MouseEvent('click', {
+        view: window,
+        bubbles: true,
+        cancelable: true,
+        buttons: 1,
+      }),
+    );
+  }
   
  
   const handleClick = () => {
@@ -53,7 +67,7 @@ const ChangeMobileNumber = () => {
     );
   }
   const[error,seterror]=useState("")
-  const { Mobile,loginstate} = useSelector(state => state);
+  const { Mobile,loginstate,verifystate} = useSelector(state => state);
   const handleChange1 = (name) => (event) => {
     setcode({ ...code, error: false, [name]: event.target.value });
   };
@@ -72,11 +86,22 @@ const ChangeMobileNumber = () => {
       "countryCode":"+91",
         "mobileNumber":Mobile
     }
-      axios.post('/login/loginOTP', obj).then(response => {
+    let url
+    if(verifystate===true)
+    {
+      url='/profile/update-mobile'
+    }
+    else{
+      url='/login/loginOTP'
+    }
+      axios.post(url, obj).then(response => {
         let res = JSON.parse(response.data)
 
         if (res.success === true) {
           setMessage("OTP Sent Successfully")
+          if(verifystate===true)
+          setModalShow2(true)
+          else
           setModalShow(true)
           // alert("OTP Sent Successfully")
            // addToast("OTP Sent", { appearance: "success", autoDismiss: true });
@@ -122,6 +147,41 @@ const ChangeMobileNumber = () => {
       .catch((err) => console.log(err));
 
   }
+
+  const handleSubmit1 = event => {
+    event.preventDefault();
+ if ((code.code1+code.code2+code.code3+code.code4+code.code5+code.code6).length < 6) {
+   
+      addToast("Password too short", { appearance: "error", autoDismiss: true });
+    }
+    else {
+      let obj ={
+       
+          "code":code.code1+code.code2+code.code3+code.code4+code.code5+code.code6
+      }
+      axios.post('/profile/verify-code', obj).then(response => {
+        let res = JSON.parse(response.data)
+        if (res.success === true) {
+          setMessage("Otp Verified successfully")
+          dispatch(loadprofile())
+          setModalShow4(true)
+          // addToast("Otp Verified successfully", { appearance: "success", autoDismiss: true });
+        
+        }
+        else{
+          seterror(res.message)
+         
+          // handleClick3()
+        }
+    }).catch((error) => {
+        console.log(error);
+    }).then(() => {
+        console.log("-----always executes");
+    })
+    
+    }
+  };
+
   const handleSubmit = event => {
     event.preventDefault();
 
@@ -159,6 +219,7 @@ const ChangeMobileNumber = () => {
             handleClick1()
             dispatch(loginSuccess(true));
             dispatch(authenticated(true));
+            addToast("Login Successful", { appearance: "success", autoDismiss: true });
           }
            
         }
@@ -189,6 +250,35 @@ const ChangeMobileNumber = () => {
         <button onClick={()=>setModalShow(false)} >OK</button>
       </div>
     </div>):null} 
+
+
+    {modalShow2===true?( <div style={{height:"74vh"}} className="modal-bg">
+      <div style={{marginTop:"-8em"}} className="modal-success">
+        <span>{message}</span><br/>
+        <button onClick={()=>setModalShow2(false)} >OK</button>
+      </div>
+    </div>):null} 
+    {modalShow4===true?( <div style={{height:"74vh"}} className="modal-bg">
+      <div style={{marginTop:"-8em"}} className="modal-success">
+        <span>{message}</span><br/>
+        <button onClick={()=>{setModalShow4(false)
+        dispatch(verifyState(false))
+        setcode({
+          code1:"",
+          code2:"",
+          code3:"",
+          code4:"",
+          code5:"",
+          code6:"",
+      
+        })
+        seterror("")
+        handleClick3()}} >OK</button>
+      </div>
+    </div>):null} 
+
+
+
     {modalShow1===true?( <div className="modal-bg">
       <div style={{marginTop:"-8em",
     width:"89%"}} className="modal-success">
@@ -207,6 +297,15 @@ const ChangeMobileNumber = () => {
             </button>
             </NavLink>
               </div>
+
+              <div style={{display:"none"}}>
+              <button ref={myRefname3} type="button" className="close" data-dismiss="modal" aria-label="Close">
+              <span className="text-warning ti-close" />
+            </button>
+       
+              </div>
+
+
               <div className="d-flex align-items-center pb-4 mb-4 pt-2">
           {loginstate===true?(<div className>
                   <button onClick={()=>{
@@ -223,6 +322,23 @@ const ChangeMobileNumber = () => {
                   }} className="border-0 bg-none h5 text-warning" data-target="#login-signup-modal" data-toggle="modal" aria-expanded="false" aria-controls="login-signup-modal-title" data-dismiss="modal" aria-label="Close"><i className="fas fa-chevron-left" /></button>
                 </div>
 ):null}    
+
+{verifystate===true?(<div className>
+                  <button onClick={()=>{
+                      setcode({
+                        code1:"",
+                        code2:"",
+                        code3:"",
+                        code4:"",
+                        code5:"",
+                        code6:"",
+                    
+                      })
+                      seterror("")
+                  }} className="border-0 bg-none h5 text-warning" data-target="#add-mobile-number-modal" data-toggle="modal" aria-expanded="false" aria-controls="add-mobile-number-modal-title" data-dismiss="modal" aria-label="Close"><i className="fas fa-chevron-left" /></button>
+                </div>
+):null} 
+
                 <div style={{display:"none"}}  className>
                 <NavLink  to="/"
                   
@@ -240,7 +356,7 @@ const ChangeMobileNumber = () => {
                   <p className="font-weigt-normal">Verify OTP</p>
                 </div>
               </div>
-              <form onSubmit={handleSubmit}
+              <form onSubmit={verifystate===true?handleSubmit1:handleSubmit}
                method="get" className="digit-group" data-group-name="digits"
                 data-autosubmit="false" autoComplete="off">
                 <div className="mb-3 text-center">

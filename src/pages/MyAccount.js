@@ -16,12 +16,13 @@ import DeliveryAddressModal from '../components/others/DeliveryAddressModal'
 import BillingAddressModal from '../components/others/BillingAddressModal';
 // import loadjs from 'loadjs';
 
-import { useDispatch } from 'react-redux';
+import { useDispatch,useSelector } from 'react-redux';
 import { loadaddress, loadprofile } from "../actions/address"
 import {Link} from 'react-router-dom';
 
 const MyAccount = () => {
   const dispatch = useDispatch();
+  const { ACTIVEACCOUNT} = useSelector(state => state);
 
   const[orders,setorders]=useState([])
   useEffect(()=>{
@@ -52,7 +53,36 @@ const MyAccount = () => {
       })
     }
     loadOrders()
-  },[dispatch])
+  },[dispatch, ACTIVEACCOUNT])
+
+
+  const load=()=>{
+    let obj = {count:0,
+    limit:1000}
+    
+      axios.post('/order/load-orders', obj).then(response => {
+        let res = JSON.parse(response.data)
+        if (res.success === true) {
+          setorders(res.data.orders.reverse())
+        
+           
+        }
+        else {
+        
+        }
+    }).catch((error) => {
+        console.log(error);
+    }).then(() => {
+        console.log("-----always executes");
+    })
+  }
+
+
+
+
+
+
+
     return (
         <Layout>
             <div className="py-3 bg-white">
@@ -60,8 +90,21 @@ const MyAccount = () => {
           <div className="row">
             <nav aria-label="breadcrumb">
               <ol className="breadcrumb pl-sm-0 h5 main-heading custom-breadcrumb">
-                <li className="breadcrumb-item"><Link hreto="/">Home</Link></li>
-                <li className="breadcrumb-item active" aria-current="page">My Account</li>
+               
+              <li className="breadcrumb-item"><a href="/">Home</a></li>
+                <li className="breadcrumb-item active" aria-current="page">
+                  {ACTIVEACCOUNT==="myAccount"?("My Account"
+                  ):null}
+                    {ACTIVEACCOUNT==="myOrder"?("My Orders"
+                  ):null}
+                    {ACTIVEACCOUNT==="myAddress"?("My Address"
+                  ):null}
+                </li>
+               
+               
+               
+                {/* <li className="breadcrumb-item"><Link hreto="/">Home</Link></li>
+                <li className="breadcrumb-item active" aria-current="page">My Account</li> */}
               </ol>
             </nav>
           </div>
@@ -76,7 +119,7 @@ const MyAccount = () => {
               <Account order={orders[0]} />
               <Address />
                {/* <Wallet /> */}
-               <OrderHistory orders={orders} />
+               <OrderHistory orders={orders} load={load} />
                 <div className="tab-pane fade" id="logout" role="tabpanel" aria-labelledby="logout-tab">...</div>
               </div>
             </div>

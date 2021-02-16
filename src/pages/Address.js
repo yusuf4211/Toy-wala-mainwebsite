@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 // import shopList from '../wrapper/shop/ShopList';
 
 import '../style/css/custom.css'
@@ -6,7 +6,7 @@ import { useDispatch } from 'react-redux';
 
 // import '../style/scss/custom.scss'
 import { useSelector } from "react-redux";
-import { removeaddress,loadaddressbyid,loadaddress } from "../actions/address"
+import { removeaddress,loadaddressbyid } from "../actions/address"
 import { useToasts } from "react-toast-notifications";
 import { confirmAlert } from 'react-confirm-alert';
 
@@ -18,18 +18,15 @@ const Address = () => {
   const { addToast } = useToasts();
 
 
-  useEffect(()=>{
-     dispatch(loadaddress())
-    },[dispatch])
 
 
-      const { LOADADDRESS} = useSelector(state => state);
+      const { LOADADDRESS, ACTIVEACCOUNT} = useSelector(state => state);
     console.log("rjssssss",LOADADDRESS)
 
 
     return (
         <div
-        className={localStorage.getItem("ActiveAccount")==="myAddress" ? "tab-pane fade h-100 show active" : "tab-pane fade h-100"}
+         className={ACTIVEACCOUNT==="myAddress"  ? "tab-pane fade h-100 show active" : "tab-pane fade h-100"}
         id="my-address" role="tabpanel" aria-labelledby="my-address-tab">
           {LOADADDRESS&&LOADADDRESS.length===0?( <div className="h-100 ">
           <div className="text-center h-100 d-flex justify-content-center align-items-center">
