@@ -1,3 +1,7 @@
+// * {
+//     font-family: 'Roboto', sans-serif;
+// }
+
 .brand-color {
     color: #E56C25;
 }
@@ -55,4 +59,41 @@ input::-webkit-inner-spin-button {
 .action-icon {
     font-weight: 700;
     font-size: 22px;
+}
+
+// footer test Style
+.footer-link {
+    font-family: Roboto;
+    font-style: normal;
+    font-weight: normal;
+    font-size: 14px;
+    line-height: 230%;
+    text-transform: capitalize;
+    color: #848484;
+}
+
+.empty-cart {
+    font-family: Montserrat;
+    font-style: normal;
+    font-weight: 600;
+    font-size: 20px;
+    line-height: 24px;
+
+    color: #424453;
+}
+
+.empty-cart-p {
+    font-family: Montserrat;
+    font-style: normal;
+    font-weight: 500;
+    font-size: 13px;
+    line-height: 16px;
+    text-align: center;
+
+    color: #AEAEAE;
+}
+
+// main style
+main {
+    margin-bottom: 0px !important;
 }

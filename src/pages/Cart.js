@@ -4,7 +4,7 @@ import '../style/css/custom.css'
 import { useDispatch,useSelector } from 'react-redux';
 import loadjs from 'loadjs';
 import { useToasts } from "react-toast-notifications";
-
+import {Link} from 'react-router-dom';
 import {fetchcart,updatecart,deletecart} from '../actions/cart'
 
 const Cart = () => {
@@ -39,7 +39,7 @@ useEffect(() => {
            
              
               <div className="sidebar-cart-body">
-                <div className="card">
+                {/* <div className="card">
                   <div className="card-body p-0 position-relative">
                     <div className="custom-control custom-checkbox">
                       <input type="checkbox" className="custom-checkbox-input" id="smartbuy1" />
@@ -47,14 +47,15 @@ useEffect(() => {
                     </div>
                     <div className="text-gray small pl-4">( Your previous order will be added to the cart )</div>
                   </div>
-                </div>
+                </div> */}
                 {CARTITEMS&&CARTITEMS.length===0?(  <div className="sidebar-cart-body d-flex align-items-center justify-content-center full-height">
                 <div className="card text-center">
                   <div className="empty-cart-img">
                     <img src="/assets/images/icons/empty-cart.png" alt="" className="img-cat" />                </div>
                   <div className="card-body">
-                    <p className="text-gray">Empty Cart!</p>
-                    <a href="/" className="btn btn-primary mt-3">Start Shopping</a>
+                  <p className="empty-cart">Your Cart is Empty</p><br/>
+                    <p className="text-gray empty-cart-p">You haven't added any toys item in your cart yet!</p>
+                    <Link to="/" className="btn btn-primary mt-3">Browse Products</Link>
                   </div>
                 </div>
               </div> ):null}

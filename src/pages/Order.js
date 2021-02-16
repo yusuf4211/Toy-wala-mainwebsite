@@ -145,7 +145,11 @@ const Order = () => {
         city: LOADADDRESS[LOADADDRESS.length-1].city,
         area: LOADADDRESS[LOADADDRESS.length-1].area,
         orderAddressType:"billing"      });
-    }  }, [dispatch,LOADADDRESS])
+    }  }, [dispatch,LOADADDRESS]);
+
+    useEffect(()=>{
+      window.scrollTo(0, 0);
+    },[])
   return (
     <Layout>
        {/* {modalShow===true?( <div className="modal-bg">
@@ -206,11 +210,6 @@ const Order = () => {
        
       </Modal>
 
-
-                    <br/>
-                    <br/>
-                    <br/>
-                    <br/>
       <div>
         <div className="py-3 bg-white">
           <div className="container px-sm-0">
@@ -236,7 +235,7 @@ const Order = () => {
                   <div className="card-header bg-none d-flex justify-content-between w-100">
                     <div>
                       <span className="font-weight-medium">Delivery Address</span>
-                      <span className="text-success"><i className="fas fa-check-circle" /></span>
+                      <span className="text-success"><i className="fas fa-check-circle ml-1" /></span>
                       <div className="edit-right-top">
                         <button className="btn bg-none pb-1 pl-2 p-0 text-warning" >
                           {/* <i className="fas fa-arrow-down" /> */}
@@ -265,6 +264,9 @@ const Order = () => {
                         </button>
                       </div>
 
+                      </div>
+                    </div>
+
                       <div className="row mx-0"  style={{display:LOADADDRESS.length>0?"":"none"}}>
                         <div className=" col-12 mb-2">
                           <div className="">
@@ -281,8 +283,6 @@ const Order = () => {
                           </div>
                         </div>
 
-                      </div>
-                    </div>
 
 
                     <div>
@@ -369,7 +369,7 @@ const Order = () => {
                   <div className="card-header bg-none d-flex justify-content-between w-100">
                     <div>
                       <span className="font-weight-medium">Billing Address</span>
-                      <span className="text-success"><i className="fas fa-check-circle" /></span>
+                      <span className="text-success"><i className="fas fa-check-circle ml-1" /></span>
                       <div className="edit-right-top">
                         <button className="btn bg-none pb-1 pl-2 p-0 text-warning" >
                           {/* <i className="fas fa-arrow-down" /> */}
@@ -397,6 +397,8 @@ const Order = () => {
                           </div>
                         </button>
                       </div>
+                       </div>
+                  </div>
 
                       <div className="row mx-0">
                         <div className=" col-12 mb-2">
@@ -415,16 +417,13 @@ const Order = () => {
                         </div>
 
                       </div>
-                    </div>
+                    
 
 
-                    <div>
 
-                    </div>
-                  </div>
+                   
 
                   <div style={{ display: open1 === false ? "none" : "" }} className="card-body">
-
                     <div className>
                       {LOADADDRESS && LOADADDRESS.length > 0 ? (<button className="btn btn-block bg-none px-0 pb-3 pt-0 d-flex" data-target="#add-delivery-address-modal" data-toggle="modal" data-dismiss="modal" aria-expanded="false" aria-controls="add-delivery-address-modal-title">
                         <span className="add-icon-btn d-flex align-items-center justify-content-center rounded-circle border border-warning">
@@ -481,8 +480,8 @@ const Order = () => {
                         </div>)}
 
 
-
-
+                    </div>
+                    <div>
 
                     </div>
                   </div>

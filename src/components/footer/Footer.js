@@ -15,25 +15,25 @@ const Footer = (props) => {
             <div className="col-md-3 col-6 my-3 justify-content-md-center d-flex">
               <div className="nav flex-column">
                 <h6 className="mb-3">Information</h6>
-                <Link to="/about" className="nav-link pl-0 py-1">About Us</Link> 
-                <Link to="/delivery-info" className="nav-link pl-0 py-1">Delivery Information</Link> 
-                <Link to="/privacy" className="nav-link pl-0 py-1">Privacy Policy</Link>
-                <Link to="/term-and-condition" className="nav-link pl-0 py-1">Terms &amp; Conditions</Link> 
+                <Link to="/about" className="nav-link pl-0 py-1 footer-link">About Us</Link> 
+                <Link to="/delivery-info" className="nav-link pl-0 py-1 footer-link">Delivery Information</Link> 
+                <Link to="/privacy" className="nav-link pl-0 py-1 footer-link">Privacy Policy</Link>
+                <Link to="/term-and-condition" className="nav-link pl-0 py-1 footer-link">Terms &amp; Conditions</Link> 
               </div>
             </div>{/*col*/}
             <div className="col-md-3 col-6 my-3 justify-content-md-center d-flex">
               <div className="nav flex-column">
                 <h6 className="mb-3">Usefull Link</h6>
-                <Link to="/" className="nav-link pl-0 py-1">Affiliate</Link> 
-                <Link to="/" className="nav-link pl-0 py-1">Subscribe To Newsletter</Link> 
+                <Link to="/" className="nav-link pl-0 py-1 footer-link">Affiliate</Link> 
+                <Link to="/" className="nav-link pl-0 py-1 footer-link">Subscribe To Newsletter</Link> 
               </div>
             </div>{/*col*/}
             <div className="col-md-2 col-6 my-3 justify-content-md-center d-flex">
               <div className="nav flex-column">
                 <h6 className="mb-3">Need Help?</h6>
-                <Link to="/faq" className="nav-link pl-0 py-1">FAQs</Link>
-                <Link to="/contact-us" className="nav-link pl-0 py-1">Contact Us</Link> 
-                <Link to="/" className="nav-link pl-0 py-1">Site Map</Link> 
+                <Link to="/faq" className="nav-link pl-0 py-1 footer-link">FAQs</Link>
+                <Link to="/contact-us" className="nav-link pl-0 py-1 footer-link">Contact Us</Link> 
+                <Link to="/" className="nav-link pl-0 py-1 footer-link">Site Map</Link> 
               </div>
             </div>{/*col*/}
             <div className="col-md-4 col-6 my-3 justify-content-md-center d-flex">
