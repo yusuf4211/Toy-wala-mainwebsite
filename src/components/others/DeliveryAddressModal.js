@@ -299,12 +299,15 @@ const DeliveryAddressModal = () => {
                         <input  onChange={handleChange4("pincode")}
                          required={true} 
                          value={address.pincode}
-                         name="phoneNumber" id="phoneNumber" title="Please use a 6 digit ZipCode" pattern="[0-9]{6}"  maxLength={6} minLength={6} 
+                         name="phoneNumber"
+                         id="phoneNumber"
+                         title="Please use a 6 digit ZipCode"
+                         pattern="[0-9]{6}" 
+                         maxLength={6}
+                         minLength={6} 
                          type="number"
                          className="form-control"
                          placeholder="Postal Code"
-                
-                         maxLength="6"
                         onInput={maxLengthCheck}
                         onKeyDown={(e) =>
                           /[!@#$%^&*()+=-]$/.test(e.key) && e.preventDefault()

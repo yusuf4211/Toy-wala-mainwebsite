@@ -91,7 +91,7 @@ const MyAccount = () => {
             <nav aria-label="breadcrumb">
               <ol className="breadcrumb pl-sm-0 h5 main-heading custom-breadcrumb">
                
-              <li className="breadcrumb-item"><a href="/">Home</a></li>
+              <li className="breadcrumb-item"><Link href="/">Home</Link></li>
                 <li className="breadcrumb-item active" aria-current="page">
                   {ACTIVEACCOUNT==="myAccount"?("My Account"
                   ):null}
