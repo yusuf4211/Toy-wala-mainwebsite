@@ -169,7 +169,24 @@ const DeliveryAddressModal = () => {
   s_a[33] = " Achhnera | Agra | Akbarpur | Aliganj | Aligarh | Allahabad | Ambedkar Nagar | Amethi | Amiliya | Amroha | Anola | Atrauli | Auraiya | Azamgarh | Baberu | Badaun | Baghpat | Bagpat | Baheri | Bahraich | Ballia | Balrampur | Banda | Bansdeeh | Bansgaon | Bansi | Barabanki | Bareilly | Basti | Bhadohi | Bharthana | Bharwari | Bhogaon | Bhognipur | Bidhuna | Bijnore | Bikapur | Bilari | Bilgram | Bilhaur | Bindki | Bisalpur | Bisauli | Biswan | Budaun | Budhana | Bulandshahar | Bulandshahr | Capianganj | Chakia | Chandauli | Charkhari | Chhata | Chhibramau | Chirgaon | Chitrakoot | Chunur | Dadri | Dalmau | Dataganj | Debai | Deoband | Deoria | Derapur | Dhampur | Domariyaganj | Dudhi | Etah | Etawah | Faizabad | Farrukhabad | Fatehpur | Firozabad | Garauth | Garhmukteshwar | Gautam Buddha Nagar | Ghatampur | Ghaziabad | Ghazipur | Ghosi | Gonda | Gorakhpur | Gunnaur | Haidergarh | Hamirpur | Hapur | Hardoi | Harraiya | Hasanganj | Hasanpur | Hathras | Jalalabad | Jalaun | Jalesar | Jansath | Jarar | Jasrana | Jaunpur | Jhansi | Jyotiba Phule Nagar | Kadipur | Kaimganj | Kairana | Kaisarganj | Kalpi | Kannauj | Kanpur | Karchhana | Karhal | Karvi | Kasganj | Kaushambi | Kerakat | Khaga | Khair | Khalilabad | Kheri | Konch | Kumaon | Kunda | Kushinagar | Lalganj | Lalitpur | Lucknow | Machlishahar | Maharajganj | Mahoba | Mainpuri | Malihabad | Mariyahu | Math | Mathura | Mau | Maudaha | Maunathbhanjan | Mauranipur | Mawana | Meerut | Mehraun | Meja | Mirzapur | Misrikh | Modinagar | Mohamdabad | Mohamdi | Moradabad | Musafirkhana | Muzaffarnagar | Nagina | Najibabad | Nakur | Nanpara | Naraini | Naugarh | Nawabganj | Nighasan | Noida | Orai | Padrauna | Pahasu | Patti | Pharenda | Phoolpur | Phulpur | Pilibhit | Pitamberpur | Powayan | Pratapgarh | Puranpur | Purwa | Raibareli | Rampur | Ramsanehi Ghat | Rasara | Rath | Robertsganj | Sadabad | Safipur | Sagri | Saharanpur | Sahaswan | Sahjahanpur | Saidpur | Salempur | Salon | Sambhal | Sandila | Sant Kabir Nagar | Sant Ravidas Nagar | Sardhana | Shahabad | Shahganj | Shahjahanpur | Shikohabad | Shravasti | Siddharthnagar | Sidhauli | Sikandra Rao | Sikandrabad | Sitapur | Siyana | Sonbhadra | Soraon | Sultanpur | Tanda | Tarabganj | Tilhar | Unnao | Utraula | Varanasi | Zamania ";
   s_a[34] = " Almora | Bageshwar | Bhatwari | Chakrata | Chamoli | Champawat | Dehradun | Deoprayag | Dharchula | Dunda | Haldwani | Haridwar | Joshimath | Karan Prayag | Kashipur | Khatima | Kichha | Lansdown | Munsiari | Mussoorie | Nainital | Pantnagar | Partapnagar | Pauri Garhwal | Pithoragarh | Purola | Rajgarh | Ranikhet | Roorkee | Rudraprayag | Tehri Garhwal | Udham Singh Nagar | Ukhimath | Uttarkashi ";
   s_a[35] = " Adra | Alipurduar | Amlagora | Arambagh | Asansol | Balurghat | Bankura | Bardhaman | Basirhat | Berhampur | Bethuadahari | Birbhum | Birpara | Bishanpur | Bolpur | Bongoan | Bulbulchandi | Burdwan | Calcutta | Canning | Champadanga | Contai | Cooch Behar | Daimond Harbour | Dalkhola | Dantan | Darjeeling | Dhaniakhali | Dhuliyan | Dinajpur | Dinhata | Durgapur | Gangajalghati | Gangarampur | Ghatal | Guskara | Habra | Haldia | Harirampur | Harishchandrapur | Hooghly | Howrah | Islampur | Jagatballavpur | Jalpaiguri | Jhalda | Jhargram | Kakdwip | Kalchini | Kalimpong | Kalna | Kandi | Karimpur | Katwa | Kharagpur | Khatra | Krishnanagar | Mal Bazar | Malda | Manbazar | Mathabhanga | Medinipur | Mekhliganj | Mirzapur | Murshidabad | Nadia | Nagarakata | Nalhati | Nayagarh | Parganas | Purulia | Raiganj | Rampur Hat | Ranaghat | Seharabazar | Siliguri | Suri | Takipur | Tamluk";
-    return (
+   
+  
+  
+  
+ 
+  
+  const maxLengthCheck = (object) => {
+    if (object.target.value.length > object.target.maxLength) {
+      object.target.value = object.target.value.slice(
+        0,
+        object.target.maxLength
+      );
+    }
+  };
+  
+  
+  
+  return (
        
       <div className="modal fade custom-modal" id="add-delivery-address-modal"  data-keyboard="false" data-backdrop="static" tabIndex={-1} role="dialog" aria-labelledby="add-delivery-address-modal-title" aria-hidden="true">
       <div className="modal-dialog modal-dialog-centered" role="document">
@@ -206,14 +223,30 @@ const DeliveryAddressModal = () => {
                   <div className="col-md-6">
                     <div className="form-group pt-3 mx-auto">
                       <div className="input-group mb-4">
-                        <input value={address.firstName}   onChange={handleChange4("firstName")}   required={true} type="text" className="form-control" placeholder="First Name" />
+                        <input
+                        
+                        maxLength="100"
+                        onInput={maxLengthCheck}
+                        onKeyDown={(e) =>
+                          /[0-9!@#$%^&*()+=-]$/.test(e.key) && e.preventDefault()
+                        }
+                        
+                        value={address.firstName}   onChange={handleChange4("firstName")}   required={true} type="text" className="form-control" placeholder="First Name" />
                       </div>
                     </div>
                   </div>
                   <div className="col-md-6">
                     <div className="form-group pt-3 mx-auto">
                       <div className="input-group mb-4">
-                        <input value={address.lastName} onChange={handleChange4("lastName")} required={true} type="text" className="form-control" placeholder="Last Name" />
+                        <input
+
+                        maxLength="100"
+                        onInput={maxLengthCheck}
+                        onKeyDown={(e) =>
+                          /[0-9!@#$%^&*()+=-]$/.test(e.key) && e.preventDefault()
+                        }
+
+                        value={address.lastName} onChange={handleChange4("lastName")} required={true} type="text" className="form-control" placeholder="Last Name" />
                       </div>
                     </div>
                   </div>
@@ -267,7 +300,16 @@ const DeliveryAddressModal = () => {
                          required={true} 
                          value={address.pincode}
                          name="phoneNumber" id="phoneNumber" title="Please use a 6 digit ZipCode" pattern="[0-9]{6}"  maxLength={6} minLength={6} 
-                         type="text" className="form-control" placeholder="Postal Code" />
+                         type="number"
+                         className="form-control"
+                         placeholder="Postal Code"
+                
+                         maxLength="6"
+                        onInput={maxLengthCheck}
+                        onKeyDown={(e) =>
+                          /[!@#$%^&*()+=-]$/.test(e.key) && e.preventDefault()
+                        }
+                         />
                       </div>
 
                     </div>

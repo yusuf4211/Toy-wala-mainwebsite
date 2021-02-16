@@ -134,7 +134,10 @@ useEffect(()=>{
               <div className="input-group input-group-lg disabled-true inputs user-name">
                 <input onChange={handleChange1("firstName")} required={true} type="text" className="form-control bg-none p-0" value={profile.firstName} size={18} aria-describedby="basic-addon1" />
                 <div className="input-group-append">
-                  <button type className="bg-none pb-1 border-0 text-danger save-details cancel"><i className="ti-close" /></button>
+                  <button type className="bg-none pb-1 border-0 text-danger save-details cancel  action-icon">
+                  {/* <i className="ti-close" /> */}
+                  <i class="fa fa-times"></i>
+                  </button>
                   <button onClick={()=>{
                     if(profile.firstName==="")
                     addToast("Please Enter Your Name", { appearance: "warning", autoDismiss: true });
@@ -142,7 +145,10 @@ useEffect(()=>{
                     let obj={firstName:profile.firstName,
                       lastName:"",
                   bio:LOADPROFILE.bio}
-                    dispatch(updateprofile(obj,addToast))}} type className="bg-none pb-1 border-0 text-success save-details"><i className="ti-check" /></button>
+                    dispatch(updateprofile(obj,addToast))}} type className="bg-none pb-1 border-0 text-success save-details  action-icon">
+                    {/* <i className="ti-check" /> */}
+                    <i class="fas fa-check"></i>
+                    </button>
                   <button type className="bg-none pb-1 border-0 text-warning edit-details"><i className="fas fa-edit" /></button>
                 </div>
               </div>
@@ -183,7 +189,10 @@ useEffect(()=>{
           <div className="row">
             <div className="form-group col-12 inputs disabled-true user-bio">
               <label className="d-flex align-items-center"><span>Bio</span> 
-                <button type className="bg-none pb-1 border-0 text-danger save-details cancel"><i className="ti-close" /></button>
+                <button type className="bg-none pb-1 border-0 text-danger save-details cancel  action-icon">
+                {/* <i className="ti-close" /> */}
+                <i class="fa fa-times"></i>
+                </button>
                 <button  onClick={()=>{
                    if(profile.bio==="")
                    {
@@ -195,7 +204,10 @@ useEffect(()=>{
                    }
                     let obj={firstName:LOADPROFILE.firstName,
                   bio:profile.bio}
-                    dispatch(updateprofile(obj,addToast))}}  type className="bg-none pb-1 border-0 text-success save-details"><i className="ti-check" /></button>
+                    dispatch(updateprofile(obj,addToast))}}  type className="bg-none pb-1 border-0 text-success save-details  action-icon">
+                    {/* <i className="ti-check" /> */}
+                    <i class="fas fa-check"></i>
+                    </button>
                 <button type className="bg-none pb-1 border-0 text-warning edit-details"><i className="fas fa-edit" /></button>
               </label>
               <textarea onChange={handleChange1("bio")} className="form-control bg-none px-4" rows={3} value={profile.bio} />
