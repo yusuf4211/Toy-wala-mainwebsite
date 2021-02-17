@@ -3308,6 +3308,7 @@ html {
   background: transparent;
   border-bottom-color: #e56c25;
   color: #e56c25;
+  font-weight: bold;
 }
 
 .custom-modal-body .social-icons .btn {

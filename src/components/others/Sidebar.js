@@ -1,12 +1,12 @@
-import React,{useState} from 'react';
+import React,{useState, useEffect} from 'react';
 import '../../style/css/custom.css';
 import { createMuiTheme } from '@material-ui/core/styles';
 import { ThemeProvider } from '@material-ui/styles';
 import Slider from '@material-ui/core/Slider';
 import {  useSelector,useDispatch } from "react-redux";
 import { useHistory } from 'react-router-dom';
-import{subcategoryslug} from '../../actions/homepage'
-import{loadProductbycategory, pricefilter} from '../../actions/product'
+import{subcategoryslug,categoryslug} from '../../actions/homepage'
+import{loadProductbycategory,loadSubcategorybycategory, pricefilter} from '../../actions/product'
 
 const Sidebar = () => {
 
@@ -52,6 +52,33 @@ const Sidebar = () => {
   
   // const [active5, setActive5]=useState(true);
 
+ useEffect(() => {
+     if((window.location.href.split("/")).length===5)
+     {
+       console.log("here")
+    
+      dispatch(categoryslug((window.location.href.split("/"))[4]))
+      dispatch(subcategoryslug(null))
+      setActive(null)
+
+      dispatch(loadSubcategorybycategory())
+      dispatch(loadProductbycategory())
+
+     }
+     if((window.location.href.split("/")).length===6)
+     {
+      dispatch(categoryslug((window.location.href.split("/"))[4]))
+      dispatch(loadSubcategorybycategory())
+      dispatch(subcategoryslug((window.location.href.split("/"))[5]))
+      setActive((window.location.href.split("/"))[5])
+      dispatch(loadProductbycategory())
+      
+     }
+    
+
+   
+  }, [dispatch,CATSLUG]);
+
     return (
       <div className="col-xxxl-2 col-xl-2">
       <aside className="collapse sidebar-filter" id="sidebar-filter">
@@ -68,8 +95,24 @@ const Sidebar = () => {
           </div>
           <div className="sidebar-filter-body">
             <div className="pt-3 product-categories">
-              <p className="text-dark font-weight-medium mb-0 py-2 text-uppercase pb-4 mt-2">Category</p>
+            
 
+              {SUBCATEGORY && SUBCATEGORY.length > 0 ? 
+              <>
+              <p className="text-dark font-weight-medium mb-0 py-2 text-uppercase pb-4 mt-2">Sub Category</p>
+              
+              <div className="custom-control custom-checkbox mb-3">
+                <input onClick={()=>{
+                  if(authenticated===true)
+                    history.replace("/toyvala-shop/"+CATSLUG+"/");
+                    else
+                    history.replace("/shop/"+CATSLUG+"/");
+                  dispatch(loadProductbycategory())}} type="checkbox" className="custom-checkbox-input" id="all" />
+                <label className="custom-checkbox-label" htmlFor="all">All</label>
+              </div>
+              
+              </>
+               :null}
 
 
 {SUBCATEGORY && SUBCATEGORY.length > 0
@@ -108,7 +151,7 @@ const Sidebar = () => {
                   </>
                                 );
                               })
-                              : null}
+                              :null}
 
 
 

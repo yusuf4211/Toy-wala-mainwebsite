@@ -97,3 +97,59 @@ input::-webkit-inner-spin-button {
 main {
     margin-bottom: 0px !important;
 }
+
+// billing detail cart style
+.billing-detail-bill {
+    font-family: Montserrat;
+    font-style: normal;
+    font-weight: 600;
+    font-size: 12px;
+    line-height: 15px;
+    color: #424453;
+}
+
+// cms pages style
+.cms-page {
+    p {
+        font-family: Montserrat;
+        font-style: normal;
+        font-weight: 500;
+        font-size: 14px;
+        line-height: 26px;
+        letter-spacing: 0.02em;
+        color: #4F4F4F;
+    }
+
+    h5 {
+        font-family: Montserrat;
+        font-style: normal;
+        font-weight: bold;
+        font-size: 24px;
+        line-height: 26px;
+        letter-spacing: 0.02em;
+        color: #1F1F1F;
+    }
+
+    .img-holder {
+        img {
+            width: 80%;
+        }
+    }
+}
+
+// text gray color
+.text-gray-color {
+
+    color: #B9B9B9;
+}
+
+.or {
+    font-family: Montserrat;
+    font-style: normal;
+    font-weight: 600;
+    font-size: 18px;
+    line-height: 22px;
+    color: #B9B9B9;
+}
+
+// button style

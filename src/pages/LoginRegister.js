@@ -406,7 +406,7 @@ const LoginRegister = () => {
                     <img src="/assets/images/icons/google-icon.png" alt="" />
                   </button>
                 </div>{/*Social Login */}
-                <div className="text-dark-gray text-center py-4">OR </div>
+                <div className="or text-center py-4">OR </div>
                 <form onSubmit={handleSubmit}>
                   <div className="form-group col-11 mx-auto pt-3">
                     <div className="input-group mb-4">
@@ -440,7 +440,7 @@ const LoginRegister = () => {
                   </div>
                   {<p style={{color:"red",justifyContent:"center",marginLeft:"120px",alignItems:"center"}}>{error2}</p>}
                   <div className="col-sm-8 mx-auto pt-3">
-                    <button type="submit" className="btn btn-primary btn-block mb-4">Login</button>
+                    <button type="submit" className="btn btn-primary btn-block mb-4 py-3">Login</button>
                     <button  onClick={()=>{
                 setError1("")
                 setError2("")
@@ -455,7 +455,7 @@ const LoginRegister = () => {
                 lastName: ''})
                 setSignin({  loginId: '',
                 loginPassword: ''})
-              }} className="btn btn-outline-primary btn-block mb-4 remove-active" data-toggle="pill" data-target="#login-with-otp">Login with OTP</button>
+              }} className="btn btn-outline-primary btn-block mb-4 remove-active py-3" data-toggle="pill" data-target="#login-with-otp">Login with OTP</button>
                   </div>
                 </form>
               </div>
@@ -468,7 +468,7 @@ const LoginRegister = () => {
                     <img src="/assets/images/icons/google-icon.png" alt="" />
                   </button>
                 </div>{/*Social Login */}
-                <div className="text-dark-gray text-center py-4">OR </div>
+                <div className="or text-center py-4">OR </div>
                 <form onSubmit={handleSubmit1}>
                   <div className="form-group col-11 mx-auto pt-3">
                     <div className="input-group mb-4">
@@ -548,7 +548,7 @@ pattern="^([a-zA-Z0-9_\-\.]+)@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.)|(([a-zA-
                     </div>
                   </div>
                   <div className="col-sm-8 mx-auto pt-3">
-                    <button type="submit" className="btn btn-primary btn-block mb-4"  >Signup</button>
+                    <button type="submit" className="btn btn-primary btn-block mb-4 py-3"  >Signup</button>
                     <button style={{display:"none"}} ref={myRefname1} type="submit" className="btn btn-primary btn-block mb-4" data-target="#change-mobile-number-modal" data-toggle="modal" aria-expanded="false" aria-controls="change-mobile-number-modal-title" data-dismiss="modal" aria-label="Close">Receive OTP</button>
 
                     {<p style={{color:"red",justifyContent:"center",alignItems:"center"}}>{error1}</p>}

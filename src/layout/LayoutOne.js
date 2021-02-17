@@ -37,7 +37,7 @@ const Layout = (props) => {
         }>
                 <Categories/>
                 </Suspense>
-                <section className="py-0  bg-lighter-gray">
+                {/* <section className="py-0  bg-lighter-gray">
         <div className="container">
           <div className="row py-3">
             <nav aria-label="breadcrumb">
@@ -48,7 +48,7 @@ const Layout = (props) => {
             </nav>
           </div>
           </div>
-      </section>
+      </section> */}
             {props.children}
             <Cart/>
             {/* <ImportantDetails/> */}

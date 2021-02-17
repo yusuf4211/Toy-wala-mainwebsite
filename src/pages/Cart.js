@@ -51,11 +51,12 @@ useEffect(() => {
                 {CARTITEMS&&CARTITEMS.length===0?(  <div className="sidebar-cart-body d-flex align-items-center justify-content-center full-height">
                 <div className="card text-center">
                   <div className="empty-cart-img">
-                    <img src="/assets/images/icons/empty-cart.png" alt="" className="img-cat" />                </div>
+                    <img src="/assets/images/icons/empty-cart.png" alt="" className="img-cat" />               
+                   </div><br/>
                   <div className="card-body">
-                  <p className="empty-cart">Your Cart is Empty</p><br/>
-                    <p className="text-gray empty-cart-p">You haven't added any toys item in your cart yet!</p>
-                    <Link to="/" className="btn btn-primary mt-3">Browse Products</Link>
+                  <p className="empty-cart">Your Cart is Empty</p>
+                    <p className="text-gray empty-cart-p">You haven't added any toys item in your cart yet!</p><br/>
+                    <Link to="/" className="btn btn-primary btn-block mt-3 py-3">Browse Products</Link>
                   </div>
                 </div>
               </div> ):null}
@@ -76,7 +77,8 @@ useEffect(() => {
                                       {/* <img src="assets/images/product/roasted-cashew.png" alt="" className="img-fluid" /> */}
                                     </div>
                                     <div className="col col-max-xxs-12 flex-column justify-content-between pr-0">
-                                      <div className="text-dark small font-weight-medium">{value.productCatalogue.name} <span className="text-gray d-block text-uppercase">  <small> {value.selectedVariant.variant[0]?value.selectedVariant.variant[0].parentVariant.variantName:""}
+                                      <div className="text-dark small font-weight-medium text-capitalize">{value.productCatalogue.name} <span className="text-gray d-block text-uppercase"> 
+                                      <small> {value.selectedVariant.variant[0]?value.selectedVariant.variant[0].parentVariant.variantName:""}
                     {value.selectedVariant.variant[0]?"-":""}
                 {value.selectedVariant.variant[0]?value.selectedVariant.variant[0].value:""}</small><br></br>
                 <small>{value.selectedVariant.variant[1]?" "+value.selectedVariant.variant[1].parentVariant.variantName:""}
@@ -138,7 +140,7 @@ useEffect(() => {
                 </div> */}
             {CARTITEMS&&CARTITEMS.length>0&&CARTDETAIL!==null?( <div className="card pt-0 billing font-weight-medium">
                   <div className="row justify-content-between align-items-center">
-                    <div className="col">Billing</div>
+                   <div className="col mt-2">Billing</div>
                     {/* <div className="col-auto">
                       <div className="custom-control custom-checkbox">
                         <input type="checkbox" className="custom-checkbox-input" id="arjoi points" />
@@ -149,24 +151,24 @@ useEffect(() => {
                 </div>):null}   
                 {CARTITEMS&&CARTITEMS.length>0&&CARTDETAIL!==null?(<>
                   <div className="card py-2 billing-detail">
-                  <div className="d-flex justify-content-between py-2">
+                  <div className="d-flex justify-content-between py-2 billing-detail-bill">
                     <div>Sub Total</div>
                     <div><span>₹</span><span>{CARTDETAIL.sub_total.toFixed(2)}</span></div>
                   </div>
-                  <div className="d-flex justify-content-between py-2">
+                  <div className="d-flex justify-content-between py-2 billing-detail-bill">
                     <div>Delivery Charges</div>
                     <div><span>₹</span><span>0</span></div>
                   </div>
-                  <div className="d-flex justify-content-between py-2">
+                  <div className="d-flex justify-content-between py-2 billing-detail-bill">
                     <div>Tax</div>
                     <div><span>₹</span><span>{CARTDETAIL.tax.toFixed(2)}</span></div>
                   </div>
-                  <div className="d-flex justify-content-between py-2 border-top">
-                    <div>Grand Total</div>
+                  <div className="d-flex justify-content-between py-2 billing-detail-bill border-top">
+                    <div>Total Payable</div>
                     <div><span>₹</span><span>{CARTDETAIL.total.toFixed(2)}</span></div>
                   </div>  
                 </div>
-                <div className="card mt-3"><a href="/checkout" className="btn btn-primary btn-block">Proceed to Pay <span>₹</span><span>{CARTDETAIL.total.toFixed(2)}</span></a></div>
+                <div className="card mt-3"><a href="/checkout" className="btn btn-primary btn-block py-3">Proceed to Pay <span>₹</span><span>{CARTDETAIL.total.toFixed(2)}</span></a></div>
              
                 </>):null}
                 </div>

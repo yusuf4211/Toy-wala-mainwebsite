@@ -1,6 +1,6 @@
 import React, {useEffect} from 'react';
 import Layout from '../../layout/LayoutOne';
-
+import {Link} from 'react-router-dom';
 const DeliveryInfo = () => {
 
   useEffect(() => {
@@ -17,7 +17,7 @@ const DeliveryInfo = () => {
           <div class="row">
             <nav aria-label="breadcrumb">
               <ol class="breadcrumb pl-sm-0 main-heading custom-breadcrumb">
-                <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+              <li class="breadcrumb-item"><Link to="/">Home</Link></li>
                 <li class="breadcrumb-item active" aria-current="page">Delivery Information</li>
               </ol>
             </nav>
@@ -25,7 +25,7 @@ const DeliveryInfo = () => {
         </div>
       </div>
 
-      <section class="pt-4 px-lg-5 px-md-4 px-3">
+      <section class="pt-4 px-lg-0 px-md-0 px-3 cms-page">
         <div class="container-fluid pb-4 px-md-0 pl-sm-3">
           <div class="row">
             <div class="col-auto">
