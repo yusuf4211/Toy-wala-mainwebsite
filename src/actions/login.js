@@ -72,6 +72,7 @@ export function logoutUser() {
   localStorage.clear();
   return (dispatch) => {
     dispatch(loginSuccess({}));
+    dispatch(verifyState(false));
     dispatch(authenticated(false));
     dispatch(isError(false));
     dispatch(errorMessage(null));

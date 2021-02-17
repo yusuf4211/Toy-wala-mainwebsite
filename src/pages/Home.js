@@ -51,6 +51,7 @@ const Home = () => {
     else {
         setModalIsOpen(false)
     }
+
 }, [sessionExpiry])
 
     return (
@@ -75,8 +76,10 @@ const Home = () => {
           </div>
           <div className="col-sm-8 mx-auto mb-4">
              <button 
-              onClick={()=>{setModalIsOpen(false)
-                  dispatch(sessionexpire(false))}}
+              onClick={()=>{
+                dispatch(sessionexpire(false))
+                setModalIsOpen(false)
+                  }}
               className="btn btn-primary btn-block mb-4">Ok</button>
           </div>
         </div>
@@ -101,71 +104,3 @@ const Home = () => {
 }
 
 export default Home;
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-// import React, { useEffect } from 'react'
-// import Layout from '../layout/Layout';
-// import Categories from '../components/others/Categories'
-// import '../style/css/custom.css'
-
-
-
-// const Home = () => {
-   
-
-
-//     useEffect(()=>{
-      
-//      },[])
-
-//     return (
-//         <Layout>
-//           <Categories/>
-     
-
-//         </Layout>
-//     )
-// }
-
-// export default Home;

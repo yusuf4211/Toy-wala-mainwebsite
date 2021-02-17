@@ -40,7 +40,7 @@ const ProductInfoView = () => {
         <h5 className="product-name" id="product-name">
             {PRODUCTBYSLUG!==null?(PRODUCTBYSLUG.catalogueName):""}
         </h5>
-        <p className="text-gray">By {PRODUCTBYSLUG!==null?(" "+PRODUCTBYSLUG.postedBy.owner):""}</p><br/>
+        <p className="text-gray">By Toyvala</p><br/>
         <p className="text-gray">Product MRP: <span className="cross"><span> ₹</span>{PRODUCTBYSLUG!==null?(PRODUCTBYSLUG.mrp):""}</span></p>
         <p>Offer price:
           <span><span>₹</span>{PRODUCTBYSLUG!==null?PRODUCTBYSLUG.price:""}</span> 

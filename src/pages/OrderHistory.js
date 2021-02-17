@@ -96,8 +96,8 @@ const OrderHistory = ({orders,load}) => {
                                          {showDate(value.createdOn)}
                                         </div>
                                         <div className="col">
-                                          Rs.{value.total}
-                                           {/* x{value.products[0].quantity} */}
+                                          {/* Rs.{value.total} */}
+                                           Rs.{value.products[0].quantity*value.products[0].price}
                                         </div>
                                      
                                         <div className="col">

@@ -270,7 +270,8 @@ if (redirect === true) {
                     {showDate(order.products[0].addedOn)}
                     </div>
                     <div className="col">
-                      Rs.{order.total}
+                      {/* Rs.{order.amount} */}
+                      Rs.{order.products[0].quantity*order.products[0].price}
                     </div>
                  
                     <div className="col">

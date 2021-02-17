@@ -12,6 +12,7 @@ import { useToasts } from "react-toast-notifications";
 import {  Modal } from 'react-bootstrap';
 import { Link} from 'react-router-dom';
 import {deletewishlist} from '../actions/wishlist'
+import {ActiveAccount} from './../actions/address'
 
 // import '../style/scss/custom.scss'
 import DeliveryAddressModal from '../components/others/DeliveryAddressModal'
@@ -201,7 +202,9 @@ const Order = () => {
           <Link to="/my-account">
              <button 
               onClick={()=>{setModalShow(false);
-              localStorage.setItem('ActiveAccount', 'myOrder')}}
+              // localStorage.setItem('ActiveAccount', 'myOrder')
+            dispatch(ActiveAccount('myAccount'))
+              }}
               className="btn btn-primary btn-block mb-4">Ok</button>
           </Link>
           </div>
@@ -520,15 +523,16 @@ const Order = () => {
                               <div>Delivery Charges</div>
                               <div><span>₹</span><span>0</span></div>
                             </div>
-                            <div className="d-flex justify-content-between py-2">
+                            {/* <div className="d-flex justify-content-between py-2">
                               <div>Tax</div>
                               <div><span>₹</span><span>{CARTDETAIL!==null?(CARTDETAIL.tax.toFixed(2)):null}</span></div>
-                            </div>
+                            </div> */}
                           </div>
                           <div className="card-footer bg-none">
                             <div className="d-flex justify-content-between">
                               <div>Amount Payable</div>
-                              <div><span>₹</span><span>{CARTDETAIL!==null?(CARTDETAIL.total.toFixed(2)):null}</span></div>
+                              {/* <div><span>₹</span><span>{CARTDETAIL!==null?(CARTDETAIL.total.toFixed(2)):null}</span></div> */}
+                               <div><span>₹</span><span>{CARTDETAIL!==null?(CARTDETAIL.sub_total.toFixed(2)):null}</span></div>
                             </div>
                           </div>
                         </div>

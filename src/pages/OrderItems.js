@@ -89,7 +89,7 @@ const OrderItems = ({items}) => {
                                                 <textarea value={updateRating.review1} required={true} onChange={(e)=>    setUpdateRating({ ...updateRating, review1: e.target.value })
 } name id rows={2} className="form-control bg-light-gray border-0" placeholder="Type  Here.." defaultValue={""} />
                                                 <div className="text-right col-12">
-                                                  <button data-dismiss="collapse" className="btn btn-sm my-3 btn-outline-primary">Cancel</button>
+                                                  <button data-dismiss="collapse" className="btn btn-sm my-3 btn-outline-primary">Cancel</button> &nbsp;
                                                   <button data-dismiss="collapse" className="btn btn-sm my-3 btn-primary">Submit</button>
                                                 </div>
                                               </form>

@@ -71,7 +71,7 @@ dispatch(fetchcart())
             <img src="/assets/images/logo_toyvala.png" alt="logo" className="logo toyvala-logo img-fluid"/>
             </Link>
           <div className="nav-btns nav-item ml-auto col px-0 px-ms-3 d-flex align-items-center justify-content-end"> 
-            <div className="input-group col-lg-2 col-md-3 col px-0 d-none d-sm-flex">
+            {/* <div className="input-group col-lg-2 col-md-3 col px-0 d-none d-sm-flex">
               <div className="input-group-prepend bg-none">
                 <label className="input-group-text bg-none border-0 text-primary" htmlFor="inputGroupSelect01"><i className="fas fa-map-marker-alt" /></label>
               </div>
@@ -81,7 +81,7 @@ dispatch(fetchcart())
                 <option value={2}>Two</option>
                 <option value={3}>Three</option>
               </select>
-            </div>
+            </div> */}
             <div className="col d-none d-md-block">
               <div className="input-group">
               <input type="search"               onKeyPress={event => {

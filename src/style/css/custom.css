@@ -1028,8 +1028,8 @@ p {
 .btn-outline-primary:focus,
 .btn-outline-primary:hover {
   color: #ffffff;
-  background-color: #F1C7BA;
-  border-color: #F1C7BA;
+  background-color: #e56c25 !important;
+  border-color: #e56c25 !important;
 }
 
 .btn-primary {
@@ -1046,8 +1046,8 @@ p {
 .btn-primary:focus,
 .btn-primary:hover {
   color: #ffffff;
-  background-color: #F1C7BA !important;
-  border-color: #F1C7BA !important;
+  background-color: #e56c25 !important;
+  border-color: #e56c25 !important;
 }
 
 .bg-primary {

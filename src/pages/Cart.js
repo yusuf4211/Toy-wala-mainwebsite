@@ -159,16 +159,18 @@ useEffect(() => {
                     <div>Delivery Charges</div>
                     <div><span>₹</span><span>0</span></div>
                   </div>
-                  <div className="d-flex justify-content-between py-2 billing-detail-bill">
+                  {/* <div className="d-flex justify-content-between py-2 billing-detail-bill">
                     <div>Tax</div>
                     <div><span>₹</span><span>{CARTDETAIL.tax.toFixed(2)}</span></div>
-                  </div>
+                  </div> */}
                   <div className="d-flex justify-content-between py-2 billing-detail-bill border-top">
                     <div>Total Payable</div>
-                    <div><span>₹</span><span>{CARTDETAIL.total.toFixed(2)}</span></div>
+                    {console.log("CARTDETAIL--->",CARTDETAIL)}
+                    <div><span>₹</span><span>{CARTDETAIL.sub_total.toFixed(2)}</span></div>
+                    {/* <div><span>₹</span><span>{CARTDETAIL.total.toFixed(2)}</span></div> */}
                   </div>  
                 </div>
-                <div className="card mt-3"><a href="/checkout" className="btn btn-primary btn-block py-3">Proceed to Pay <span>₹</span><span>{CARTDETAIL.total.toFixed(2)}</span></a></div>
+                <div className="card mt-3"><a href="/checkout" className="btn btn-primary btn-block py-3">Proceed to Pay <span>₹</span><span>{CARTDETAIL.sub_total.toFixed(2)}</span></a></div>
              
                 </>):null}
                 </div>

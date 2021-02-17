@@ -7,17 +7,17 @@ import{brandslug} from '../../actions/homepage'
 import loadjs from 'loadjs';
 import { useToasts } from 'react-toast-notifications';
 
-import {  useDispatch,useSelector } from "react-redux";
+import {  useDispatch } from "react-redux";
 
 // import { useToasts } from 'react-toast-notifications';
-import {searchproduct,title,searchbylocation,latitude,longitude,value} from '../../actions/product'
+import {searchproduct,title} from '../../actions/product'
 
 
 const Header = () => {
   const { addToast } = useToasts();
-  const {
-    VAL
-    } = useSelector((state) => state);
+  // const {
+  //   VAL
+  //   } = useSelector((state) => state);
   const dispatch=useDispatch()
   const [redirect, setRedirect] = useState(false);
  
@@ -53,29 +53,29 @@ const Header = () => {
    })
    });
     },[])
-    const handleChange=(e)=>{
-      console.log("rojam",e.target.value)
-      if(parseInt(e.target.value)===0)
-      {
-        dispatch(latitude(28.4595))
-        dispatch(longitude(77.0266))
-        dispatch(value(0))
-        dispatch(searchbylocation(28.4595,77.0266))
-        if(window.location.href.includes("store"))
-        return 0
-        setRedirect(true)
-      }
-      if(parseInt(e.target.value)===1)
-      {
-        dispatch(latitude(28.5355))
-        dispatch(longitude(77.3910))
-        dispatch(value(1))
-        dispatch(searchbylocation(28.5355,77.3910))
-        if(window.location.href.includes("store"))
-        return 0
-        setRedirect(true)
-      }
-    }
+    // const handleChange=(e)=>{
+    //   console.log("rojam",e.target.value)
+    //   if(parseInt(e.target.value)===0)
+    //   {
+    //     dispatch(latitude(28.4595))
+    //     dispatch(longitude(77.0266))
+    //     dispatch(value(0))
+    //     dispatch(searchbylocation(28.4595,77.0266))
+    //     if(window.location.href.includes("store"))
+    //     return 0
+    //     setRedirect(true)
+    //   }
+    //   if(parseInt(e.target.value)===1)
+    //   {
+    //     dispatch(latitude(28.5355))
+    //     dispatch(longitude(77.3910))
+    //     dispatch(value(1))
+    //     dispatch(searchbylocation(28.5355,77.3910))
+    //     if(window.location.href.includes("store"))
+    //     return 0
+    //     setRedirect(true)
+    //   }
+    // }
     if (redirect === true) {
       return <Redirect to={process.env.PUBLIC_URL + `/store`}/>
     }
@@ -89,7 +89,7 @@ const Header = () => {
           {/* <h4 className="mb-0 logo">LOGO</h4> */}
         </Link>
         <div className="nav-btns nav-item ml-auto col px-0 px-ms-3 d-flex align-items-center justify-content-end">
-          <div className="input-group col-lg-2 col-md-3 col px-0 d-none d-sm-flex">
+          {/* <div className="input-group col-lg-2 col-md-3 col px-0 d-none d-sm-flex">
             <div className="input-group-prepend bg-none">
               <label className="input-group-text bg-none border-0 text-white" htmlFor="inputGroupSelect01"><i className="fas fa-map-marker-alt" /></label>
             </div>
@@ -98,7 +98,7 @@ const Header = () => {
               <option value={0}>Gurugram</option>
                 <option value={1}>Noida</option>
             </select>
-          </div>
+          </div> */}
           <div className="col d-none d-md-block">
             <div className="input-group">
               <input type="search"

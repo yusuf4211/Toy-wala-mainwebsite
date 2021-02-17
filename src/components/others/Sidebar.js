@@ -19,7 +19,7 @@ const Sidebar = () => {
 
 
   const dispatch=useDispatch()
-  const [value, setValue] = React.useState([0, 1000000]);
+  const [value, setValue] = React.useState([0, 10000]);
   const muiTheme = createMuiTheme({
     overrides: {
       MuiSlider: {
@@ -115,43 +115,43 @@ const Sidebar = () => {
                :null}
 
 
-{SUBCATEGORY && SUBCATEGORY.length > 0
-                              ? SUBCATEGORY.map((value, index) => {
-                                console.log(("value---->", value))
-                                return (
-                                  <>
-                               
-                                  <div key={index} className="custom-control custom-checkbox mb-3">
-                                  <input type="checkbox"
-                                    className="custom-checkbox-input"
-                                    id={index} 
-                                    value={active}
-                                    checked={active===value.name}
-                                    onClick={()=>{
-                                      if(active===value.name){
-                                        setActive(null)
-                                      }else{
-                                        setActive(value.name)
-                                      }                                    
-                                     dispatch(subcategoryslug(value.slug))
-                                     if(authenticated===true)
-                                     history.replace("/toyvala-shop/"+CATSLUG+"/"+ value.slug, CATSLUG+"/"+ value.slug);
-                                     else
-                                     history.replace("/shop/"+CATSLUG+"/"+ value.slug, CATSLUG+"/"+ value.slug);
-                                     dispatch(loadProductbycategory())
-                                  
-                                    }}
-                                  
-                                  />
-                                  <label className="custom-checkbox-label" htmlFor={index}>{value.name}</label>
-                                </div>
+            {SUBCATEGORY && SUBCATEGORY.length > 0
+                ? SUBCATEGORY.map((value, index) => {
+                  console.log(("value---->", value))
+                  return (
+                    <>
+                  
+                    <div key={index} className="custom-control custom-checkbox mb-3">
+                    <input type="checkbox"
+                      className="custom-checkbox-input"
+                      id={index} 
+                      value={active}
+                      checked={active===value.name}
+                      onClick={()=>{
+                        if(active===value.name){
+                          setActive(null)
+                        }else{
+                          setActive(value.name)
+                        }                                    
+                        dispatch(subcategoryslug(value.slug))
+                        if(authenticated===true)
+                        history.replace("/toyvala-shop/"+CATSLUG+"/"+ value.slug, CATSLUG+"/"+ value.slug);
+                        else
+                        history.replace("/shop/"+CATSLUG+"/"+ value.slug, CATSLUG+"/"+ value.slug);
+                        dispatch(loadProductbycategory())
+                    
+                      }}
+                    
+                    />
+                    <label className="custom-checkbox-label" htmlFor={index}>{value.name}</label>
+                  </div>
 
 
              
                   </>
-                                );
-                              })
-                              :null}
+                      );
+                    })
+                    :null}
 
 
 
@@ -245,7 +245,7 @@ const Sidebar = () => {
                   getAriaValueText={valuetext}
                   step={10}
                   min={0}
-                  max={1000000}
+                  max={10000}
                 />
             </ThemeProvider>
         <div className='row mr-10'>

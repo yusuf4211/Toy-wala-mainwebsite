@@ -77,7 +77,7 @@ const WishListCard = ({wishlist}) => {
                     </div>
                 </div>
                 <div className="col-md-20 col-9 py-md-3 py-1 d-md-flex justify-content-center align-items-center">
-                  <div className="col-12 text-md-right px-0">
+                  <div className="col-12 text-md-center px-0">
                     <p className="font-weight-medium mb-0">{value.productCatalogue!==null?(value.productCatalogue.name):null}</p>
                     <p className="text-gray">  <small> {value.selectedVariant.variant[0]?value.selectedVariant.variant[0].parentVariant.variantName:""}
                     {value.selectedVariant.variant[0]?"-":""}
