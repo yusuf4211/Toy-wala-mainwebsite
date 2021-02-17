@@ -19,9 +19,7 @@ import Cart from '../pages/Cart'
 const Categories = lazy(() => import('../components/others/Categories'));
 
 const Layout = (props) => {
-  const {
- CATSLUG,authenticated,GLOBALTITLE
-   } = useSelector((state) => state);
+  const {authenticated} = useSelector((state) => state);
     return (
         <>
   {authenticated?(<HeaderOne />):(<Header />)} 
