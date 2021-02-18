@@ -21,8 +21,7 @@ export const BRAND_URL = '/brand/load'
 export const PRODUCT_URL = '/products/load'
 export const PRODUCT_BY_SLUG = '/products/load-by-slug'
 export const PRODUCT_REVIEW_URL = '/products/load-product-reviews'
-export const SMART_BUY_URL = '/products/smart-buy'
-export const EMPTY_CART_URL = '/products/empty-cart'
+
 
 // Filter Data
 export const FILTER_URL = ''
@@ -38,6 +37,11 @@ export const ADD_CART_URL = '/products/add-cart'
 export const REMOVE_CART_URL = '/products/remove-cart'
 export const UPDATE_CART_URL = '/products/update-cart'
 export const LOAD_CART_URL = '/products/load-cart'
+export const BUY_NOW_CART_URL = '/products/buy-now-cart'
+export const REORDER_CART_URL = '/products/re-order-cart'
+
+export const SMART_BUY_URL = '/products/smart-buy'
+export const EMPTY_CART_URL = '/products/empty-cart'
 
 export const ADD_ADDRESS_URL = 'profile/add-address'
 export const REMOVE_ADDRESS_URL = '/profile/delete-address'

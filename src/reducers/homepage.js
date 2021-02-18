@@ -1,37 +1,42 @@
 import {
-  NAVBARDATA,HOMESECTIONDATA,CATEGORYSLUG,SUBCATEGORYSLUG,BRANDSLUG,EMAIL
-  } from '../constants/types';
-  
-  
-  export function NAVDATA(state = [], action) {
-    switch (action.type) {
-      case NAVBARDATA:
-        return action.navbardata;
-      default:
-        return state;
-    }
-  }
+  NAVBARDATA,HOMESECTIONDATA,CATEGORYSLUG,SUBCATEGORYSLUG,BRANDSLUG,EMAIL,SUBCATDATA
+} from '../constants/types';
 
-  export function MAILS(state = [], action) {
-    switch (action.type) {
-      case EMAIL:
-        return action.email;
-      default:
-        return state;
-    }
-  }
 
-  export function HOMEDATA(state = [], action) {
-    switch (action.type) {
-      case HOMESECTIONDATA:
-        return action.homedata;
-      default:
-        return state;
-    }
+export function NAVDATA(state = [], action) {
+  switch (action.type) {
+    case NAVBARDATA:
+      return action.navbardata;
+    default:
+      return state;
   }
-  
- 
-  
+}
+
+export function SUBCATEGORYDATAS(state = [], action) {
+  switch (action.type) {
+    case SUBCATDATA:
+      return action.subcat;
+    default:
+      return state;
+  }
+}
+export function MAILS(state = [], action) {
+  switch (action.type) {
+    case EMAIL:
+      return action.email;
+    default:
+      return state;
+  }
+}
+export function HOMEDATA(state = [], action) {
+  switch (action.type) {
+    case HOMESECTIONDATA:
+      return action.homedata;
+    default:
+      return state;
+  }
+}
+
 export function CATSLUG(state = null, action) {
   switch (action.type) {
     case CATEGORYSLUG:

@@ -1,36 +1,49 @@
-import React from 'react';
+import React,{useState,useEffect} from 'react';
 // import shopList from '../wrapper/shop/ShopList';
 import Layout from '../layout/LayoutOne';
-// import '../style/shop.scss';
-import {Link} from 'react-router-dom';
+import '../style/css/pagination.scss';
+
 import ProductCard from '../components/others/ProductCard';
+import { useSelector,useDispatch } from 'react-redux';
+import{loadProductbycategory,activepage, sortpagination} from '../actions/product'
 
 import Sidebar from '../components/others/Sidebar'
 import Sorting from '../components/others/Sorting'
-import {  useSelector } from "react-redux";
+import {useHistory } from 'react-router-dom';
+
+import Pagination from "react-js-pagination";
 const Shop = () => {
+  const { PRODUCTTOTAL,PAGINATION} = useSelector(state => state);
+  const history = useHistory();
+  const pageCount = new URLSearchParams(window.location.search).get('page');
+  const dispatch=useDispatch()
 
-  const {
-    CATSLUG,GLOBALTITLE
-      } = useSelector((state) => state);
+  const [activePage, setActivePage] = useState(1);
+  const handlePageChange = (pageNumber) => {
+    dispatch(activepage(pageNumber))
+    let currentUrlParams = new URLSearchParams(window.location.search);
+    currentUrlParams.set('page', pageNumber);
+    history.push(window.location.pathname + "?" + currentUrlParams.toString());
+    setActivePage(pageNumber);
+    if(PAGINATION===1)
+    dispatch(loadProductbycategory())
+    if(PAGINATION===3)
+    dispatch(sortpagination())
+  }
+  useEffect(() => {
+    dispatch(activepage(parseInt(pageCount)))
 
+    setActivePage(parseInt(pageCount));
+    if(PAGINATION===1)
+    dispatch(loadProductbycategory())
+    if(PAGINATION===3)
+    dispatch(sortpagination())
+  }, [dispatch,pageCount,PAGINATION]);
 
     return (
         <Layout>
-       
-             <section className="pt-0">
-        <div className="container-fluid px-md-5 mx-sm-3">
-
-        <div class="row">
-            <nav aria-label="breadcrumb">
-              <ol class="breadcrumb h5 custom-breadcrumb">
-                <li class="breadcrumb-item"><Link to="/">Home</Link></li>
-                <li class="breadcrumb-item active" aria-current="page">{GLOBALTITLE!==null?"STORE":CATSLUG}</li>
-              </ol>
-            </nav>
-          </div>
-
-
+             <section className="pt-4">
+        <div className="container">
           <div className="row">
            <Sidebar/>
             <div className="col-xxxl-10 col-xl-10 pr-sm-0">
@@ -38,25 +51,34 @@ const Shop = () => {
               <div className="row">
                <ProductCard/>
               </div>{/* row */}
-              <div class="row justify-content-center mx-0">
-                  <nav>
-                    <ul class="pagination">
-                      <li class="page-item p-4">
-                        <a class="page-link" href="#!" tabindex="-1">
-                          <span class="ti-angle-left"></span>
-                        </a>
-                      </li>
-                      <li class="page-item p-4">
-                        <a class="page-link" href="#!">
-                          <span class="ti-angle-right"></span>
-                        </a>
-                      </li>
-                    </ul>
-                  </nav>
+              <div className="row justify-content-center mx-0">
+              <div
+                  className="pro-pagination-style active text-center mt-100"
+                  style={{ display: "flex" }}
+                >
+                  {" "}
+                  <Pagination
+                    activePage={activePage}
+                    itemsCountPerPage={16}
+                    totalItemsCount={PRODUCTTOTAL}
+                    pageRangeDisplayed={5}
+                    disabledClass={true}
+                    hideDisabled={true}
+                    onChange={handlePageChange}
+                    hideFirstLastPages={true}
+
+                    pageContainerClass="mb-0 mt-0"
+                    pagePrevText="«"
+                    pageNextText="»"
+                  //   onChange={}
+                  />
                 </div>
-            </div>{/* col */}
-          </div>{/* row */}
+              
+              </div>
+            </div>
+          </div>
         </div>
+        
       </section>
         </Layout>
     )

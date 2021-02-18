@@ -13,7 +13,34 @@ import {
   MOSTSOLDLIST,
   MOSTVIEWEDLIST,
   PRODUCTREVIEWS,
-  LASTVIEWEDLIST
+  LASTVIEWEDLIST,
+  ACTIVEPAGE,
+  PRODUCTCOUNT,
+  PAGINATIONCASE,
+  LOWERPRICE,
+  HIGHERPRICE,
+  SORTTYPE,
+  ORDER,
+  SEARCHBRANDSLUG,
+  SEARCHCATEGORYSLUG,
+  SEARCHSUBCATEGORYSLUG,
+  SEARCHHIGHERPRICE,
+  SEARCHLOWERPRICE,
+  SEARCHSORTTYPE,
+  SEARCHSORTORDER,
+  ALLBRANDSLUG,
+  ALLCATEGORYSLUG,
+  ALLSUBCATEGORYSLUG,
+  ALLHIGHERPRICE,
+  ALLLOWERPRICE,
+  ALLSORTTYPE,
+  ALLSORTORDER,
+  ACTIVEPAGESEARCH,
+  ACTIVEPAGEALL,
+  SEARCHPRODUCTCOUNT,
+  ALLPRODUCTCOUNT,
+  PAGINATIONCASESEARCH,
+  PAGINATIONCASEALL
 } from '../constants/types';
 import { SUB_CATEGORY_URL,BRAND_URL,PRODUCT_URL,PRODUCT_BY_SLUG,SIMILAR_PRODUCTS,PRODUCT_REVIEW_URL } from '../Api/constants';
 
@@ -25,6 +52,168 @@ export function productlist(data) {
   return {
     type: PRODUCTLISTDATA,
     product: data,
+  };
+}
+export function searchbrand(data) {
+  return {
+    type: SEARCHBRANDSLUG,
+    searchbrand: data,
+  };
+}
+export function searchcategory(data) {
+  return {
+    type: SEARCHCATEGORYSLUG,
+    searchcategory: data,
+  };
+}
+export function searchsubcategory(data) {
+  return {
+    type: SEARCHSUBCATEGORYSLUG,
+    searchsubcategory: data,
+  };
+}
+export function searchhigherprice(data) {
+  return {
+    type: SEARCHHIGHERPRICE,
+    searchhigherprice: data,
+  };
+}
+export function searchlowerprice(data) {
+  return {
+    type: SEARCHLOWERPRICE,
+    searchlowerprice: data,
+  };
+}
+export function searchsortingtype(data) {
+  return {
+    type: SEARCHSORTTYPE,
+    searchsorttype: data,
+  };
+}
+export function searchsortingorder(data) {
+  return {
+    type: SEARCHSORTORDER,
+    searchsortorder: data,
+  };
+}
+export function allbrandslug(data) {
+  return {
+    type: ALLBRANDSLUG,
+    allbrandslug: data,
+  };
+}
+export function allcategoryslug(data) {
+  return {
+    type: ALLCATEGORYSLUG,
+    allcategoryslug: data,
+  };
+}
+export function allsubcategoryslug(data) {
+  return {
+    type: ALLSUBCATEGORYSLUG,
+    allsubcategoryslug: data,
+  };
+}
+export function allhigherprice(data) {
+  return {
+    type: ALLHIGHERPRICE,
+    allhigherprice: data,
+  };
+}
+export function alllowerprice(data) {
+  return {
+    type: ALLLOWERPRICE,
+    alllowerprice: data,
+  };
+}
+export function allsorttype(data) {
+  return {
+    type: ALLSORTTYPE,
+    allsorttype: data,
+  };
+}
+export function allsortorder(data) {
+  return {
+    type: ALLSORTORDER,
+    allsortorder: data,
+  };
+}
+export function lowerprice(data) {
+  return {
+    type: LOWERPRICE,
+    lower: data,
+  };
+}
+export function higherprice(data) {
+  return {
+    type: HIGHERPRICE,
+    higher: data,
+  };
+}
+export function sortstype(data) {
+  return {
+    type: SORTTYPE,
+    sort: data,
+  };
+}
+export function sortorder(data) {
+  return {
+    type: ORDER,
+    order: data,
+  };
+}
+export function casepagination(data) {
+  return {
+    type: PAGINATIONCASE,
+    case: data,
+  };
+}
+export function casepaginationsearch(data) {
+  return {
+    type: PAGINATIONCASESEARCH,
+    case: data,
+  };
+}
+export function casepaginationall(data) {
+  return {
+    type: PAGINATIONCASEALL,
+    case: data,
+  };
+}
+export function activepage(data) {
+  return {
+    type: ACTIVEPAGE,
+    active: data,
+  };
+}
+export function activepagesearch(data) {
+  return {
+    type: ACTIVEPAGESEARCH,
+    activepagesearch: data,
+  };
+}
+export function activepageall(data) {
+  return {
+    type: ACTIVEPAGEALL,
+    activepageall: data,
+  };
+}
+export function countproduct(data) {
+  return {
+    type: PRODUCTCOUNT,
+    count: data,
+  };
+}
+export function countproductsearch(data) {
+  return {
+    type: SEARCHPRODUCTCOUNT,
+    count: data,
+  };
+}
+export function countproductall(data) {
+  return {
+    type: ALLPRODUCTCOUNT,
+    count: data,
   };
 }
 export function productreviews(data) {
@@ -305,12 +494,118 @@ export function loadbrand(slug) {
     }
   };
 }
+
+export function searchpricefilter(lower,higher) {
+  return async(dispatch,getState) => {
+   
+    try {
+   
+        let count1
+        if (getState().PAGEACTIVESEARCH === 1) {
+          count1 = 0;
+        } else {
+          count1 = (getState().PAGEACTIVESEARCH - 1) * 16;
+        }
+        let obj={"count":count1,
+      "limit":16,
+      "field":"max",
+      "filters":{
+        "catalogueName":getState().GLOBALTITLE,
+        "category.category.slug":getState().CATEGORYSEARCHSLUG,
+        "category.sub1.slug":getState().SUBCATEGORYSEARCHSLUG,
+        "brand":getState().BRANDSEARCHSLUG,
+          "range":{ "price":{ "min":lower, "max":higher }},
+         
+      }
+      }
+      axiosauth
+      .post(PRODUCT_URL, obj).then(response => {
+        let res = JSON.parse(response.data)
+        if (res.success === true) { 
+          dispatch(searchhigherprice(higher))
+          dispatch(searchlowerprice(lower)) 
+          dispatch(countproductsearch(res.data.total)) 
+          dispatch(casepaginationsearch(1))        
+            dispatch(productlist(res.data.products))  
+        }
+        else {
+          dispatch(countproductsearch(0)) 
+          dispatch(productlist([]))
+        }
+    }).catch((error) => {
+        console.log(error);
+        // dispatch(productlist([]))
+    }).then(() => {
+        console.log("-----always executes");
+    })
+     
+    } catch(e) {
+    
+    }
+  };
+}
+export function allpricefilter(lower,higher) {
+  return async(dispatch,getState) => {
+   
+    try {
+   
+        let count1
+        if (getState().PAGEACTIVEALL === 1) {
+          count1 = 0;
+        } else {
+          count1 = (getState().PAGEACTIVEALL - 1) * 16;
+        }
+        let obj={"count":count1,
+      "limit":16,
+      "field":"max",
+      "filters":{
+    
+          "category.category.slug":getState().CATEGORYALLSLUG,
+          "category.sub1.slug":getState().SUBCATEGORYALLSLUG,
+          "brand":getState().BRANDALLSLUG,
+          "range":{ "price":{ "min":lower, "max":higher }},
+         
+      }
+      }
+      axiosauth
+      .post(PRODUCT_URL, obj).then(response => {
+        let res = JSON.parse(response.data)
+        if (res.success === true) { 
+          dispatch(allhigherprice(higher))
+          dispatch(alllowerprice(lower)) 
+          dispatch(countproductall(res.data.total)) 
+          dispatch(casepaginationall(1))        
+            dispatch(productlist(res.data.products))  
+        }
+        else {
+          dispatch(countproductall(0)) 
+          dispatch(productlist([]))
+        }
+    }).catch((error) => {
+        console.log(error);
+        // dispatch(productlist([]))
+    }).then(() => {
+        console.log("-----always executes");
+    })
+     
+    } catch(e) {
+    
+    }
+  };
+}
+
 export function pricefilter(lower,higher) {
   return async(dispatch,getState) => {
    
     try {
-      let obj={"count":0,
-      "limit":10,
+      let count1
+        if (getState().PAGEACTIVE === 1) {
+          count1 = 0;
+        } else {
+          count1 = (getState().PAGEACTIVE - 1) * 16;
+        }
+      let obj={"count":count1,
+      "limit":16,
       "field":"max",
       "filters":{
           "category.category.slug":getState().CATSLUG,
@@ -324,9 +619,13 @@ export function pricefilter(lower,higher) {
       .post(PRODUCT_URL, obj).then(response => {
         let res = JSON.parse(response.data)
         if (res.success === true) {  
+          dispatch(higherprice(higher))
+          dispatch(lowerprice(lower)) 
+          dispatch(countproduct(res.data.total)) 
             dispatch(productlist(res.data.products))           
         }
         else {
+          dispatch(countproduct(0)) 
           dispatch(productlist([]))
         }
     }).catch((error) => {
@@ -451,8 +750,14 @@ export function sortproduct(lower,higher,sorttype,order) {
   return async(dispatch,getState) => {
    
     try {
-      let obj={"count":0,
-      "limit":10,
+      let count1
+      if (getState().PAGEACTIVE === 1) {
+        count1 = 0;
+      } else {
+        count1 = (getState().PAGEACTIVE - 1) * 16;
+      }
+      let obj={"count":count1,
+      "limit":16,
       "field":"max",
       "filters":{
           "category.category.slug":getState().CATSLUG,
@@ -470,9 +775,15 @@ export function sortproduct(lower,higher,sorttype,order) {
       .post(PRODUCT_URL, obj).then(response => {
         let res = JSON.parse(response.data)
         if (res.success === true) {  
-            dispatch(productlist(res.data.products))           
+          dispatch(sortstype(sorttype))
+          dispatch(sortorder(order))
+          dispatch(countproduct(res.data.total)) 
+
+            dispatch(productlist(res.data.products))  
+            dispatch(casepagination(3))          
         }
         else {
+          dispatch(countproduct(0)) 
           dispatch(productlist([]))
         }
     }).catch((error) => {
@@ -488,23 +799,138 @@ export function sortproduct(lower,higher,sorttype,order) {
     }
   };
 }
+
+export function sortpagination(lower,higher,sorttype,order) {
+  return async(dispatch,getState) => {
+   
+    try {
+      let count1
+      if (getState().PAGEACTIVE === 1) {
+        count1 = 0;
+      } else {
+        count1 = (getState().PAGEACTIVE - 1) * 16;
+      }
+      let obj={"count":count1,
+      "limit":16,
+      "field":"max",
+      "filters":{
+          "category.category.slug":getState().CATSLUG,
+          "category.sub1.slug":getState().SUBCATSLUG,
+          "brand":getState().BRASLUG,
+          "range":{ "price":{ "min":getState().LOWER, "max":getState().HIGHER }},
+         
+      },
+      "sortBy":{
+        "type":getState().SORTINGTYPE,
+        "order":getState().SORTINGORDER
+      }
+      }
+      axiosauth
+      .post(PRODUCT_URL, obj).then(response => {
+        let res = JSON.parse(response.data)
+        if (res.success === true) {  
+          dispatch(countproduct(res.data.total)) 
+            dispatch(productlist(res.data.products))  
+            dispatch(casepagination(3))         
+        }
+        else {
+          dispatch(countproduct(0)) 
+          dispatch(productlist([]))
+        }
+    }).catch((error) => {
+        console.log(error);
+        // dispatch(productlist([]))
+    }).then(() => {
+        console.log("-----always executes");
+    })
+     
+    } catch(e) {
+    
+    }
+  };
+}
+export function sortsearchproductpagination(lower,higher,sorttype,order) {
+  return async(dispatch,getState) => {
+   
+    try {
+      let count1
+      if (getState().PAGEACTIVESEARCH === 1) {
+        count1 = 0;
+      } else {
+        count1 = (getState().PAGEACTIVESEARCH - 1) * 16;
+      }
+      let obj={"count":count1,
+      "limit":16,
+      "field":"max",
+      "filters":{
+        "catalogueName":getState().GLOBALTITLE,
+        "category.category.slug":getState().CATEGORYSEARCHSLUG,
+        "category.sub1.slug":getState().SUBCATEGORYSEARCHSLUG,
+        "brand":getState().BRANDSEARCHSLUG,
+                  "range":{ "price":{ "min":getState().LOWERPRICESLUG, "max":getState().HIGHERPRICESEARCH }},
+        //   "location":{
+        //     "longitude":getState().LONG,
+        //     "latitude":getState().LAT,
+        //     "distance":1000
+        // } 
+         
+      },
+      "sortBy":{
+        "type":getState().SORTTYPESEARCH,
+        "order":getState().SORTORDERSEARCH
+      }
+      }
+      axiosauth
+      .post(PRODUCT_URL, obj).then(response => {
+        let res = JSON.parse(response.data)
+        if (res.success === true) {  
+          dispatch(SEARCHSORTTYPE(sorttype))
+          dispatch(SEARCHSORTORDER(order))
+            dispatch(productlist(res.data.products))   
+            dispatch(countproductsearch(res.data.total))        
+        }
+        else {
+          dispatch(productlist([]))
+          dispatch(countproductsearch(0))
+        }
+    }).catch((error) => {
+        console.log(error);
+        // dispatch(productlist([]))
+    }).then(() => {
+        console.log("-----always executes");
+    })
+     
+    } catch(e) {
+    
+    }
+  };
+}
+
+
 export function sortsearchproduct(lower,higher,sorttype,order) {
   return async(dispatch,getState) => {
    
     try {
-      let obj={"count":0,
-      "limit":10,
+      let count1
+      if (getState().PAGEACTIVESEARCH === 1) {
+        count1 = 0;
+      } else {
+        count1 = (getState().PAGEACTIVESEARCH - 1) * 16;
+      }
+      let obj={"count":count1,
+      "limit":16,
       "field":"max",
       "filters":{
         "catalogueName":getState().GLOBALTITLE,
-
-          "brand":getState().BRASLUG,
-          "range":{ "price":{ "min":lower, "max":higher }},
-          "location":{
-            "longitude":getState().LONG,
-            "latitude":getState().LAT,
-            "distance":1000
-        } 
+        "category.category.slug":getState().CATEGORYSEARCHSLUG,
+        "category.sub1.slug":getState().SUBCATEGORYSEARCHSLUG,
+        "brand":getState().BRANDSEARCHSLUG,
+                  "range":{ "price":{ "min":getState().LOWERPRICESLUG, "max":getState().HIGHERPRICESEARCH }},
+        //   "location":{
+        //     "longitude":getState().LONG,
+        //     "latitude":getState().LAT,
+        //     "distance":1000
+        // } 
          
       },
       "sortBy":{
@@ -516,15 +942,19 @@ export function sortsearchproduct(lower,higher,sorttype,order) {
       .post(PRODUCT_URL, obj).then(response => {
         let res = JSON.parse(response.data)
         if (res.success === true) {  
-            dispatch(productlist(res.data.products))           
+          dispatch(searchsortingtype(sorttype))
+          dispatch(searchsortingorder(order))
+          dispatch(casepaginationsearch(3))        
+            dispatch(productlist(res.data.products))   
+            dispatch(countproductsearch(res.data.total))        
         }
         else {
           dispatch(productlist([]))
+          dispatch(countproductsearch(0))
         }
     }).catch((error) => {
         console.log(error);
         // dispatch(productlist([]))
-
     }).then(() => {
         console.log("-----always executes");
     })
@@ -534,27 +964,152 @@ export function sortsearchproduct(lower,higher,sorttype,order) {
     }
   };
 }
-export function loadProductbycategory(cslug,sslug) {
+export function sortallproductpagination(lower,higher,sorttype,order) {
   return async(dispatch,getState) => {
    
     try {
-      let obj={"count":0,
-      "limit":10,
+      let count1
+      if (getState().PAGEACTIVEALL === 1) {
+        count1 = 0;
+      } else {
+        count1 = (getState().PAGEACTIVEALL - 1) * 16;
+      }
+      let obj={"count":count1,
+      "limit":16,
       "field":"max",
       "filters":{
-          "category.category.slug":getState().CATSLUG,
-          "category.sub1.slug":getState().SUBCATSLUG,
-          "brand":getState().BRASLUG
+    
+        "category.category.slug":getState().CATEGORYALLSLUG,
+        "category.sub1.slug":getState().SUBCATEGORYALLSLUG,
+        "brand":getState().BRANDALLSLUG,
+                  "range":{ "price":{ "min":getState().LOWERPRICEALLSLUG, "max":getState().HIGHERPRICEALLSLUG }},
+        //   "location":{
+        //     "longitude":getState().LONG,
+        //     "latitude":getState().LAT,
+        //     "distance":1000
+        // } 
          
+      },
+      "sortBy":{
+        "type":getState().SORTTYPEALL,
+        "order":getState().SORTORDERALL
       }
       }
       axiosauth
       .post(PRODUCT_URL, obj).then(response => {
         let res = JSON.parse(response.data)
         if (res.success === true) {  
+          dispatch(ALLSORTTYPE(sorttype))
+          dispatch(ALLSORTORDER(order))
+          dispatch(casepaginationall(3))        
+            dispatch(productlist(res.data.products))   
+            dispatch(countproductall(res.data.total))        
+        }
+        else {
+          dispatch(productlist([]))
+          dispatch(countproductall(0))
+        }
+    }).catch((error) => {
+        console.log(error);
+        // dispatch(productlist([]))
+    }).then(() => {
+        console.log("-----always executes");
+    })
+     
+    } catch(e) {
+    
+    }
+  };
+}
+export function sortallproduct(lower,higher,sorttype,order) {
+  return async(dispatch,getState) => {
+   
+    try {
+      let count1
+      if (getState().PAGEACTIVEALL === 1) {
+        count1 = 0;
+      } else {
+        count1 = (getState().PAGEACTIVEALL - 1) * 16;
+      }
+      let obj={"count":count1,
+      "limit":16,
+      "field":"max",
+      "filters":{
+    
+        "category.category.slug":getState().CATEGORYALLSLUG,
+        "category.sub1.slug":getState().SUBCATEGORYALLSLUG,
+        "brand":getState().BRANDALLSLUG,
+                  "range":{ "price":{ "min":getState().LOWERPRICEALLSLUG, "max":getState().HIGHERPRICEALLSLUG }},
+        //   "location":{
+        //     "longitude":getState().LONG,
+        //     "latitude":getState().LAT,
+        //     "distance":1000
+        // } 
+         
+      },
+      "sortBy":{
+        "type":sorttype,
+        "order":order
+      }
+      }
+      axiosauth
+      .post(PRODUCT_URL, obj).then(response => {
+        let res = JSON.parse(response.data)
+        if (res.success === true) {  
+          dispatch(allsorttype(sorttype))
+          dispatch(allsortorder(order))
+          dispatch(casepaginationall(3))        
+            dispatch(productlist(res.data.products))   
+            dispatch(countproductall(res.data.total))        
+        }
+        else {
+          dispatch(productlist([]))
+          dispatch(countproductall(0))
+        }
+    }).catch((error) => {
+        console.log(error);
+        // dispatch(productlist([]))
+    }).then(() => {
+        console.log("-----always executes");
+    })
+     
+    } catch(e) {
+    
+    }
+  };
+}
+
+export function loadProductbycategory(cslug,sslug) {
+  return async(dispatch,getState) => {
+   
+    try {
+      let count1
+      if (getState().PAGEACTIVE === 1) {
+        count1 = 0;
+      } else {
+        count1 = (getState().PAGEACTIVE - 1) * 16;
+      }
+      let obj={"count":count1,
+      "limit":16,
+      "field":"max",
+      "filters":{
+          "category.category.slug":getState().CATSLUG,
+          "category.sub1.slug":getState().SUBCATSLUG,
+          "brand":getState().BRASLUG,
+          "range":{ "price":{ "min":getState().LOWER, "max":getState().HIGHER }},
+         
+      }
+      }
+      axiosauth
+      .post(PRODUCT_URL, obj).then(response => {
+        let res = JSON.parse(response.data)
+        if (res.success === true) { 
+          dispatch(casepagination(1))
+          dispatch(countproduct(res.data.total))  
             dispatch(productlist(res.data.products))           
         }
         else {
+          dispatch(countproduct(0))
           dispatch(productlist([]))
         }
     }).catch((error) => {
@@ -574,13 +1129,21 @@ export function searchproduct(lower,higher) {
   return async(dispatch,getState) => {
    
     try {
-      let obj={"count":0,
-      "limit":10,
+      let count1
+      if (getState().PAGEACTIVESEARCH === 1) {
+        count1 = 0;
+      } else {
+        count1 = (getState().PAGEACTIVESEARCH - 1) * 16;
+      }
+      let obj={"count":count1,
+      "limit":16,
       "field":"max",
       "filters":{
           "catalogueName":getState().GLOBALTITLE,
-                    "brand":getState().BRASLUG,
-                    "range":{ "price":{ "min":lower, "max":higher }},
+          "category.category.slug":getState().CATEGORYSEARCHSLUG,
+          "category.sub1.slug":getState().SUBCATEGORYSEARCHSLUG,
+          "brand":getState().BRANDSEARCHSLUG,
+                    "range":{ "price":{ "min":getState().LOWERPRICESLUG, "max":getState().HIGHERPRICESEARCH }},
                   //   "location":{
                   //     "longitude":getState().LONG,
                   //     "latitude":getState().LAT,
@@ -593,9 +1156,12 @@ export function searchproduct(lower,higher) {
       .post(PRODUCT_URL, obj).then(response => {
         let res = JSON.parse(response.data)
         if (res.success === true) {  
-            dispatch(productlist(res.data.products))           
+            dispatch(productlist(res.data.products))    
+            dispatch(countproductsearch(res.data.total)) 
+            dispatch(casepaginationsearch(1))       
         }
         else {
+          dispatch(countproductsearch(0))
           dispatch(productlist([]))
         }
     }).catch((error) => {
@@ -611,7 +1177,57 @@ export function searchproduct(lower,higher) {
     }
   };
 }
-
+export function allproduct(lower,higher) {
+  return async(dispatch,getState) => {
+   
+    try {
+      let count1
+      if (getState().PAGEACTIVEALL === 1) {
+        count1 = 0;
+      } else {
+        count1 = (getState().PAGEACTIVEALL - 1) * 16;
+      }
+      let obj={"count":count1,
+      "limit":16,
+      "field":"max",
+      "filters":{
+         
+          "category.category.slug":getState().CATEGORYALLSLUG,
+          "category.sub1.slug":getState().SUBCATEGORYALLSLUG,
+          "brand":getState().BRANDALLSLUG,
+                    "range":{ "price":{ "min":getState().LOWERPRICEALLSLUG, "max":getState().HIGHERPRICEALLSLUG }},
+                  //   "location":{
+                  //     "longitude":getState().LONG,
+                  //     "latitude":getState().LAT,
+                  //     "distance":1000
+                  // } 
+         
+      }
+      }
+      axiosauth
+      .post(PRODUCT_URL, obj).then(response => {
+        let res = JSON.parse(response.data)
+        if (res.success === true) {  
+            dispatch(productlist(res.data.products))  
+            dispatch(countproductall(res.data.total)) 
+            dispatch(casepaginationall(1))        
+        }
+        else {
+          dispatch(countproductall(0))
+          dispatch(productlist([]))
+        }
+    }).catch((error) => {
+        console.log(error);
+        // dispatch(productlist([]))
+    }).then(() => {
+        console.log("-----always executes");
+    })
+     
+    } catch(e) {
+    
+    }
+  };
+}
 export function searchbylocation(lower,higher) {
   return async(dispatch,getState) => {
    

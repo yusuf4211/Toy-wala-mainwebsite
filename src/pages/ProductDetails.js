@@ -7,11 +7,11 @@ import '../style/css/_preloader.scss'
 // eslint-disable-next-line
 // import ImageGallery from '../wrapper/product/ImageGallery';
 import {  useDispatch,useSelector } from "react-redux";
-import {productslug,loadProductDetails,loadSimilarProducts} from '../actions/product'
+import {productslug,loadProductDetails,loadSimilarProducts, loadProductReviews,productreviews} from '../actions/product'
 
 import ProductInfoView from "../components/product/ProductInfoView";
 // import ProductSimilar from "../components/others/ProductSimiliar";
-// import ReviewRating from "../components/others/ReviewRating";
+import ReviewRating from "../components/others/ReviewRating";
 import AdditionalInformation from '../components/product/AdditionalInformation';
 const ImageGallery = lazy(() => import('../wrapper/product/ImageGallery'));
 const ProductSimilar = lazy(() => import('../components/others/ProductSimiliar'));
@@ -19,17 +19,18 @@ const ProductSimilar = lazy(() => import('../components/others/ProductSimiliar')
 const ProductDetails = () => {
   const dispatch=useDispatch()
   // eslint-disable-next-line
-  const { PRODUCTBYSLUG,PRODUCTSIMILAR} = useSelector(state => state);
+  const { PRODUCTBYSLUG,PRODUCTSIMILAR,authenticated} = useSelector(state => state);
  
 
   const slug=window.location.href.split("/")[4]
   useEffect(()=>{
+    dispatch(productreviews([]))
       dispatch(productslug((window.location.href.split("/"))[4]))
       dispatch(loadProductDetails())
       dispatch(loadSimilarProducts((window.location.href.split("/"))[4]))         
-  
+      dispatch(loadProductReviews((window.location.href.split("/"))[4],0))
 
-  },[dispatch,slug])
+  },[dispatch,slug,authenticated])
     return (
       <>
       {PRODUCTBYSLUG!==null?( <Layout>
@@ -45,7 +46,7 @@ const ProductDetails = () => {
       
             </div>
             <AdditionalInformation/>
-            {/* <ReviewRating/> */}
+            <ReviewRating product={PRODUCTBYSLUG} review={PRODUCTBYSLUG.reviews}/>
           </div>
        
       

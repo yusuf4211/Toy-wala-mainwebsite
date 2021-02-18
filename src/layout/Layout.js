@@ -22,8 +22,9 @@ import NewPassword from '../pages/NewPassword'
 import {  useSelector } from "react-redux";
 const Layout = (props) => {
     const {
-       authenticated
+        LASTVIEWED,authenticated
       } = useSelector((state) => state);
+
     return (
         <>
            {authenticated?(<HeaderOne />):(<Header />)} 
@@ -39,7 +40,7 @@ const Layout = (props) => {
             <MostViewedProducts/>
             <Banner2/>
             {/* <ArjoiPremium/> */}
-            <LastViewedProducts/>
+            {LASTVIEWED&&LASTVIEWED.length>2?(<LastViewedProducts/>):null} 
             {/* <ImportantDetails/> */}
             </main>
             <Footer />

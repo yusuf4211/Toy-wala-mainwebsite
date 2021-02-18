@@ -1,0 +1,111 @@
+import React,{useEffect,useState} from 'react';
+// import SList from '../wrapper/shop/ShopList';
+import Layout from '../layout/LayoutOne';
+// import '../style/shop.scss';
+import { useSelector,useDispatch } from 'react-redux';
+import '../style/css/pagination.scss';
+
+import ProductCard from '../components/others/ProductCard';
+import{allproduct,activepageall, sortallproductpagination,allcategoryslug,allsubcategoryslug,allbrandslug,allhigherprice,alllowerprice,casepaginationall,allsorttype,allsortorder} from '../actions/product'
+
+import SidebarAll from '../components/others/SidebarAll'
+import Sorting from '../components/others/SidebarSorting'
+import {title,latitude,longitude,value} from '../actions/product'
+import {loadSubData} from '../actions/homepage'
+import {useHistory } from 'react-router-dom';
+
+import Pagination from "react-js-pagination";
+const ShopAll = () => {
+  const {   ALLPRODUCTTOTAL
+,PAGINATIONALL} = useSelector(state => state);
+
+  const dispatch=useDispatch()
+  const history = useHistory();
+  const pageCount = new URLSearchParams(window.location.search).get('page');
+
+  const [activePage, setActivePage] = useState(1);
+  const handlePageChange = (pageNumber) => {
+    dispatch(activepageall(pageNumber))
+    let currentUrlParams = new URLSearchParams(window.location.search);
+    currentUrlParams.set('page', pageNumber);
+    history.push(window.location.pathname + "?" + currentUrlParams.toString());
+    setActivePage(pageNumber);
+    if(PAGINATIONALL===1)
+    dispatch(allproduct())
+    if(PAGINATIONALL===3)
+    dispatch(sortallproductpagination())
+  }
+  useEffect(() => {
+    dispatch(activepageall(parseInt(pageCount)))
+
+    setActivePage(parseInt(pageCount));
+    if(PAGINATIONALL===1)
+    dispatch(allproduct())
+    if(PAGINATIONALL===3)
+    dispatch(sortallproductpagination())
+  }, [dispatch,pageCount,PAGINATIONALL]);
+
+  useEffect(() => {
+    dispatch(loadSubData())
+    return () => {
+      dispatch(allcategoryslug(null))
+                      dispatch(allsubcategoryslug(null))
+                      dispatch(allbrandslug(null))
+                      dispatch(allhigherprice(1000000))
+                      dispatch(alllowerprice(0))
+                      dispatch(casepaginationall(1))
+
+                      dispatch(allsorttype(null))
+                      dispatch(allsortorder(1))
+      dispatch(title(null))
+      dispatch(latitude(null))
+      dispatch(longitude(null))
+      dispatch(value(null))
+     
+    };
+  }, [dispatch]);
+    return (
+        <Layout>
+             <section className="pt-4">
+        <div className="container">
+          <div className="row">
+           <SidebarAll/>
+            <div className="col-xxxl-10 col-xl-10 pr-sm-0">
+            <Sorting/>
+              <div className="row">
+               <ProductCard/>
+              </div>{/* row */}
+              <div className="row justify-content-center mx-0">
+              <div
+                  className="pro-pagination-style active text-center mt-100"
+                  style={{ display: "flex" }}
+                >
+                  {" "}
+                  <Pagination
+                    activePage={activePage}
+                    itemsCountPerPage={16}
+                    totalItemsCount={  ALLPRODUCTTOTAL
+}
+                    pageRangeDisplayed={5}
+                    disabledClass={true}
+                    hideDisabled={true}
+                    onChange={handlePageChange}
+                    hideFirstLastPages={true}
+
+                    pageContainerClass="mb-0 mt-0"
+                    pagePrevText="«"
+                    pageNextText="»"
+                  //   onChange={}
+                  />
+                </div>
+              
+              </div>
+            </div>{/* col */}
+          </div>{/* row */}
+        </div>
+      </section>
+        </Layout>
+    )
+}
+
+export default ShopAll;

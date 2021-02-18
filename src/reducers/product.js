@@ -12,7 +12,34 @@ import {
   MOSTSOLDLIST,
   MOSTVIEWEDLIST,
   PRODUCTREVIEWS,
-  LASTVIEWEDLIST
+  LASTVIEWEDLIST,
+  ACTIVEPAGE,
+  PRODUCTCOUNT,
+  PAGINATIONCASE,
+  ORDER,
+  HIGHERPRICE,
+  LOWERPRICE,
+  SORTTYPE,
+  SEARCHBRANDSLUG,
+  SEARCHCATEGORYSLUG,
+  SEARCHSUBCATEGORYSLUG,
+  SEARCHHIGHERPRICE,
+  SEARCHLOWERPRICE,
+  SEARCHSORTTYPE,
+  SEARCHSORTORDER,
+  ALLBRANDSLUG,
+  ALLCATEGORYSLUG,
+  ALLSUBCATEGORYSLUG,
+  ALLHIGHERPRICE,
+  ALLLOWERPRICE,
+  ALLSORTTYPE,
+  ALLSORTORDER,
+  ACTIVEPAGEALL,
+  ACTIVEPAGESEARCH,
+  SEARCHPRODUCTCOUNT,
+  ALLPRODUCTCOUNT,
+  PAGINATIONCASESEARCH,
+  PAGINATIONCASEALL
 } from '../constants/types';
 
 export function GLOBALTITLE(state = null, action) {
@@ -24,6 +51,232 @@ export function GLOBALTITLE(state = null, action) {
   }
 }
 
+export function BRANDSEARCHSLUG(state = null, action) {
+  switch (action.type) {
+    case SEARCHBRANDSLUG:
+      return action.searchbrand;
+    default:
+      return state;
+  }
+}
+
+export function CATEGORYSEARCHSLUG(state = null, action) {
+  switch (action.type) {
+    case SEARCHCATEGORYSLUG:
+      return action.searchcategory;
+    default:
+      return state;
+  }
+}
+export function SUBCATEGORYSEARCHSLUG(state = null, action) {
+  switch (action.type) {
+    case SEARCHSUBCATEGORYSLUG:
+      return action.searchsubcategory;
+    default:
+      return state;
+  }
+}
+export function LOWERPRICESLUG(state = 0, action) {
+  switch (action.type) {
+    case SEARCHLOWERPRICE:
+      return action.searchlowerprice;
+    default:
+      return state;
+  }
+}
+export function HIGHERPRICESEARCH(state = 1000000, action) {
+  switch (action.type) {
+    case SEARCHHIGHERPRICE:
+      return action.searchhigherprice;
+    default:
+      return state;
+  }
+}
+export function SORTTYPESEARCH(state = null, action) {
+  switch (action.type) {
+    case SEARCHSORTTYPE:
+      return action.searchsorttype;
+    default:
+      return state;
+  }
+}
+export function SORTORDERSEARCH(state = 1, action) {
+  switch (action.type) {
+    case SEARCHSORTORDER:
+      return action.searchsortorder;
+    default:
+      return state;
+  }
+}
+
+//allstart
+export function BRANDALLSLUG(state = null, action) {
+  switch (action.type) {
+    case ALLBRANDSLUG:
+      return action.allbrandslug;
+    default:
+      return state;
+  }
+}
+
+export function CATEGORYALLSLUG(state = null, action) {
+  switch (action.type) {
+    case ALLCATEGORYSLUG:
+      return action.allcategoryslug;
+    default:
+      return state;
+  }
+}
+export function SUBCATEGORYALLSLUG(state = null, action) {
+  switch (action.type) {
+    case ALLSUBCATEGORYSLUG:
+      return action.allsubcategoryslug;
+    default:
+      return state;
+  }
+}
+export function LOWERPRICEALLSLUG(state = 0, action) {
+  switch (action.type) {
+    case ALLLOWERPRICE:
+      return action.alllowerprice;
+    default:
+      return state;
+  }
+}
+export function HIGHERPRICEALLSLUG(state = 1000000, action) {
+  switch (action.type) {
+    case ALLHIGHERPRICE:
+      return action.allhigherprice;
+    default:
+      return state;
+  }
+}
+export function SORTTYPEALL(state = null, action) {
+  switch (action.type) {
+    case ALLSORTTYPE:
+      return action.allsorttype;
+    default:
+      return state;
+  }
+}
+export function SORTORDERALL(state = 1, action) {
+  switch (action.type) {
+    case ALLSORTORDER:
+      return action.allsortorder;
+    default:
+      return state;
+  }
+}
+
+
+
+export function PAGEACTIVESEARCH(state = 1, action) {
+  switch (action.type) {
+    case ACTIVEPAGESEARCH:
+      return action.activepagesearch;
+    default:
+      return state;
+  }
+}
+
+export function PAGEACTIVEALL(state = 1, action) {
+  switch (action.type) {
+    case ACTIVEPAGEALL:
+      return action.activepageall;
+    default:
+      return state;
+  }
+}
+
+export function PAGEACTIVE(state = 1, action) {
+  switch (action.type) {
+    case ACTIVEPAGE:
+      return action.active;
+    default:
+      return state;
+  }
+}
+export function SORTINGORDER(state = 1, action) {
+  switch (action.type) {
+    case ORDER:
+      return action.order;
+    default:
+      return state;
+  }
+}
+
+export function HIGHER(state = 1000000, action) {
+  switch (action.type) {
+    case HIGHERPRICE:
+      return action.higher;
+    default:
+      return state;
+  }
+}
+export function LOWER(state = 0, action) {
+  switch (action.type) {
+    case LOWERPRICE:
+      return action.lower;
+    default:
+      return state;
+  }
+}
+export function SORTINGTYPE(state = null, action) {
+  switch (action.type) {
+    case SORTTYPE:
+      return action.sort;
+    default:
+      return state;
+  }
+}
+export function PAGINATION(state = 1, action) {
+  switch (action.type) {
+    case PAGINATIONCASE:
+      return action.case;
+    default:
+      return state;
+  }
+}
+export function PAGINATIONSEARCH(state = 1, action) {
+  switch (action.type) {
+    case PAGINATIONCASESEARCH:
+      return action.case;
+    default:
+      return state;
+  }
+}
+export function PAGINATIONALL(state = 1, action) {
+  switch (action.type) {
+    case PAGINATIONCASEALL:
+      return action.case;
+    default:
+      return state;
+  }
+}
+export function SEARCHPRODUCTTOTAL(state = 0, action) {
+  switch (action.type) {
+    case SEARCHPRODUCTCOUNT:
+      return action.count;
+    default:
+      return state;
+  }
+}
+export function ALLPRODUCTTOTAL(state = 0, action) {
+  switch (action.type) {
+    case ALLPRODUCTCOUNT:
+      return action.count;
+    default:
+      return state;
+  }
+}
+export function PRODUCTTOTAL(state = 0, action) {
+  switch (action.type) {
+    case PRODUCTCOUNT:
+      return action.count;
+    default:
+      return state;
+  }
+}
 export function BLOCKBUSTER(state = [], action) {
   switch (action.type) {
     case BLOCKBUSTERLIST:

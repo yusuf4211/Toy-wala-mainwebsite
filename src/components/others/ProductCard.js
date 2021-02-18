@@ -94,7 +94,8 @@ const ProductCard = () => {
 
 
               <span className="product-name">
-                                      <small> {value.selectedVariant.variant[0]?value.selectedVariant.variant[0].parentVariant.variantName:""}
+                                      <small> 
+                                      {value.selectedVariant.variant[0] ?value.selectedVariant.variant[0].parentVariant.variantName:""}
                     {value.selectedVariant.variant[0]?"-":""}
                 {value.selectedVariant.variant[0]?value.selectedVariant.variant[0].value:""}</small><br></br>
                 <small>{value.selectedVariant.variant[1]?" "+value.selectedVariant.variant[1].parentVariant.variantName:""}

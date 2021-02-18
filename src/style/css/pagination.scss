@@ -1,0 +1,71 @@
+.pro-pagination-style {
+    ul {
+      li {
+        display: inline-block;
+  
+        margin: 0 4px;
+        a,
+        button {
+          font-size: 16px;
+          line-height: 43px;
+  
+          display: inline-block;
+  
+          width: 43px;
+          height: 43px;
+          padding: 0;
+  
+          text-align: center;
+  
+          color: #ef504d;
+          border: none;
+          border-radius: 100% !important;
+          background: none;
+          box-shadow: 0 0 12px 0.8px rgba(0, 0, 0, 0.1);
+          &:hover {
+            color: #fff;
+            background-color: #ef504d;
+          }
+        }
+        a.active {
+          color: #fff;
+          background-color: #ef504d;
+          box-shadow: none;
+          &:hover {
+            background-color: #333;
+          }
+        }
+        a.prev,
+        a.next {
+          font-size: 17px;
+  
+          color: #ef504d;
+          background-color: #f6f6f6;
+          box-shadow: none;
+          &:hover {
+            color: #fff;
+            background-color: #ef504d;
+          }
+        }
+  
+        &.page-item {
+          &.active {
+            .page-link {
+              border-color: #ef504d;
+              background-color: #ef504d;
+              box-shadow: 0 0 12px 0.8px rgba(0, 0, 0, 0.1) !important;
+              &:focus {
+                box-shadow: none;
+              }
+            }
+          }
+          .page-link {
+            box-shadow: 0 0 12px 0.8px rgba(0, 0, 0, 0.1) !important;
+            &:focus {
+              box-shadow: none;
+            }
+          }
+        }
+      }
+    }
+  }

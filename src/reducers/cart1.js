@@ -1,25 +1,61 @@
 import {
    
-    LOAD_CART,
-    CART_DETAILS
-  } from '../constants/types';
-  
-  export function CARTITEMS(state = [], action) {
-    switch (action.type) {
-      case LOAD_CART:
-        return action.loadcart;
-      default:
-        return state;
-    }
+  LOAD_CART,
+  CART_DETAILS,
+  BUYNOWSLUG,
+  BUYNOWQUANTITY,
+  REORDER,
+  WALLETCASH
+} from '../constants/types';
+
+export function CARTITEMS(state = [], action) {
+  switch (action.type) {
+    case LOAD_CART:
+      return action.loadcart;
+    default:
+      return state;
   }
-  
-  export function CARTDETAIL(state = null, action) {
-    switch (action.type) {
-      case CART_DETAILS:
-        return action.cartdetail;
-      default:
-        return state;
-    }
+}
+export function WALLET(state = false, action) {
+  switch (action.type) {
+    case WALLETCASH:
+      return action.wallet;
+    default:
+      return state;
   }
-  
-  
+}
+export function ORDERID(state =null, action) {
+  switch (action.type) {
+    case REORDER:
+      return action.reorder;
+    default:
+      return state;
+  }
+}
+export function SLUGBUYNOW(state = null, action) {
+  switch (action.type) {
+    case BUYNOWSLUG:
+      return action.slug;
+    default:
+      return state;
+  }
+}
+
+export function QUANTITYBUYNOW(state = null, action) {
+  switch (action.type) {
+    case BUYNOWQUANTITY:
+      return action.quantity;
+    default:
+      return state;
+  }
+}
+
+export function CARTDETAIL(state = null, action) {
+  switch (action.type) {
+    case CART_DETAILS:
+      return action.cartdetail;
+    default:
+      return state;
+  }
+}
+

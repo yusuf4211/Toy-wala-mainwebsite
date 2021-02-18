@@ -129,7 +129,7 @@ const ReviewRating = ({review,product}) => {
                                     </div>
                                     <div className="col-sm-auto pt-2 d-flex align-items-end">
                                       <div>
-                                        <button className="btn"><span className="sprite-icon w-25p icon-thumb-up" /></button>
+                                        {/* <button className="btn"><span className="sprite-icon w-25p icon-thumb-up" /></button> */}
                                         {/* <button className="btn"><span className="sprite-icon w-25p icon-flag" /></button> */}
                                       </div>
                                     </div>
@@ -146,7 +146,7 @@ const ReviewRating = ({review,product}) => {
               </div>
               <div style={{display:REVIEWS.length<review.length?"":"none"}} className="text-center my-3">
                 <button onClick={()=>{
-                  dispatch(loadProductReviews(product.slug,4))
+                  dispatch(loadProductReviews(product.slug,REVIEWS.length))
                 }} className="btn btn-outline-primary px-sm-5 px-4">View More</button>
               </div>
             </div>

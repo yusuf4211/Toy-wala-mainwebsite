@@ -1,16 +1,21 @@
-import React, {useEffect}   from 'react';
+import React, { useState}   from 'react';
+import '../../style/css/plugins.css'
 
 import { useToasts } from 'react-toast-notifications';
 
 import '../../style/css/custom.css';
+import '../../style/css/product.scss';
+
 import { useSelector,useDispatch } from "react-redux";
 import {deletewishlist} from '../../actions/wishlist'
-import {addcart} from '../../actions/cart';
-import {Link} from 'react-router-dom';
+import {addcart,fetchbuynowslug,fetchbuynowquantity,buynowcart} from '../../actions/cart';
+import {Redirect} from 'react-router-dom';
 
 const ProductInfoView = () => {
   const { PRODUCTBYSLUG,authenticated,WISHLIST} = useSelector(state => state);
-  console.log("PRODUCTBYSLUG --->",PRODUCTBYSLUG)
+  const [quantityCount] = useState(1);
+  const [redirect, setRedirect] = useState(false);
+
   const { addToast } = useToasts();
   const dispatch=useDispatch()
   const addToWishlist = (productId, addToast) => {
@@ -28,16 +33,20 @@ const ProductInfoView = () => {
 
   };
 
-  useEffect(() => {
-   if(PRODUCTBYSLUG !== null){
+  if (redirect === true) {
+    return <Redirect to={process.env.PUBLIC_URL + `/buynow`}/>
+  }
+
+  // useEffect(() => {
+  //  if(PRODUCTBYSLUG !== null){
      
-   }
-  }, [PRODUCTBYSLUG]);
+  //  }
+  // }, [PRODUCTBYSLUG]);
 
     return (
       <div className="col-lg-7 p-lg-5 p-4">
       <div className="product-view-details">
-        <h5 className="product-name" id="product-name">
+        <h5 className="product-name text-capitalize" id="product-name">
             {PRODUCTBYSLUG!==null?(PRODUCTBYSLUG.catalogueName):""}
         </h5>
         <p className="text-gray">By Toyvala</p><br/>
@@ -75,7 +84,23 @@ const ProductInfoView = () => {
               </div> */}
         <div className="pt-sm-5 pt-4 row mx-lg-0">
           <div className="col-lg-6 col-md-6 col-max-xs-6 col-max-xxs-12 order-md-1 px-lg-0 mb-sm-4 mb-3">
-            <Link to="/" className="btn btn-block px-xl-5 btn-primary text-uppercase">Buy Now</Link>
+            <button 
+            onClick={()=>{
+                if(authenticated===false)
+                {
+                  addToast("Please Login", { appearance: "error", autoDismiss: true });
+                }
+                else{
+                 dispatch(fetchbuynowslug(PRODUCTBYSLUG._id))
+                 dispatch(fetchbuynowquantity(quantityCount))
+                 dispatch(buynowcart())
+                 setRedirect(true)
+                }
+              }}
+            
+             className="btn btn-block px-xl-5 btn-primary text-uppercase">
+             Buy Now
+            </button>
           </div>
           <div className="col-lg-6 col-md-6 col-max-xs-6 col-max-xxs-12 order-md-3 px-lg-0 mb-sm-4 mb-3">
             <span onClick={()=>addToCart(PRODUCTBYSLUG._id,addToast)} className="btn btn-block px-xl-5 btn-outline-primary text-uppercase"><span className="fas fa-shopping-cart" /> Add to Cart</span>

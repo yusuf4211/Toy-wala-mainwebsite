@@ -10,6 +10,7 @@ import loadjs from 'loadjs';
 import { BrowserRouter as Router, Switch, Route } from 'react-router-dom';
 import { authenticated } from './actions/login';
 import{loadNavBarData,loadHomePageData} from './actions/homepage'
+// import { blockbusteroffers,mostsold,mostviewed} from './actions/product';
 // ######  pages   ##### 
 // import Home from './pages/Home';
 // import Cart from './pages/Cart';
@@ -39,7 +40,9 @@ import noRequireAuth from './components/hoc/no_require_auth';
 // lazy loader
 const Home = lazy(() => import('./pages/Home'));
 // const Cart = lazy(() => import('./pages/Cart'));
+// const Activate = lazy(() => import('./pages/Activate'));
 const Order = lazy(() => import('./pages/Order'));
+const BuyNow = lazy(() => import('./pages/BuyNow'));
 const Wishlist = lazy(() => import('./pages/Wishlist'));
 const ProductDetails = lazy(() => import('./pages/ProductDetails'));
 const Shop = lazy(() => import('./pages/Shop'));
@@ -55,6 +58,9 @@ const ResetPassword = lazy(() => import('./pages/ResetPassword'));
 const EmailVerify = lazy(() => import('./pages/EmailVerify'));
 const NotFound = lazy(() => import('./pages/NotFound'));
 const ShopSearch = lazy(() => import('./pages/ShopSearch'));
+const ShopAll = lazy(() => import('./pages/ShopAll'));
+
+
 const ReOrder = lazy(() => import('./pages/ReOrder'));
 
 
@@ -155,6 +161,12 @@ function App() {
             component={requireAuth(Order)}
           />
 
+         <Route
+            exact
+            path={process.env.PUBLIC_URL + '/buynow'}
+            component={requireAuth(BuyNow)}
+          />
+
           <Route
             exact
             path={process.env.PUBLIC_URL + '/reorder'}
@@ -200,20 +212,29 @@ function App() {
           />
 
          <Route
-                  path={process.env.PUBLIC_URL + '/store'}
-                  component={noRequireAuth(ShopSearch)}
-                />
-                 <Route
-                  path={process.env.PUBLIC_URL + '/toystore'}
-                  component={requireAuth(ShopSearch)}
-                />
-
-
-           <Route
-            exact
-            path={process.env.PUBLIC_URL + '/premium'}
-            component={Faq}
+            path={process.env.PUBLIC_URL + '/store'}
+            component={noRequireAuth(ShopSearch)}
           />
+            <Route
+            path={process.env.PUBLIC_URL + '/toystore'}
+            component={requireAuth(ShopSearch)}
+          />
+
+       <Route
+              path={process.env.PUBLIC_URL + '/shopall'}
+              component={noRequireAuth(ShopAll)}
+            />
+                <Route
+              path={process.env.PUBLIC_URL + '/toyshopall'}
+              component={requireAuth(ShopAll)}
+            />
+
+
+        <Route
+        exact
+        path={process.env.PUBLIC_URL + '/premium'}
+        component={Faq}
+      />
        
        <Route
             exact
