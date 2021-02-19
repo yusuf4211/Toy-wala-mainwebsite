@@ -1,10 +1,11 @@
 import React,{useState, useEffect} from 'react';
 import '../../style/css/custom.css';
 import axios from './../../Api/axios-auth'
+import {  useSelector } from "react-redux";
 
 const AboutTheCloth = () => {
 
-
+  const { HOMEDATA } = useSelector(state => state);
 
   const [bannerList, setBannerlist]=useState([]);
 
@@ -45,26 +46,93 @@ axios.post('/banner/load-banner', obj)
       <section className="banner pt-0">
       <div id="carouselExampleFade" className="carousel slide" data-ride="carousel">
         <ol class="carousel-indicators">
-          <li data-target="#carouselExampleFade" data-slide-to="0" class="active"></li>
+          {/* <li data-target="#carouselExampleFade" data-slide-to="0" class="active"></li>
           <li data-target="#carouselExampleFade" data-slide-to="1"></li>
-          <li data-target="#carouselExampleFade" data-slide-to="2"></li>
+          <li data-target="#carouselExampleFade" data-slide-to="2"></li> */}
+
+
+          {HOMEDATA&&HOMEDATA.length>0 ?  <li data-target="#carouselExampleFade" data-slide-to={0} className="active" />:null}
+          {HOMEDATA&&HOMEDATA.length>1 ? <li data-target="#carouselExampleFade" data-slide-to={1} />:null}
+          {HOMEDATA&&HOMEDATA.length>2 ? <li data-target="#carouselExampleFade" data-slide-to={2} />:null}
+          {HOMEDATA&&HOMEDATA.length>3 ?  <li data-target="#carouselExampleFade" data-slide-to={3} />:null}
+          {HOMEDATA&&HOMEDATA.length>4 ?  <li data-target="#carouselExampleFade" data-slide-to={4} />:null}
+
+
+
         </ol>
         <div className="carousel-inner">
-
-    <div className="carousel-item active">
+      
+        {HOMEDATA&&HOMEDATA.length>0?(
+           <div className="carousel-item active">
+  
             <picture>
-              <source media="(min-width:1440px)" srcSet="assets/images/banners/banner3.png" />
+
+              {/* <source media="(min-width:1440px)" srcSet="assets/images/banners/banner3.png" />
               <source media="(min-width:1200px)" srcSet="assets/images/banners/banner3.png" />
               <source media="(min-width:992px)" srcSet="assets/images/banners/banner3.png" />
               <source media="(min-width:768px)" srcSet="assets/images/banners/banner3.png" />
               <source media="(min-width:576px)" srcSet="assets/images/banners/banner3.png" />
-              <source media="(min-width:425px)" srcSet="assets/images/banners/banner3.png" />
-              <img src="assets/images/banners/banner3.png" alt="" className="img-fluid w-100" />
+              <source media="(min-width:425px)" srcSet="assets/images/banners/banner3.png" /> */}
+              {/* <img src="assets/images/banners/banner3.png" alt="" className="img-fluid w-100" /> */}
+              <img  src={`https://arjoi-assets.s3.ap-south-1.amazonaws.com${HOMEDATA[0].image}`} alt="" className="img-fluid w-100" />
             </picture>
-          </div>
+
+            <a href={HOMEDATA[0].link} target="_blank" rel="noopener noreferrer" className="btn banner-button">Explore All Product</a>
+      </div>
+      ):null} 
+
+      {HOMEDATA&&HOMEDATA.length>1?(
+           <div className="carousel-item">
+  
+            <picture>
+
+              <img  src={`https://arjoi-assets.s3.ap-south-1.amazonaws.com${HOMEDATA[1].image}`} alt="" className="img-fluid w-100" />
+            </picture>
+
+            <a href={HOMEDATA[1].link} target="_blank" rel="noopener noreferrer" className="btn banner-button">Explore All Product</a>
+      </div>
+      ):null} 
+
+      {HOMEDATA&&HOMEDATA.length>2?(
+           <div className="carousel-item">
+  
+            <picture>
+
+              <img  src={`https://arjoi-assets.s3.ap-south-1.amazonaws.com${HOMEDATA[2].image}`} alt="" className="img-fluid w-100" />
+            </picture>
+
+            <a href={HOMEDATA[2].link} target="_blank" rel="noopener noreferrer" className="btn banner-button">Explore All Product</a>
+      </div>
+      ):null} 
+
+      {HOMEDATA&&HOMEDATA.length>3?(
+           <div className="carousel-item">
+  
+            <picture>
+
+              <img  src={`https://arjoi-assets.s3.ap-south-1.amazonaws.com${HOMEDATA[3].image}`} alt="" className="img-fluid w-100" />
+            </picture>
+
+            <a href={HOMEDATA[3].link} target="_blank" rel="noopener noreferrer" className="btn banner-button">Explore All Product</a>
+      </div>
+      ):null} 
+
+      {HOMEDATA&&HOMEDATA.length>4?(
+           <div className="carousel-item">
+  
+            <picture>
+
+              <img  src={`https://arjoi-assets.s3.ap-south-1.amazonaws.com${HOMEDATA[4].image}`} alt="" className="img-fluid w-100" />
+            </picture>
+
+            <a href={HOMEDATA[4].link} target="_blank" rel="noopener noreferrer" className="btn banner-button">Explore All Product</a>
+      </div>
+      ):null} 
+
+         
 
 
-         <div className="carousel-item active">
+         {/* <div className="carousel-item">
             <picture>
               <source media="(min-width:1440px)" srcSet="assets/images/banners/1440x400.jpg" />
               <source media="(min-width:1200px)" srcSet="assets/images/banners/1200x400.jpg" />
@@ -74,14 +142,15 @@ axios.post('/banner/load-banner', obj)
               <source media="(min-width:425px)" srcSet="assets/images/banners/425300.jpg" />
               <img src="assets/images/banners/320x300.jpg" alt="" className="img-fluid w-100" />
             </picture>
-      </div>   
+            <button className="btn banner-button">Explore All Product</button>
+      </div>    */}
 
 
 
 
           
 
-          <div className="carousel-item">
+          {/* <div className="carousel-item">
             <picture>
               <source media="(min-width:1440px)" srcSet="assets/images/banners/banner2.png" />
               <source media="(min-width:1200px)" srcSet="assets/images/banners/banner2.png" />
@@ -91,7 +160,8 @@ axios.post('/banner/load-banner', obj)
               <source media="(min-width:425px)" srcSet="assets/images/banners/banner2.png" />
               <img src="assets/images/banners/banner2.png" alt="" className="img-fluid w-100" />
             </picture>
-          </div> 
+            <button className="btn banner-button">Explore All Product</button>
+          </div>  */}
 
         </div>
 

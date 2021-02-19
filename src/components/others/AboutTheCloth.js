@@ -18,7 +18,8 @@ const AboutTheCloth = () => {
           {HOMEDATA&&HOMEDATA.length>3 ?  <li data-target="#carouselExampleFade" data-slide-to={3} />:null}
           </ol>
           <div className="carousel-inner">
-         {HOMEDATA&&HOMEDATA.length>0?(  <div className="carousel-item active">
+         {HOMEDATA&&HOMEDATA.length>0?(  
+           <div className="carousel-item active">
               <div className="container">
                 <div className="row">
                   <div className="col-lg-6 mb-5 mt-4">
@@ -30,10 +31,14 @@ const AboutTheCloth = () => {
                     <img   src={`https://arjoi-assets.s3.ap-south-1.amazonaws.com${HOMEDATA[0].image}`}
                     // src="assets/images/home-organic-products.png" 
                     alt="" className="img-fluid" />
+ 
+
                   </div>
                 </div>
               </div>
             </div>):null}  
+
+            
         {HOMEDATA&&HOMEDATA.length>1?(    <div className="carousel-item">
               <div className="container">
                 <div className="row">

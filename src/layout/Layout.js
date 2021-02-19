@@ -1,7 +1,8 @@
 import React from 'react';
 import Header from '../components/header/Header';
 import HeaderOne from '../components/header/HeaderOne';
-import AboutTheCloth from '../components/others/AboutTheCloth';
+// import AboutTheCloth from '../components/others/AboutTheCloth';
+import AboutTheCloth1 from '../components/others/AboutTheCloth1';
 // import Banner3 from '../components/others/Banner3';
 import Banner2 from '../components/others/Banner2';
 // import StaticContent from '../components/others/StaticContent';
@@ -30,7 +31,8 @@ const Layout = (props) => {
            {authenticated?(<HeaderOne />):(<Header />)} 
             <main className="page-wrapper home-page">
             {props.children}
-            <AboutTheCloth />
+            <AboutTheCloth1 />
+            {/* <AboutTheCloth /> */}
             {/* <Banner3/> */}
             {/* <StaticContent /> */}
             <OffersForYou />
