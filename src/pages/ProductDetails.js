@@ -8,7 +8,7 @@ import '../style/css/_preloader.scss'
 // import ImageGallery from '../wrapper/product/ImageGallery';
 import {  useDispatch,useSelector } from "react-redux";
 import {productslug,loadProductDetails,loadSimilarProducts, loadProductReviews,productreviews} from '../actions/product'
-
+import {Link} from 'react-router-dom';
 import ProductInfoView from "../components/product/ProductInfoView";
 // import ProductSimilar from "../components/others/ProductSimiliar";
 import ReviewRating from "../components/others/ReviewRating";
@@ -19,7 +19,7 @@ const ProductSimilar = lazy(() => import('../components/others/ProductSimiliar')
 const ProductDetails = () => {
   const dispatch=useDispatch()
   // eslint-disable-next-line
-  const { PRODUCTBYSLUG,PRODUCTSIMILAR,authenticated} = useSelector(state => state);
+  const {PRODUCTBYSLUG,PRODUCTSIMILAR,authenticated} = useSelector(state => state);
  
 
   const slug=window.location.href.split("/")[4]
@@ -36,6 +36,19 @@ const ProductDetails = () => {
       {PRODUCTBYSLUG!==null?( <Layout>
             <div>
 
+
+            <div class="py-3 bg-white">
+        <div class="container">
+          <div class="row">
+            <nav aria-label="breadcrumb">
+              <ol class="breadcrumb pl-sm-0 main-heading custom-breadcrumb">
+                <li class="breadcrumb-item"><Link to="/">Home</Link></li>
+                <li class="breadcrumb-item active" aria-current="page">Product Details</li>
+              </ol>
+            </nav>
+          </div>
+        </div>
+      </div>
           
         <section className="pt-4">
           <div className="container px-sm-0">

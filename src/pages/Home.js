@@ -56,8 +56,7 @@ const Home = () => {
 
     return (
         <Layout>
-     
-
+    
     <Modal
         show={modalIsOpen}
         centered

@@ -34,9 +34,9 @@ const Layout = (props) => {
             {/* <Banner3/> */}
             {/* <StaticContent /> */}
             <OffersForYou />
-            <OfferBanner/>
-            <MostSoldProducts/>
            
+            <MostSoldProducts/>
+            <OfferBanner/>
             <MostViewedProducts/>
             <Banner2/>
             {/* <ArjoiPremium/> */}

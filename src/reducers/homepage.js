@@ -1,5 +1,5 @@
 import {
-  NAVBARDATA,HOMESECTIONDATA,CATEGORYSLUG,SUBCATEGORYSLUG,BRANDSLUG,EMAIL,SUBCATDATA
+  NAVBARDATA,HOMESECTIONDATA,CATEGORYSLUG,SUBCATEGORYSLUG,BRANDSLUG,EMAIL,SUBCATDATA,HOMESECTIONADATA,HOMESECTIONBDATA
 } from '../constants/types';
 
 
@@ -11,7 +11,22 @@ export function NAVDATA(state = [], action) {
       return state;
   }
 }
-
+export function HOMEADATA(state = [], action) {
+  switch (action.type) {
+    case HOMESECTIONADATA:
+      return action.homedata;
+    default:
+      return state;
+  }
+}
+export function HOMEBDATA(state = [], action) {
+  switch (action.type) {
+    case HOMESECTIONBDATA:
+      return action.homedata;
+    default:
+      return state;
+  }
+}
 export function SUBCATEGORYDATAS(state = [], action) {
   switch (action.type) {
     case SUBCATDATA:

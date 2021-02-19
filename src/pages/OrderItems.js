@@ -39,7 +39,7 @@ const OrderItems = ({items}) => {
                                         </div>
                                         <div className="col-md-20 col-9 py-md-3 py-1 d-md-flex justify-content-center align-items-center">
                                           <div className="col-12 text-right px-0">
-                                            <p className="font-weight-medium mb-0">{value.productId.productCatalogue.name}</p>
+                                            <p className="font-weight-medium text-center mb-0">{value.productId.productCatalogue.name}</p>
                                             <p className="text-gray"><span className="text-gray d-block text-uppercase">  <small> 
                                                 {value.productId.selectedVariant.variant[0]?value.productId.selectedVariant.variant[0].parentVariant.variantName:""}
                     {value.productId.selectedVariant.variant[0]?"-":""}

@@ -9,7 +9,7 @@ export const REGISTER_NEW_USER = '/signup/register'
 export const LOGIN_USER = '/login/login'
 
 // Home page URLS
-export const HOME_PAGE_DATA = ''
+export const HOME_PAGE_DATA = '/banner/load-banner'
 
 // Category URLS
 export const CATEGORY_URL = '/categories/load'

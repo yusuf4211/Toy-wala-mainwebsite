@@ -7,14 +7,20 @@ import '../../style/css/custom.css';
 import loadjs from 'loadjs';
 import '../../style/css/_preloader.scss'
 
-import {productdetail,similarproduct} from '../../actions/product'
+import {productdetail,similarproduct, mostsold} from '../../actions/product'
 import { useToasts } from 'react-toast-notifications';
 import {addcart} from '../../actions/cart'
 const MostSoldProducts = () => {
   const { MOSTSOLD } = useSelector(state => state);
   const [show, setShow] = React.useState(false)
+  const { authenticated} = useSelector(state => state);
+const[slug,setslug]=useState(null)
+const [redirect, setRedirect] = useState(false);
+const dispatch=useDispatch()
+const { addToast } = useToasts();
 
   useEffect(() => {
+  
 
     loadjs('/assets/js/jquery.min.js', function() {
       loadjs('/assets/plugins/slick/slick.min.js', function(){
@@ -26,11 +32,13 @@ const MostSoldProducts = () => {
  })
  });
 }); 
-const { authenticated} = useSelector(state => state);
-const[slug,setslug]=useState(null)
-const [redirect, setRedirect] = useState(false);
-const dispatch=useDispatch()
-const { addToast } = useToasts();
+
+
+useEffect(()=>{
+  dispatch(mostsold())
+},[dispatch])
+
+
 
 
 if(redirect===true)
@@ -46,6 +54,8 @@ else
 addToast("Please Login", { appearance: "error", autoDismiss: true });
 
 };
+
+
     return (
         <section style={{display:MOSTSOLD.length>0?"":"none"}} className="sold-product">
            {show===false?(  <div className='flone-preloader-wrapper'>

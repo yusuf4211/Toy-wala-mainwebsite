@@ -651,6 +651,7 @@ export function mostsold() {
       
       "sortBy":{
         "type":"dealCount",
+        // "category.category.slug":"toy-cars",
         "order":-1
       }
       }
@@ -686,6 +687,7 @@ export function mostviewed() {
       
       "sortBy":{
         "type":"views",
+        // "category.category.slug":"toy-cars",
         "order":-1
       }
       }

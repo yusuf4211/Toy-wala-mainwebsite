@@ -56,7 +56,7 @@ useEffect(() => {
                   <div className="card-body">
                   <p className="empty-cart">Your Cart is Empty</p>
                     <p className="text-gray empty-cart-p">You haven't added any toys item in your cart yet!</p><br/>
-                    <Link to="/" className="btn btn-primary btn-block mt-3 py-3">Browse Products</Link>
+                    <Link to="/toyshopall" className="btn btn-primary btn-block mt-3 py-3">Browse Products</Link>
                   </div>
                 </div>
               </div> ):null}

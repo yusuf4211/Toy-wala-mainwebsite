@@ -13,7 +13,7 @@ import axios from '../Api/axios-auth'
 import {  useDispatch,useSelector } from "react-redux";
 import { updateprofile } from '../actions/address';
 import { reorder } from '../actions/cart';
-import { Redirect} from 'react-router-dom'
+import { Redirect, Link} from 'react-router-dom'
 
 const Account = ({order}) => {
   const dispatch=useDispatch()
@@ -229,7 +229,7 @@ if (redirect === true) {
                   Current Order
                 </div>
                 {order===undefined?( <div className="card-body">
-                  <p className="text-gray">You have not placed any order yet. <a href="/" className="text-warning">Start Shopping!</a></p>
+                  <p className="text-gray">You have not placed any order yet. <Link to="/toyshopall" className="text-warning">Start Shopping!</Link></p>
                 </div>
 ):null}
                 <div className="w-100">

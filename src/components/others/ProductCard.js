@@ -73,26 +73,7 @@ const ProductCard = () => {
 
                 <div><span className="badge badge-info">-{Math.abs(parseInt(((value.mrp - value.price) / value.mrp) * 100))}%</span></div>
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
               </div>
-
-
-
-
-
               <span className="product-name">
                                       <small> 
                                       {value.selectedVariant.variant[0] ?value.selectedVariant.variant[0].parentVariant.variantName:""}
@@ -105,10 +86,6 @@ const ProductCard = () => {
                 {value.selectedVariant.variant[2]?"-":""}
                 {value.selectedVariant.variant[2]?value.selectedVariant.variant[2].value:""}</small>{value.selectedVariant.variant[2]?(<br></br>):null}
                                        </span>
-
-
-
-
 
 
 

@@ -7,15 +7,22 @@ import loadjs from 'loadjs';
 import '../../style/css/_preloader.scss'
 
 import { useDispatch,useSelector} from 'react-redux';
-import {productdetail,similarproduct} from '../../actions/product'
+import {productdetail,similarproduct,mostviewed} from '../../actions/product'
 import { useToasts } from 'react-toast-notifications';
 import {addcart} from '../../actions/cart'
 
 const MostViewedProducts = () => {
   const { MOSTVIEWED } = useSelector(state => state);
   const [show, setShow] = React.useState(false)
+  const { authenticated} = useSelector(state => state);
+  const[slug,setslug]=useState(null)
+  const [redirect, setRedirect] = useState(false);
+  const dispatch=useDispatch()
+  const { addToast } = useToasts();
 
   useEffect(() => {
+
+   
 
     loadjs('/assets/js/jquery.min.js', function() {
       loadjs('/assets/plugins/slick/slick.min.js', function(){
@@ -27,11 +34,13 @@ const MostViewedProducts = () => {
  })
  });
 });
-  const { authenticated} = useSelector(state => state);
-    const[slug,setslug]=useState(null)
-    const [redirect, setRedirect] = useState(false);
-    const dispatch=useDispatch()
-    const { addToast } = useToasts();
+
+
+useEffect(()=>{
+  dispatch(mostviewed())
+},[dispatch])
+
+
 
    if(redirect===true)
    {
@@ -46,8 +55,12 @@ const MostViewedProducts = () => {
     addToast("Please Login", { appearance: "error", autoDismiss: true });
 
   };
+
+
+
     return (
-        <section style={{display:MOSTVIEWED.length>0?"":"none"}} className="viewed-product pt-0">
+      <section style={{display:MOSTVIEWED.length>0?"":"none"}}  className="viewed-product pt-0">
+        {/* <section style={{display:MOSTVIEWED.length>0?"":"none"}} className="viewed-product pt-0"> */}
            {show===false?(  <div className='flone-preloader-wrapper'>
             <div className='flone-preloader'>
               <span></span>

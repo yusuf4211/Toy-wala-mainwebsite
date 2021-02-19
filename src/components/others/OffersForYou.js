@@ -1,10 +1,10 @@
-import React, { useState } from 'react';
+import React, { useState,useEffect } from 'react';
 import '../../style/css/plugins.css'
 import { useDispatch,useSelector} from 'react-redux';
-import { Redirect} from 'react-router-dom';
+import { Redirect, Link} from 'react-router-dom';
 
 import '../../style/css/custom.css';
-import {productdetail,similarproduct} from '../../actions/product'
+import {productdetail,similarproduct,blockbusteroffers} from '../../actions/product'
 import { useToasts } from 'react-toast-notifications';
 import {addcart} from '../../actions/cart'
 
@@ -15,6 +15,10 @@ const OfferForYou = () => {
     const [redirect, setRedirect] = useState(false);
     const dispatch=useDispatch()
     const { addToast } = useToasts();
+
+    useEffect(()=>{
+      dispatch(blockbusteroffers())
+    },[dispatch])
 
    if(redirect===true)
    {
@@ -29,6 +33,9 @@ const OfferForYou = () => {
     addToast("Please Login", { appearance: "error", autoDismiss: true });
 
   };
+
+
+
     return (
         <section style={{display:BLOCKBUSTER.length>0?"":"none"}} className="offers">
         <div className="container">
@@ -104,7 +111,7 @@ setRedirect(true)}} src="/assets/images/no-image.jpg" alt="" className="img-flui
           </div>
           <div className="row">
             <div className="col-12 text-center">
-              <a href="/" className="btn btn-primary px-5">Explore All Offers</a>
+              <Link to={authenticated?"toyshopall":"/shopall"} className="btn btn-primary px-5">Explore All Offers</Link>
             </div>
           </div>
         </div>

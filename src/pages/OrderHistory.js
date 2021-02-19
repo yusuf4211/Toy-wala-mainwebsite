@@ -6,7 +6,7 @@ import {  useSelector } from "react-redux";
 
 // import '../style/scss/custom.scss'
 import OrderItems from './OrderItems'
-import { Redirect} from 'react-router-dom';
+import { Redirect,Link} from 'react-router-dom';
 import { useDispatch } from "react-redux";
 import { reorder } from '../actions/cart';
 
@@ -62,7 +62,7 @@ const OrderHistory = ({orders,load}) => {
                 <div className="card-body ">
                   <div className="row justify-content-sm-between text-center">
                     <div className="col font-weight-medium">
-                      Order Id
+                      Order Number
                     </div>
                     <div className="col font-weight-medium">
                       Date
@@ -118,7 +118,7 @@ const OrderHistory = ({orders,load}) => {
                                           </div>
                                         </div>
                                         <div onClick={()=>{dispatch(reorder(value.orderId))
-                                        setRedirect(true)}} style={{cursor:"pointer"}} className="col text-primary">
+                                        setRedirect(true)}} style={{cursor:"pointer"}} className="col reorder">
                                           REORDER
                                         </div>
                                     {i===index?( <OrderItems load={load} items={value.products}/>):null}   
@@ -132,7 +132,7 @@ const OrderHistory = ({orders,load}) => {
                               })
                               : (    <div>
                                  <div className="card-body">
-                  <p className="text-gray">You have not placed any order yet. <a href="/" className="text-warning">Start Shopping!</a></p>
+                  <p className="text-gray">You have not placed any order yet. <Link to="/toyshopall" className="text-warning">Start Shopping!</Link></p>
                 </div>
 
                                 </div>    )}

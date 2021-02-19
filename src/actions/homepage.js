@@ -4,7 +4,9 @@ import {
   SUBCATEGORYSLUG,
   BRANDSLUG,
   EMAIL,
-  SUBCATDATA
+  SUBCATDATA,
+  HOMESECTIONADATA,
+  HOMESECTIONBDATA
 } from '../constants/types';
 
 import { HOME_PAGE_DATA } from '../Api/constants';
@@ -60,81 +62,97 @@ export function homesectiondata(data) {
   };
 }
 
+export function homesectionadata(data) {
+  return {
+    type: HOMESECTIONADATA,
+    homedata: data,
+  };
+}
 
 
+export function homesectionbdata(data) {
+  return {
+    type: HOMESECTIONBDATA,
+    homedata: data,
+  };
+}
 
+export function loadHomePageAData() {
+  return async(dispatch) => {
+
+    try {
+   let obj={
+    "filters":{
+          "typeId":"O4FFLiVb"
+      }
+  } 
+      axiosauth.post(HOME_PAGE_DATA,obj).then(response => {
+          console.log(response.data);
+          let res = JSON.parse(response.data)
+          if (res.success === true) {  
+              dispatch(homesectionadata(res.data.banners))           
+          }
+          else {
+          }
+      }).catch((error) => {
+          console.log(error);
+      }).then(() => {
+          console.log("-----always executes");
+      })
+      // dispatch(homesectiondata(response));
+
+      // dispatch()
+   
+    } catch(e) {
+     
+    }
+  };
+}
+export function loadHomePageBData() {
+  return async(dispatch) => {
+
+    try {
+   let obj={
+    "filters":{
+          "typeId":"O4FFLiVb"
+      }
+  } 
+      axiosauth.post(HOME_PAGE_DATA,obj).then(response => {
+          console.log(response.data);
+          let res = JSON.parse(response.data)
+          if (res.success === true) {  
+              dispatch(homesectionbdata(res.data.banners))           
+          }
+          else {
+          }
+      }).catch((error) => {
+          console.log(error);
+      }).then(() => {
+          console.log("-----always executes");
+      })
+      // dispatch(homesectiondata(response));
+
+      // dispatch()
+   
+    } catch(e) {
+     
+    }
+  };
+}
 export function loadHomePageData() {
   return async(dispatch) => {
 
     try {
-      // var response = await GETDATA(HOME_PAGE_DATA)
-     let data=[
-      {
-          "id": 1,
-          "name": "Banner",
-          "type": "BANNER",
-          "content": [
-              {
-                  "id": 1,
-                  "name": "women's discount",
-                  "redirection_link": null,
-                  "image": "http://13.127.157.85:5656/ftp/Banner_Pics/pic1.jpeg"
-              },
-              
-              {
-                "id": 66,
-                "name": "women's discount",
-                "redirection_link": null,
-                "image": "http://13.127.157.85:5656/ftp/Banner_Pics/pic1.jpeg"
-            }
-          ]
-      },
-      {
-          "id": 2,
-          "name": "Explore collection",
-          "type": "COLLECTION",
-          "content": [
-              {
-                  "id": 2,
-                  "name": "women's discount",
-                  "redirection_link": null,
-                  "image": "http://13.127.157.85:5656/ftp/Banner_Pics/pic1.jpeg"
-              }
-          ]
-      },
-      {
-          "id": 3,
-          "name": "Women",
-          "type": "NEW ARRIVALS",
-          "content": [
-              {
-                  "id": 3,
-                  "name": "New arrival",
-                  "redirection_link": null,
-                  "image": "http://13.127.157.85:5656/ftp/Banner_Pics/pic1.jpeg"
-              }
-          ]
-      },
-      {
-          "id": 4,
-          "name": "Cotton Top - M",
-          "type": "EDITOR'S CHOICE",
-          "content": [
-              {
-                  "id": 4,
-                  "name": "women's discounts",
-                  "redirection_link": null,
-                  "image": "http://13.127.157.85:5656/ftp/Banner_Pics/pic1.jpeg"
-              }
-          ]
+   let obj={
+    "filters":{
+          "typeId":"O4FFLiVb"
       }
-  ]
-  dispatch(homesectiondata(data))  
-      axiosauth.get(HOME_PAGE_DATA).then(response => {
+  } 
+      axiosauth.post(HOME_PAGE_DATA,obj).then(response => {
           console.log(response.data);
           let res = JSON.parse(response.data)
-          if (res.status === true) {  
-              dispatch(homesectiondata(res.data))           
+          if (res.success === true) {  
+              dispatch(homesectiondata(res.data.banners))           
           }
           else {
           }
