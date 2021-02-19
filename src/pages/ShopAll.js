@@ -9,7 +9,7 @@ import ProductCard from '../components/others/ProductCard';
 import{allproduct,activepageall, sortallproductpagination,allcategoryslug,allsubcategoryslug,allbrandslug,allhigherprice,alllowerprice,casepaginationall,allsorttype,allsortorder} from '../actions/product'
 
 import SidebarAll from '../components/others/SidebarAll'
-import Sorting from '../components/others/SidebarSorting'
+import SidebarSorting from '../components/others/SidebarSorting1'
 import {title,latitude,longitude,value} from '../actions/product'
 import {loadSubData} from '../actions/homepage'
 import {useHistory } from 'react-router-dom';
@@ -71,7 +71,7 @@ const ShopAll = () => {
           <div className="row">
            <SidebarAll/>
             <div className="col-xxxl-10 col-xl-10 pr-sm-0">
-            <Sorting/>
+            <SidebarSorting/>
               <div className="row">
                <ProductCard/>
               </div>{/* row */}

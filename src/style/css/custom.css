@@ -740,15 +740,15 @@ canvas[resize] {
 .text-warning.btn:hover,
 .text-warning.btn:active,
 .text-warning.btn:focus {
-  color: #F1C7BA !important;
+  color: #e56c25 !important;
 }
 
 .text-deep-primary {
-  color: #F1C7BA !important;
+  color: #e56c25 !important;
 }
 
 .border-deep-primary {
-  border-color: #F1C7BA !important;
+  border-color: #e56c25 !important;
 }
 
 .text-light-primary {
@@ -1150,7 +1150,7 @@ p {
 
 .btn-link:hover {
   text-decoration: none;
-  color: #F1C7BA;
+  color: #e56c25;
 }
 
 section,

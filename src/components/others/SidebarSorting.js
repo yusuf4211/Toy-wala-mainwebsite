@@ -1,59 +1,61 @@
 import React from 'react';
 import '../../style/css/custom.css';
-import{sortproduct,loadProductbycategory} from '../../actions/product'
-import {  useDispatch } from "react-redux";
+import{sortallproduct, allproduct} from '../../actions/product'
+import {  useDispatch,useSelector } from "react-redux";
 
-const Sorting = () => {
+const SidebarSorting = () => {
   const dispatch=useDispatch()
+  const { LOWERPRICEALLSLUG,HIGHERPRICEALLSLUG} = useSelector(state => state);
 
     return (
-      <div className="row justify-content-end align-items-center pt-1 mx-0">
-      <div className="d-flex p-2 align-items-center pr-xl-0">
-        <span className="sprite-icon icon-sort-alt-dark w-20p" />
-        <div><h6 className="text-uppercase mb-0 ml-1"> Sort By</h6></div>
-        <div className="col pr-xl-0">
-          <select
-           onChange={(e)=>{
+        <div className="row justify-content-end align-items-center pt-1 mx-0">
+        <div className="d-flex p-2 align-items-center pr-xl-0">
+          <span className="sprite-icon icon-sort-alt-dark w-20p" />
+          <div><h6 className="text-uppercase mb-0 ml-1"> Sort By</h6></div>
+          <div className="col pr-xl-0">
+            <select onChange={(e)=>{
               if(parseInt(e.target.value)===1)
               {
-                dispatch(sortproduct(0,10000000,"price",1))
+                dispatch(sortallproduct(LOWERPRICEALLSLUG,HIGHERPRICEALLSLUG,"price",1))
                 return 0
               }
               if(parseInt(e.target.value)===2)
               {
-                dispatch(sortproduct(0,10000000,"price",-1))
+                dispatch(sortallproduct(LOWERPRICEALLSLUG,HIGHERPRICEALLSLUG,"price",-1))
                 return 0
               }
               if(parseInt(e.target.value)===3)
               {
-                dispatch(sortproduct(0,10000000,"datePosted",-1))
+                dispatch(sortallproduct(LOWERPRICEALLSLUG,HIGHERPRICEALLSLUG,"datePosted",-1))
                 return 0
               }
               if(parseInt(e.target.value)===4)
               {
-                dispatch(sortproduct(0,10000000,"views",-1))
+                dispatch(sortallproduct(LOWERPRICEALLSLUG,HIGHERPRICEALLSLUG,"views",-1))
                 return 0
               }
-              dispatch(loadProductbycategory())
-            }}
-           className="custom-select select-arrow-warning bg-light">
-            <option selected>Most Relevent</option>
-            <option value={4} >Popularity</option>
+              dispatch(allproduct())
+            }} placeholder="sortBy" className="custom-select bg-light">
+            <option selected>Most Relevant</option>
+
+              <option value={4} >Popularity</option>
               <option value={1}>Price -- Low to High</option>
-              <option value={2}>Price -- High to Low</option>
+              <option value={2}>Price -- High to Low
+</option>
               <option value={3}>Newest First</option>
-          </select>
+            </select>
+          </div>
+        </div>
+        <div className="col-auto col col-max-xxs-12 d-flex h-100 pl-0 sidebar-btn">
+          <button className="btn btn-outline-primary btn-block rounded-pill h-100 d-flex justify-content-center align-items-center py-sm-2" type="button" data-toggle="collapse" data-target="#sidebar" aria-expanded="false" aria-controls="sidebar">
+            <span><i className="fas fa-filter" /> <span>Filter</span></span>
+          </button>
         </div>
       </div>
-      <div className="col-auto col col-max-xxs-12 d-flex h-100 pl-0 sidebar-filter-btn">
-        <button className="btn btn-outline-primary btn-block rounded-pill h-100 d-flex justify-content-center align-items-center py-sm-2" type="button" data-toggle="collapse" data-target="#sidebar-filter" aria-expanded="false" aria-controls="sidebar-filter">
-          <span><i className="fas fa-filter" /> <span>Filter</span></span>
-        </button>
-      </div>
-    </div>
+
 
 
     )
 }
 
-export default Sorting;
+export default SidebarSorting;

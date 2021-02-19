@@ -61,7 +61,7 @@ const Header = () => {
 dispatch(fetchcart())
   },[dispatch])
     if (redirect === true) {
-      return <Redirect to={process.env.PUBLIC_URL + `/arjoistore`}/>
+      return <Redirect to={process.env.PUBLIC_URL + `/toystore`}/>
     }
     return (
 
