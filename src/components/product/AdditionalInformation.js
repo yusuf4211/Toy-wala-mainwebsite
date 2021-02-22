@@ -93,7 +93,22 @@ const AdditionalInformation = () => {
                     
                     
                     ):""}
+
+                    {/* Specification */}
                  
+                    {PRODUCTBYSLUG!==null?(
+                    PRODUCTBYSLUG.productCatalogue.specification.map((spe, index)=>{
+                      return(
+                        <li key={index} className="list-group-item">
+                        <span className="text-gray">{spe.name}</span>
+                        <span>{spe.value}</span>
+                      </li>
+                      )
+                    })
+                                        
+                    ):""}
+
+
 
 {/* 
                 <li className="list-group-item">

@@ -42,14 +42,14 @@ const OrderItems = ({items}) => {
                                             <p className="font-weight-medium text-center mb-0">{value.productId.productCatalogue.name}</p>
                                             <p className="text-gray"><span className="text-gray d-block text-uppercase">  <small> 
                                                 {value.productId.selectedVariant.variant[0]?value.productId.selectedVariant.variant[0].parentVariant.variantName:""}
-                    {value.productId.selectedVariant.variant[0]?"-":""}
-                {value.productId.selectedVariant.variant[0]?value.productId.selectedVariant.variant[0].value:""}</small><br></br>
-                <small>{value.productId.selectedVariant.variant[1]?" "+value.productId.selectedVariant.variant[1].parentVariant.variantName:""}
-                {value.productId.selectedVariant.variant[1]?"-":""}
-                {value.productId.selectedVariant.variant[1]?value.productId.selectedVariant.variant[1].value:""}</small>{value.productId.selectedVariant.variant[1]?(<br></br>):null}
-               <small> {value.productId.selectedVariant.variant[2]?" "+value.productId.selectedVariant.variant[2].parentVariant.variantName:""}
-                {value.productId.selectedVariant.variant[2]?"-":""}
-                {value.productId.selectedVariant.variant[2]?value.selectedVariant.variant[2].value:""}</small>{value.productId.selectedVariant.variant[2]?(<br></br>):null}</span></p>
+                                                  {value.productId.selectedVariant.variant[0]?"-":""}
+                                              {value.productId.selectedVariant.variant[0]?value.productId.selectedVariant.variant[0].value:""}</small><br></br>
+                                              <small>{value.productId.selectedVariant.variant[1]?" "+value.productId.selectedVariant.variant[1].parentVariant.variantName:""}
+                                              {value.productId.selectedVariant.variant[1]?"-":""}
+                                              {value.productId.selectedVariant.variant[1]?value.productId.selectedVariant.variant[1].value:""}</small>{value.productId.selectedVariant.variant[1]?(<br></br>):null}
+                                            <small> {value.productId.selectedVariant.variant[2]?" "+value.productId.selectedVariant.variant[2].parentVariant.variantName:""}
+                                              {value.productId.selectedVariant.variant[2]?"-":""}
+                                              {value.productId.selectedVariant.variant[2]?value.selectedVariant.variant[2].value:""}</small>{value.productId.selectedVariant.variant[2]?(<br></br>):null}</span></p>
                                           </div>
                                         </div>
                                         <div className="col-md-20 col-auto order-4 order-md-3 py-sm-3 mb-3 py-1 d-flex justify-content-center align-items-center text-right">
@@ -57,13 +57,25 @@ const OrderItems = ({items}) => {
                                         </div>
                                         <div className="col-lg-20 col order-5 order-md-4 py-md-3 pl-md-3 pl-sm-0 py-2 d-md-flex justify-content-center align-items-center">
                                           <div  className="mb-4 pb-2">
+                                           {/* {value.isCancelled===true&&value.isDelivered===false?"Cancelled":"" }
                                            {value.isCancelled===true&&value.isDelivered===false?"Cancelled":"" }
-                                           {value.isCancelled===true&&value.isDelivered===false?"Cancelled":"" }
-                                          Ordered
+                                          Ordered */}
+
+                                          <div className="ratting-star">
+                                          <ReactStars
+                                            count={5}
+                                            value={updateRating.rating1}
+                                            onChange={ratingChanged1}
+                                            size={24}
+                                            activeColor="#ffd700"
+                                          />
+                                        </div>
+
+
                                           </div>
                                         </div>
                                         <div  className="col-lg-20 col-md-auto col-auto order-3 order-md-6 py-md-3 mb-3 p-0 d-md-flex justify-content-center align-items-center">
-                                          <button  className="btn btn-sm text-warning text-uppercase mb-3" type="button" data-toggle="collapse" data-target="#view-detail1-review1" aria-expanded="false" aria-controls="view-detail1-review1">WRITE A REVIEW</button>
+                                          <button  className="review-button text-warning text-uppercase mb-3" type="button" data-toggle="collapse" data-target="#view-detail1-review1" aria-expanded="false" aria-controls="view-detail1-review1">WRITE A REVIEW</button>
                                         </div>
                                       </div>
                                       <div className="row">

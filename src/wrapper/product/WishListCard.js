@@ -4,7 +4,8 @@ import React from 'react'
 import {deletewishlist} from '../../actions/wishlist'
 import { useToasts } from 'react-toast-notifications';
 import { useDispatch } from "react-redux";
-import {addcart} from '../../actions/cart'
+import {addcart} from '../../actions/cart';
+import {Link} from 'react-router-dom';
 
 const WishListCard = ({wishlist}) => {
   const { addToast } = useToasts();
@@ -31,7 +32,7 @@ const WishListCard = ({wishlist}) => {
                   <img src="assets/images/icons/empty-wishlist.png" alt="" className="img-cat" />                </div>
                 <div className="card-body pt-1">
                   <p className="text-gray">Empty Wishlist!</p>
-                  <a href="/" className="btn btn-primary mt-2">Start Shopping</a>
+                  <Link to="/toyshopall" className="btn customButton mt-2">Start Shopping</Link>
                 </div>
               </div>
             </div>

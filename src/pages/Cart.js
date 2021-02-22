@@ -56,7 +56,7 @@ useEffect(() => {
                   <div className="card-body">
                   <p className="empty-cart">Your Cart is Empty</p>
                     <p className="text-gray empty-cart-p">You haven't added any toys item in your cart yet!</p><br/>
-                    <Link to="/toyshopall" className="btn btn-primary btn-block mt-3 py-3">Browse Products</Link>
+                    <Link to="/toyshopall" className="btn customButton btn-block mt-3 py-3">Browse Products</Link>
                   </div>
                 </div>
               </div> ):null}
@@ -109,12 +109,12 @@ useEffect(() => {
                                               </button>
                                             </div>
                                           </div>
-                                          <div className="px-2 text-gray actual-price ml-1">
+                                          <div className="px-2 text-gray actual-price ml-1 cart-price">
                                             <span>X ₹</span>
                                             <span className="unit-price">{value.price}</span>
                                           </div>
                                         </div>
-                                        <div className="product-price">
+                                        <div className="product-price cart-price">
                                           <span>₹</span>
                                           <span className="per-unit-price">{value.price*value.quantity}</span>
                                         </div>

@@ -40,13 +40,13 @@ const SidebarSearch = () => {
      overrides: {
        MuiSlider: {
          thumb: {
-           color: '#D94645',
+           color: '#e56c25',
          },
          track: {
-           color: '#D94645',
+           color: '#e56c25',
          },
          rail: {
-           color: '#D94645',
+           color: '#e56c25',
          },
        },
      },

@@ -2,18 +2,17 @@ import React,{useState,useEffect} from 'react';
 // import shopList from '../wrapper/shop/ShopList';
 import Layout from '../layout/LayoutOne';
 import '../style/css/pagination.scss';
-
 import ProductCard from '../components/others/ProductCard';
 import { useSelector,useDispatch } from 'react-redux';
 import{loadProductbycategory,activepage, sortpagination} from '../actions/product'
 
 import Sidebar from '../components/others/Sidebar'
 import Sorting from '../components/others/Sorting'
-import {useHistory } from 'react-router-dom';
+import {useHistory, Link } from 'react-router-dom';
 
 import Pagination from "react-js-pagination";
 const Shop = () => {
-  const { PRODUCTTOTAL,PAGINATION} = useSelector(state => state);
+  const {SUBCATSLUG, CATSLUG,GLOBALTITLE,PRODUCTTOTAL,PAGINATION} = useSelector(state => state);
   const history = useHistory();
   const pageCount = new URLSearchParams(window.location.search).get('page');
   const dispatch=useDispatch()
@@ -43,6 +42,22 @@ const Shop = () => {
     return (
         <Layout>
              <section className="pt-4">
+
+
+             <div class="py-3 bg-white">
+              <div class="container">
+                <div class="row">
+                  <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb pl-sm-0 main-heading custom-breadcrumb">
+                      <li class="breadcrumb-item"><Link to="/">Home</Link></li>
+                      <li class="breadcrumb-item active" aria-current="page">{GLOBALTITLE!==null?"STORE":CATSLUG + (SUBCATSLUG!==null ? " / "+SUBCATSLUG :"")}</li>
+                    </ol>
+                  </nav>
+                </div>
+              </div>
+            </div>
+
+
         <div className="container">
           <div className="row">
            <Sidebar/>

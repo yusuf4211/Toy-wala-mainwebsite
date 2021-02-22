@@ -13,7 +13,7 @@ import {Redirect} from 'react-router-dom';
 
 const ProductInfoView = () => {
   const { PRODUCTBYSLUG,authenticated,WISHLIST} = useSelector(state => state);
-  const [quantityCount] = useState(1);
+  const [quantityCount, setQuantityCount] = useState(1);
   const [redirect, setRedirect] = useState(false);
 
   const { addToast } = useToasts();
@@ -82,6 +82,33 @@ const ProductInfoView = () => {
                   </label>
                 </div>
               </div> */}
+
+              <div className='pro-details-quality'>
+          <div className='cart-plus-minus'>
+            <button
+              onClick={() =>
+                setQuantityCount(quantityCount > 1 ? quantityCount - 1 : 1)
+              }
+              className='dec qtybutton'
+            >
+              -
+            </button>
+            <input
+              className='cart-plus-minus-box'
+              type='text'
+              value={quantityCount}
+              readOnly
+            />
+            <button
+              onClick={() => setQuantityCount(quantityCount + 1)}
+              className='inc qtybutton'
+            >
+              +
+            </button>
+          </div>
+          </div>
+
+
         <div className="pt-sm-5 pt-4 row mx-lg-0">
           <div className="col-lg-6 col-md-6 col-max-xs-6 col-max-xxs-12 order-md-1 px-lg-0 mb-sm-4 mb-3">
             <button 
@@ -98,15 +125,15 @@ const ProductInfoView = () => {
                 }
               }}
             
-             className="btn btn-block px-xl-5 btn-primary text-uppercase">
+             className="btn btn-block px-xl-5 py-md-3 btn-primary text-uppercase px">
              Buy Now
             </button>
           </div>
           <div className="col-lg-6 col-md-6 col-max-xs-6 col-max-xxs-12 order-md-3 px-lg-0 mb-sm-4 mb-3">
-            <span onClick={()=>addToCart(PRODUCTBYSLUG._id,addToast)} className="btn btn-block px-xl-5 btn-outline-primary text-uppercase"><span className="fas fa-shopping-cart" /> Add to Cart</span>
+            <span onClick={()=>addToCart(PRODUCTBYSLUG._id,addToast)} className="btn btn-block px-xl-5 py-md-3 btn-outline-primary text-uppercase"><span className="fas fa-shopping-cart" /> Add to Cart</span>
           </div>
           <div className="col-lg-6 col-md-6 col-max-xs-12 order-md-2 px-lg-0 mb-sm-4 mb-3">
-            <span onClick={()=>addToWishlist(PRODUCTBYSLUG.productId,addToast)} className="btn btn-block px-xl-5 text-warning text-uppercase">
+            <span onClick={()=>addToWishlist(PRODUCTBYSLUG.productId,addToast)} className="btn btn-block px-xl-5 py-md-3 text-warning text-uppercase">
             { WISHLIST.findIndex(
                 (x) => x.productId === PRODUCTBYSLUG.productId
               )===-1?(<i className="ti-heart" />):(<i className="fa fa-heart" />)}

@@ -35,7 +35,7 @@ const SidebarSortingAll = () => {
                 return 0
               }
               dispatch(searchproduct())
-            }} placeholder="sortBy" className="custom-select bg-light">
+            }} placeholder="sortBy" className="custom-select select-arrow-warning bg-white">
             <option selected>Most Relevant</option>
 
               <option value={4} >Popularity</option>

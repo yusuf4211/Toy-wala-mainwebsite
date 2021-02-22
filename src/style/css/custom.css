@@ -1738,7 +1738,7 @@ a.focus,
 }
 
 .custom-select.select-arrow-warning {
-  background: url("/assets/images/icons/custom-select-arrow-warning-down.png") no-repeat right 0.5rem center/14px 7px;
+  background: url("/assets/images/icons/custom-select-arrow-warning-down.png") no-repeat right 0.5rem center/10px 6px;
 }
 
 .custom-social-icon {

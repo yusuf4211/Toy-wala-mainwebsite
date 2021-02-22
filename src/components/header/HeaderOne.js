@@ -106,7 +106,7 @@ dispatch(fetchcart())
               }}        onChange={(e) => setSearch(e.target.value)}
  className="form-control required border-0 bg-light-gray" placeholder="Search Products..." />
                <div className="input-group-append">
-                  <span style={{cursor:"pointer"}}  onClick={() => search1()} className="input-group-text border-0 bg-light-gray">
+                  <span style={{cursor:"pointer"}}  onClick={() => search1()} className="input-group-text border-0 bg-white">
                     <i className="ti-search" />
                   </span>
                 </div>
@@ -115,7 +115,7 @@ dispatch(fetchcart())
             <div className="btn  btn-group btn-drop px-0 py-0 ml-sm-3" data-toggle="collapse" href="#searchdrop" aria-expanded="false" aria-controls="searchdrop">
               <button type="button" className="btn btn-danger dropdown-toggle mb-0" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                 <span className="mr-1"><i className="fas fa-user" /></span>
-                <span className="name">{fullname}</span>
+                <span className="name user-name">{fullname}</span>
               </button>
               {/* <div className="dropdown-menu my-0" id="my-account-dropdown">
                 <a className="dropdown-item" href="/premium">Arjoi Premium</a>
@@ -162,7 +162,7 @@ dispatch(fetchcart())
             </div>
             <Link to={process.env.PUBLIC_URL + `/wishlist`}>    <div className="btn btns rounded-0 nav-link d-none d-sm-block" href="/wishlist">
               <span className="mr-1"><i className="fas fa-heart" /></span>
-              <span className="name">Wishlist</span>
+              <span className="name wish-list">Wishlist</span>
             </div></Link>
             <a onClick={()=>dispatch(fetchcart())} className="btn btns px-0 nav-link d-flex" data-toggle="collapse" href="#sidebar-cart" aria-expanded="false" aria-controls="searchdrop">
               <div className="btn-cart rounded">

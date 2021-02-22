@@ -155,7 +155,7 @@ const Header = () => {
                 setSearch(e.target.value)}}
  className="form-control required border-0 bg-light-gray" placeholder="Search Products..." />
                 <div className="input-group-append">
-                  <span style={{cursor:"pointer"}}  onClick={() => search1()} className="input-group-text border-0 bg-light-gray">
+                  <span style={{cursor:"pointer"}}  onClick={() => search1()} className="input-group-text border-0 bg-white">
                     <i className="ti-search" />
                   </span>
                 </div>
@@ -165,13 +165,13 @@ const Header = () => {
               <span className><i className="ti-search" /></span>
             </a>
             <a class="btn btns rounded-0 nav-link d-flex align-items-center login-signup-tab-open" data-toggle="modal" href="#login-signup-modal" aria-expanded="false" aria-controls="login-signup-modal-title" data-href="#signup">
-            <span class="mr-1"><i class="fas fa-user"></i></span>
-            <span class="name text-uppercase">Sign up</span>
+            <span class="mr-1"><i class="fas fa-user log-out-icon"></i></span>
+            <span class="name text-uppercase log-out-icon">Sign up</span>
           </a>
           <a class="btn btns rounded-0 nav-link d-flex align-items-center login-signup-tab-open" data-toggle="modal" href="#login-signup-modal" aria-expanded="false" aria-controls="login-signup-modal-title" data-href="#login">
           <img src="/assets/images/sign.png" alt="" className="img-fluid mr-1" />
-            {/* <span class="sprite-icon icon-sigin-alt w-20p"></span> */}
-            <span class="name text-uppercase">Login</span>
+            <span class="sprite-icon icon-sigin-alt w-20p log-out-icon"></span>
+            <span class="name text-uppercase log-out-icon">Login</span>
           </a>
             {/* <a class="btn text-dark btns rounded-0 nav-link signup-tab-open" data-backdrop="static" data-keyboard="false" data-toggle="modal" href="#login-signup-modal" aria-expanded="false" aria-controls="login-signup-modal-title"
            data-href="#signup">
@@ -201,7 +201,7 @@ const Header = () => {
                 });
             }} className="btn btns rounded-0 nav-link d-none d-sm-block">
               <span className="mr-1"><i className="fas fa-heart" /></span>
-              <span className="name text-uppercase">Wishlist</span>
+              <span className="name text-uppercase log-out-icon">Wishlist</span>
             </a>
             <span onClick={()=>{
                  addToast('Please Login', {

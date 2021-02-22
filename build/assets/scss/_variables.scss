@@ -1,10 +1,10 @@
-
-$primary:#FFCD1C; 
-$deep-primary: #F1C7BA;
+$primary:#FFCD1C;
+$deep-primary: #e56c25;
+// $deep-primary: #F1C7BA;
 $light-primary: #FCEFEB;
 $lighter-primary: #F7F5F5;
-$dark:#333333; 
-$gray:#8f8f8f; 
+$dark:#333333;
+$gray:#8f8f8f;
 $light-gray:#b9b9b9;
 $lighter-gray:#bdbdbd;
 $dark-black:#424453;
@@ -18,8 +18,8 @@ $green:#A2CE3B;
 $deep-green:#219653;
 $red:#333333;
 $deep-red:#333333;
-$white:#ffffff;  
-$black:#000; 
+$white:#ffffff;
+$black:#000;
 
 // Font-Size
 $base-font-size: 1rem;
@@ -55,30 +55,30 @@ $mbp-2k: 2047.98px; // 2047.98px
 $mbp-4k: 3839.98px; // 3839.98px
 
 // Media Queries
-$mq-xxsmall: "(min-width: #{$bp-xxsmall})";// 420px
-$mq-xsmall: "(min-width: #{$bp-xsmall})";// 576px
-$mq-small: "(min-width: #{$bp-small})";// 768px
-$mq-xmedium: "(min-width: #{$bp-xmedium})";// 992px
-$mq-medium: "(min-width: #{$bp-medium})";// 1024px
-$mq-large: "(min-width: #{$bp-large})";// 1200px
-$mq-xlarge: "(min-width: #{$bp-xlarge})";// 1366px
-$mq-xxlarge: "(min-width: #{$bp-xxlarge})";// 1440px
-$mq-xxxlarge: "(min-width: #{$bp-xxxlarge})";// 1680px
-$mq-fullhd: "(min-width: #{$bp-fullhd})";// 1920px
-$mq-2k: "(min-width: #{$bp-2k})";// 2048px
-$mq-4k: "(min-width: #{$bp-4k})";// 3840px
+$mq-xxsmall: "(min-width: #{$bp-xxsmall})"; // 420px
+$mq-xsmall: "(min-width: #{$bp-xsmall})"; // 576px
+$mq-small: "(min-width: #{$bp-small})"; // 768px
+$mq-xmedium: "(min-width: #{$bp-xmedium})"; // 992px
+$mq-medium: "(min-width: #{$bp-medium})"; // 1024px
+$mq-large: "(min-width: #{$bp-large})"; // 1200px
+$mq-xlarge: "(min-width: #{$bp-xlarge})"; // 1366px
+$mq-xxlarge: "(min-width: #{$bp-xxlarge})"; // 1440px
+$mq-xxxlarge: "(min-width: #{$bp-xxxlarge})"; // 1680px
+$mq-fullhd: "(min-width: #{$bp-fullhd})"; // 1920px
+$mq-2k: "(min-width: #{$bp-2k})"; // 2048px
+$mq-4k: "(min-width: #{$bp-4k})"; // 3840px
 $mq-retina: "(-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi)";
 
 
-$mq-max-xxsmall: "(max-width: #{$mbp-xxsmall})";// 420px
-$mq-max-xsmall: "(max-width: #{$mbp-xsmall})";// 576px
-$mq-max-small: "(max-width: #{$mbp-small})";// 768px
-$mq-max-xmedium: "(max-width: #{$mbp-xmedium})";// 992px
-$mq-max-medium: "(max-width: #{$mbp-medium})";// 1024px
-$mq-max-large: "(max-width: #{$mbp-large})";// 1200px
-$mq-max-xlarge: "(max-width: #{$mbp-xlarge})";// 1366px
-$mq-max-xxlarge: "(max-width: #{$mbp-xxlarge})";// 1440px
-$mq-max-xxxlarge: "(max-width: #{$mbp-xxxlarge})";// 1680px
-$mq-max-fullhd: "(max-width: #{$mbp-fullhd})";// 1920px
-$mq-max-2k: "(max-width: #{$mbp-2k})";// 2048px
-$mq-max-4k: "(max-width: #{$mbp-4k})";// 3840px
+$mq-max-xxsmall: "(max-width: #{$mbp-xxsmall})"; // 420px
+$mq-max-xsmall: "(max-width: #{$mbp-xsmall})"; // 576px
+$mq-max-small: "(max-width: #{$mbp-small})"; // 768px
+$mq-max-xmedium: "(max-width: #{$mbp-xmedium})"; // 992px
+$mq-max-medium: "(max-width: #{$mbp-medium})"; // 1024px
+$mq-max-large: "(max-width: #{$mbp-large})"; // 1200px
+$mq-max-xlarge: "(max-width: #{$mbp-xlarge})"; // 1366px
+$mq-max-xxlarge: "(max-width: #{$mbp-xxlarge})"; // 1440px
+$mq-max-xxxlarge: "(max-width: #{$mbp-xxxlarge})"; // 1680px
+$mq-max-fullhd: "(max-width: #{$mbp-fullhd})"; // 1920px
+$mq-max-2k: "(max-width: #{$mbp-2k})"; // 2048px
+$mq-max-4k: "(max-width: #{$mbp-4k})"; // 3840px

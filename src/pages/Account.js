@@ -141,12 +141,23 @@ if (redirect === true) {
           <div className="row">
             <div className="form-group col-auto order-max-xs-2">
               <div className="input-group input-group-lg disabled-true inputs user-name">
-                <input onChange={handleChange1("firstName")} required={true} type="text" className="form-control bg-none p-0" value={profile.firstName} size={18} aria-describedby="basic-addon1" />
+                <input
+                onChange={handleChange1("firstName")}
+                required={true}
+                type="text"
+                className="form-control bg-none p-0"
+                value={profile.firstName}
+                size={14}
+                aria-describedby="basic-addon1" 
+                />
                 <div className="input-group-append">
                   <button type className="bg-none pb-1 border-0 text-danger save-details cancel  action-icon">
                   {/* <i className="ti-close" /> */}
                   <i class="fa fa-times"></i>
                   </button>
+
+
+
                   <button onClick={()=>{
                     if(profile.firstName==="")
                     addToast("Please Enter Your Name", { appearance: "warning", autoDismiss: true });
@@ -158,7 +169,7 @@ if (redirect === true) {
                     {/* <i className="ti-check" /> */}
                     <i class="fas fa-check"></i>
                     </button>
-                  <button type className="bg-none pb-1 border-0 text-warning edit-details"><i className="fas fa-edit" /></button>
+                  <button type className="bg-none pb-1 border-0 text-warning edit-details"><i className="fas fa-edit edit-button" /></button>
                 </div>
               </div>
             </div>
@@ -397,8 +408,8 @@ if (redirect === true) {
                     <input onChange={handleChange("confirmPassword")} required={true} type="password" className="form-control" placeholder="Confirm Password" />
                   </div>
                 </div>
-                <div className="col-sm-8 mx-auto pt-4">
-                  <button type="submit" className="btn btn-primary btn-block mb-4">Reset Password</button>
+                <div className="col-sm-10 mx-auto pt-4">
+                  <button type="submit" className="btn btn-primary btn-block mb-4 py-3 px-4">Reset Password</button>
                 </div>
               </form>
             </div>

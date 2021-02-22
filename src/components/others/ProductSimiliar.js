@@ -56,7 +56,7 @@ const addToCart = (productId, addToast) => {
                                   <div className="col-md-3 col-sm-6"> 
                                   <span href="/" className="card product product-simple">
                                     <div className="product-simple-top pb-4">
-                                      <div className="d-flex justify-content-end"><span className="badge badge-info">-{(Math.abs(parseInt(((value.mrp - value.price) / value.mrp) * 100)))}%</span></div>
+                                      <div className="d-flex justify-content-end"><span className="badge badge-info product-discount">-{(Math.abs(parseInt(((value.mrp - value.price) / value.mrp) * 100)))}%</span></div>
                                       {value.productCatalogue!==null&&value.productCatalogue.imageUrls[0]?( 
                                       <img  src={value.productCatalogue.imageUrls[0].url} alt="" className="img-fluid w-100" />
                                       

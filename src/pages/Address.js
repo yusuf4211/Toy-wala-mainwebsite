@@ -58,7 +58,7 @@ const Address = () => {
                                     <div className="address-card mb-2">
                                       <div className="row">
                                         <div className="col-auto col">
-                                          <i className="fas fa-home brand-color" />
+                                          <i className="fas fa-home" />
                                         </div>
                                         <div className="address-card-edit order-md-3 col-sm-3 col-auto order-sm-3 ml-sm-0 ml-auto">
                                         <button className="d-none"></button>
@@ -81,7 +81,7 @@ const Address = () => {
                                                     }
                                                 ]
                                             });
-                                            }} className="btn px-sm-3 p-1"><i  className="fas fa-trash-alt brand-color" /></button>
+                                            }} className="btn px-sm-3 p-1"><i  className="fas fa-trash-alt del-icon" /></button>
 
 
                                         </div>

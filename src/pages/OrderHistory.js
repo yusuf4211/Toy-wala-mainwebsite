@@ -70,6 +70,10 @@ const OrderHistory = ({orders,load}) => {
                     <div className="col font-weight-medium">
                       Order Total
                     </div>
+
+                    <div className="col font-weight-medium">
+                      Status
+                    </div>
                   
                     <div className="col font-weight-medium">
                       Action
@@ -95,10 +99,47 @@ const OrderHistory = ({orders,load}) => {
                                         <div className="col">
                                          {showDate(value.createdOn)}
                                         </div>
+                                     
                                         <div className="col">
                                           {/* Rs.{value.total} */}
                                            Rs.{value.products[0].quantity*value.products[0].price}
                                         </div>
+
+                                        <div className="col">
+                                        {value.products[0].isCancelled ?(
+                                          <span className="status-cancelled">
+                                           Cancelled
+                                          </span>
+                                          )
+                                          :(<>
+                                            {value.products[0].isCancelled ? (
+                                              <span className="status-delivered">
+                                            Delieverd
+                                          </span>
+                                            ):(
+                                              <>
+                                            {value.products[0].isCancelled ? (
+                                              <span className="status-shipped">
+                                            In Progress
+                                          </span>
+                                            ):(
+                                              <span className="status-shipped">
+                                              In Progress
+                                          </span>
+                                            )
+                                              
+                                              }
+                                         </> 
+                                            )
+                                              
+                                              }
+                                         </> )
+                                          
+                                        }
+                                         
+                                         
+                                        </div>
+
                                      
                                         <div className="col">
                                           <div className="btn btn-group btn-drop p-0 ml-sm-3">
@@ -112,7 +153,7 @@ const OrderHistory = ({orders,load}) => {
                                               {
                                                 seti(index)
                                               }
-                                            }} type="button" className="btn p-0 btn-sm btn-link text-warning bg-none border-0 dropdown-toggle mb-0" data-toggle="collapse" href="#view-detail1" role="button" aria-expanded="false" aria-controls="view-detail1">
+                                            }} type="button" className="btn p-0 btn-sm text-warning bg-none border-0 dropdown-toggle mb-0" data-toggle="collapse" href="#view-detail1" role="button" aria-expanded="false" aria-controls="view-detail1">
                                               <span className="name">VIEW ITEMS</span>
                                             </button>
                                           </div>

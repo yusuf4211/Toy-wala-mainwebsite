@@ -556,7 +556,7 @@ const handleSubmit = (event) => {
                             }
                           }
                         />
-                        <span style={{ lineHeight: '3.2', paddingLeft: '5px', flex: '1', marginTop: "-15px", fontWeight: 600 }}>Use Arjoi Points</span>
+                        <span style={{ lineHeight: '3.2', paddingLeft: '5px', flex: '1', marginTop: "-15px", fontWeight: 600 }}>Use Toyvala Points</span>
                       </label>
                     </div>
                   </div>
@@ -692,7 +692,9 @@ const handleSubmit = (event) => {
                                       </div>
                                     <div className="product-card-content p-xl-2 px-3 d-flex align-items-center">
                                       <div>
-                                        <div className="mb-2">{value.productCatalogue.name}<span className="text-gray d-block text-uppercase">  
+                                        <div className="mb-2">{value.productCatalogue.name}
+                                        
+                                        {/* <span className="text-gray d-block text-uppercase">  
                                         <small> {value.selectedVariant.variant[0]?value.selectedVariant.variant[0].parentVariant.variantName:""}
                     {value.selectedVariant.variant[0]?"-":""}
                 {value.selectedVariant.variant[0]?value.selectedVariant.variant[0].value:""}</small><br></br>
@@ -702,7 +704,7 @@ const handleSubmit = (event) => {
                <small> {value.selectedVariant.variant[2]?" "+value.selectedVariant.variant[2].parentVariant.variantName:""}
                 {value.selectedVariant.variant[2]?"-":""}
                 {value.selectedVariant.variant[2]?value.selectedVariant.variant[2].value:""}</small>{value.selectedVariant.variant[2]?(<br></br>):null}
-                </span>
+                </span> */}
                 </div>
                                         {/* <div className="text-gray small text-uppercase">1 KG</div> */}
                                         <div className="product-price"><span>₹</span><span>{value.price}X{QUANTITYBUYNOW}</span></div>

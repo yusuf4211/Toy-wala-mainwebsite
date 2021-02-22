@@ -12,11 +12,11 @@ import SidebarAll from '../components/others/SidebarAll'
 import SidebarSorting from '../components/others/SidebarSorting1'
 import {title,latitude,longitude,value} from '../actions/product'
 import {loadSubData} from '../actions/homepage'
-import {useHistory } from 'react-router-dom';
+import {useHistory, Link } from 'react-router-dom';
 
 import Pagination from "react-js-pagination";
 const ShopAll = () => {
-  const {   ALLPRODUCTTOTAL
+  const {CATSLUG,GLOBALTITLE, ALLPRODUCTTOTAL
 ,PAGINATIONALL} = useSelector(state => state);
 
   const dispatch=useDispatch()
@@ -67,6 +67,20 @@ const ShopAll = () => {
     return (
         <Layout>
              <section className="pt-4">
+
+             <div class="py-3 bg-white">
+              <div class="container">
+                <div class="row">
+                  <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb pl-sm-0 main-heading custom-breadcrumb">
+                      <li class="breadcrumb-item"><Link to="/">Home</Link></li>
+                      {window.location.href.includes("shopall")?( <li style={{textTransform:"capitalize"}} className="breadcrumb-item active" aria-current="page">ALL</li>):( <li style={{textTransform:"capitalize"}} className="breadcrumb-item active" aria-current="page">{GLOBALTITLE!==null?"STORE":CATSLUG}</li>)}
+                    </ol>
+                  </nav>
+                </div>
+              </div>
+            </div>
+
         <div className="container">
           <div className="row">
            <SidebarAll/>

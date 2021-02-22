@@ -183,27 +183,63 @@ const ReOrder = () => {
         <button onClick={()=>setModalShow(false)} >OK</button>
       </div>
     </div>):null}  */}
-    <Modal  show={modalShow} onHide={()=>setModalShow(false)} className="modal-custom-style" centred>
+    {/* <Modal  show={modalShow} onHide={()=>setModalShow(false)} className="modal-custom-style" centred>
                         <Modal.Header closeButton>
                             <Modal.Title>Your Order has been Placed</Modal.Title>
                         </Modal.Header>
                         <Modal.Body>
                         <div className=" d-flex justify-content-center align-items-center">
-                        <Link to="/my-account"> <button style={{
-          //  margin: "1em 1em 0em auto",
-           padding: ".5em 2em",
-           cursor: "pointer",
-           color: "#fff",
-           border: 0,
-           fontWeight: "bold",
-           letterSpacing: "1.3px",
-           borderRadius: "4px",
-           backgroundColor: "#0e1036"
-        }} onClick={()=>{setModalShow(false)
-          localStorage.setItem('ActiveAccount', 'myOrder')}} >OK</button></Link>   
+                        <Link to="/my-account"> 
+                        <button style={{
+                            padding: ".5em 2em",
+                            cursor: "pointer",
+                            color: "#fff",
+                            border: 0,
+                            fontWeight: "bold",
+                            letterSpacing: "1.3px",
+                            borderRadius: "4px",
+                            backgroundColor: "#0e1036"
+                          }} onClick={()=>{setModalShow(false)
+                            localStorage.setItem('ActiveAccount', 'myOrder')}} >OK</button>
+                            </Link>   
       </div>
                         </Modal.Body>
-                    </Modal>
+                    </Modal> */}
+
+{/* Confirmation message */}
+        <Modal
+        show={modalShow}
+        centered
+        onHide={()=>setModalShow(false)}
+      >
+        <Modal.Body className="p-0">
+        
+        <div className="modal-content custom-modal-content">
+          <div className="modal-body custom-modal-body pt-0">
+            <div className="text-center mt-4">
+              <p className="text-success h6-max-xxs font-weight-bold">
+              Your Order has been Placed
+                </p>
+              <h6 className="h6-max-xxs font-weight-medium">Thank You!</h6>
+            </div>
+          </div>
+          <div className="col-sm-8 mx-auto mb-4">
+          <Link to="/my-account">
+             <button 
+             onClick={()=>{setModalShow(false)
+              localStorage.setItem('ActiveAccount', 'myOrder')}}
+              className="btn btn-primary btn-block mb-4">Ok</button>
+          </Link>
+          </div>
+        </div>
+        </Modal.Body>
+       
+      </Modal>
+
+
+
+
+
       <div>
         <div className="py-3 bg-white">
           <div className="container px-sm-0">

@@ -12,7 +12,7 @@ const Sorting = () => {
         <span className="sprite-icon icon-sort-alt-dark w-20p" />
         <div><h6 className="text-uppercase mb-0 ml-1"> Sort By</h6></div>
         <div className="col pr-xl-0">
-          <select
+          <select  
            onChange={(e)=>{
               if(parseInt(e.target.value)===1)
               {
@@ -36,7 +36,7 @@ const Sorting = () => {
               }
               dispatch(loadProductbycategory())
             }}
-           className="custom-select select-arrow-warning bg-light">
+           className="custom-select select-arrow-warning bg-white">
             <option selected>Most Relevent</option>
             <option value={4} >Popularity</option>
               <option value={1}>Price -- Low to High</option>

@@ -12,11 +12,11 @@ import Sidebar from '../components/others/SidebarSearch'
 import Sorting from '../components/others/SidebarSortingAll'
 import {title,latitude,longitude,value} from '../actions/product'
 import {loadSubData} from '../actions/homepage'
-import {useHistory } from 'react-router-dom';
+import {useHistory, Link } from 'react-router-dom';
 
 import Pagination from "react-js-pagination";
 const ShopSearch = () => {
-  const { SEARCHPRODUCTTOTAL,PAGINATIONSEARCH} = useSelector(state => state);
+  const {CATSLUG,GLOBALTITLE, SEARCHPRODUCTTOTAL,PAGINATIONSEARCH} = useSelector(state => state);
 
   const dispatch=useDispatch()
   const history = useHistory();
@@ -65,6 +65,21 @@ const ShopSearch = () => {
     return (
         <Layout>
              <section className="pt-4">
+
+             <div class="py-3 bg-white">
+              <div class="container">
+                <div class="row">
+                  <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb pl-sm-0 main-heading custom-breadcrumb">
+                      <li class="breadcrumb-item"><Link to="/">Home</Link></li>
+                      {window.location.href.includes("shopall")?( <li style={{textTransform:"capitalize"}} className="breadcrumb-item active" aria-current="page">Search</li>):( <li style={{textTransform:"capitalize"}} className="breadcrumb-item active" aria-current="page">{GLOBALTITLE!==null?"STORE":CATSLUG}</li>)}
+                    </ol>
+                  </nav>
+                </div>
+              </div>
+            </div>
+
+
         <div className="container">
           <div className="row">
            <Sidebar/>
