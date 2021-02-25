@@ -3,10 +3,11 @@ import React, { useEffect, useState } from 'react';
 import Layout from '../layout/LayoutTwo';
 import '../style/css/custom.css'
 import '../style/css/modal.scss'
+import {deletewishlist} from '../actions/wishlist'
 
 import { useSelector, useDispatch } from "react-redux";
-import { loadaddress } from "../actions/address"
-import {fetchcart} from '../actions/cart'
+import { loadaddress,ActiveAccount } from "../actions/address"
+import {fetchcart,reordercart} from '../actions/cart'
 import axios from '../Api/axios-auth'
 import { useToasts } from "react-toast-notifications";
 import {  Modal } from 'react-bootstrap';
@@ -22,7 +23,12 @@ const ReOrder = () => {
   const[modalShow,setModalShow]=useState("")
   const[orders,setorders]=useState(null)
   const [checked1, setChecked1] = React.useState(true);
-  const { LOADADDRESS,CARTITEMS,ORDERID } = useSelector(state => state);
+  const { LOADADDRESS,CARTITEMS,ORDERID,REORDERITEMS } = useSelector(state => state);
+  const [discount, setDiscount] = useState('');
+
+  const [message, setmessage] = useState('');
+  // eslint-disable-next-line
+  const [walletcash, setwalletcash] = useState(false);
   console.log("jejeje",CARTITEMS)
   const [address, setAddress] = useState({
     addressId:"",
@@ -51,6 +57,49 @@ const ReOrder = () => {
     type: "",
     orderAddressType:"billing"
   });
+  const handleChange = (name) => (event) => {
+    setDiscount(event.target.value);
+};
+const handleSubmit = (event) => {
+  event.preventDefault();
+  let obj = {voucherTitle:discount}
+      
+    
+  axios.post('/vouchers/validate-voucher', obj).then(response => {
+    let res = JSON.parse(response.data)
+
+    if (res.message===undefined) {
+             if(res.voucherType==="percentage")
+             {
+              setmessage('Coupon Applied with ' + res.discount + '% discount');
+                dispatch(reordercart(walletcash,discount))
+             }
+             else{
+              setmessage('Coupon Applied with Rs'+ res.discount + 'discount');
+              dispatch(reordercart(walletcash,discount))
+
+             }
+               addToast('Coupon Successfully Applied', {
+              appearance: 'success',
+              autoDismiss: true,
+          });
+
+    }
+    else {
+      dispatch(reordercart(walletcash,null))
+
+      setmessage('')
+     addToast('Invalid coupon', { appearance: 'error', autoDismiss: true });   
+     
+    }
+
+}).catch((error) => {
+    console.log(error);
+}).then(() => {
+    console.log("-----always executes");
+})
+ 
+};
   const handleToggle1 = (p) => {
 
     setAddress1({
@@ -89,6 +138,7 @@ const ReOrder = () => {
   useEffect(()=>{
     let obj = {
         "orderId":ORDERID,
+        
       }
       axios
         .post('/order/load-order-by-id', obj)
@@ -114,6 +164,8 @@ const ReOrder = () => {
     event.preventDefault();
 
     let obj = { "orderId":ORDERID,
+    "walletCash":walletcash,
+        "voucherCode":discount,
     address:[address,address1]}
       
     
@@ -183,31 +235,7 @@ const ReOrder = () => {
         <button onClick={()=>setModalShow(false)} >OK</button>
       </div>
     </div>):null}  */}
-    {/* <Modal  show={modalShow} onHide={()=>setModalShow(false)} className="modal-custom-style" centred>
-                        <Modal.Header closeButton>
-                            <Modal.Title>Your Order has been Placed</Modal.Title>
-                        </Modal.Header>
-                        <Modal.Body>
-                        <div className=" d-flex justify-content-center align-items-center">
-                        <Link to="/my-account"> 
-                        <button style={{
-                            padding: ".5em 2em",
-                            cursor: "pointer",
-                            color: "#fff",
-                            border: 0,
-                            fontWeight: "bold",
-                            letterSpacing: "1.3px",
-                            borderRadius: "4px",
-                            backgroundColor: "#0e1036"
-                          }} onClick={()=>{setModalShow(false)
-                            localStorage.setItem('ActiveAccount', 'myOrder')}} >OK</button>
-                            </Link>   
-      </div>
-                        </Modal.Body>
-                    </Modal> */}
-
-{/* Confirmation message */}
-        <Modal
+     <Modal
         show={modalShow}
         centered
         onHide={()=>setModalShow(false)}
@@ -226,8 +254,10 @@ const ReOrder = () => {
           <div className="col-sm-8 mx-auto mb-4">
           <Link to="/my-account">
              <button 
-             onClick={()=>{setModalShow(false)
-              localStorage.setItem('ActiveAccount', 'myOrder')}}
+              onClick={()=>{
+                dispatch(ActiveAccount('myOrder'))
+                setModalShow(false);
+             }}
               className="btn btn-primary btn-block mb-4">Ok</button>
           </Link>
           </div>
@@ -235,11 +265,6 @@ const ReOrder = () => {
         </Modal.Body>
        
       </Modal>
-
-
-
-
-
       <div>
         <div className="py-3 bg-white">
           <div className="container px-sm-0">
@@ -524,19 +549,30 @@ const ReOrder = () => {
                       <span className="font-weight-medium">Payment</span>
                     </div>
                   </div>
-                  {/* <div style={{ marginTop: "20px" }} className='row'>
+                  <div style={{ marginTop: "20px" }} className='row'>
 
-                    <div className='col ml-4'>
+                    {/* <div className='col ml-4'>
 
                       <label style={{ display: "flex" }}>
                         <input type="checkbox" style={{ width: "18px", height: "20px", background: "#D94645" }}
-                          checked={true}
-                          // onChange={() => setChecked1(!checked1)}
+                          checked={walletcash}
+                          onChange={() => 
+                            {
+                              if(walletcash===false)
+                              {
+                                dispatch(reordercart(true,discount))
+                              }
+                              else{
+                                dispatch(reordercart(false,discount))
+                              }
+                            setwalletcash(!walletcash)
+                            }
+                          }
                         />
                         <span style={{ lineHeight: '3.2', paddingLeft: '5px', flex: '1', marginTop: "-15px", fontWeight: 600 }}>Use Arjoi Points</span>
                       </label>
-                    </div>
-                  </div> */}
+                    </div> */}
+                  </div>
                   <div className="card-body">
                     <div className="row">
                       <div className="col-md-6 col-12 px-0">
@@ -544,22 +580,47 @@ const ReOrder = () => {
                           <div className="card-body">
                             <div className="d-flex justify-content-between py-2">
                               <div>Sub Total</div>
-                              <div><span>₹</span><span>{orders!==null?(orders.amount.toFixed(2)):null}</span></div>
+                              <div><span>₹</span><span>{REORDERITEMS!==null?(REORDERITEMS.sub_total.toFixed(2)):null}</span></div>
                             </div>
                             <div className="d-flex justify-content-between py-2">
                               <div>Delivery Charges</div>
                               <div><span>₹</span><span>0</span></div>
                             </div>
+                            {/* <div className="d-flex justify-content-between py-2">
+                              <div>Arjoi Points</div>
+                              <div><span>-₹</span><span>{REORDERITEMS!==null?(REORDERITEMS.walletCash.toFixed(2)):null}</span></div>
+                            </div> */}
                             <div className="d-flex justify-content-between py-2">
-                              <div>Tax</div>
-                              <div><span>₹</span><span>{orders!==null?(orders.tax.toFixed(2)):null}</span></div>
+                              <div>Coupon Discount</div>
+                              <div><span>-₹</span><span>{REORDERITEMS!==null?(REORDERITEMS.voucherCash.toFixed(2)):null}</span></div>
                             </div>
+                            {/* <div className="d-flex justify-content-between py-2">
+                              <div>Tax</div>
+                              <div><span>₹</span><span>{REORDERITEMS!==null?(REORDERITEMS.tax.toFixed(2)):null}</span></div>
+                            </div> */}
                           </div>
                           <div className="card-footer bg-none">
                             <div className="d-flex justify-content-between">
                               <div>Amount Payable</div>
-                              <div><span>₹</span><span>{orders!==null?(orders.total.toFixed(2)):null}</span></div>
+                              <div><span>₹</span><span>{REORDERITEMS!==null?(REORDERITEMS.total.toFixed(2)):null}</span></div>
                             </div>
+                          </div>
+                        </div>
+                      </div>
+                      <div
+                        className='col-md-6 col-12 '
+                        style={{ display: 'flex' }}
+                      >
+                        <div >
+                          <p className="text-dark h6 mt-2">Coupon</p>
+                          <div className="input-group input-group-lg  inputs mt-3 mb-1 ">
+                          <form onSubmit={handleSubmit}>
+                            <input  onChange={handleChange('discount')} type="text" className="form-control bg-none" placeholder="Type Coupon Code" aria-describedby="basic-addon1" />
+                            <div className="input-group-append">
+                              <button type='submit' className="input-group-text font-weight-medium bg-none text-warning save-details">Apply</button>
+                            </div>
+                            </form>
+                            <p>{message}</p>
                           </div>
                         </div>
                       </div>
@@ -644,7 +705,14 @@ const ReOrder = () => {
                               : (   null    )}
                  
                   </div>
-                  <div className="card-footer px-0 bg-none"></div>
+                  <div className="card-footer px-0 bg-none"><button onClick={()=>{
+                    let productId=[]
+                    for(var i=0;i<orders.products.length;i++)
+                    {
+                      productId.push(orders.products[i].productId.productId)
+                    }
+                    dispatch(deletewishlist(productId,addToast))
+                  }} className="btn text-warning btn-block"><i className="fas fa-heart mr-2" /><span>Move to Wishlist</span></button></div>
                 </div>
               </div>
             </div>

@@ -66,7 +66,7 @@ addToast("Please Login", { appearance: "error", autoDismiss: true });
           </div>):(null)}
         <div style={{display:show?"":"none"}}  className="container">
           <div className="row section-heading text-center justify-content-center">
-            <h2 className="main-heading">Most Sold Products</h2>
+            <h2 className="main-heading">Most Sold Toys</h2>
           </div>
           <div className="product-items-carousel">
           {MOSTSOLD && MOSTSOLD.length > 0

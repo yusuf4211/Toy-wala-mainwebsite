@@ -190,6 +190,7 @@ export const updateprofile= (obj,addToast) => (async dispatch => {
          
         } else {
           dispatch(loadprofile())
+          addToast(res.message, { appearance: "error", autoDismiss: true });
 
           console.log(res.message);
         }
@@ -203,7 +204,37 @@ export const updateprofile= (obj,addToast) => (async dispatch => {
   
   } 
     })
-  
+    export const updateusername= (obj,addToast) => (async dispatch => {
+
+
+      try {
+     
+        axiosauth
+          .post('/profile/change-username', obj)
+          .then((response) => {
+            const res = JSON.parse(response.data);
+            if (res.success === true) {
+                  dispatch(loadprofile())
+                    addToast("Successfully Updated", { appearance: "success", autoDismiss: true });
+                
+                     
+             
+            } else {
+              dispatch(loadprofile())
+              addToast(res.message, { appearance: "error", autoDismiss: true });
+
+              console.log(res.message);
+            }
+      }).catch((error) => {
+          console.log(error);
+      }).then(() => {
+          console.log("-----always executes");
+      })
+       
+      } catch(e) {
+      
+      } 
+        })
 export const removeaddress= (addressId,addToast) => (async dispatch => {
 
 

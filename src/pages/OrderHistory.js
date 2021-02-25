@@ -6,15 +6,17 @@ import {  useSelector } from "react-redux";
 
 // import '../style/scss/custom.scss'
 import OrderItems from './OrderItems'
-import { Redirect,Link} from 'react-router-dom';
+import { Redirect} from 'react-router-dom';
 import { useDispatch } from "react-redux";
-import { reorder } from '../actions/cart';
+import { reorder,reordercart } from '../actions/cart';
+import{allcategoryslug,allsubcategoryslug,allbrandslug,allhigherprice,alllowerprice,casepaginationall,allsorttype,allsortorder} from '../actions/product'
 
 
 const OrderHistory = ({orders,load}) => {
   const {ACTIVEACCOUNT} = useSelector(state => state);
   const [redirect, setRedirect] = useState(false);
   const dispatch=useDispatch()
+  const [redirect1, setRedirect1] = useState(false);
 
      const[i,seti]=useState(null)
   const showDate = (data) => {
@@ -43,6 +45,9 @@ const OrderHistory = ({orders,load}) => {
   if (redirect === true) {
     return <Redirect to={process.env.PUBLIC_URL + `/reorder`}/>
   }
+  if (redirect1 === true) {
+    return <Redirect to={process.env.PUBLIC_URL + `/arjoishopall?page=1`}/>
+  }
     return (
         <div
         className={ACTIVEACCOUNT==="myOrder" ? "tab-pane fade h-100 show active" : "tab-pane fade h-100"}
@@ -62,7 +67,7 @@ const OrderHistory = ({orders,load}) => {
                 <div className="card-body ">
                   <div className="row justify-content-sm-between text-center">
                     <div className="col font-weight-medium">
-                      Order Number
+                      Order Id
                     </div>
                     <div className="col font-weight-medium">
                       Date
@@ -70,11 +75,10 @@ const OrderHistory = ({orders,load}) => {
                     <div className="col font-weight-medium">
                       Order Total
                     </div>
-
-                    <div className="col font-weight-medium">
-                      Status
-                    </div>
                   
+                    <div className="col font-weight-medium">
+                      Discount
+                    </div>
                     <div className="col font-weight-medium">
                       Action
                     </div>
@@ -99,48 +103,13 @@ const OrderHistory = ({orders,load}) => {
                                         <div className="col">
                                          {showDate(value.createdOn)}
                                         </div>
-                                     
                                         <div className="col">
-                                          {/* Rs.{value.total} */}
-                                           Rs.{value.products[0].quantity*value.products[0].price}
+                                          Rs.{value.total.toFixed(2)}
                                         </div>
-
+                                       
                                         <div className="col">
-                                        {value.products[0].isCancelled ?(
-                                          <span className="status-cancelled">
-                                           Cancelled
-                                          </span>
-                                          )
-                                          :(<>
-                                            {value.products[0].isCancelled ? (
-                                              <span className="status-delivered">
-                                            Delieverd
-                                          </span>
-                                            ):(
-                                              <>
-                                            {value.products[0].isCancelled ? (
-                                              <span className="status-shipped">
-                                            In Progress
-                                          </span>
-                                            ):(
-                                              <span className="status-shipped">
-                                              In Progress
-                                          </span>
-                                            )
-                                              
-                                              }
-                                         </> 
-                                            )
-                                              
-                                              }
-                                         </> )
-                                          
-                                        }
-                                         
-                                         
+                                          Rs.{value.voucherCash.toFixed(2)}
                                         </div>
-
-                                     
                                         <div className="col">
                                           <div className="btn btn-group btn-drop p-0 ml-sm-3">
                                                 {/* eslint-disable-next-line */}
@@ -153,13 +122,14 @@ const OrderHistory = ({orders,load}) => {
                                               {
                                                 seti(index)
                                               }
-                                            }} type="button" className="btn p-0 btn-sm text-warning bg-none border-0 dropdown-toggle mb-0" data-toggle="collapse" href="#view-detail1" role="button" aria-expanded="false" aria-controls="view-detail1">
+                                            }} type="button" className="btn p-0 btn-sm btn-link text-warning bg-none border-0 dropdown-toggle mb-0" data-toggle="collapse" href="#view-detail1" role="button" aria-expanded="false" aria-controls="view-detail1">
                                               <span className="name">VIEW ITEMS</span>
                                             </button>
                                           </div>
                                         </div>
                                         <div onClick={()=>{dispatch(reorder(value.orderId))
-                                        setRedirect(true)}} style={{cursor:"pointer"}} className="col reorder">
+                                        dispatch(reordercart())
+                                        setRedirect(true)}} style={{cursor:"pointer"}} className="col text-primary">
                                           REORDER
                                         </div>
                                     {i===index?( <OrderItems load={load} items={value.products}/>):null}   
@@ -173,7 +143,18 @@ const OrderHistory = ({orders,load}) => {
                               })
                               : (    <div>
                                  <div className="card-body">
-                  <p className="text-gray">You have not placed any order yet. <Link to="/toyshopall" className="text-warning">Start Shopping!</Link></p>
+                  <p className="text-gray">You have not placed any order yet. <span  onClick={()=>{
+                      dispatch(allcategoryslug(null))
+                      dispatch(allsubcategoryslug(null))
+                      dispatch(allbrandslug(null))
+                      dispatch(allhigherprice(1000000))
+                      dispatch(alllowerprice(0))
+                      dispatch(casepaginationall(1))
+
+                      dispatch(allsorttype(null))
+                      dispatch(allsortorder(1))
+                      setRedirect1(true)
+                    }} href="/" className="text-warning">Start Shopping!</span></p>
                 </div>
 
                                 </div>    )}

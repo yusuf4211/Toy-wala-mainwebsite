@@ -5,12 +5,13 @@ import { useDispatch,useSelector } from 'react-redux';
 import loadjs from 'loadjs';
 import { useToasts } from "react-toast-notifications";
 import {Link} from 'react-router-dom';
-import {fetchcart,updatecart,deletecart} from '../actions/cart'
+import {updatecart,deletecart,smartbuy,emptycart, fetchcart} from '../actions/cart'
 
 const Cart = () => {
   const { CARTITEMS,CARTDETAIL} = useSelector(state => state);
 // console.log("rjha----->",CARTITEMS,CARTDETAIL)
 const { addToast } = useToasts();
+const [checked1, setChecked1] = React.useState(false);
 
 useEffect(() => {
 
@@ -39,15 +40,23 @@ useEffect(() => {
            
              
               <div className="sidebar-cart-body">
-                {/* <div className="card">
+                <div className="card">
                   <div className="card-body p-0 position-relative">
                     <div className="custom-control custom-checkbox">
-                      <input type="checkbox" className="custom-checkbox-input" id="smartbuy1" />
+                    <input checked={checked1} onChange={()=>{
+                        if(checked1===false)
+                        {
+                          dispatch(smartbuy())
+                        }
+                        else{
+                          dispatch(emptycart())
+                        }
+                        setChecked1(!checked1)}} type="checkbox" className="custom-checkbox-input" id="smartbuy1" />
                       <label className="custom-checkbox-label text-dark" htmlFor="smartbuy1">Smart Buy</label>
                     </div>
                     <div className="text-gray small pl-4">( Your previous order will be added to the cart )</div>
                   </div>
-                </div> */}
+                </div>
                 {CARTITEMS&&CARTITEMS.length===0?(  <div className="sidebar-cart-body d-flex align-items-center justify-content-center full-height">
                 <div className="card text-center">
                   <div className="empty-cart-img">
