@@ -49,7 +49,7 @@ const Categories = () => {
                               ? NAVDATA.map((value, index) => {
                                 return (
 
-            <Link activeClassName="active"  to={authenticated?process.env.PUBLIC_URL + '/toyvala-shop/'+value.slug:process.env.PUBLIC_URL + '/shop/'+value.slug} className="card text-center col-auto py-4">
+            <Link activeClassName="active"  to={authenticated?process.env.PUBLIC_URL + '/toyvala-shop/'+value.slug+"?page=1":process.env.PUBLIC_URL + '/shop/'+value.slug+"?page=1"} className="card text-center col-auto py-4">
                 
                   <div className="card-body px-3">
                   <span onClick={()=>{

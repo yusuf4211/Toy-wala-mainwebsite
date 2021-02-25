@@ -7,7 +7,7 @@ import '../style/css/_preloader.scss'
 // eslint-disable-next-line
 // import ImageGallery from '../wrapper/product/ImageGallery';
 import {  useDispatch,useSelector } from "react-redux";
-import {productslug,loadProductDetails,loadSimilarProducts, loadProductReviews,productreviews} from '../actions/product'
+import {productslug,loadProductDetails, loadProductReviews,productreviews} from '../actions/product'
 import {Link} from 'react-router-dom';
 import ProductInfoView from "../components/product/ProductInfoView";
 // import ProductSimilar from "../components/others/ProductSimiliar";
@@ -27,7 +27,7 @@ const ProductDetails = () => {
     dispatch(productreviews([]))
       dispatch(productslug((window.location.href.split("/"))[4]))
       dispatch(loadProductDetails())
-      dispatch(loadSimilarProducts((window.location.href.split("/"))[4]))         
+      // dispatch(loadSimilarProducts((window.location.href.split("/"))[4]))         
       dispatch(loadProductReviews((window.location.href.split("/"))[4],0))
 
   },[dispatch,slug,authenticated])

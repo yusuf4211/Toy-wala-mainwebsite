@@ -27,7 +27,7 @@ const Header = () => {
     useEffect(()=>{
       var userData=JSON.parse(localStorage.getItem("userData"))
       if(userData!==null)
-      setfullname(userData.username)
+      setfullname(userData.firstName+" "+userData.lastName)
     },[])
     const [search, setSearch] = useState('');
   const search1 = () => {

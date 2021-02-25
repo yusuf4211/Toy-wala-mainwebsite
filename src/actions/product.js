@@ -301,11 +301,15 @@ export function productdetail(data) {
   };
 }
 export function loadSimilarProducts(slug) {
-  return async(dispatch) => {
+  return async(dispatch,getState) => {
     try {
       let obj = {
         "slug":slug,
-        "limit":8
+        "limit":8,
+        // "filters":{
+        //   "category.category.slug":getState().CATSLUG,
+        //   "category.sub1.slug":getState().SUBCATSLUG,
+        // }
        
       }
       axiosauth

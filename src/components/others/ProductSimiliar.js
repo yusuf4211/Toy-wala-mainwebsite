@@ -1,97 +1,124 @@
-import React,{useEffect} from 'react';
+import React, { useEffect } from 'react';
 import '../../style/css/plugins.css'
 
 import '../../style/css/custom.css';
+import {Link} from 'react-router-dom';
 
 import loadjs from 'loadjs';
 import '../../style/css/_preloader.scss'
-import { useDispatch,useSelector} from 'react-redux';
-import {addcart} from '../../actions/cart'
+import { useDispatch, useSelector } from 'react-redux';
+import { addcart } from '../../actions/cart'
+import {productdetail,similarproduct} from '../../actions/product'
 import { useToasts } from 'react-toast-notifications';
-const ProductSimilar = ({product}) => {
-console.log("similarproducts----->",product)
-const [show, setShow] = React.useState(false)
-const dispatch=useDispatch()
-const { authenticated} = useSelector(state => state);
+const ProductSimilar = ({ product }) => {
+  console.log("similarproducts----->", product)
+  const [show, setShow] = React.useState(false)
+  const dispatch = useDispatch()
+  const { authenticated } = useSelector(state => state);
 
-const { addToast } = useToasts();
-useEffect(() => {
+  const { addToast } = useToasts();
+  useEffect(() => {
 
-  loadjs('/assets/js/jquery.min.js', function() {
-    loadjs('/assets/plugins/slick/slick.min.js', function(){
-    loadjs('/assets/js/productcarousel.js', function() {
-      setShow(true)
+    loadjs('/assets/js/jquery.min.js', function () {
+      loadjs('/assets/plugins/slick/slick.min.js', function () {
+        loadjs('/assets/js/productcarousel.js', function () {
+          setShow(true)
 
-  
-});
-})
-});
-});
-const addToCart = (productId, addToast) => {
-  if(authenticated===true)
-  dispatch(addcart(productId,1, addToast));
-  else
-  addToast("Please Login", { appearance: "error", autoDismiss: true });
 
-};
+        });
+      })
+    });
+  });
+  const addToCart = (productId, addToast) => {
+    if (authenticated === true)
+      dispatch(addcart(productId, 1, addToast));
+    else
+      addToast("Please Login", { appearance: "error", autoDismiss: true });
 
-    
-        return (
-        <>
-             <section className="sold-product pt-0">
-          <div className="container">
-            <div className="row section-heading text-center justify-content-center">
-              <h2 className="main-heading">Similar Products</h2>
-            </div>
-            {/* {show===false?(  <div className='flone-preloader-wrapper'>
+  };
+
+
+  return (
+    <>
+      <section className="sold-product pt-0">
+        <div className="container">
+          <div className="row section-heading text-center justify-content-center">
+            <h2 className="main-heading">Similar Products</h2>
+          </div>
+          {show===false?(  <div className='flone-preloader-wrapper'>
             <div className='flone-preloader'>
               <span></span>
               <span></span>
             </div>
-          </div>):(null)} */}
-            <div style={{display:show?"":"none"}} className="product-items-carousel">
+          </div>):(null)}
+          <div style={{ display: show ? "" : "none" }} className="product-items-carousel">
             {product && product.length > 0
-                              ? product.map((value, index) => {
-                                return (
-                                  <div className="col-md-3 col-sm-6"> 
-                                  <span href="/" className="card product product-simple">
-                                    <div className="product-simple-top pb-4">
-                                      <div className="d-flex justify-content-end"><span className="badge badge-info product-discount">-{(Math.abs(parseInt(((value.mrp - value.price) / value.mrp) * 100)))}%</span></div>
-                                      {value.productCatalogue!==null&&value.productCatalogue.imageUrls[0]?( 
-                                      <img  src={value.productCatalogue.imageUrls[0].url} alt="" className="img-fluid w-100" />
-                                      
-):(                                     <img src="/assets/images/no-image.jpg" alt="" className="img-fluid w-100" />
-)}
-                                      {/* <img src="/assets/images/product/dragon-fruit.png" alt="" className="img-fluid w-100" /> */}
-                                      <div  onClick={()=>addToCart(value._id,addToast)}  className="text-center px-sm-3 mt-4"><button className="btn btn-outline-primary rounded-pill btn-block">Add to Cart</button></div>
-                                    </div>
-                                  </span><div className="card-body text-center"><span href="#dc" className="card product product-simple">
-                                    </span><span href="/" className="mb-3 product-name">{value.productCatalogue!==null?value.productCatalogue.name:""}
-                                    <small> {value.selectedVariant.variant[0]?value.selectedVariant.variant[0].parentVariant.variantName:""}
-                    {value.selectedVariant.variant[0]?"-":""}
-                {value.selectedVariant.variant[0]?value.selectedVariant.variant[0].value:""}</small><br></br>
-                <small>{value.selectedVariant.variant[1]?" "+value.selectedVariant.variant[1].parentVariant.variantName:""}
-                {value.selectedVariant.variant[1]?"-":""}
-                {value.selectedVariant.variant[1]?value.selectedVariant.variant[1].value:""}</small>{value.selectedVariant.variant[1]?(<br></br>):null}
-               <small> {value.selectedVariant.variant[2]?" "+value.selectedVariant.variant[2].parentVariant.variantName:""}
-                {value.selectedVariant.variant[2]?"-":""}
-                {value.selectedVariant.variant[2]?value.selectedVariant.variant[2].value:""}</small>{value.selectedVariant.variant[2]?(<br></br>):null}
-                                    </span>
-                                    <p className="product-price"><i className="fas fa-rupee-sign" />{value.price}</p>
-                                  </div>
-                                </div>
-                                )
-                              })
-                              : (    <div>
-                                  <img src="/assets/images/no-product.jpg" alt="" className="img-fluid" />
-                                </div>    )}
-            
-            </div> 
-          </div>
-        </section>
+              ? product.map((value, index) => {
+                return (
+                  <div className="col-md-3 col-sm-6">
+                    <span href="/" className="card product product-simple">
+                      <div className="product-simple-top pb-4">
+                        <div className="d-flex justify-content-end">
+                        <Link to={{ pathname: process.env.PUBLIC_URL + "/product-details/" + value.slug }}>
+                          <span onClick={()=>{
+                                    dispatch(productdetail(null))
+                                    dispatch(similarproduct([]))
+                                   }} className="badge badge-info product-discount">-{(Math.abs(parseInt(((value.mrp - value.price) / value.mrp) * 100)))}%</span>
+                          </Link></div>
+                        {value.productCatalogue !== null && value.productCatalogue.imageUrls[0] ? (
+                            <Link to={{ pathname: process.env.PUBLIC_URL + "/product-details/" + value.slug }}>
+                          <img onClick={()=>{
+                                    dispatch(productdetail(null))
+                                    dispatch(similarproduct([]))
+                                   }}  src={value.productCatalogue.imageUrls[0].url} alt="" className="img-fluid w-100" />
+                          </Link>
 
-        </>
-    )
+                        ) : (
+                          <Link to={{ pathname: process.env.PUBLIC_URL + "/product-details/" + value.slug }}>
+
+                        <img onClick={()=>{
+                                    dispatch(productdetail(null))
+                                    dispatch(similarproduct([]))
+                                   }}  src="/assets/images/no-image.jpg" alt="" className="img-fluid w-100" />
+                        </Link>
+                          )}
+                        {/* <img src="/assets/images/product/dragon-fruit.png" alt="" className="img-fluid w-100" /> */}
+                        <div onClick={() => addToCart(value._id, addToast)} className="text-center px-sm-3 mt-4"><button className="btn btn-outline-primary rounded-pill btn-block">Add to Cart</button></div>
+                      </div>
+                    </span>
+                    <Link to={{ pathname: process.env.PUBLIC_URL + "/product-details/" + value.slug }}>
+
+                    <div onClick={()=>{
+                                    dispatch(productdetail(null))
+                                    dispatch(similarproduct([]))
+                                   }}  className="card-body text-center"><span href="#dc" className="card product product-simple">
+                    </span><span href="/" className="mb-3 product-name">{value.productCatalogue !== null ? value.productCatalogue.name : ""}
+                        <small> {value.selectedVariant.variant[0] ? value.selectedVariant.variant[0].parentVariant.variantName : ""}
+                          {value.selectedVariant.variant[0] ? "-" : ""}
+                          {value.selectedVariant.variant[0] ? value.selectedVariant.variant[0].value : ""}</small><br></br>
+                        <small>{value.selectedVariant.variant[1] ? " " + value.selectedVariant.variant[1].parentVariant.variantName : ""}
+                          {value.selectedVariant.variant[1] ? "-" : ""}
+                          {value.selectedVariant.variant[1] ? value.selectedVariant.variant[1].value : ""}</small>{value.selectedVariant.variant[1] ? (<br></br>) : null}
+                        <small> {value.selectedVariant.variant[2] ? " " + value.selectedVariant.variant[2].parentVariant.variantName : ""}
+                          {value.selectedVariant.variant[2] ? "-" : ""}
+                          {value.selectedVariant.variant[2] ? value.selectedVariant.variant[2].value : ""}</small>{value.selectedVariant.variant[2] ? (<br></br>) : null}
+                      </span>
+                      <p className="product-price"><i className="fas fa-rupee-sign" />{value.price}</p>
+                    </div>
+                    </Link>
+                  </div>
+                )
+              })
+              : (<div>
+                <img src="/assets/images/no-product.jpg" alt="" className="img-fluid" />
+              </div>)}
+
+          </div>
+        </div>
+      </section>
+
+    </>
+  )
 }
 
 export default ProductSimilar;
