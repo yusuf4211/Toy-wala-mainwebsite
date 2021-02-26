@@ -1,11 +1,41 @@
-import React, {useEffect} from 'react';
+import React, {useEffect, useState} from 'react';
 import Layout from '../../layout/LayoutOne';
 import {Link} from 'react-router-dom';
+import axios from '../../Api/axios-auth'
+import ReactHtmlParser from 'react-html-parser';
 const DeliveryInfo = () => {
+  const[cms,setcms]=useState(null)
 
   useEffect(() => {
     window.scrollTo(0, 0);
+    const loadcms=()=>{
+
+      let obj = {
+        "pageId":"1myEm2d7wDQYjz7M"
+      }
+      
+        axios.post('/page/get-page-by-id', obj).then(response => {
+          let res = JSON.parse(response.data)
+  
+          if (res.success === true) {
+            setcms(res.page.contentHtml)
+          
+             
+  
+          }
+          else {
+          
+          }
+  
+      }).catch((error) => {
+          console.log(error);
+      }).then(() => {
+          console.log("-----always executes");
+      })
+    }
+    loadcms()
   }, []);
+
 
     return (
         <Layout>
@@ -30,7 +60,7 @@ const DeliveryInfo = () => {
           <div class="row">
             <div class="col-auto">
               <h5>Delivery Information</h5>
-              <p class="font-weight-bold my-2 text-uppercase">CANCELLATION</p>
+             
             </div>
             <div class="col-auto ml-auto">
               <div class="img-holder">
@@ -40,7 +70,7 @@ const DeliveryInfo = () => {
           </div>
         </div>  
         <div class="container-fluid pb-4 px-md-0 pl-sm-3  text-justify">
-          <div class="row">
+       {cms===null?(   <div class="row">
             <div class="col-12 pb-2">
 
             <p>You can cancel any orders before the product has been shipped. You can cancel your orders by sending an email along with your Order Id through Contact us Form. We will notify you once your order has been cancelled</p>
@@ -70,7 +100,11 @@ const DeliveryInfo = () => {
               </p>
             </div>
 
-            </div> 
+            </div> ):(
+         <>
+         {ReactHtmlParser(cms)}
+         </>
+       )}
           </div>
         {/* </div>  */}
       </section>

@@ -1,10 +1,39 @@
-import React, {useEffect} from 'react';
+import React, {useEffect, useState} from 'react';
 import Layout from '../../layout/LayoutOne';
+import axios from '../../Api/axios-auth'
+import ReactHtmlParser from 'react-html-parser';
 import {Link} from 'react-router-dom';
 const TermandCondition = () => {
+  const[cms,setcms]=useState(null)
 
   useEffect(() => {
     window.scrollTo(0, 0);
+    const loadcms=()=>{
+
+      let obj = {
+        "pageId":"e9NZdm9ArEB0W4yx"
+      }
+      
+        axios.post('/page/get-page-by-id', obj).then(response => {
+          let res = JSON.parse(response.data)
+  
+          if (res.success === true) {
+            setcms(res.page.contentHtml)
+          
+             
+  
+          }
+          else {
+          
+          }
+  
+      }).catch((error) => {
+          console.log(error);
+      }).then(() => {
+          console.log("-----always executes");
+      })
+    }
+    loadcms()
   }, []);
 
     return (
@@ -40,7 +69,7 @@ const TermandCondition = () => {
           </div>
         </div>  
         <div class="container-fluid pb-4 px-md-0 pl-sm-3 text-justify">
-          <div class="row">
+          {cms===null?(      <div class="row">
             <div class="col-12 pb-2">
               <p class="font-weight-bold my-3 text-uppercase">Overview</p>
 
@@ -193,7 +222,10 @@ const TermandCondition = () => {
               <p>Questions about the Terms of Service should be sent to us through Contact Us Form</p>
             </div>
 
-            </div> 
+            </div> ):(<>
+          {ReactHtmlParser(cms)}
+          </>)}
+    
           </div>
         {/* </div>  */}
       </section>

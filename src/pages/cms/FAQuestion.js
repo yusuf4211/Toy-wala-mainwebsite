@@ -1,10 +1,40 @@
-import React, {useEffect} from 'react';
+import React, {useEffect, useState} from 'react';
 import Layout from '../../layout/LayoutOne';
+import axios from '../../Api/axios-auth'
+import ReactHtmlParser from 'react-html-parser';
+
 import {Link} from 'react-router-dom';
 const FAQuestion = () => {
+  const[cms,setcms]=useState(null)
 
   useEffect(() => {
     window.scrollTo(0, 0);
+    const loadcms=()=>{
+
+      let obj = {
+        "pageId":"oeiodRPNvvXFLq7h"
+      }
+      
+        axios.post('/page/get-page-by-id', obj).then(response => {
+          let res = JSON.parse(response.data)
+  
+          if (res.success === true) {
+            setcms(res.page.contentHtml)
+          
+             
+  
+          }
+          else {
+          
+          }
+  
+      }).catch((error) => {
+          console.log(error);
+      }).then(() => {
+          console.log("-----always executes");
+      })
+    }
+    loadcms()
   }, []);
 
     return (
@@ -40,7 +70,7 @@ const FAQuestion = () => {
           </div>
         </div>  
         <div class="container-fluid pb-4 px-md-0 pl-sm-3">
-          <div class="row">
+          {cms===null?(     <div class="row">
             <div class="col-12 pb-2">
                 <p class="font-weight-bold my-3">Question: What is your return/exchange policy?</p>
                 <p>Lorem Ipsum is simply dummy text of the printing and typesetting industry. </p>
@@ -54,7 +84,8 @@ const FAQuestion = () => {
            
 
         </div> 
-
+):( ReactHtmlParser(cms))}
+     
 
 
           </div>
