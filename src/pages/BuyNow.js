@@ -277,7 +277,7 @@ const handleSubmit = (event) => {
                   <div className="card-header bg-none d-flex justify-content-between w-100">
                     <div>
                       <span className="font-weight-medium">Delivery Address</span>
-                      <span className="text-success"><i className="fas fa-check-circle" /></span>
+                      <span className="text-success"><i className="fas fa-check-circle ml-1" /></span>
                       <div className="edit-right-top">
                         <button className="btn bg-none pb-1 pl-2 p-0 text-warning" >
                           {/* <i className="fas fa-arrow-down" /> */}
@@ -296,9 +296,9 @@ const handleSubmit = (event) => {
 
                                   style={{ marginLeft: "auto" }}
 
-                                  src="/assets/images/Vector.png"
+                                  src="/assets/images/icons/arrup.png"
                                   alt=""
-                                  className="img-style"
+                                  className="img-style arrup"
                                 />
                               )}
 
@@ -410,7 +410,7 @@ const handleSubmit = (event) => {
                   <div className="card-header bg-none d-flex justify-content-between w-100">
                     <div>
                       <span className="font-weight-medium">Billing Address</span>
-                      <span className="text-success"><i className="fas fa-check-circle" /></span>
+                      <span className="text-success"><i className="fas fa-check-circle ml-1" /></span>
                       <div className="edit-right-top">
                         <button className="btn bg-none pb-1 pl-2 p-0 text-warning" >
                           {/* <i className="fas fa-arrow-down" /> */}
@@ -429,9 +429,9 @@ const handleSubmit = (event) => {
 
                                   style={{ marginLeft: "auto" }}
 
-                                  src="/assets/images/Vector.png"
+                                  src="/assets/images/icons/arrdown.png"
                                   alt=""
-                                  className="img-style"
+                                  className="img-style arrup"
                                 />
                               )}
 

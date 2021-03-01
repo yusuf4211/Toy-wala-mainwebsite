@@ -5,7 +5,7 @@ import { NavLink } from "react-router-dom";
 
 import '../style/css/custom.css'
 import '../style/css/modal.scss'
-
+import {  Modal } from 'react-bootstrap';
 import md5 from 'md5';
 import axios from '../Api/axios-auth'
 import { REGISTER_NEW_USER,LOGIN_USER,BASE_URL } from '../Api/constants';
@@ -32,6 +32,7 @@ const LoginRegister = () => {
   const { userEmail, userName, mobile, password, firstName, lastName,confirmpassword } = signup;
   const [passwordHide, setPasswordHide] = useState(true);
   const [passwordHide1, setPasswordHide1] = useState(true);
+  const [loginPopup, setLoginPopup]=useState(false);
   const passwordShow1 = () => {
     setPasswordHide1(false);
   }
@@ -304,9 +305,10 @@ const LoginRegister = () => {
             loginPassword: ''})
             localStorage.setItem("accesstoken", res.sessionId)
           localStorage.setItem("userData", JSON.stringify(res.data.profile))
+          setLoginPopup(true);
           handleClick()
-          dispatch(loginSuccess(true));
-          dispatch(authenticated(true));
+          // dispatch(loginSuccess(true));
+          // dispatch(authenticated(true));
           // window.location.reload()
           }
          
@@ -320,7 +322,48 @@ const LoginRegister = () => {
         console.log(error);
       });
   };
+
+
+
+const loginSuccessMessage = () =>{
+  setLoginPopup(false);
+  dispatch(loginSuccess(true));
+  dispatch(authenticated(true));
+}
+
+
+
+
+
   return (
+    <>
+       <Modal
+        show={loginPopup}
+        centered
+        onHide={()=>setLoginPopup(false)}
+      >
+        <Modal.Body className="p-0">
+        
+        <div className="modal-content custom-modal-content">
+          <div className="modal-body custom-modal-body pt-0">
+            <div className="text-center mt-4">
+              <p className="text-success h6-max-xxs font-weight-bold">
+             Login Success
+                </p>
+              <h6 className="h6-max-xxs font-weight-medium">Thank You!</h6>
+            </div>
+          </div>
+          <div className="col-sm-8 mx-auto mb-4">
+             <button 
+              onClick={loginSuccessMessage}
+              className="btn btn-primary btn-block mb-4">Ok</button>
+          </div>
+        </div>
+        </Modal.Body>
+       
+      </Modal>
+
+
     <div class="modal fade custom-modal" id="login-signup-modal" data-keyboard="false" data-backdrop="static" tabindex="-1" role="dialog" aria-labelledby="login-signup-modal-title" aria-hidden="true">
       <div className="modal-dialog modal-dialog-centered" role="document">
         <div className="modal-content custom-modal-content">
@@ -592,6 +635,7 @@ pattern="^([a-zA-Z0-9_\-\.]+)@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.)|(([a-zA-
         </div>
       </div>
     </div>
+    </>
   )
 }
 
