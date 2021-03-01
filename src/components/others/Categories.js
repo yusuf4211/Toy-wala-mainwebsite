@@ -15,7 +15,7 @@ const Categories = () => {
   const {
     NAVDATA,CATSLUG,authenticated
    } = useSelector((state) => state);
-   console.log("rjjjjj",CATSLUG)
+   console.log("rjjjjj======>>>>",CATSLUG)
 
   useEffect(() => {
     loadjs('/assets/js/jquery.min.js', function() {
@@ -49,7 +49,7 @@ const Categories = () => {
                               ? NAVDATA.map((value, index) => {
                                 return (
 
-            <Link activeClassName="active"  to={authenticated?process.env.PUBLIC_URL + '/toyvala-shop/'+value.slug+"?page=1":process.env.PUBLIC_URL + '/shop/'+value.slug+"?page=1"} className="card text-center col-auto py-4">
+            <Link  to={authenticated?process.env.PUBLIC_URL + '/toyvala-shop/'+value.slug+"?page=1":process.env.PUBLIC_URL + '/shop/'+value.slug+"?page=1"} className="card text-center col-auto py-4">
                 
                   <div className="card-body px-3">
                   <span onClick={()=>{
@@ -64,7 +64,7 @@ const Categories = () => {
                       <img src={value.image} className="img-fluid" alt="" style={{ height: 120, width: 100 }} />
                   } */}
                     <div className="card-body">
-                      <p>{value.name}</p>
+                      <p className={CATSLUG === value.slug ? "brand-nav-color" :null}>{value.name}</p>
                     </div>
                   </span>
                 </div>

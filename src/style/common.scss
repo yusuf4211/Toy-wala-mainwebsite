@@ -312,7 +312,7 @@ main {
 .log-out-icon {
     font-family: Montserrat;
     font-style: normal;
-    font-weight: 500;
+    font-weight: 600;
     font-size: 14px;
     line-height: 17px;
     text-transform: uppercase;
@@ -323,4 +323,43 @@ main {
 
 .edit-button {
     font-size: 16px !important;
+}
+
+.brand-nav-color {
+    color: #E56C25;
+}
+
+
+// New Botton
+.on-cart-button {
+    // position: absolute;
+    width: 105.74px;
+    height: 30px;
+    // left: 978.9px;
+    // top: 604.57px;
+    padding: 5px 1.4rem !important;
+    border: 1px solid #E56C25;
+    box-sizing: border-box;
+    border-radius: 40px;
+    margin-left: auto;
+
+
+    font-family: Montserrat;
+    font-style: normal;
+    font-weight: 600;
+    font-size: 11px;
+    line-height: 13px;
+    text-align: center;
+    letter-spacing: 0.04em;
+
+    color: #E56C25;
+}
+
+
+// Product Button Padding
+
+.button-padding {
+    width: 220px;
+    height: 52px;
+    // padding: 1em 4em;
 }

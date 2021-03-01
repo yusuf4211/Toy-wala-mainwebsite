@@ -110,7 +110,7 @@ const ProductInfoView = () => {
 
 
         <div className="pt-sm-5 pt-4 row mx-lg-0">
-          <div className="col-lg-6 col-md-6 col-max-xs-6 col-max-xxs-12 order-md-1 px-lg-0 mb-sm-4 mb-3">
+          <div className="col-lg-4 col-md-6 col-max-xs-6 col-max-xxs-12 order-md-1 px-lg-0 mb-sm-4 mb-3">
             <button 
             onClick={()=>{
                 if(authenticated===false)
@@ -125,18 +125,20 @@ const ProductInfoView = () => {
                 }
               }}
             
-             className="btn btn-block px-xl-5 py-md-3 btn-primary text-uppercase px">
+             className="btn btn-primary text-uppercase button-padding">
              Buy Now
             </button>
           </div>
-          <div className="col-lg-6 col-md-6 col-max-xs-6 col-max-xxs-12 order-md-3 px-lg-0 mb-sm-4 mb-3">
-            <span onClick={()=>addToCart(PRODUCTBYSLUG._id,addToast)} className="btn btn-block px-xl-5 py-md-3 btn-outline-primary text-uppercase"><span className="fas fa-shopping-cart" /> Add to Cart</span>
+          <div className="col-lg-5 col-md-6 col-max-xs-6 col-max-xxs-12 order-md-3 px-lg-0 mb-sm-4 mb-3">
+            <span onClick={()=>addToCart(PRODUCTBYSLUG._id,addToast)} className="btn button-padding btn-outline-primary text-uppercase">
+            {/* <span onClick={()=>addToCart(PRODUCTBYSLUG._id,addToast)} className="btn btn-block px-xl-5 py-md-3 btn-outline-primary text-uppercase"> */}
+              <span className="fas fa-shopping-cart mr-2" style={{marginTop:'12px'}} /> Add to Cart</span>
           </div>
           <div className="col-lg-6 col-md-6 col-max-xs-12 order-md-2 px-lg-0 mb-sm-4 mb-3">
             <span onClick={()=>addToWishlist(PRODUCTBYSLUG.productId,addToast)} className="btn btn-block px-xl-5 py-md-3 text-warning text-uppercase">
             { WISHLIST.findIndex(
                 (x) => x.productId === PRODUCTBYSLUG.productId
-              )===-1?(<i className="ti-heart" />):(<i className="fa fa-heart" />)}
+              )===-1?(<i className="ti-heart mr-2" />):(<i className="fa fa-heart mr-2" />)}
             
             Add to Wishlist</span>
           </div>

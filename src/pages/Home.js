@@ -3,7 +3,7 @@ import Layout from '../layout/Layout';
 import { useDispatch, useSelector } from 'react-redux';
 import { Modal } from "react-bootstrap";
 import { sessionexpire } from '../actions/login';
-
+import{categoryslug} from '../actions/homepage'
 
 const Categories = lazy(() => import('../components/others/Categories'));
 
@@ -37,6 +37,7 @@ const Home = () => {
     return (false);
   }
   useEffect(()=>{
+    dispatch(categoryslug(null))
 
     console.log("email------->",getQueryVariable("email"))
     if(getQueryVariable("email")!==false)
@@ -52,7 +53,7 @@ const Home = () => {
   
       //  handleClick()
     }
-  },[])
+  },[dispatch])
 
 
   useEffect(() => {
