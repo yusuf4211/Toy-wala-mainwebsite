@@ -1,10 +1,39 @@
-import React, {useEffect} from 'react';
+import React, {useEffect, useState} from 'react';
 import Layout from '../../layout/LayoutOne';
 import {Link} from 'react-router-dom';
+import axios from '../../Api/axios-auth'
+import ReactHtmlParser from 'react-html-parser';
 const Privacy = () => {
+  const[cms,setcms]=useState(null)
 
   useEffect(() => {
     window.scrollTo(0, 0);
+    const loadcms=()=>{
+
+      let obj = {
+        "pageId":"ATRWoUYSPo04PszO"
+      }
+      
+        axios.post('/page/get-page-by-id', obj).then(response => {
+          let res = JSON.parse(response.data)
+  
+          if (res.success === true) {
+            setcms(res.page.contentHtml)
+          
+             
+  
+          }
+          else {
+          
+          }
+  
+      }).catch((error) => {
+          console.log(error);
+      }).then(() => {
+          console.log("-----always executes");
+      })
+    }
+    loadcms()
   }, []);
 
     return (
@@ -40,7 +69,7 @@ const Privacy = () => {
           </div>
         </div>  
         <div class="container-fluid pb-4 px-md-0 pl-sm-3  text-justify">
-          <div class="row">
+       {cms===null?(   <div class="row">
             <div class="col-12 pb-2">
 
               <p>Right to privacy is of paramount importance to us and is a matter of prime concern. All information pertaining to you or your account is strictly treated as confidential. We value the importance of your personal details and ensure that it is not leaked once it is shared with us. We are here to foster a long-term relation with you!</p>
@@ -112,7 +141,9 @@ const Privacy = () => {
               </div>
 
 
-            </div> 
+            </div> ):(<>
+            {ReactHtmlParser(cms)}
+            </>)}
           </div>
         {/* </div>  */}
       </section>

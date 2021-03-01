@@ -3,16 +3,17 @@ import React, { useEffect, useState } from 'react';
 import Layout from '../layout/LayoutTwo';
 import '../style/css/custom.css'
 import '../style/css/modal.scss'
+import { Redirect} from 'react-router-dom';
 
 import { useSelector, useDispatch } from "react-redux";
-import { loadaddress } from "../actions/address"
+import { loadaddress,ActiveAccount } from "../actions/address"
 import {fetchcart} from '../actions/cart'
 import axios from '../Api/axios-auth'
 import { useToasts } from "react-toast-notifications";
 import {  Modal } from 'react-bootstrap';
 import { Link} from 'react-router-dom';
 import {deletewishlist} from '../actions/wishlist'
-import {ActiveAccount} from './../actions/address'
+import{allcategoryslug,allsubcategoryslug,allbrandslug,allhigherprice,alllowerprice,casepaginationall,allsorttype,allsortorder} from '../actions/product'
 
 // import '../style/scss/custom.scss'
 import DeliveryAddressModal from '../components/others/DeliveryAddressModal'
@@ -21,10 +22,58 @@ const Order = () => {
   const [open, setopen] = useState(false)
   const [open1, setopen1] = useState(false)
   const { addToast } = useToasts();
+  const [discount, setDiscount] = useState('');
+  const [message, setmessage] = useState('');
+
   const[modalShow,setModalShow]=useState("")
+  const [redirect, setRedirect] = useState(false);
 
   const [checked1, setChecked1] = React.useState(true);
+  const handleChange = (name) => (event) => {
+    setDiscount(event.target.value);
+};
+const handleSubmit = (event) => {
+  event.preventDefault();
+  let obj = {voucherTitle:discount}
+      
+    
+  axios.post('/vouchers/validate-voucher', obj).then(response => {
+    let res = JSON.parse(response.data)
+
+    if (res.message===undefined) {
+             if(res.voucherType==="percentage")
+             {
+              setmessage('Coupon Applied with ' + res.discount + '% discount');
+                dispatch(fetchcart(discount))
+             }
+             else{
+              setmessage('Coupon Applied with Rs'+ res.discount + 'discount');
+              dispatch(fetchcart(discount))
+
+             }
+               addToast('Coupon Successfully Applied', {
+              appearance: 'success',
+              autoDismiss: true,
+          });
+
+    }
+    else {
+      dispatch(fetchcart(null))
+
+      setmessage('')
+     addToast('Invalid coupon', { appearance: 'error', autoDismiss: true });   
+     
+    }
+
+}).catch((error) => {
+    console.log(error);
+}).then(() => {
+    console.log("-----always executes");
+})
+ 
+};
   const { LOADADDRESS,CARTITEMS,CARTDETAIL } = useSelector(state => state);
+  console.log("jejeje",CARTITEMS)
   const [address, setAddress] = useState({
     addressId:"",
         firstName: "",
@@ -95,7 +144,8 @@ const Order = () => {
   const orderNow=(event)=>{
     event.preventDefault();
 
-    let obj = {address:[address,address1]}
+    let obj = {address:[address,address1],walletCash:false,voucherCode:discount}
+      
     
       axios.post('/order/create-orders', obj).then(response => {
         let res = JSON.parse(response.data)
@@ -134,9 +184,13 @@ const Order = () => {
         state:  LOADADDRESS[LOADADDRESS.length-1].state,
         city: LOADADDRESS[LOADADDRESS.length-1].city,
         area: LOADADDRESS[LOADADDRESS.length-1].area,
-        orderAddressType:"shipping"      });
+        orderAddressType:"shipping"
+  
+      });
       setAddress1({
-        addressId:LOADADDRESS[LOADADDRESS.length-1].addressId,        firstName: LOADADDRESS[LOADADDRESS.length-1].firstName,
+        addressId:LOADADDRESS[LOADADDRESS.length-1].addressId,
+  
+        firstName: LOADADDRESS[LOADADDRESS.length-1].firstName,
         lastName:  LOADADDRESS[LOADADDRESS.length-1].lastName,
         landmark:  LOADADDRESS[LOADADDRESS.length-1].landmark,
         type:  LOADADDRESS[LOADADDRESS.length-1].type,
@@ -145,12 +199,15 @@ const Order = () => {
         state:  LOADADDRESS[LOADADDRESS.length-1].state,
         city: LOADADDRESS[LOADADDRESS.length-1].city,
         area: LOADADDRESS[LOADADDRESS.length-1].area,
-        orderAddressType:"billing"      });
-    }  }, [dispatch,LOADADDRESS]);
-
-    useEffect(()=>{
-      window.scrollTo(0, 0);
-    },[])
+        orderAddressType:"billing"
+  
+      });
+    }
+    
+  }, [dispatch,LOADADDRESS])
+  if (redirect === true) {
+    return <Redirect to={process.env.PUBLIC_URL + `/arjoishopall?page=1`}/>
+  }
   return (
     <Layout>
        {/* {modalShow===true?( <div className="modal-bg">
@@ -166,6 +223,7 @@ const Order = () => {
                         <Modal.Body>
                         <div className=" d-flex justify-content-center align-items-center">
                         <Link to="/my-account"> <button style={{
+          //  margin: "1em 1em 0em auto",
            padding: ".5em 2em",
            cursor: "pointer",
            color: "#fff",
@@ -174,14 +232,14 @@ const Order = () => {
            letterSpacing: "1.3px",
            borderRadius: "4px",
            backgroundColor: "#0e1036"
-        }} onClick={()=>{setModalShow(false)
-          localStorage.setItem('ActiveAccount', 'myOrder')}} >OK</button></Link>   
+        }} onClick={()=>{
+          dispatch(ActiveAccount('myOrder'))
+          setModalShow(false)
+          }} >OK</button></Link>   
       </div>
                         </Modal.Body>
                     </Modal> */}
-
-
-
+                    
       <Modal
         show={modalShow}
         centered
@@ -201,10 +259,10 @@ const Order = () => {
           <div className="col-sm-8 mx-auto mb-4">
           <Link to="/my-account">
              <button 
-              onClick={()=>{setModalShow(false);
-              // localStorage.setItem('ActiveAccount', 'myOrder')
-            dispatch(ActiveAccount('myAccount'))
-              }}
+              onClick={()=>{
+                dispatch(ActiveAccount('myOrder'))
+                setModalShow(false);
+             }}
               className="btn btn-primary btn-block mb-4">Ok</button>
           </Link>
           </div>
@@ -238,7 +296,7 @@ const Order = () => {
                   <div className="card-header bg-none d-flex justify-content-between w-100">
                     <div>
                       <span className="font-weight-medium">Delivery Address</span>
-                      <span className="text-success"><i className="fas fa-check-circle ml-1" /></span>
+                      <span className="text-success"><i className="fas fa-check-circle" /></span>
                       <div className="edit-right-top">
                         <button className="btn bg-none pb-1 pl-2 p-0 text-warning" >
                           {/* <i className="fas fa-arrow-down" /> */}
@@ -257,9 +315,9 @@ const Order = () => {
 
                                   style={{ marginLeft: "auto" }}
 
-                                  src="/assets/images/icons/arrup.png"
+                                  src="/assets/images/Vector.png"
                                   alt=""
-                                  className="img-style arrup"
+                                  className="img-style"
                                 />
                               )}
 
@@ -267,10 +325,7 @@ const Order = () => {
                         </button>
                       </div>
 
-                      </div>
-                    </div>
-
-                      <div className="row mx-0"  style={{display:LOADADDRESS.length>0?"":"none"}}>
+                      <div style={{display:LOADADDRESS.length>0?"":"none"}} className="row mx-0">
                         <div className=" col-12 mb-2">
                           <div className="">
                             <div className="card-body d-sm-flex">
@@ -286,6 +341,8 @@ const Order = () => {
                           </div>
                         </div>
 
+                      </div>
+                    </div>
 
 
                     <div>
@@ -308,7 +365,7 @@ const Order = () => {
                         ? LOADADDRESS.map((value, index) => {
                           return (
                             <div className="row ml-0">
-                              <div className="custom-radio address-radio mb-3 w-100">
+                              <div className="custom-radio address-radio mb-3">
                             
                               
                                   <div className="row mx-0">
@@ -372,7 +429,7 @@ const Order = () => {
                   <div className="card-header bg-none d-flex justify-content-between w-100">
                     <div>
                       <span className="font-weight-medium">Billing Address</span>
-                      <span className="text-success"><i className="fas fa-check-circle ml-1" /></span>
+                      <span className="text-success"><i className="fas fa-check-circle" /></span>
                       <div className="edit-right-top">
                         <button className="btn bg-none pb-1 pl-2 p-0 text-warning" >
                           {/* <i className="fas fa-arrow-down" /> */}
@@ -391,19 +448,17 @@ const Order = () => {
 
                                   style={{ marginLeft: "auto" }}
 
-                                  src="/assets/images/icons/arrdown.png"
+                                  src="/assets/images/Vector.png"
                                   alt=""
-                                  className="img-style arrup"
+                                  className="img-style"
                                 />
                               )}
 
                           </div>
                         </button>
                       </div>
-                       </div>
-                  </div>
 
-                      <div className="row mx-0">
+                      <div style={{display:LOADADDRESS.length>0?"":"none"}} className="row mx-0">
                         <div className=" col-12 mb-2">
                           <div className="">
                             <div className="card-body d-sm-flex">
@@ -420,13 +475,16 @@ const Order = () => {
                         </div>
 
                       </div>
-                    
+                    </div>
 
 
+                    <div>
 
-                   
+                    </div>
+                  </div>
 
                   <div style={{ display: open1 === false ? "none" : "" }} className="card-body">
+
                     <div className>
                       {LOADADDRESS && LOADADDRESS.length > 0 ? (<button className="btn btn-block bg-none px-0 pb-3 pt-0 d-flex" data-target="#add-delivery-address-modal" data-toggle="modal" data-dismiss="modal" aria-expanded="false" aria-controls="add-delivery-address-modal-title">
                         <span className="add-icon-btn d-flex align-items-center justify-content-center rounded-circle border border-warning">
@@ -440,7 +498,7 @@ const Order = () => {
                         ? LOADADDRESS.map((value, index) => {
                           return (
                             <div className="row ml-0">
-                              <div className="custom-radio address-radio mb-3 w-100">
+                              <div className="custom-radio address-radio mb-3">
                                 {/* <input onChange={() => handleToggle1(value)} 
                                   defaultChecked={index === LOADADDRESS.length - 1}
                                   className="custom-radio-input" type="radio" name="delivery-address" id="delivery-address2" defaultValue="option1" hidden /> */}
@@ -483,8 +541,8 @@ const Order = () => {
                         </div>)}
 
 
-                    </div>
-                    <div>
+
+
 
                     </div>
                   </div>
@@ -497,22 +555,25 @@ const Order = () => {
                       <span className="font-weight-medium">Payment</span>
                     </div>
                   </div>
-                  {/* <div style={{ marginTop: "20px" }} className='row'>
+                  <div style={{ marginTop: "20px" }} className='row'>
 
-                    <div className='col ml-4'>
+                    {/* <div className='col ml-4'>
 
                       <label style={{ display: "flex" }}>
                         <input type="checkbox" style={{ width: "18px", height: "20px", background: "#D94645" }}
-                          checked={true}
-                          // onChange={() => setChecked1(!checked1)}
+                          checked={WALLET}
+                          onChange={() =>{
+                            dispatch(walletcash(!WALLET))
+                            dispatch(fetchcart(discount))
+                          }}
                         />
-                        <span style={{ lineHeight: '3.2', paddingLeft: '5px', flex: '1', marginTop: "-15px", fontWeight: 600 }}>Use Toyvala Points</span>
+                        <span style={{ lineHeight: '3.2', paddingLeft: '5px', flex: '1', marginTop: "-15px", fontWeight: 600 }}>Use Arjoi Points</span>
                       </label>
-                    </div>
-                  </div> */}
+                    </div> */}
+                  </div>
                   <div className="card-body">
                     <div className="row">
-                      <div className="col-md-12 col-12 px-0">
+                      <div className="col-md-6 col-12 px-0">
                         <div className="card py-2 mb-3 billing-detail bg-white">
                           <div className="card-body">
                             <div className="d-flex justify-content-between py-2">
@@ -524,6 +585,14 @@ const Order = () => {
                               <div><span>₹</span><span>0</span></div>
                             </div>
                             {/* <div className="d-flex justify-content-between py-2">
+                              <div>Arjoi Points</div>
+                              <div><span>-₹</span><span>{CARTDETAIL!==null?(CARTDETAIL.walletCash.toFixed(2)):null}</span></div>
+                            </div> */}
+                            <div className="d-flex justify-content-between py-2">
+                              <div>Coupon Discount</div>
+                              <div><span>-₹</span><span>{CARTDETAIL!==null?(CARTDETAIL.voucherCash.toFixed(2)):null}</span></div>
+                            </div>
+                            {/* <div className="d-flex justify-content-between py-2">
                               <div>Tax</div>
                               <div><span>₹</span><span>{CARTDETAIL!==null?(CARTDETAIL.tax.toFixed(2)):null}</span></div>
                             </div> */}
@@ -531,26 +600,28 @@ const Order = () => {
                           <div className="card-footer bg-none">
                             <div className="d-flex justify-content-between">
                               <div>Amount Payable</div>
-                              {/* <div><span>₹</span><span>{CARTDETAIL!==null?(CARTDETAIL.total.toFixed(2)):null}</span></div> */}
-                               <div><span>₹</span><span>{CARTDETAIL!==null?(CARTDETAIL.sub_total.toFixed(2)):null}</span></div>
+                              <div><span>₹</span><span>{CARTDETAIL!==null?(CARTDETAIL.total.toFixed(2)):null}</span></div>
                             </div>
                           </div>
                         </div>
                       </div>
-                      {/* <div
+                      <div
                         className='col-md-6 col-12 '
                         style={{ display: 'flex' }}
                       >
                         <div >
                           <p className="text-dark h6 mt-2">Coupon</p>
-                          <div className="input-group input-group-lg border rounded inputs mt-3 mb-1 ">
-                            <input type="text" className="form-control bg-none" placeholder="Type Coupon Code" aria-describedby="basic-addon1" />
+                          <div className="input-group input-group-lg  inputs mt-3 mb-1 ">
+                          <form onSubmit={handleSubmit}>
+                            <input  onChange={handleChange('discount')} type="text" className="form-control bg-none" placeholder="Type Coupon Code" aria-describedby="basic-addon1" />
                             <div className="input-group-append">
-                              <button type className="input-group-text font-weight-medium bg-none text-warning save-details">Apply</button>
+                              <button type='submit' className="input-group-text font-weight-medium bg-none text-warning save-details">Apply</button>
                             </div>
+                            </form>
+                            <p>{message}</p>
                           </div>
                         </div>
-                      </div> */}
+                      </div>
                     </div>
 
                     <form action>
@@ -585,7 +656,18 @@ const Order = () => {
                                   <img src="/assets/images/icons/empty-cart.png" alt="" className="img-cat" />                </div>
                                 <div className="card-body">
                                   <p className="text-gray">Empty Cart!</p>
-                                  <a href="/" className="btn btn-primary mt-3">Start Shopping</a>
+                                  <span  onClick={()=>{
+                      dispatch(allcategoryslug(null))
+                      dispatch(allsubcategoryslug(null))
+                      dispatch(allbrandslug(null))
+                      dispatch(allhigherprice(1000000))
+                      dispatch(alllowerprice(0))
+                      dispatch(casepaginationall(1))
+
+                      dispatch(allsorttype(null))
+                      dispatch(allsortorder(1))
+                      setRedirect(true)
+                    }} href="/" className="btn btn-primary mt-3">Start Shopping</span>
                                 </div>
                               </div>
                             </div>):null}
@@ -617,7 +699,7 @@ const Order = () => {
                 {value.selectedVariant.variant[2]?"-":""}
                 {value.selectedVariant.variant[2]?value.selectedVariant.variant[2].value:""}</small>{value.selectedVariant.variant[2]?(<br></br>):null}</span></div>
                                         {/* <div className="text-gray small text-uppercase">1 KG</div> */}
-                                        <div className="product-price"><span>₹</span><span>{value.price} X {value.quantity}</span></div>
+                                        <div className="product-price"><span>₹</span><span>{value.price}X{value.quantity}</span></div>
                                       </div>
                                     </div>
                                   </div>
@@ -627,17 +709,14 @@ const Order = () => {
                               : (   null    )}
                  
                   </div>
-                  <div className="card-footer px-0 bg-none"><button 
-                  onClick={()=>{
+                  <div className="card-footer px-0 bg-none"><button onClick={()=>{
                     let productId=[]
                     for(var i=0;i<CARTITEMS.length;i++)
                     {
                       productId.push(CARTITEMS[i].productId)
                     }
                     dispatch(deletewishlist(productId,addToast))
-                  }}
-
-                  className="btn text-warning btn-block"><i className="fas fa-heart mr-2" /><span>Move to Wishlist</span></button></div>
+                  }} className="btn text-warning btn-block"><i className="fas fa-heart mr-2" /><span>Move to Wishlist</span></button></div>
                 </div>
               </div>
             </div>

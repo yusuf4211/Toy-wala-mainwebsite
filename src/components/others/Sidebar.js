@@ -4,18 +4,16 @@ import { createMuiTheme } from '@material-ui/core/styles';
 import { ThemeProvider } from '@material-ui/styles';
 import Slider from '@material-ui/core/Slider';
 import {  useSelector,useDispatch } from "react-redux";
-import { useHistory } from 'react-router-dom';
 import{subcategoryslug,categoryslug} from '../../actions/homepage'
 import{loadProductbycategory,loadSubcategorybycategory, pricefilter} from '../../actions/product'
 
 const Sidebar = () => {
 
   const {
-    SUBCATEGORY,CATSLUG,authenticated
+    SUBCATEGORY,CATSLUG
    } = useSelector((state) => state);
 
    const[active,setActive]=useState(null)
-   const history = useHistory();
 
 
   const dispatch=useDispatch()
@@ -57,8 +55,8 @@ const Sidebar = () => {
      {
        console.log("here")
     
-      dispatch(categoryslug((window.location.href.split("/"))[4]))
-      dispatch(subcategoryslug(null))
+       dispatch(categoryslug((window.location.href.split("/"))[4].split("?")[0]))
+       dispatch(subcategoryslug(null))
       setActive(null)
 
       dispatch(loadSubcategorybycategory())
@@ -69,9 +67,7 @@ const Sidebar = () => {
      {
       dispatch(categoryslug((window.location.href.split("/"))[4]))
       dispatch(loadSubcategorybycategory())
-      dispatch(subcategoryslug((window.location.href.split("/"))[5]))
-      setActive((window.location.href.split("/"))[5])
-      dispatch(loadProductbycategory())
+     
       
      }
     
@@ -103,10 +99,7 @@ const Sidebar = () => {
               
               <div className="custom-control custom-checkbox mb-3">
                 <input onClick={()=>{
-                  if(authenticated===true)
-                    history.replace("/toyvala-shop/"+CATSLUG+"/");
-                    else
-                    history.replace("/shop/"+CATSLUG+"/");
+                 
                   dispatch(loadProductbycategory())}} type="checkbox" className="custom-checkbox-input" id="all" />
                 <label className="custom-checkbox-label" htmlFor="all">All</label>
               </div>
@@ -134,10 +127,7 @@ const Sidebar = () => {
                           setActive(value.name)
                         }                                    
                         dispatch(subcategoryslug(value.slug))
-                        if(authenticated===true)
-                        history.replace("/toyvala-shop/"+CATSLUG+"/"+ value.slug, CATSLUG+"/"+ value.slug);
-                        else
-                        history.replace("/shop/"+CATSLUG+"/"+ value.slug, CATSLUG+"/"+ value.slug);
+                     
                         dispatch(loadProductbycategory())
                     
                       }}

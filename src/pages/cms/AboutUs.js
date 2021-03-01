@@ -1,10 +1,39 @@
-import React, {useEffect} from 'react';
+import React, {useEffect, useState} from 'react';
 import Layout from '../../layout/LayoutOne';
 import {Link} from 'react-router-dom';
+import axios from '../../Api/axios-auth'
+import ReactHtmlParser from 'react-html-parser';
 
 const AboutUs = () => {
+  const[cms,setcms]=useState(null)
   useEffect(() => {
     window.scrollTo(0, 0);
+    const loadcms=()=>{
+
+      let obj = {
+        "pageId":"BW318m96o0MNS15X"
+      }
+      
+        axios.post('/page/get-page-by-id', obj).then(response => {
+          let res = JSON.parse(response.data)
+  
+          if (res.success === true) {
+            setcms(res.page.contentHtml)
+          
+             
+  
+          }
+          else {
+          
+          }
+  
+      }).catch((error) => {
+          console.log(error);
+      }).then(() => {
+          console.log("-----always executes");
+      })
+    }
+    loadcms()
   }, []);
     return (
         <Layout>
@@ -39,7 +68,7 @@ const AboutUs = () => {
           </div>
         </div>  
         <div class="container-fluid pb-4 px-md-0 pl-sm-3  text-justify cms-page">
-          <div class="row">
+          {cms===null?(    <div class="row">
             <div class="col-12 pb-2">
                 <p>Every parent is concerned about finding the right toys according to their child’s curiosity, interest and skill development. We take care of your entire requirement and give you an exact and perfect overview of individual choice of toys. Toyvala helps children with concentration, coordination and imagination with fun and interesting for them.</p><br/>
 
@@ -59,7 +88,10 @@ const AboutUs = () => {
               </div>
            
 
-            </div> 
+            </div> ):(          <>{ReactHtmlParser(cms)}
+            </>
+)}
+      
           </div>
       </section>
 

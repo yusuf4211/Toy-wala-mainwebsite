@@ -12,10 +12,12 @@ const Home = () => {
   const { sessionExpiry } = useSelector(state => state);
   const [modalIsOpen, setModalIsOpen] = useState(false)
   const dispatch = useDispatch();
+  const myRefname1 = useRef(null);
 
   const myRefname = useRef(null);
   const handleClick = () => {
     // myRefname.current.focus();
+    console.log("called")
     myRefname.current.dispatchEvent(
       new MouseEvent('click', {
         view: window,
@@ -38,8 +40,17 @@ const Home = () => {
 
     console.log("email------->",getQueryVariable("email"))
     if(getQueryVariable("email")!==false)
-    {
-       handleClick()
+    {    console.log("emaila------->",getQueryVariable("email"))
+    setTimeout(function(){   myRefname1.current.dispatchEvent(
+      new MouseEvent('click', {
+        view: window,
+        bubbles: true,
+        cancelable: true,
+        buttons: 1,
+      }),
+    ); }, 300);
+  
+      //  handleClick()
     }
   },[])
 
@@ -97,6 +108,8 @@ const Home = () => {
         }>
           <Categories/>
           </Suspense>
+          <button style={{display:"none"}} ref={myRefname1} onClick={()=>handleClick()} >click me</button>
+
           <button style={{display:"none"}} ref={myRefname} type="submit" className="btn btn-primary btn-block mb-4" data-target="#new-password-modal" data-toggle="modal" data-dismiss="modal" aria-expanded="false" aria-controls="new-modal-title">Ok</button>
         </Layout>
     )

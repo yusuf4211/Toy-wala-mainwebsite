@@ -69,7 +69,7 @@ useEffect(()=>{
           </div>):(null)}
         <div style={{display:show?"":"none"}} className="container">
           <div className="row section-heading text-center justify-content-center">
-            <h2 className="main-heading">Most Viewed Products</h2>
+            <h2 className="main-heading">Most Viewed Toys</h2>
           </div>
           <div className="product-items-carousel">
           {MOSTVIEWED && MOSTVIEWED.length > 0

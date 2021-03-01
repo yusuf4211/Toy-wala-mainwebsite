@@ -11,7 +11,7 @@ import md5 from "md5";
 import { useToasts } from "react-toast-notifications";
 import axios from '../Api/axios-auth'
 import {  useDispatch,useSelector } from "react-redux";
-import { updateprofile } from '../actions/address';
+import { updateprofile,updateusername } from '../actions/address';
 import { reorder } from '../actions/cart';
 import { Redirect, Link} from 'react-router-dom'
 
@@ -30,7 +30,8 @@ const Account = ({order}) => {
   const[profile,setprofile]=useState({
     "firstName":"",
     "lastName":"",
-    "bio":""
+    "bio":"",
+    "username":""
   })
   const {OldPassword,newPassword, confirmPassword } = resetpassword;
 
@@ -124,7 +125,8 @@ useEffect(()=>{
  setprofile({
    firstName:LOADPROFILE.firstName+" "+LOADPROFILE.lastName,
    lastName:LOADPROFILE.lastName,
-   bio:LOADPROFILE.bio
+   bio:LOADPROFILE.bio,
+   username:LOADPROFILE.username
  })
   
 
@@ -203,6 +205,45 @@ if (redirect === true) {
                   </span>
                 </div>
                 <input type="email" className="form-control bg-none p-0" value={LOADPROFILE.userEmail} /> 
+              </div>
+            </div>
+          </div>
+          <label className="d-flex align-items-center"><span>Username</span> </label>
+
+          <div className="row">
+            <div className="form-group col-auto order-max-xs-2">
+              <div className="input-group input-group-lg disabled-true inputs user-name">
+                <input
+                onChange={handleChange1("username")}
+                required={true}
+                type="text"
+                className="form-control bg-none p-0"
+                value={profile.username}
+                size={14}
+                aria-describedby="basic-addon1" 
+                />
+                <div className="input-group-append">
+                  <button type className="bg-none pb-1 border-0 text-danger save-details cancel  action-icon">
+                  {/* <i className="ti-close" /> */}
+                  <i class="fa fa-times"></i>
+                  </button>
+
+
+
+                  <button onClick={()=>{
+                    if(profile.username==="")
+                    {
+                      addToast("Please Enter username", { appearance: "warning", autoDismiss: true });
+                     return 0
+                    }
+
+                    let obj={username:profile.username}
+                    dispatch(updateusername(obj,addToast))}} type className="bg-none pb-1 border-0 text-success save-details  action-icon">
+                    {/* <i className="ti-check" /> */}
+                    <i class="fas fa-check"></i>
+                    </button>
+                  <button type className="bg-none pb-1 border-0 text-warning edit-details"><i className="fas fa-edit edit-button" /></button>
+                </div>
               </div>
             </div>
           </div>

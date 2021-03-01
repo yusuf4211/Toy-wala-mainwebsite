@@ -24,7 +24,6 @@ const BuyNow = () => {
   const [discount, setDiscount] = useState('');
 
   const [message, setmessage] = useState('');
-  const [walletcash, setwalletcash] = useState(false);
 
   const[modalShow,setModalShow]=useState("")
   const [checked1, setChecked1] = React.useState(true);
@@ -44,11 +43,11 @@ const handleSubmit = (event) => {
              if(res.voucherType==="percentage")
              {
               setmessage('Coupon Applied with ' + res.discount + '% discount');
-                dispatch(buynowcart(walletcash,discount))
+                dispatch(buynowcart(false,discount))
              }
              else{
               setmessage('Coupon Applied with Rs'+ res.discount + 'discount');
-              dispatch(buynowcart(walletcash,discount))
+              dispatch(buynowcart(false,discount))
 
              }
                addToast('Coupon Successfully Applied', {
@@ -58,7 +57,7 @@ const handleSubmit = (event) => {
 
     }
     else {
-      dispatch(buynowcart(walletcash,null))
+      dispatch(buynowcart(false,null))
 
       setmessage('')
      addToast('Invalid coupon', { appearance: 'error', autoDismiss: true });   
@@ -147,7 +146,7 @@ const handleSubmit = (event) => {
     event.preventDefault();
 
     let obj = {productId:SLUGBUYNOW,address:[address,address1],
-      walletCash:walletcash,
+      walletCash:false,
       voucherCode:discount,
     quantity:QUANTITYBUYNOW}
       
@@ -538,7 +537,7 @@ const handleSubmit = (event) => {
                   </div>
                   <div style={{ marginTop: "20px" }} className='row'>
 
-                    <div className='col ml-4'>
+                    {/* <div className='col ml-4'>
 
                       <label style={{ display: "flex" }}>
                         <input type="checkbox" style={{ width: "18px", height: "20px", background: "#D94645" }}
@@ -556,9 +555,9 @@ const handleSubmit = (event) => {
                             }
                           }
                         />
-                        <span style={{ lineHeight: '3.2', paddingLeft: '5px', flex: '1', marginTop: "-15px", fontWeight: 600 }}>Use Toyvala Points</span>
+                        <span style={{ lineHeight: '3.2', paddingLeft: '5px', flex: '1', marginTop: "-15px", fontWeight: 600 }}>Use Arjoi Points</span>
                       </label>
-                    </div>
+                    </div> */}
                   </div>
                   <div className="card-body">
                     <div className="row">
@@ -573,18 +572,18 @@ const handleSubmit = (event) => {
                               <div>Delivery Charges</div>
                               <div><span>₹</span><span>0</span></div>
                             </div>
-                            <div className="d-flex justify-content-between py-2">
+                            {/* <div className="d-flex justify-content-between py-2">
                               <div>Arjoi Points</div>
                               <div><span>-₹</span><span>{BUYNOWITEMS!==null?(BUYNOWITEMS.walletCash.toFixed(2)):null}</span></div>
-                            </div>
+                            </div> */}
                             <div className="d-flex justify-content-between py-2">
                               <div>Coupon Discount</div>
                               <div><span>-₹</span><span>{BUYNOWITEMS!==null?(BUYNOWITEMS.voucherCash.toFixed(2)):null}</span></div>
                             </div>
-                            <div className="d-flex justify-content-between py-2">
+                            {/* <div className="d-flex justify-content-between py-2">
                               <div>Tax</div>
                               <div><span>₹</span><span>{BUYNOWITEMS!==null?(BUYNOWITEMS.tax.toFixed(2)):null}</span></div>
-                            </div>
+                            </div> */}
                           </div>
                           <div className="card-footer bg-none">
                             <div className="d-flex justify-content-between">
@@ -692,9 +691,7 @@ const handleSubmit = (event) => {
                                       </div>
                                     <div className="product-card-content p-xl-2 px-3 d-flex align-items-center">
                                       <div>
-                                        <div className="mb-2">{value.productCatalogue.name}
-                                        
-                                        {/* <span className="text-gray d-block text-uppercase">  
+                                        <div className="mb-2">{value.productCatalogue.name}<span className="text-gray d-block text-uppercase">  
                                         <small> {value.selectedVariant.variant[0]?value.selectedVariant.variant[0].parentVariant.variantName:""}
                     {value.selectedVariant.variant[0]?"-":""}
                 {value.selectedVariant.variant[0]?value.selectedVariant.variant[0].value:""}</small><br></br>
@@ -704,7 +701,7 @@ const handleSubmit = (event) => {
                <small> {value.selectedVariant.variant[2]?" "+value.selectedVariant.variant[2].parentVariant.variantName:""}
                 {value.selectedVariant.variant[2]?"-":""}
                 {value.selectedVariant.variant[2]?value.selectedVariant.variant[2].value:""}</small>{value.selectedVariant.variant[2]?(<br></br>):null}
-                </span> */}
+                </span>
                 </div>
                                         {/* <div className="text-gray small text-uppercase">1 KG</div> */}
                                         <div className="product-price"><span>₹</span><span>{value.price}X{QUANTITYBUYNOW}</span></div>
