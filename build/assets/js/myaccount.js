@@ -25,16 +25,4 @@ $(document).ready(function() {
             $(".disabled-true .edit-details").css("display", "block");
             $(".disabled-true .cancel").css("display", "none");
         });
-
-
-        $(function () {
-            $('.reset-password').on('click',function(){
-                $($(this).attr('data-target')).removeClass("d-none");
-                $($(this).attr('data-target-dismis')).addClass("d-none");
-            });
-            $('.reset-password-dismiss').on('click',function(){
-              $($(this).attr('data-target')).removeClass("d-none");
-              $($(this).attr('data-target-dismis')).addClass("d-none");
-            });
-        });
 })
