@@ -322,7 +322,7 @@ const Sidebar = () => {
               </div>
               <div className="custom-control custom-checkbox mb-3">
                 <input type="checkbox" className="custom-checkbox-input" id="age-group6" />
-                <label className="custom-checkbox-label" htmlFor="age-group6">Below 1 Years</label>
+                <label className="custom-checkbox-label" htmlFor="age-group6">Up to 1 Years</label>
               </div> 
             </div>
           </div>

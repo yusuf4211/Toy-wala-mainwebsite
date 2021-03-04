@@ -43,7 +43,7 @@ const ProductSimilar = ({ product }) => {
       <section className="sold-product pt-0">
         <div className="container">
           <div className="row section-heading text-center justify-content-center">
-            <h2 className="main-heading">Similar Products</h2>
+            <h2 className="main-heading">Similar Toys</h2>
           </div>
           {show===false?(  <div className='flone-preloader-wrapper'>
             <div className='flone-preloader'>
