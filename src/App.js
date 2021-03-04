@@ -10,7 +10,7 @@ import loadjs from 'loadjs';
 import { BrowserRouter as Router, Switch, Route } from 'react-router-dom';
 import { authenticated } from './actions/login';
 import{loadNavBarData,loadHomePageData} from './actions/homepage'
-// import { blockbusteroffers,mostsold,mostviewed} from './actions/product';
+import { blockbusteroffers,mostsold,mostviewed} from './actions/product';
 // ######  pages   ##### 
 // import Home from './pages/Home';
 // import Cart from './pages/Cart';
@@ -71,6 +71,9 @@ const ReOrder = lazy(() => import('./pages/ReOrder'));
  then dispatch AUTHENTICATED Action
 */
 store.dispatch(loadNavBarData())
+store.dispatch(blockbusteroffers())
+store.dispatch(mostsold())
+store.dispatch(mostviewed())
 store.dispatch(loadHomePageData())
 const user = localStorage.getItem('accesstoken');
 
