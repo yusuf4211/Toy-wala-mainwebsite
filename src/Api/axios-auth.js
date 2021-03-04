@@ -1,9 +1,9 @@
 import axios from 'axios';
+import { logoutUser,sessionexpire } from '../actions/login'
+
 import { BASE_URL } from './constants';
-import { logoutUser,sessionexpire } from '../actions/login';
 import { store } from '../components/store';
 const { dispatch } = store; 
-
 
 const axiosInstance =  axios.create({
   baseURL: BASE_URL,
@@ -19,12 +19,9 @@ const axiosInstance =  axios.create({
 axiosInstance.interceptors.request.use(function (config) {
     // Do something before request is sent
     var accessToken = localStorage.getItem("accesstoken")
-    console.log("inside request interceptors-->");
-// config.headers.Authorization = accessToken ? `Bearer ${accessToken}` : '';
-config.headers.Authorization = "Bearer " + accessToken;
-    // console.log("inside request interceptors-->");
-    // // config.headers.Authorization = accessToken ? `Bearer ${accessToken}` : '';
-    // config.headers.Authorization ="token " + accessToken;
+        console.log("inside request interceptors-->");
+    // config.headers.Authorization = accessToken ? `Bearer ${accessToken}` : '';
+    config.headers.Authorization = "Bearer " + accessToken;
 
       
     console.log(config);
@@ -42,8 +39,9 @@ axiosInstance.interceptors.response.use(function (response) {
     console.log(JSON.parse(response.data));
     if(JSON.parse(response.data).code===401)
     {
-    dispatch(logoutUser())
-    dispatch(sessionexpire(true))
+      dispatch(logoutUser())
+      dispatch(sessionexpire(true))
+
       // window.location.reload()
     }
     return response;

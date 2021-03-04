@@ -22,7 +22,6 @@ export const PRODUCT_URL = '/products/load'
 export const PRODUCT_BY_SLUG = '/products/load-by-slug'
 export const PRODUCT_REVIEW_URL = '/products/load-product-reviews'
 
-
 // Filter Data
 export const FILTER_URL = ''
 export const SIMILAR_PRODUCTS = '/products/load-similar-by-slug'
@@ -30,7 +29,6 @@ export const SIMILAR_PRODUCTS = '/products/load-similar-by-slug'
 //  WishList Data 
 export const WISHLIST_URL = '/products/favorite'
 export const LOAD_WISHLIST_URL='/products/load-favorite'
-
 //  Filter Sorting 
 export const WISHLIST_SORTING_URL = ''
 export const ADD_CART_URL = '/products/add-cart'
@@ -38,6 +36,7 @@ export const REMOVE_CART_URL = '/products/remove-cart'
 export const UPDATE_CART_URL = '/products/update-cart'
 export const LOAD_CART_URL = '/products/load-cart'
 export const BUY_NOW_CART_URL = '/products/buy-now-cart'
+
 export const REORDER_CART_URL = '/products/re-order-cart'
 
 export const SMART_BUY_URL = '/products/smart-buy'

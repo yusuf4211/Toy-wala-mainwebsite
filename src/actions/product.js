@@ -54,6 +54,7 @@ export function productlist(data) {
     product: data,
   };
 }
+
 export function searchbrand(data) {
   return {
     type: SEARCHBRANDSLUG,
@@ -108,6 +109,7 @@ export function allcategoryslug(data) {
     allcategoryslug: data,
   };
 }
+
 export function allsubcategoryslug(data) {
   return {
     type: ALLSUBCATEGORYSLUG,
@@ -301,15 +303,11 @@ export function productdetail(data) {
   };
 }
 export function loadSimilarProducts(slug) {
-  return async(dispatch,getState) => {
+  return async(dispatch) => {
     try {
       let obj = {
         "slug":slug,
-        "limit":8,
-        // "filters":{
-        //   "category.category.slug":getState().CATSLUG,
-        //   "category.sub1.slug":getState().SUBCATSLUG,
-        // }
+        "limit":8
        
       }
       axiosauth
@@ -403,6 +401,7 @@ export function loadProductReviews(slug,count) {
       let obj = {
         "slug":slug,
         "limit":4,
+        "status":"true",
   "count":parseInt(0+count)
         // "productId":getState().SLUG
       }
@@ -498,7 +497,6 @@ export function loadbrand(slug) {
     }
   };
 }
-
 export function searchpricefilter(lower,higher) {
   return async(dispatch,getState) => {
    
@@ -530,15 +528,18 @@ export function searchpricefilter(lower,higher) {
           dispatch(searchlowerprice(lower)) 
           dispatch(countproductsearch(res.data.total)) 
           dispatch(casepaginationsearch(1))        
+
             dispatch(productlist(res.data.products))  
         }
         else {
           dispatch(countproductsearch(0)) 
+
           dispatch(productlist([]))
         }
     }).catch((error) => {
         console.log(error);
         // dispatch(productlist([]))
+
     }).then(() => {
         console.log("-----always executes");
     })
@@ -564,6 +565,7 @@ export function allpricefilter(lower,higher) {
       "field":"max",
       "filters":{
     
+
           "category.category.slug":getState().CATEGORYALLSLUG,
           "category.sub1.slug":getState().SUBCATEGORYALLSLUG,
           "brand":getState().BRANDALLSLUG,
@@ -579,15 +581,18 @@ export function allpricefilter(lower,higher) {
           dispatch(alllowerprice(lower)) 
           dispatch(countproductall(res.data.total)) 
           dispatch(casepaginationall(1))        
+
             dispatch(productlist(res.data.products))  
         }
         else {
           dispatch(countproductall(0)) 
+
           dispatch(productlist([]))
         }
     }).catch((error) => {
         console.log(error);
         // dispatch(productlist([]))
+
     }).then(() => {
         console.log("-----always executes");
     })
@@ -597,18 +602,18 @@ export function allpricefilter(lower,higher) {
     }
   };
 }
-
 export function pricefilter(lower,higher) {
   return async(dispatch,getState) => {
    
     try {
-      let count1
+   
+        let count1
         if (getState().PAGEACTIVE === 1) {
           count1 = 0;
         } else {
           count1 = (getState().PAGEACTIVE - 1) * 16;
         }
-      let obj={"count":count1,
+        let obj={"count":count1,
       "limit":16,
       "field":"max",
       "filters":{
@@ -622,14 +627,16 @@ export function pricefilter(lower,higher) {
       axiosauth
       .post(PRODUCT_URL, obj).then(response => {
         let res = JSON.parse(response.data)
-        if (res.success === true) {  
+        if (res.success === true) { 
           dispatch(higherprice(higher))
           dispatch(lowerprice(lower)) 
           dispatch(countproduct(res.data.total)) 
-            dispatch(productlist(res.data.products))           
+
+            dispatch(productlist(res.data.products))  
         }
         else {
           dispatch(countproduct(0)) 
+
           dispatch(productlist([]))
         }
     }).catch((error) => {
@@ -655,7 +662,6 @@ export function mostsold() {
       
       "sortBy":{
         "type":"dealCount",
-        // "category.category.slug":"toy-cars",
         "order":-1
       }
       }
@@ -691,7 +697,6 @@ export function mostviewed() {
       
       "sortBy":{
         "type":"views",
-        // "category.category.slug":"toy-cars",
         "order":-1
       }
       }
@@ -786,10 +791,11 @@ export function sortproduct(lower,higher,sorttype,order) {
           dispatch(countproduct(res.data.total)) 
 
             dispatch(productlist(res.data.products))  
-            dispatch(casepagination(3))          
+            dispatch(casepagination(3))         
         }
         else {
           dispatch(countproduct(0)) 
+
           dispatch(productlist([]))
         }
     }).catch((error) => {
@@ -805,7 +811,6 @@ export function sortproduct(lower,higher,sorttype,order) {
     }
   };
 }
-
 export function sortpagination(lower,higher,sorttype,order) {
   return async(dispatch,getState) => {
    
@@ -836,16 +841,19 @@ export function sortpagination(lower,higher,sorttype,order) {
         let res = JSON.parse(response.data)
         if (res.success === true) {  
           dispatch(countproduct(res.data.total)) 
+
             dispatch(productlist(res.data.products))  
             dispatch(casepagination(3))         
         }
         else {
           dispatch(countproduct(0)) 
+
           dispatch(productlist([]))
         }
     }).catch((error) => {
         console.log(error);
         // dispatch(productlist([]))
+
     }).then(() => {
         console.log("-----always executes");
     })
@@ -902,6 +910,7 @@ export function sortsearchproductpagination(lower,higher,sorttype,order) {
     }).catch((error) => {
         console.log(error);
         // dispatch(productlist([]))
+
     }).then(() => {
         console.log("-----always executes");
     })
@@ -911,8 +920,6 @@ export function sortsearchproductpagination(lower,higher,sorttype,order) {
     }
   };
 }
-
-
 export function sortsearchproduct(lower,higher,sorttype,order) {
   return async(dispatch,getState) => {
    
@@ -951,6 +958,7 @@ export function sortsearchproduct(lower,higher,sorttype,order) {
           dispatch(searchsortingtype(sorttype))
           dispatch(searchsortingorder(order))
           dispatch(casepaginationsearch(3))        
+
             dispatch(productlist(res.data.products))   
             dispatch(countproductsearch(res.data.total))        
         }
@@ -961,6 +969,7 @@ export function sortsearchproduct(lower,higher,sorttype,order) {
     }).catch((error) => {
         console.log(error);
         // dispatch(productlist([]))
+
     }).then(() => {
         console.log("-----always executes");
     })
@@ -1008,6 +1017,7 @@ export function sortallproductpagination(lower,higher,sorttype,order) {
           dispatch(ALLSORTTYPE(sorttype))
           dispatch(ALLSORTORDER(order))
           dispatch(casepaginationall(3))        
+
             dispatch(productlist(res.data.products))   
             dispatch(countproductall(res.data.total))        
         }
@@ -1018,6 +1028,7 @@ export function sortallproductpagination(lower,higher,sorttype,order) {
     }).catch((error) => {
         console.log(error);
         // dispatch(productlist([]))
+
     }).then(() => {
         console.log("-----always executes");
     })
@@ -1065,6 +1076,7 @@ export function sortallproduct(lower,higher,sorttype,order) {
           dispatch(allsorttype(sorttype))
           dispatch(allsortorder(order))
           dispatch(casepaginationall(3))        
+
             dispatch(productlist(res.data.products))   
             dispatch(countproductall(res.data.total))        
         }
@@ -1075,6 +1087,7 @@ export function sortallproduct(lower,higher,sorttype,order) {
     }).catch((error) => {
         console.log(error);
         // dispatch(productlist([]))
+
     }).then(() => {
         console.log("-----always executes");
     })
@@ -1084,7 +1097,6 @@ export function sortallproduct(lower,higher,sorttype,order) {
     }
   };
 }
-
 export function loadProductbycategory(cslug,sslug) {
   return async(dispatch,getState) => {
    
@@ -1103,6 +1115,7 @@ export function loadProductbycategory(cslug,sslug) {
           "category.sub1.slug":getState().SUBCATSLUG,
           "brand":getState().BRASLUG,
           "range":{ "price":{ "min":getState().LOWER, "max":getState().HIGHER }},
+
          
       }
       }
@@ -1111,7 +1124,7 @@ export function loadProductbycategory(cslug,sslug) {
         let res = JSON.parse(response.data)
         if (res.success === true) { 
           dispatch(casepagination(1))
-          dispatch(countproduct(res.data.total))  
+          dispatch(countproduct(res.data.total)) 
             dispatch(productlist(res.data.products))           
         }
         else {
@@ -1162,9 +1175,9 @@ export function searchproduct(lower,higher) {
       .post(PRODUCT_URL, obj).then(response => {
         let res = JSON.parse(response.data)
         if (res.success === true) {  
-            dispatch(productlist(res.data.products))    
+            dispatch(productlist(res.data.products))  
             dispatch(countproductsearch(res.data.total)) 
-            dispatch(casepaginationsearch(1))       
+            dispatch(casepaginationsearch(1))        
         }
         else {
           dispatch(countproductsearch(0))
@@ -1225,6 +1238,7 @@ export function allproduct(lower,higher) {
     }).catch((error) => {
         console.log(error);
         // dispatch(productlist([]))
+
     }).then(() => {
         console.log("-----always executes");
     })
