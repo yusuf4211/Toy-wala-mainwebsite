@@ -40,7 +40,10 @@ import {
   SEARCHPRODUCTCOUNT,
   ALLPRODUCTCOUNT,
   PAGINATIONCASESEARCH,
-  PAGINATIONCASEALL
+  PAGINATIONCASEALL,
+  AGEGROUP,
+  AGEGROUPSEARCH,
+  AGEGROUPALL
 } from '../constants/types';
 import { SUB_CATEGORY_URL,BRAND_URL,PRODUCT_URL,PRODUCT_BY_SLUG,SIMILAR_PRODUCTS,PRODUCT_REVIEW_URL } from '../Api/constants';
 
@@ -55,6 +58,25 @@ export function productlist(data) {
   };
 }
 
+export function ageGroup(data) {
+  return {
+    type: AGEGROUP,
+    product: data,
+  };
+}
+
+export function ageGroupSearch(data) {
+  return {
+    type: AGEGROUPSEARCH,
+    product: data,
+  };
+}
+export function ageGroupAll(data) {
+  return {
+    type: AGEGROUPALL,
+    product: data,
+  };
+}
 export function searchbrand(data) {
   return {
     type: SEARCHBRANDSLUG,
@@ -515,6 +537,8 @@ export function searchpricefilter(lower,higher) {
         "catalogueName":getState().GLOBALTITLE,
         "category.category.slug":getState().CATEGORYSEARCHSLUG,
         "category.sub1.slug":getState().SUBCATEGORYSEARCHSLUG,
+        "ageGroup":getState().AGESEARCH.length>0?getState().AGESEARCH:null,
+
         "brand":getState().BRANDSEARCHSLUG,
           "range":{ "price":{ "min":lower, "max":higher }},
          
@@ -549,6 +573,60 @@ export function searchpricefilter(lower,higher) {
     }
   };
 }
+export function allagefilter(age) {
+  return async(dispatch,getState) => {
+   
+    try {
+   
+        let count1
+        if (getState().PAGEACTIVEALL === 1) {
+          count1 = 0;
+        } else {
+          count1 = (getState().PAGEACTIVEALL - 1) * 16;
+        }
+        let obj={"count":count1,
+      "limit":16,
+      "field":"max",
+      "filters":{
+    
+
+          "category.category.slug":getState().CATEGORYALLSLUG,
+          "category.sub1.slug":getState().SUBCATEGORYALLSLUG,
+          "brand":getState().BRANDALLSLUG,
+          "ageGroup":age.length>0?age:null,
+          "range":{ "price":{ "min":getState().LOWERPRICEALLSLUG, "max":getState().HIGHERPRICEALLSLUG }},
+         
+      }
+      }
+      axiosauth
+      .post(PRODUCT_URL, obj).then(response => {
+        let res = JSON.parse(response.data)
+        if (res.success === true) { 
+          dispatch(ageGroupAll(age))
+       
+          dispatch(countproductall(res.data.total)) 
+          dispatch(casepaginationall(1))        
+
+            dispatch(productlist(res.data.products))  
+        }
+        else {
+          dispatch(countproductall(0)) 
+
+          dispatch(productlist([]))
+        }
+    }).catch((error) => {
+        console.log(error);
+        // dispatch(productlist([]))
+
+    }).then(() => {
+        console.log("-----always executes");
+    })
+     
+    } catch(e) {
+    
+    }
+  };
+}
 export function allpricefilter(lower,higher) {
   return async(dispatch,getState) => {
    
@@ -565,6 +643,7 @@ export function allpricefilter(lower,higher) {
       "field":"max",
       "filters":{
     
+        "ageGroup":getState().AGEALL.length>0?getState().AGEALL:null,
 
           "category.category.slug":getState().CATEGORYALLSLUG,
           "category.sub1.slug":getState().SUBCATEGORYALLSLUG,
@@ -602,6 +681,106 @@ export function allpricefilter(lower,higher) {
     }
   };
 }
+export function agefilter(age) {
+  return async(dispatch,getState) => {
+   
+    try {
+   
+        let count1
+        if (getState().PAGEACTIVE === 1) {
+          count1 = 0;
+        } else {
+          count1 = (getState().PAGEACTIVE - 1) * 16;
+        }
+        let obj={"count":count1,
+      "limit":16,
+      "field":"max",
+      "filters":{
+          "category.category.slug":getState().CATSLUG,
+          "category.sub1.slug":getState().SUBCATSLUG,
+          "brand":getState().BRASLUG,
+          "ageGroup":age.length>0?age:null,
+          "range":{ "price":{ "min":getState().LOWER, "max":getState().HIGHER }},
+         
+      }
+      }
+      axiosauth
+      .post(PRODUCT_URL, obj).then(response => {
+        let res = JSON.parse(response.data)
+        if (res.success === true) { 
+       dispatch(ageGroup(age))
+          dispatch(countproduct(res.data.total)) 
+
+            dispatch(productlist(res.data.products))  
+        }
+        else {
+          dispatch(countproduct(0)) 
+
+          dispatch(productlist([]))
+        }
+    }).catch((error) => {
+        console.log(error);
+        // dispatch(productlist([]))
+
+    }).then(() => {
+        console.log("-----always executes");
+    })
+     
+    } catch(e) {
+    
+    }
+  };
+}
+export function agefiltersearch(age) {
+  return async(dispatch,getState) => {
+   
+    try {
+   let count1
+      if (getState().PAGEACTIVESEARCH === 1) {
+        count1 = 0;
+      } else {
+        count1 = (getState().PAGEACTIVESEARCH - 1) * 16;
+      }
+      let obj={"count":count1,
+      "limit":16,
+      "field":"max",
+      "filters":{
+        "catalogueName":getState().GLOBALTITLE,
+        "category.category.slug":getState().CATEGORYSEARCHSLUG,
+        "category.sub1.slug":getState().SUBCATEGORYSEARCHSLUG,
+        "brand":getState().BRANDSEARCHSLUG,
+        "ageGroup":age.length>0?age:null,
+                  "range":{ "price":{ "min":getState().LOWERPRICESLUG, "max":getState().HIGHERPRICESEARCH }},
+         
+      }
+      }
+      axiosauth
+      .post(PRODUCT_URL, obj).then(response => {
+        let res = JSON.parse(response.data)
+        if (res.success === true) { 
+       dispatch(ageGroupSearch(age))
+          dispatch(countproduct(res.data.total)) 
+
+            dispatch(productlist(res.data.products))  
+        }
+        else {
+          dispatch(countproduct(0)) 
+
+          dispatch(productlist([]))
+        }
+    }).catch((error) => {
+        console.log(error);
+        // dispatch(productlist([]))
+
+    }).then(() => {
+        console.log("-----always executes");
+    })
+     
+    } catch(e) {
+    
+    }
+  };
+}
 export function pricefilter(lower,higher) {
   return async(dispatch,getState) => {
    
@@ -620,6 +799,8 @@ export function pricefilter(lower,higher) {
           "category.category.slug":getState().CATSLUG,
           "category.sub1.slug":getState().SUBCATSLUG,
           "brand":getState().BRASLUG,
+          "ageGroup":getState().AGE.length>0?getState().AGE:null,
+
           "range":{ "price":{ "min":lower, "max":higher }},
          
       }
@@ -828,6 +1009,8 @@ export function sortpagination(lower,higher,sorttype,order) {
           "category.category.slug":getState().CATSLUG,
           "category.sub1.slug":getState().SUBCATSLUG,
           "brand":getState().BRASLUG,
+          "ageGroup":getState().AGE.length>0?getState().AGE:null,
+
           "range":{ "price":{ "min":getState().LOWER, "max":getState().HIGHER }},
          
       },
@@ -880,6 +1063,9 @@ export function sortsearchproductpagination(lower,higher,sorttype,order) {
         "catalogueName":getState().GLOBALTITLE,
         "category.category.slug":getState().CATEGORYSEARCHSLUG,
         "category.sub1.slug":getState().SUBCATEGORYSEARCHSLUG,
+        
+        "ageGroup":getState().AGESEARCH.length>0?getState().AGESEARCH:null,
+
         "brand":getState().BRANDSEARCHSLUG,
                   "range":{ "price":{ "min":getState().LOWERPRICESLUG, "max":getState().HIGHERPRICESEARCH }},
         //   "location":{
@@ -993,7 +1179,8 @@ export function sortallproductpagination(lower,higher,sorttype,order) {
       "limit":16,
       "field":"max",
       "filters":{
-    
+        "ageGroup":getState().AGEALL.length>0?getState().AGEALL:null,
+
         "category.category.slug":getState().CATEGORYALLSLUG,
         "category.sub1.slug":getState().SUBCATEGORYALLSLUG,
         "brand":getState().BRANDALLSLUG,
@@ -1114,6 +1301,8 @@ export function loadProductbycategory(cslug,sslug) {
           "category.category.slug":getState().CATSLUG,
           "category.sub1.slug":getState().SUBCATSLUG,
           "brand":getState().BRASLUG,
+          "ageGroup":getState().AGE.length>0?getState().AGE:null,
+
           "range":{ "price":{ "min":getState().LOWER, "max":getState().HIGHER }},
 
          
@@ -1162,6 +1351,8 @@ export function searchproduct(lower,higher) {
           "category.category.slug":getState().CATEGORYSEARCHSLUG,
           "category.sub1.slug":getState().SUBCATEGORYSEARCHSLUG,
           "brand":getState().BRANDSEARCHSLUG,
+          "ageGroup":getState().AGESEARCH.length>0?getState().AGESEARCH:null,
+
                     "range":{ "price":{ "min":getState().LOWERPRICESLUG, "max":getState().HIGHERPRICESEARCH }},
                   //   "location":{
                   //     "longitude":getState().LONG,
@@ -1210,7 +1401,8 @@ export function allproduct(lower,higher) {
       "limit":16,
       "field":"max",
       "filters":{
-         
+        "ageGroup":getState().AGEALL.length>0?getState().AGEALL:null,
+
           "category.category.slug":getState().CATEGORYALLSLUG,
           "category.sub1.slug":getState().SUBCATEGORYALLSLUG,
           "brand":getState().BRANDALLSLUG,

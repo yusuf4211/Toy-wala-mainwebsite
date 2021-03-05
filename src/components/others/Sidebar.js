@@ -1,23 +1,30 @@
 import React,{useState, useEffect} from 'react';
 import '../../style/css/custom.css';
 import { createMuiTheme } from '@material-ui/core/styles';
+// eslint-disable-next-line
 import { ThemeProvider } from '@material-ui/styles';
+// eslint-disable-next-line
 import Slider from '@material-ui/core/Slider';
 import {  useSelector,useDispatch } from "react-redux";
 import{subcategoryslug,categoryslug} from '../../actions/homepage'
 import{loadProductbycategory,loadSubcategorybycategory, pricefilter} from '../../actions/product'
-
+import ShopColor from './ShopColor'
 const Sidebar = () => {
 
   const {
-    SUBCATEGORY,CATSLUG
+    SUBCATEGORY,CATSLUG,authenticated
    } = useSelector((state) => state);
 
    const[active,setActive]=useState(null)
 
 
+   const [lowerprice, setLowerPrice] = useState("");
+
+   const [higherprice, setHigherPrice] = useState("");
   const dispatch=useDispatch()
+  // eslint-disable-next-line
   const [value, setValue] = React.useState([0, 10000]);
+  // eslint-disable-next-line
   const muiTheme = createMuiTheme({
     overrides: {
       MuiSlider: {
@@ -34,7 +41,7 @@ const Sidebar = () => {
     },
   });
 
-
+// eslint-disable-next-line
   const handleChange = (event, newValue) => {
     setValue(newValue);
     dispatch(
@@ -44,19 +51,22 @@ const Sidebar = () => {
       )
     );
   };
+  // eslint-disable-next-line
   function valuetext(value) {
     return `${value}°C`;
   }
   
   // const [active5, setActive5]=useState(true);
 
- useEffect(() => {
+  useEffect(() => {
+    console.log("here",(window.location.href.split("/"))[4],(window.location.href.split("/"))[5])
+
      if((window.location.href.split("/")).length===5)
      {
-       console.log("here")
+       console.log("here",(window.location.href.split("/"))[4],(window.location.href.split("/"))[5])
     
-       dispatch(categoryslug((window.location.href.split("/"))[4].split("?")[0]))
-       dispatch(subcategoryslug(null))
+      dispatch(categoryslug((window.location.href.split("/"))[4].split("?")[0]))
+      dispatch(subcategoryslug(null))
       setActive(null)
 
       dispatch(loadSubcategorybycategory())
@@ -67,7 +77,9 @@ const Sidebar = () => {
      {
       dispatch(categoryslug((window.location.href.split("/"))[4]))
       dispatch(loadSubcategorybycategory())
-     
+      dispatch(subcategoryslug((window.location.href.split("/"))[5].split("?")[0]))
+      setActive((window.location.href.split("/"))[5].split("?")[0])
+      dispatch(loadProductbycategory())
       
      }
     
@@ -92,152 +104,126 @@ const Sidebar = () => {
           <div className="sidebar-filter-body">
             <div className="pt-3 product-categories">
             
+            <div className="pt-3">
+              <p className="text-dark font-weight-medium mb-0 py-2 text-uppercase pb-3 mt-2">{CATSLUG}</p>
+              <div className="customscroll">
+              <div  className="card overflowscroll">
 
-              {SUBCATEGORY && SUBCATEGORY.length > 0 ? 
-              <>
-              <p className="text-dark font-weight-medium mb-0 py-2 text-uppercase pb-4 mt-2">Sub Category</p>
-              
-              <div className="custom-control custom-checkbox mb-3">
-                <input onClick={()=>{
-                 
-                  dispatch(loadProductbycategory())}} type="checkbox" className="custom-checkbox-input" id="all" />
-                <label className="custom-checkbox-label" htmlFor="all">All</label>
-              </div>
-              
-              </>
-               :null}
-
-
-            {SUBCATEGORY && SUBCATEGORY.length > 0
-                ? SUBCATEGORY.map((value, index) => {
-                  console.log(("value---->", value))
-                  return (
-                    <>
-                  
-                    <div key={index} className="custom-control custom-checkbox mb-3">
-                    <input type="checkbox"
-                      className="custom-checkbox-input"
-                      id={index} 
-                      value={active}
-                      checked={active===value.name}
-                      onClick={()=>{
-                        if(active===value.name){
-                          setActive(null)
-                        }else{
-                          setActive(value.name)
-                        }                                    
-                        dispatch(subcategoryslug(value.slug))
-                     
-                        dispatch(loadProductbycategory())
-                    
-                      }}
-                    
-                    />
-                    <label className="custom-checkbox-label" htmlFor={index}>{value.name}</label>
-                  </div>
-
-
-             
-                  </>
-                      );
-                    })
-                    :null}
-
-
-
-                              {/* {SUBCATEGORY && SUBCATEGORY.length > 0
+                <ul className="list-group list-group-primary list-group-flush">
+                {SUBCATEGORY && SUBCATEGORY.length > 0
                               ? SUBCATEGORY.map((value, index) => {
                                 return (
                                   <>
-                                {active===value.name?( 
-                                  <li onClick={()=>{
+                                {active===value.slug?( <li onClick={()=>{
                                   setActive(null)
                                    dispatch(subcategoryslug(null))
                                    if(authenticated===true)
-                                   history.replace("/arjoishop/"+CATSLUG, CATSLUG+"/"+ value.slug);
+                                   window.history.pushState({}, null, "/toywala-shop/"+CATSLUG+"?page=1");
                                     else
-                                   history.replace("/shop/"+CATSLUG, CATSLUG+"/"+ value.slug);
-                                   dispatch(loadProductbycategory())
+                                    window.history.pushState({}, null, "/shop/"+CATSLUG+"?page=1");                                   dispatch(loadProductbycategory())
                                 
-                                  }}  style={{cursor:"pointer",textTransform: "capitalize"}} className="list-group-item active ">{value.name}
-                                  </li>
-                                  ):( 
-                                    <li  onClick={()=>{
-                                    setActive(value.name)
+                                  }}  style={{cursor:"pointer",textTransform: "capitalize"}} className="list-group-item active ">{value.name}</li>):( <li  onClick={()=>{
+                                    setActive(value.slug)
                                      dispatch(subcategoryslug(value.slug))
                                      if(authenticated===true)
-                                     history.replace("/arjoishop/"+CATSLUG+"/"+ value.slug, CATSLUG+"/"+ value.slug);
-                                     else
-                                     history.replace("/shop/"+CATSLUG+"/"+ value.slug, CATSLUG+"/"+ value.slug);
+                                   window.history.pushState({}, null, "/toywala-shop/"+CATSLUG+"/"+ value.slug+"?page=1");
+                                    else
+                                    window.history.pushState({}, null, "/shop/"+CATSLUG+"/"+ value.slug+"?page=1");      
                                      dispatch(loadProductbycategory())
                                   
-                                    }} style={{cursor:"pointer",textTransform: "capitalize"}} className="list-group-item ">{value.name}
-                                    </li>
-                                    )} 
+                                    }} style={{cursor:"pointer",textTransform: "capitalize"}} className="list-group-item ">{value.name}</li>)} 
              
                   </>
                                 );
                               })
-                              : null} */}
+                              : null}
+                  
+                </ul>
+              </div>
+              </div>
+            </div>
+         
+
+          
 
 
-
-              {/* <div className="custom-control custom-checkbox mb-3">
-                <input type="checkbox" className="custom-checkbox-input" id="category-name1" />
-                <label className="custom-checkbox-label" htmlFor="category-name1">Kids Puzzle (120)</label>
-              </div>
-              <div className="custom-control custom-checkbox mb-3">
-                <input type="checkbox" className="custom-checkbox-input" id="category-name2" />
-                <label className="custom-checkbox-label" htmlFor="category-name2">Educational (50)</label>
-              </div>
-              <div className="custom-control custom-checkbox mb-3">
-                <input type="checkbox" className="custom-checkbox-input" id="category-name3" />
-                <label className="custom-checkbox-label" htmlFor="category-name3">Board Game (10)</label>
-              </div>
-              <div className="custom-control custom-checkbox mb-3">
-                <input type="checkbox" className="custom-checkbox-input" id="category-name4" />
-                <label className="custom-checkbox-label" htmlFor="category-name4">Building Block (25)</label>
-              </div>
-              <div className="custom-control custom-checkbox mb-3">
-                <input type="checkbox" className="custom-checkbox-input" id="category-name5" />
-                <label className="custom-checkbox-label" htmlFor="category-name5">Push and Pull (10)</label>
-              </div>
-              <div className="custom-control custom-checkbox mb-3">
-                <input type="checkbox" className="custom-checkbox-input" id="category-name6" />
-                <label className="custom-checkbox-label" htmlFor="category-name6">Musical Toys (27)</label>
-              </div>
-              <div className="custom-control custom-checkbox mb-3">
-                <input type="checkbox" className="custom-checkbox-input" id="category-name7" />
-                <label className="custom-checkbox-label" htmlFor="category-name7">Kids Room Decore (12)</label>
-              </div> */}
             </div>
 
 
-{/* Price filter */}
 
 
 
 
 
+            <div style={{ width: '70%', position: 'relative', margin: '0' }} className='row mt-10 pt-4'>
+            <p className="text-dark font-weight-medium mb-0 py-2 text-uppercase">Price range</p>
+          {/* <h5 style={{ display: 'block', width: '100%', marginBottom: '14px', fontSize: '16px', fontWeight: '500', color: '#333', marginTop: "20px" }}>Price Filter</h5> */}
+          <div className='col-md-5' style={{ padding: '0', marginRight: '10px' }}>
+            <input
+              type='number'
+              className='price_filter'
+              placeholder='Min'
+              min='1'
+              max='10000'
+              onChange={(e) => setLowerPrice(e.target.value)}
+              // onBlur={() =>
+              //   dispatch(
+              //     pricefilter(
+              //       lowerprice===""?0:lowerprice,
+              //      higherprice===""?1000000000:higherprice
+              //     )
+              //   )
+              // }
+              required
+            />
+          </div>
+          <div className='col-md-5' style={{ padding: '0', marginRight: '10px' }}>
+            <input
+              type='number'
+              className='price_filter'
+              placeholder='Max'
+              min='1'
+              max='10000'
+              onChange={(e) => setHigherPrice(e.target.value)}
+              onBlur={() =>
+                dispatch(
+                  pricefilter(
+                    lowerprice===""?0:lowerprice,
+                   higherprice===""?1000000000:higherprice
+                  )
+                )
+              }
+              onKeyPress={event => {
+                if (event.key === 'Enter') {
+                  dispatch(
+                    pricefilter(
+                      lowerprice===""?0:lowerprice,
+                     higherprice===""?1000000000:higherprice
+                    )
+                  )
+                  
+                }
+              }}
+              required
+            />
+          </div>
+        </div>
 
-
-            <div className="pt-4">
+            {/* <div className="pt-4">
               <p className="text-dark font-weight-medium mb-0 py-2 text-uppercase">Price range</p>
-             
-             
               <ThemeProvider theme={muiTheme}>
-                <Slider
-                  value={value}
-                  onChange={handleChange}
-                  aria-labelledby='range-slider'
-                  // style={{ width: 120, marginRight: 20, marginLeft: 7 }}
-                  className='sliderWrapper'
-                  getAriaValueText={valuetext}
-                  step={10}
-                  min={0}
-                  max={10000}
-                />
-            </ThemeProvider>
+          <Slider
+            value={value}
+            onChange={handleChange}
+            aria-labelledby='range-slider'
+            // style={{ width: 120, marginRight: 20, marginLeft: 7 }}
+            className='sliderWrapper'
+            getAriaValueText={valuetext}
+            step={1}
+            min={0}
+            max={10000}
+          />
+        </ThemeProvider>
         <div className='row mr-10'>
           <div className='col col-sm-6 col-md-6 col-lg-6  filter-input-price'>
             <input
@@ -247,7 +233,7 @@ const Sidebar = () => {
               style={{width:'5em'}}
               disabled
               min='1'
-              max='10,000,000'
+              max='10,000'
               value={`${value[0]}`}
             
               required
@@ -261,70 +247,55 @@ const Sidebar = () => {
               placeholder='Max'
               min='1'
               disabled
-              max='10,000,000'
+              max='10,000'
               value={`${value[1]}`}
            
               required
             />
           </div>
           </div>
-             
-             
-             
-             
-             
-             
-             
-             
-              {/* <div className="price-range-slider">
-                <div className="price-range-slider-inputs">
-                  <input id="price-range-slider" type="text" /><br />
-                </div>
-                <div className="d-flex justify-content-around">
-                  <span className="btn btn-sm py-1 px-2 d-inline-block btn-outline-secondary mt-3">₹<span id="price-range-slider-text1">200</span></span>
-                  <span className="btn btn-sm py-1 px-2 d-inline-block btn-outline-secondary mt-3">₹<span id="price-range-slider-text2">1000</span></span>
-                </div>
-              </div> */}
+   
+            </div> */}
+
+
+
+            <div className="pt-4 mt-3">
+
+            <ShopColor colors={[
+  { value: {
+    "minAge":0,
+    "maxAge":1
+  }, label: "Upto 1 Years" },
+  { value: {
+    "minAge":0,
+    "maxAge":2
+  }, label: "Upto 2 Years" },
+  { value: {
+    "minAge":3,
+    "maxAge":4
+  }, label: "3-4 Years" },
+  { value: {
+    "minAge":5,
+    "maxAge":7
+  }, label: "5-7 Years" },
+  { value: {
+    "minAge":8,
+    "maxAge":11
+  }, label: "8-11 Years" },
+
+  { value: {
+    "minAge":12,
+    "maxAge":100
+  }, label: "12 years above" },
+
+]}  />
+
             </div>
 
+           
 
 
-
-
-
-
-
-
-
-
-
-            <div className="pt-4 mt-3 age-group">
-              <p className="text-dark font-weight-medium mb-0 py-2 text-uppercase">Age Group</p>
-              <div className="custom-control custom-checkbox mb-3">
-                <input type="checkbox" className="custom-checkbox-input" id="age-group1" />
-                <label className="custom-checkbox-label" htmlFor="age-group1">12 Years above</label>
-              </div>
-              <div className="custom-control custom-checkbox mb-3">
-                <input type="checkbox" className="custom-checkbox-input" id="age-group2" />
-                <label className="custom-checkbox-label" htmlFor="age-group2">8- 11 Years</label>
-              </div>
-              <div className="custom-control custom-checkbox mb-3">
-                <input type="checkbox" className="custom-checkbox-input" id="age-group3" />
-                <label className="custom-checkbox-label" htmlFor="age-group3">5-7 Years</label>
-              </div>
-              <div className="custom-control custom-checkbox mb-3">
-                <input type="checkbox" className="custom-checkbox-input" id="age-group4" />
-                <label className="custom-checkbox-label" htmlFor="age-group4">3-4 Years</label>
-              </div>
-              <div className="custom-control custom-checkbox mb-3">
-                <input type="checkbox" className="custom-checkbox-input" id="age-group5" />
-                <label className="custom-checkbox-label" htmlFor="age-group5">Up to 2 Years</label>
-              </div>
-              <div className="custom-control custom-checkbox mb-3">
-                <input type="checkbox" className="custom-checkbox-input" id="age-group6" />
-                <label className="custom-checkbox-label" htmlFor="age-group6">Up to 1 Years</label>
-              </div> 
-            </div>
+           
           </div>
         </div>
       </aside>

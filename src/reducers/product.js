@@ -39,7 +39,10 @@ import {
   SEARCHPRODUCTCOUNT,
   ALLPRODUCTCOUNT,
   PAGINATIONCASESEARCH,
-  PAGINATIONCASEALL
+  PAGINATIONCASEALL,
+  AGEGROUP,
+  AGEGROUPSEARCH,
+  AGEGROUPALL
 } from '../constants/types';
 
 export function GLOBALTITLE(state = null, action) {
@@ -50,7 +53,30 @@ export function GLOBALTITLE(state = null, action) {
       return state;
   }
 }
-
+export function AGE(state = [], action) {
+  switch (action.type) {
+    case AGEGROUP:
+      return action.product;
+    default:
+      return state;
+  }
+}
+export function AGESEARCH(state = [], action) {
+  switch (action.type) {
+    case AGEGROUPSEARCH:
+      return action.product;
+    default:
+      return state;
+  }
+}
+export function AGEALL(state = [], action) {
+  switch (action.type) {
+    case AGEGROUPALL:
+      return action.product;
+    default:
+      return state;
+  }
+}
 export function BRANDSEARCHSLUG(state = null, action) {
   switch (action.type) {
     case SEARCHBRANDSLUG:

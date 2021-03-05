@@ -2844,6 +2844,11 @@ html {
   display: inline-block;
 }
 
+.price_filter{
+  background-color: #ffffff;
+  border:1px solid #746f6f;
+}
+
 
 /*--------------------------------------------------------------
 # checkout
@@ -2858,6 +2863,30 @@ html {
   color: #D94645;
   font-size: 9px;
 }
+.customscroll .overflowscroll {
+  width:100%;
+  overflow-y: auto;
+  max-height: 15em;
+}
+  /* width */
+	.customscroll ::-webkit-scrollbar {
+		width: 5px;
+	}
+	
+	/* Track */
+	.customscroll ::-webkit-scrollbar-track {
+		background: #f1f1f1;
+	}
+	
+	/* Handle */
+	.customscroll ::-webkit-scrollbar-thumb {
+		background:#A9A9A9 ;
+	}
+	
+	/* Handle on hover */
+	.customscroll ::-webkit-scrollbar-thumb:hover {
+		background:#A9A9A9;
+	}
 
 .checkout .address-radio label:before {
   position: absolute;
