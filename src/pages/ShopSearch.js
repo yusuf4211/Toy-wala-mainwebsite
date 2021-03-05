@@ -6,7 +6,7 @@ import { useSelector,useDispatch } from 'react-redux';
 import '../style/css/pagination.scss';
 
 import ProductCard from '../components/others/ProductCard';
-import{searchproduct,activepagesearch, sortsearchproductpagination,searchcategory,searchsubcategory,searchbrand,searchhigherprice,searchlowerprice,casepaginationsearch,searchsortingtype,searchsortingorder} from '../actions/product'
+import{searchproduct,activepagesearch,ageGroupSearch, sortsearchproductpagination,searchcategory,searchsubcategory,searchbrand,searchhigherprice,searchlowerprice,casepaginationsearch,searchsortingtype,searchsortingorder} from '../actions/product'
 
 import Sidebar from '../components/others/SidebarSearch'
 import Sorting from '../components/others/SidebarSortingAll'
@@ -51,6 +51,7 @@ const ShopSearch = () => {
       dispatch(searchsubcategory(null))
       dispatch(searchbrand(null))
       dispatch(casepaginationsearch(1))
+      dispatch(ageGroupSearch([]))
       dispatch(searchsortingtype(null))
       dispatch(searchsortingorder(1))
       dispatch(searchhigherprice(1000000))
