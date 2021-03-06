@@ -73,6 +73,7 @@ export function logoutUser() {
   return (dispatch) => {
     dispatch(loginSuccess({}));
     dispatch(verifyState(false));
+
     dispatch(authenticated(false));
     dispatch(isError(false));
     dispatch(errorMessage(null));

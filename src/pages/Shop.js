@@ -4,7 +4,15 @@ import Layout from '../layout/LayoutOne';
 import '../style/css/pagination.scss';
 import ProductCard from '../components/others/ProductCard';
 import { useSelector,useDispatch } from 'react-redux';
-import{loadProductbycategory,activepage, sortpagination} from '../actions/product'
+import{subcategoryslug} from '../actions/homepage'
+
+import{loadProductbycategory,activepage, sortpagination,
+higherprice,
+lowerprice,
+casepagination,
+sortstype,
+ageGroup,
+sortorder} from '../actions/product'
 
 import Sidebar from '../components/others/Sidebar'
 import Sorting from '../components/others/Sorting'
@@ -38,7 +46,20 @@ const Shop = () => {
     if(PAGINATION===3)
     dispatch(sortpagination())
   }, [dispatch,pageCount,PAGINATION]);
-
+  useEffect(() => {
+    return () => {
+     
+                      dispatch(subcategoryslug(null))
+                      dispatch(higherprice(1000000))
+                      dispatch(lowerprice(0))
+                      dispatch(casepagination(1))
+                      dispatch(ageGroup([]))
+                      dispatch(sortstype(null))
+                      dispatch(sortorder(1))
+   
+     
+    };
+  }, [dispatch]);
     return (
         <Layout>
              <section className="pt-4">

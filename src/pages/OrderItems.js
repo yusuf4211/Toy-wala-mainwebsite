@@ -106,14 +106,14 @@ const OrderItems = ({items,load,orderId}) => {
                                       <div className="row col-xl-11 px-0">
                                         <div className="col-md-20 col-12 py-sm-3 pb-3 d-md-flex justify-content-center align-items-center">
                                           <div className="img-holder product-image d-flex">
-                          {console.log("djjd",value.productId.productCatalogue)}
-                                          {value.productId.productCatalogue!==undefined&&value.productId.productCatalogue.imageUrls[0]?(                                     <img src={value.productId.productCatalogue.imageUrls[0].url} alt="" className="img-fluid w-100" />
+                       
+                                          {value.productId!==null&&value.productId.productCatalogue.imageUrls[0]?(                                     <img src={value.productId.productCatalogue.imageUrls[0].url} alt="" className="img-fluid w-100" />
 ):(                                     <img src="/assets/images/no-image.jpg" alt="" className="img-fluid w-100" />
 )}
                                             {/* <img src="assets/images/product/organic-green-tea.png" alt="" className="img-fluid w-100" /> */}
                                             </div>
                                         </div>
-                                        <div className="col-md-20 col-9 py-md-3 py-1 d-md-flex justify-content-center align-items-center">
+                                        {value.productId!==null?(         <div className="col-md-20 col-9 py-md-3 py-1 d-md-flex justify-content-center align-items-center">
                                           <div className="col-12 text-right px-0">
                                             <p className="font-weight-medium mb-0">{value.productId.productCatalogue.name}</p>
                                             <p className="text-gray"><span className="text-gray d-block text-uppercase">  <small> 
@@ -127,7 +127,8 @@ const OrderItems = ({items,load,orderId}) => {
                 {value.productId.selectedVariant.variant[2]?"-":""}
                 {value.productId.selectedVariant.variant[2]?value.selectedVariant.variant[2].value:""}</small>{value.productId.selectedVariant.variant[2]?(<br></br>):null}</span></p>
                                           </div>
-                                        </div>
+                                        </div>):null}
+                               
                                         <div className="col-md-20 col-auto order-4 order-md-3 py-sm-3 mb-3 py-1 d-flex justify-content-center align-items-center text-right">
                                           <p style={{marginLeft:"8em"}} className="font-weight-medium text-light-success ">₹<span>{value.price}</span>{"\n"}<span className="text-gray ml-1">x </span>{"\n"}<span className="text-gray ">{value.quantity}</span></p>
                                         </div>
@@ -170,9 +171,10 @@ const OrderItems = ({items,load,orderId}) => {
 
                                           </div>
                                         </div>
-                                        <div  className="col-lg-20 col-md-auto col-auto order-3 order-md-6 py-md-3 mb-3 p-0 d-md-flex justify-content-center align-items-center">
+                                        {value.productId!==null?(  <div  className="col-lg-20 col-md-auto col-auto order-3 order-md-6 py-md-3 mb-3 p-0 d-md-flex justify-content-center align-items-center">
                                      {value.productId.canReview===true?( <button onClick={()=>seti1(index)} style={{marginLeft:"15em"}}   className="btn btn-sm text-warning text-uppercase mb-3" type="button" data-toggle="collapse" data-target="#view-detail1-review1" aria-expanded="false" aria-controls="view-detail1-review1">WRITE A REVIEW</button>):( <button onClick={()=>seti(index)} style={{marginLeft:"15em"}}   className="btn btn-sm text-warning text-uppercase mb-3" type="button" >View</button>)}    
-                                        </div>
+                                        </div>):null}
+                                      
                                       </div>
                                       <div style={{display:i1===index?"":"none"}} className="row">
                                         <div className="col-12">

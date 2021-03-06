@@ -5,7 +5,7 @@ import { useDispatch,useSelector } from 'react-redux';
 import loadjs from 'loadjs';
 import { useToasts } from "react-toast-notifications";
 import {Link} from 'react-router-dom';
-import {updatecart,deletecart,smartbuy,emptycart, fetchcart} from '../actions/cart'
+import {updatecart,deletecart,smartbuy,emptycart} from '../actions/cart'
 
 const Cart = () => {
   const { CARTITEMS,CARTDETAIL} = useSelector(state => state);
@@ -21,7 +21,7 @@ useEffect(() => {
 });  
   const dispatch = useDispatch();
   useEffect(()=>{
-  dispatch(fetchcart())
+  // dispatch(fetchcart())
 },[dispatch])
     return (
         <div className="collapse sidebar-cart" id="sidebar-cart">
@@ -162,7 +162,7 @@ useEffect(() => {
                   <div className="card py-2 billing-detail">
                   <div className="d-flex justify-content-between py-2 billing-detail-bill">
                     <div>Sub Total</div>
-                    <div><span>₹</span><span>{CARTDETAIL.sub_total.toFixed(2)}</span></div>
+                    <div><span>₹</span><span>{CARTDETAIL.total.toFixed(2)}</span></div>
                   </div>
                   <div className="d-flex justify-content-between py-2 billing-detail-bill">
                     <div>Delivery Charges</div>
@@ -175,7 +175,7 @@ useEffect(() => {
                   <div className="d-flex justify-content-between py-2 billing-detail-bill border-top">
                     <div>Total Payable</div>
                     {console.log("CARTDETAIL--->",CARTDETAIL)}
-                    <div><span>₹</span><span>{CARTDETAIL.sub_total.toFixed(2)}</span></div>
+                    <div><span>₹</span><span>{CARTDETAIL.total.toFixed(2)}</span></div>
                     {/* <div><span>₹</span><span>{CARTDETAIL.total.toFixed(2)}</span></div> */}
                   </div>  
                 </div>

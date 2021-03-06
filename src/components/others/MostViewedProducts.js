@@ -7,7 +7,7 @@ import loadjs from 'loadjs';
 import '../../style/css/_preloader.scss'
 
 import { useDispatch,useSelector} from 'react-redux';
-import {productdetail,similarproduct,mostviewed} from '../../actions/product'
+import {productdetail,similarproduct} from '../../actions/product'
 import { useToasts } from 'react-toast-notifications';
 import {addcart} from '../../actions/cart'
 
@@ -36,9 +36,7 @@ const MostViewedProducts = () => {
 });
 
 
-useEffect(()=>{
-  dispatch(mostviewed())
-},[dispatch])
+
 
 
 

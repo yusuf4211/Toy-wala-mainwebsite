@@ -7,7 +7,7 @@ import '../../style/css/custom.css';
 import loadjs from 'loadjs';
 import '../../style/css/_preloader.scss'
 
-import {productdetail,similarproduct, mostsold} from '../../actions/product'
+import {productdetail,similarproduct} from '../../actions/product'
 import { useToasts } from 'react-toast-notifications';
 import {addcart} from '../../actions/cart'
 const MostSoldProducts = () => {
@@ -34,9 +34,6 @@ const { addToast } = useToasts();
 }); 
 
 
-useEffect(()=>{
-  dispatch(mostsold())
-},[dispatch])
 
 
 
