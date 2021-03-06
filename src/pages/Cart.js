@@ -104,7 +104,7 @@ useEffect(() => {
                                                 if(parseInt(value.quantity-1)===0)
                                                 dispatch(deletecart(value._id,addToast))
                                                 else
-                                                dispatch(updatecart(value._id,value.quantity-1))
+                                                dispatch(updatecart(value.productId,value.quantity-1))
                                               }} className="input-group-text minus-quantity">
                                                 <i className="fas fa-minus" />
                                               </button>
@@ -112,7 +112,7 @@ useEffect(() => {
                                             <input type="text" className="form-control quantity-number" value={value.quantity} />
                                             <div className="input-group-append ml-1">
                                               <button onClick={()=>{
-                                                dispatch(updatecart(value._id,value.quantity+1))
+                                                dispatch(updatecart(value.productId,value.quantity+1))
                                               }} className="input-group-text add-quantity">
                                                 <i className="fas fa-plus" />
                                               </button>

@@ -49,7 +49,7 @@ const ProductCard = () => {
                                     {/* <Link to="/product-details" className="product-img"> */}
 
 
-                                    {value.productCatalogue!==null&&value.productCatalogue.imageUrls[0]?
+                                    {value.productCatalogue!==null && (value.productCatalogue.imageUrls[0] || value.selectedVariant.imageUrls[0])?
                                     (<img 
                                     
                                     onClick={()=>{
@@ -60,10 +60,14 @@ const ProductCard = () => {
                                       // dispatch(loadProductDetails())
                                     setRedirect(true)}}
                                     
-                                    
-                                    src={value.productCatalogue.imageUrls[0].url} alt="" style={{height:'250px',  width:'100%'}} />)
+                                    src={value.selectedVariant && value.selectedVariant.imageUrls.length ? value.selectedVariant.imageUrls[0].url : value.productCatalogue.imageUrls[0].url} alt="" style={{height:'250px',  width:'100%'}} />)
                                     :
                                     (<img src="/assets/images/no-image.jpg" alt="" className="img-fluid" />)
+                                    
+                                    // src={value.productCatalogue.imageUrls[0].url} alt="" style={{height:'250px',  width:'100%'}} />)
+                                    // :
+                                    // (<img src="/assets/images/no-image.jpg" alt="" className="img-fluid" />)
+
                                     }
 
                                       {/* <img src="/assets/images/product/product9.jpg" alt="" className="img-fluid" /> */}

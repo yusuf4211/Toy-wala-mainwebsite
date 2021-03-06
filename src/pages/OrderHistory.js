@@ -1,9 +1,10 @@
 import React,{useState} from 'react';
 // import shopList from '../wrapper/shop/ShopList';
-
+import axiosauth from '../Api/axios-auth'
 import '../style/css/custom.css'
 import {  useSelector } from "react-redux";
-
+import { confirmAlert } from 'react-confirm-alert';
+import { useToasts } from "react-toast-notifications";
 // import '../style/scss/custom.scss'
 import OrderItems from './OrderItems'
 import { Redirect} from 'react-router-dom';
@@ -17,6 +18,7 @@ const OrderHistory = ({orders,load}) => {
   const [redirect, setRedirect] = useState(false);
   const dispatch=useDispatch()
   const [redirect1, setRedirect1] = useState(false);
+  const { addToast } = useToasts();
 
      const[i,seti]=useState(null)
   const showDate = (data) => {
@@ -80,6 +82,9 @@ const OrderHistory = ({orders,load}) => {
                       Discount
                     </div>
                     <div className="col font-weight-medium">
+                      Status
+                    </div>
+                    <div className="col font-weight-medium">
                       Action
                     </div>
                     <div className="col font-weight-medium invisible">
@@ -92,6 +97,57 @@ const OrderHistory = ({orders,load}) => {
        
             {orders && orders.length > 0
                               ? orders.map((value, index) => {
+
+  const handleChange=()=>{
+
+confirmAlert({
+              // title: 'Change Status',
+              message: 'Are you sure you want to Cancel this Order?',
+              buttons: [
+                  {
+                      label: 'Yes',
+                      onClick: () => {
+                       
+                  let obj = {
+                        "orderId":value.orderId,
+                        "isCancelled":true
+                    }
+
+                    console.log("Cancel===>", obj)
+
+
+                  axiosauth.post('/order/update-orders', obj)
+                    .then(async (response) => {
+                      let res = JSON.parse(response.data)
+                      if (res.success === true) {
+                        addToast("Order Cancelled", { appearance: "warning", autoDismiss: true });
+                        load();
+                      } else {
+                      }
+                    })
+                    .catch((error) => {
+                      console.log(error);
+                  })
+                       
+                      }
+                  },
+                  {
+                      label: 'No',
+                      onClick: () => console.log("Hello")
+                  }
+              ]
+          });
+
+}
+
+
+
+
+
+
+
+
+                                console.log("===>",value)
                                 return (
                                   <div className="history-card col-12 px-0">
                                   <div className="card border-0 bg-none mx-auto">
@@ -109,6 +165,30 @@ const OrderHistory = ({orders,load}) => {
                                        
                                         <div className="col">
                                           Rs.{value.voucherCash.toFixed(2)}
+                                        </div>
+                                        <div className="col">
+                                         
+
+                                        <span className="isShipped">{value.isShipped ===true && value.isDelivered===false && value.isCancelled===false ? "Shipped":
+                                          <span className="isDelivered">{value.isShipped ===true && value.isDelivered===true && value.isCancelled===false ? "Delivered":
+                                              <span className="isCancelled">{value.isCancelled ? "Cancelled":
+                                              <span className="isProgress">In Progress</span>
+                                              }
+                                              </span>
+                                              }
+                                          </span>
+                                          }
+                                          </span>
+                                          <br/>
+
+                                          {value.isDelivered===false ? 
+                                            <span onClick={handleChange}  className="cancel-button btn-primary">Cancel</span>
+                                          :null}
+
+
+                                                                           
+
+
                                         </div>
                                         <div className="col">
                                           <div className="btn btn-group btn-drop p-0 ml-sm-3">
@@ -132,7 +212,7 @@ const OrderHistory = ({orders,load}) => {
                                         setRedirect(true)}} style={{cursor:"pointer"}} className="col text-primary">
                                           REORDER
                                         </div>
-                                    {i===index?( <OrderItems load={load} items={value.products}/>):null}   
+                                    {i===index?( <OrderItems load={load} items={value.products}  orderId={value.orderId}/>):null}   
                                    {//orderitems}
                               }
                                       </div>

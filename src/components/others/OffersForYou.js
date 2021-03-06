@@ -55,12 +55,12 @@ const OfferForYou = () => {
                                     setslug(value.slug)
                                 
                                   setRedirect(true)}} className="badge badge-info">-{Math.abs(parseInt(((value.mrp - value.price) / value.mrp) * 100))}%</span></div>
-                                      {value.productCatalogue!==null&&value.productCatalogue.imageUrls[0]?(                                     <img onClick={()=>{
+                                    {value.productCatalogue!==null && (value.productCatalogue.imageUrls[0] || value.selectedVariant.imageUrls[0])?(                                     <img onClick={()=>{
                                     dispatch(productdetail(null))
                                     dispatch(similarproduct([]))
                                     setslug(value.slug)
                                 
-                                  setRedirect(true)}} src={value.productCatalogue.imageUrls[0].url} alt="" className="img-fluid w-100" />
+                                  setRedirect(true)}} src={value.selectedVariant && value.selectedVariant.imageUrls.length ? value.selectedVariant.imageUrls[0].url : value.productCatalogue.imageUrls[0].url} alt="" className="img-fluid w-100" />
 ):(                                     <img onClick={()=>{
   dispatch(productdetail(null))
   dispatch(similarproduct([]))

@@ -55,7 +55,7 @@ const ProductDetails = () => {
           <div className="container px-sm-0">
             <div className="row">
            
-          <ImageGallery product={PRODUCTBYSLUG.productCatalogue.imageUrls}/>
+          <ImageGallery product={PRODUCTBYSLUG.selectedVariant.imageUrls && PRODUCTBYSLUG.selectedVariant.imageUrls.length>0 ? PRODUCTBYSLUG.selectedVariant.imageUrls : PRODUCTBYSLUG.productCatalogue.imageUrls}/>
              <ProductInfoView/>
       
             </div>

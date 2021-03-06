@@ -6,9 +6,10 @@ import '../style/css/custom.css'
 import axiosauth from '../Api/axios-auth'
 
 import { useToasts } from "react-toast-notifications";
+import { confirmAlert } from 'react-confirm-alert';
 
 
-const OrderItems = ({items,load}) => {
+const OrderItems = ({items,load,orderId}) => {
 
   const { addToast } = useToasts();
   const[i,seti]=useState(null)
@@ -56,6 +57,49 @@ const OrderItems = ({items,load}) => {
         <div className="col-12">
                     {items && items.length > 0
                               ? items.map((value, index) => {
+                                
+                                const handleChange=()=>{
+                                  confirmAlert({
+                                                // title: 'Change Status',
+                                                message: 'Are you sure you want to Return this Product?',
+                                                buttons: [
+                                                    {
+                                                        label: 'Yes',
+                                                        onClick: () => {
+                                                         
+                                                    let obj = {
+                                                          "orderId":orderId,
+                                                          "productId":(value.productId ? value.productId._id :null),
+                                                          "returnStatus":"requested",
+                                                          "isReturn":true,
+                                                      }
+
+                                                     
+                                                    axiosauth.post('/order/update-order-product', obj)
+                                                      .then(async (response) => {
+                                                        let res = JSON.parse(response.data)
+                                                        if (res.success === true) {
+                                                          addToast("Return Requested", { appearance: "warning", autoDismiss: true });
+                                                          load();
+                                                        } else {
+                                                        }
+                                                      })
+                                                      .catch((error) => {
+                                                        console.log(error);
+                                                    })
+                                                         
+                                                        }
+                                                    },
+                                                    {
+                                                        label: 'No',
+                                                        onClick: () => console.log("Hello")
+                                                    }
+                                                ]
+                                            });
+
+                                }
+
+
                                 return (
                                     <div className=" pt-3" >
                                     <div className="card card-body border-0 bg-white p-0">
@@ -89,9 +133,41 @@ const OrderItems = ({items,load}) => {
                                         </div>
                                         <div className="col-lg-20 col order-5 order-md-4 py-md-3 pl-md-3 pl-sm-0 py-2 d-md-flex justify-content-center align-items-center">
                                           <div style={{marginLeft:"11em"}}  className="mb-4 pb-2">
+                                           {/* {value.isCancelled===true&&value.isDelivered===false?"Cancelled":"" }
                                            {value.isCancelled===true&&value.isDelivered===false?"Cancelled":"" }
-                                           {value.isCancelled===true&&value.isDelivered===false?"Cancelled":"" }
-                                          Status:Ordered
+                                          Status:Ordered */}
+
+                                          {value.isReturn===false ?
+                      <span className="isShipped">{value.isShipped ===true && value.isDelivered===false && value.isCancelled===false ? "Shipped":
+                        <span className="isDelivered">{value.isShipped ===true && value.isDelivered===true && value.isCancelled===false ? "Delivered":
+                            <span className="isCancelled">{value.isCancelled ? "Cancelled":
+                            <span className="isProgress">In Progress</span>
+                            }
+                            </span>
+                            }
+                        </span>
+                        }
+                        </span>
+                        :
+                        null }
+
+                              <br/><br/>
+                              {value.isDelivered===true ?
+                              <>
+                              {value.isReturn===false ?
+                                <button  className="return-button btn btn-primary" onClick={handleChange} >
+                                Return
+                                </button>
+                                :
+                                <>
+                                <span>Return Status</span><br/>
+                                <span className="isReturn">{value.returnStatus}</span>
+                                </>
+                                }
+                              </>
+                              :null}
+
+
                                           </div>
                                         </div>
                                         <div  className="col-lg-20 col-md-auto col-auto order-3 order-md-6 py-md-3 mb-3 p-0 d-md-flex justify-content-center align-items-center">
