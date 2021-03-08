@@ -281,7 +281,7 @@ if (redirect === true) {
                   Current Order
                 </div>
                 {order===undefined?( <div className="card-body">
-                  <p className="text-gray">You have not placed any order yet. <Link to="/toyshopall" className="text-warning">Start Shopping!</Link></p>
+                  <p className="text-gray">You have not placed any order yet. <Link to="/shopall?page=1" className="text-warning">Start Shopping!</Link></p>
                 </div>
 ):null}
                 <div className="w-100">

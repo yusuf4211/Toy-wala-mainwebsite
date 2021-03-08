@@ -7,20 +7,25 @@ import { ThemeProvider } from '@material-ui/styles';
 import Slider from '@material-ui/core/Slider';
 import {  useSelector,useDispatch } from "react-redux";
 import{subcategoryslug,categoryslug} from '../../actions/homepage'
-import{loadProductbycategory,loadSubcategorybycategory, pricefilter} from '../../actions/product'
+import{loadProductbycategory,loadSubcategorybycategory, pricefilter,sortpagination,higherprice,lowerprice} from '../../actions/product'
 import ShopColor from './ShopColor'
+import { useHistory } from 'react-router-dom';
+import { useToasts } from 'react-toast-notifications';
+
 const Sidebar = () => {
+  const history = useHistory();
+  const { addToast } = useToasts();
 
   const {
-    SUBCATEGORY,CATSLUG,authenticated
+    SUBCATEGORY,CATSLUG,authenticated,PAGINATION
    } = useSelector((state) => state);
 
    const[active,setActive]=useState(null)
 
 
-   const [lowerprice, setLowerPrice] = useState("");
+   const [lowerprices, setLowerPrice] = useState("");
 
-   const [higherprice, setHigherPrice] = useState("");
+   const [higherprices, setHigherPrice] = useState("");
   const dispatch=useDispatch()
   // eslint-disable-next-line
   const [value, setValue] = React.useState([0, 10000]);
@@ -70,7 +75,12 @@ const Sidebar = () => {
       setActive(null)
 
       dispatch(loadSubcategorybycategory())
-      dispatch(loadProductbycategory())
+      if(PAGINATION===3)
+                                    {
+                                      dispatch(sortpagination())
+                                    }   
+                                    else                              
+                                    dispatch(loadProductbycategory())
 
      }
      if((window.location.href.split("/")).length===6)
@@ -79,13 +89,21 @@ const Sidebar = () => {
       dispatch(loadSubcategorybycategory())
       dispatch(subcategoryslug((window.location.href.split("/"))[5].split("?")[0]))
       setActive((window.location.href.split("/"))[5].split("?")[0])
+      if(PAGINATION===3)
+      {
+        dispatch(sortpagination())
+      }   
+      else                              
       dispatch(loadProductbycategory())
       
      }
-    
+     const higher = new URLSearchParams(window.location.search).get('higherprice');
 
-   
-  }, [dispatch,CATSLUG]);
+     const lower = new URLSearchParams(window.location.search).get('lowerprice');
+
+   setHigherPrice(higher)
+   setLowerPrice(lower)
+  }, [dispatch,CATSLUG,PAGINATION]);
 
     return (
       <div className="col-xxxl-2 col-xl-2">
@@ -118,19 +136,29 @@ const Sidebar = () => {
                                   setActive(null)
                                    dispatch(subcategoryslug(null))
                                    if(authenticated===true)
-                                   window.history.pushState({}, null, "/toywala-shop/"+CATSLUG+"?page=1");
+                                   window.history.pushState({}, null, "/toywala-shop/"+CATSLUG+"?"+(new URLSearchParams(window.location.search)).toString());
                                     else
-                                    window.history.pushState({}, null, "/shop/"+CATSLUG+"?page=1");                                   dispatch(loadProductbycategory())
+                                    window.history.pushState({}, null, "/shop/"+CATSLUG+"?"+(new URLSearchParams(window.location.search)).toString());  
+                                    if(PAGINATION===3)
+                                    {
+                                      dispatch(sortpagination())
+                                    }   
+                                    else                              
+                                    dispatch(loadProductbycategory())
                                 
                                   }}  style={{cursor:"pointer",textTransform: "capitalize"}} className="list-group-item active ">{value.name}</li>):( <li  onClick={()=>{
                                     setActive(value.slug)
                                      dispatch(subcategoryslug(value.slug))
                                      if(authenticated===true)
-                                   window.history.pushState({}, null, "/toywala-shop/"+CATSLUG+"/"+ value.slug+"?page=1");
+                                   window.history.pushState({}, null, "/toywala-shop/"+CATSLUG+"/"+ value.slug+"?"+(new URLSearchParams(window.location.search)).toString());
                                     else
-                                    window.history.pushState({}, null, "/shop/"+CATSLUG+"/"+ value.slug+"?page=1");      
-                                     dispatch(loadProductbycategory())
-                                  
+                                    window.history.pushState({}, null, "/shop/"+CATSLUG+"/"+ value.slug+"?"+(new URLSearchParams(window.location.search)).toString());      
+                                    if(PAGINATION===3)
+                                    {
+                                      dispatch(sortpagination())
+                                    }   
+                                    else                              
+                                    dispatch(loadProductbycategory())                                  
                                     }} style={{cursor:"pointer",textTransform: "capitalize"}} className="list-group-item ">{value.name}</li>)} 
              
                   </>
@@ -155,7 +183,7 @@ const Sidebar = () => {
 
 
 
-            <div style={{ width: '70%', position: 'relative', margin: '0' }} className='row mt-10 pt-4'>
+            <div style={{ width: '100%', position: 'relative', margin: '0' }} className='row mt-10 pt-4'>
             <p className="text-dark font-weight-medium mb-0 py-2 text-uppercase">Price range</p>
           {/* <h5 style={{ display: 'block', width: '100%', marginBottom: '14px', fontSize: '16px', fontWeight: '500', color: '#333', marginTop: "20px" }}>Price Filter</h5> */}
           <div className='col-md-5' style={{ padding: '0', marginRight: '10px' }}>
@@ -165,15 +193,9 @@ const Sidebar = () => {
               placeholder='Min'
               min='1'
               max='10000'
+              value={lowerprices}
               onChange={(e) => setLowerPrice(e.target.value)}
-              // onBlur={() =>
-              //   dispatch(
-              //     pricefilter(
-              //       lowerprice===""?0:lowerprice,
-              //      higherprice===""?1000000000:higherprice
-              //     )
-              //   )
-              // }
+             
               required
             />
           </div>
@@ -184,29 +206,95 @@ const Sidebar = () => {
               placeholder='Max'
               min='1'
               max='10000'
+              value={higherprices}
               onChange={(e) => setHigherPrice(e.target.value)}
-              onBlur={() =>
-                dispatch(
-                  pricefilter(
-                    lowerprice===""?0:lowerprice,
-                   higherprice===""?1000000000:higherprice
-                  )
-                )
-              }
+            
               onKeyPress={event => {
                 if (event.key === 'Enter') {
-                  dispatch(
-                    pricefilter(
-                      lowerprice===""?0:lowerprice,
-                     higherprice===""?1000000000:higherprice
-                    )
-                  )
+                  if(higherprices===''||lowerprices==='')
+                  {
+                    addToast('Please Enter Price Range', {
+                      appearance: 'warning',
+                      autoDismiss: true,
+                    });
+                    return 0
+                  }
+                  let searchParams = new URLSearchParams(window.location.search);
+                  searchParams.set('lowerprice', lowerprices===""?0:lowerprices);
+                  searchParams.set('higherprice', higherprices===""?1000000000:higherprices);
+
+                          let newurl = window.location.protocol + "//" + window.location.host + window.location.pathname + '?' + searchParams.toString();
+                          window.history.pushState({path: newurl}, '', newurl);
+              window.history.pushState({path:newurl},'',newurl);
+                  dispatch(higherprice(higherprices===""?1000000000:higherprices))
+                  dispatch(lowerprice(  lowerprices===""?0:lowerprices))
+                 
+                  if(PAGINATION===3)
+                  {
+                    dispatch(sortpagination())
+                  }   
+                  else                              
+                  dispatch(loadProductbycategory())  
+                  // let currentUrlParams = new URLSearchParams(window.location.search);
+                  // currentUrlParams.set('lowerprice', lowerprices===""?0:lowerprices);
+    
+                  // currentUrlParams.set('higherprice', higherprices===""?1000000000:higherprices);
+    
+                  // history.push(window.location.pathname + "?" + currentUrlParams.toString());
                   
                 }
               }}
               required
             />
           </div>
+          <button style={{width:"45%"}} onClick={()=>{
+            if(higherprices===''||lowerprices==='')
+            {
+              addToast('Please Enter Price Range', {
+                appearance: 'warning',
+                autoDismiss: true,
+              });
+              return 0
+            }
+            let searchParams = new URLSearchParams(window.location.search);
+            searchParams.set('lowerprice', lowerprices===""?0:lowerprices);
+            searchParams.set('higherprice', higherprices===""?1000000000:higherprices);
+
+                    let newurl = window.location.protocol + "//" + window.location.host + window.location.pathname + '?' + searchParams.toString();
+                    window.history.pushState({path: newurl}, '', newurl);
+            dispatch(higherprice(higherprices===""?1000000000:higherprices))
+            dispatch(lowerprice(  lowerprices===""?0:lowerprices))
+            if(PAGINATION===3)
+            {
+              dispatch(sortpagination())
+            }   
+            else                              
+            dispatch(loadProductbycategory())  
+          }}>Apply</button>
+          <button  style={{width:"45%"}} onClick={()=>{
+              const queryParams = new URLSearchParams(window.location.search)
+
+              if (queryParams.has('higherprice')) {
+                // setError('There was a problem.')
+                queryParams.delete('higherprice')
+                queryParams.delete('lowerprice')
+
+                history.replace({
+                  search: queryParams.toString(),
+                })
+              }
+            setHigherPrice("")
+            setLowerPrice("")
+            dispatch(higherprice(1000000000))
+            dispatch(lowerprice( 0))
+            if(PAGINATION===3)
+            {
+              dispatch(sortpagination())
+            }   
+            else                              
+            dispatch(loadProductbycategory())  
+          }}>Clear</button>
+
         </div>
 
             {/* <div className="pt-4">

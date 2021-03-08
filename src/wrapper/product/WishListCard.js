@@ -32,7 +32,7 @@ const WishListCard = ({wishlist}) => {
                   <img src="assets/images/icons/empty-wishlist.png" alt="" className="img-cat" />                </div>
                 <div className="card-body pt-1">
                   <p className="text-gray">Empty Wishlist!</p>
-                  <Link to="/toyshopall" className="btn customButton mt-2">Start Shopping</Link>
+                  <Link to="/shopall?page=1" className="btn customButton mt-2">Start Shopping</Link>
                 </div>
               </div>
             </div>

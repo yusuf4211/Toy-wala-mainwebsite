@@ -34,6 +34,8 @@ const ShopAll = () => {
     dispatch(allproduct())
     if(PAGINATIONALL===3)
     dispatch(sortallproductpagination())
+    window.scrollTo(0,0)
+
   }
   useEffect(() => {
     dispatch(activepageall(parseInt(pageCount)))
@@ -46,6 +48,7 @@ const ShopAll = () => {
   }, [dispatch,pageCount,PAGINATIONALL]);
 
   useEffect(() => {
+    window.scrollTo(0,0)
     dispatch(loadSubData())
     return () => {
       dispatch(allcategoryslug(null))

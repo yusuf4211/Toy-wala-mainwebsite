@@ -1,14 +1,15 @@
-import React,{useEffect,lazy} from 'react'
+import React,{useEffect,lazy, useState} from 'react'
 import Layout from '../layout/LayoutOne';
 // import '../style/product.scss';
 import '../style/css/custom.css'
 import '../style/css/_preloader.scss'
+import { Link} from 'react-router-dom';
 
 // eslint-disable-next-line
 // import ImageGallery from '../wrapper/product/ImageGallery';
 import {  useDispatch,useSelector } from "react-redux";
-import {productslug,loadProductDetails, loadProductReviews,productreviews} from '../actions/product'
-import {Link} from 'react-router-dom';
+import {productslug,loadProductDetails,loadSimilarProducts,loadProductReviews,productreviews} from '../actions/product'
+
 import ProductInfoView from "../components/product/ProductInfoView";
 // import ProductSimilar from "../components/others/ProductSimiliar";
 import ReviewRating from "../components/others/ReviewRating";
@@ -19,48 +20,47 @@ const ProductSimilar = lazy(() => import('../components/others/ProductSimiliar')
 const ProductDetails = () => {
   const dispatch=useDispatch()
   // eslint-disable-next-line
-  const {SUBCATSLUG, CATSLUG,GLOBALTITLE,PRODUCTBYSLUG,PRODUCTSIMILAR,authenticated} = useSelector(state => state);
- 
-
+  const { PRODUCTBYSLUG,PRODUCTSIMILAR,authenticated,CATSLUG} = useSelector(state => state);
   const slug=window.location.href.split("/")[4]
+  const[show,setShow]=useState(false)
   useEffect(()=>{
     dispatch(productreviews([]))
       dispatch(productslug((window.location.href.split("/"))[4]))
       dispatch(loadProductDetails())
-      // dispatch(loadSimilarProducts((window.location.href.split("/"))[4]))         
-      dispatch(loadProductReviews((window.location.href.split("/"))[4],0))
+      dispatch(loadSimilarProducts((window.location.href.split("/"))[4]))        
+      dispatch(loadProductReviews((window.location.href.split("/"))[4],0))         
+      setTimeout(function(){ setShow(true) }, 1000);
+
 
   },[dispatch,slug,authenticated])
     return (
       <>
       {PRODUCTBYSLUG!==null?( <Layout>
             <div>
-
-
-      <div class="py-3 bg-white">
+          
+            <div class="py-3 bg-white">
               <div class="container">
                 <div class="row">
                   <nav aria-label="breadcrumb">
                     <ol class="breadcrumb pl-sm-0 main-heading custom-breadcrumb">
                       <li class="breadcrumb-item"><Link to="/">Home</Link></li>
+                    {CATSLUG!==null?( <li class="breadcrumb-item">{CATSLUG}</li>):null } 
+
                       {window.location.href.includes("product-details")?( <li style={{textTransform:"capitalize"}} className="breadcrumb-item active" aria-current="page">{PRODUCTBYSLUG.catalogueName}</li>):null}
                     </ol>
                   </nav>
                 </div>
               </div>
-            </div>
-
-          
-        <section className="pt-4">
+            </div>        <section className="pt-4">
           <div className="container px-sm-0">
             <div className="row">
            
-          <ImageGallery product={PRODUCTBYSLUG.selectedVariant.imageUrls && PRODUCTBYSLUG.selectedVariant.imageUrls.length>0 ? PRODUCTBYSLUG.selectedVariant.imageUrls : PRODUCTBYSLUG.productCatalogue.imageUrls}/>
+         {show===true?(<ImageGallery product={PRODUCTBYSLUG.productCatalogue.imageUrls}/>):null} 
              <ProductInfoView/>
       
             </div>
             <AdditionalInformation/>
-            <ReviewRating product={PRODUCTBYSLUG} review={PRODUCTBYSLUG.reviews}/>
+         <ReviewRating product={PRODUCTBYSLUG} review={PRODUCTBYSLUG.reviews}/>
           </div>
        
       

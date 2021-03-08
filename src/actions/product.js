@@ -955,7 +955,7 @@ export function sortproduct(lower,higher,sorttype,order) {
           "category.category.slug":getState().CATSLUG,
           "category.sub1.slug":getState().SUBCATSLUG,
           "brand":getState().BRASLUG,
-          "range":{ "price":{ "min":lower, "max":higher }},
+          "range":{ "price":{ "min":getState().LOWER, "max":getState().HIGHER }},
          
       },
       "sortBy":{

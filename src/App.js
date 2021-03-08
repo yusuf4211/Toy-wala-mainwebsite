@@ -92,7 +92,7 @@ function App() {
    
         loadjs('/assets/js/header.js', function() {
           
-          loadjs('/assets/js/product.js', function() {
+          // loadjs('/assets/js/product.js', function() {
           
   
             loadjs('/assets/plugins/bootstrap/js/bootstrap.bundle.min.js', function() {
@@ -103,7 +103,7 @@ function App() {
             });
          
 
-        });
+        // });
       
  })
  });
@@ -225,12 +225,12 @@ function App() {
 
        <Route
               path={process.env.PUBLIC_URL + '/shopall'}
-              component={noRequireAuth(ShopAll)}
+              component={ShopAll}
             />
-                <Route
+                {/* <Route
               path={process.env.PUBLIC_URL + '/toyshopall'}
               component={requireAuth(ShopAll)}
-            />
+            /> */}
 
 
         <Route
