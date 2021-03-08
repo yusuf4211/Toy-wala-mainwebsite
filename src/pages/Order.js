@@ -682,7 +682,8 @@ const handleSubmit = (event) => {
                                   </div>
                                   <div className="d-xl-flex">
                                     <div className="producr-image-holder col-xl-5  pt-0 pb-3 px-2">
-                                    {value.productCatalogue!==null&&value.productCatalogue.imageUrls[0]?(                                     <img src={value.productCatalogue.imageUrls[0].url} alt="" className="img-fluid w-100" />
+                                    {value.productCatalogue!==null && (value.productCatalogue.imageUrls[0] || value.selectedVariant.imageUrls[0])?(   
+                                        <img src={value.selectedVariant && value.selectedVariant.imageUrls.length>0 ? value.selectedVariant.imageUrls[0].url : value.productCatalogue.imageUrls[0].url} alt="" className="img-fluid w-100" />
 ):(                                     <img src="/assets/images/no-image.jpg" alt="" className="img-fluid w-100" />
 )}
                                       {/* <img src="assets/images/product/organic-green-tea.png" alt="" className="img-fluid w-100" /> */}

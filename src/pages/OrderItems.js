@@ -107,7 +107,8 @@ const OrderItems = ({items,load,orderId}) => {
                                         <div className="col-md-20 col-12 py-sm-3 pb-3 d-md-flex justify-content-center align-items-center">
                                           <div className="img-holder product-image d-flex">
                        
-                                          {value.productId!==null&&value.productId.productCatalogue.imageUrls[0]?(                                     <img src={value.productId.productCatalogue.imageUrls[0].url} alt="" className="img-fluid w-100" />
+                                          {value.productId!==null && value.productId.productCatalogue!==null && (value.productId.productCatalogue.imageUrls[0] || value.productId.selectedVariant.imageUrls[0])?(   
+                                            <img src={value.productId.selectedVariant && value.productId.selectedVariant.imageUrls.length>0 ? value.productId.selectedVariant.imageUrls[0].url : value.productId.productCatalogue.imageUrls[0].url} alt="" className="img-fluid w-100" />
 ):(                                     <img src="/assets/images/no-image.jpg" alt="" className="img-fluid w-100" />
 )}
                                             {/* <img src="assets/images/product/organic-green-tea.png" alt="" className="img-fluid w-100" /> */}

@@ -55,7 +55,7 @@ const ProductSimilar = ({ product }) => {
             {product && product.length > 0
               ? product.map((value, index) => {
                 return (
-                  <div className="col-md-3 col-sm-6">
+                  <div className="col-md-3 col-sm-6" key={index}>
                     <span href="/" className="card product product-simple">
                       <div className="product-simple-top pb-4">
                         <div className="d-flex justify-content-end">
@@ -65,12 +65,12 @@ const ProductSimilar = ({ product }) => {
                                     dispatch(similarproduct([]))
                                    }} className="badge badge-info product-discount">-{(Math.abs(parseInt(((value.mrp - value.price) / value.mrp) * 100)))}%</span>
                           </Link></div>
-                        {value.productCatalogue !== null && value.productCatalogue.imageUrls[0] ? (
+                        {value.productCatalogue!==null && (value.productCatalogue.imageUrls[0] || value.selectedVariant.imageUrls[0]) ? (
                             <Link to={{ pathname: process.env.PUBLIC_URL + "/product-details/" + value.slug }}>
                           <img onClick={()=>{
                                     dispatch(productdetail(null))
                                     dispatch(similarproduct([]))
-                                   }}  src={value.productCatalogue.imageUrls[0].url} alt="" className="img-fluid w-100" />
+                                   }}  src={value.selectedVariant && value.selectedVariant.imageUrls.length>0 ? value.selectedVariant.imageUrls[0].url : value.productCatalogue.imageUrls[0].url} alt="" className="img-fluid w-100" />
                           </Link>
 
                         ) : (

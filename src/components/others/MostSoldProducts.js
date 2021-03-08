@@ -1,7 +1,7 @@
 import React,{useEffect,useState} from 'react';
 import '../../style/css/plugins.css'
 import {useSelector,useDispatch } from 'react-redux';
-import { Redirect} from 'react-router-dom';
+import { Link} from 'react-router-dom';
 
 import '../../style/css/custom.css';
 import loadjs from 'loadjs';
@@ -12,10 +12,8 @@ import { useToasts } from 'react-toast-notifications';
 import {addcart} from '../../actions/cart'
 const MostSoldProducts = () => {
   const { MOSTSOLD } = useSelector(state => state);
-  const [show, setShow] = React.useState(false)
+  const [show, setShow] = useState(false)
   const { authenticated} = useSelector(state => state);
-const[slug,setslug]=useState(null)
-const [redirect, setRedirect] = useState(false);
 const dispatch=useDispatch()
 const { addToast } = useToasts();
 
@@ -38,19 +36,14 @@ const { addToast } = useToasts();
 
 
 
-if(redirect===true)
-{
-return <Redirect to={process.env.PUBLIC_URL + `/product-details/`+slug}/>
 
-}
+          const addToCart = (productId, addToast) => {
+          if(authenticated===true)
+          dispatch(addcart(productId,1, addToast));
+          else
+          addToast("Please Login", { appearance: "error", autoDismiss: true });
 
-const addToCart = (productId, addToast) => {
-if(authenticated===true)
-dispatch(addcart(productId,1, addToast));
-else
-addToast("Please Login", { appearance: "error", autoDismiss: true });
-
-};
+          };
 
 
     return (
@@ -72,34 +65,28 @@ addToast("Please Login", { appearance: "error", autoDismiss: true });
                                   <div  style={{cursor:"pointer"}} className="col-md-3 col-sm-6"> 
               <div href="/" className="card product product-simple">
                 <div className="product-simple-top pb-4">
-                  <div className="d-flex justify-content-end"><span  onClick={()=>{
-                                    dispatch(productdetail(null))
-                                    dispatch(similarproduct([]))
-                                    setslug(value.slug)
-                                
-                                  setRedirect(true)}}  className="badge badge-info">-{Math.abs(parseInt(((value.mrp - value.price) / value.mrp) * 100))}%</span></div>
-                  {value.productCatalogue!==null && (value.productCatalogue.imageUrls[0] || value.selectedVariant.imageUrls[0])?(                                     <img  onClick={()=>{
-                                    dispatch(productdetail(null))
-                                    dispatch(similarproduct([]))
-                                    setslug(value.slug)
-                                
-                                  setRedirect(true)}}  src={value.selectedVariant && value.selectedVariant.imageUrls.length ? value.selectedVariant.imageUrls[0].url : value.productCatalogue.imageUrls[0].url} alt="" className="img-fluid w-100" />
-):(                                     <img  onClick={()=>{
-  dispatch(productdetail(null))
-  dispatch(similarproduct([]))
-  setslug(value.slug)
+                  <div className="d-flex justify-content-end"><span  className="badge badge-info">-{Math.abs(parseInt(((value.mrp - value.price) / value.mrp) * 100))}%</span></div>
 
-setRedirect(true)}}  src="/assets/images/no-image.jpg" alt="" className="img-fluid w-100" />
+                  {value.productCatalogue!==null && (value.productCatalogue.imageUrls[0] || value.selectedVariant.imageUrls[0])?
+                  (  <Link to={{ pathname: process.env.PUBLIC_URL + "/product-details/" + value.slug }}>         
+                    <img  onClick={()=>{
+                          dispatch(productdetail(null))
+                          dispatch(similarproduct([]))}} 
+                            src={value.selectedVariant && value.selectedVariant.imageUrls.length>0 ? value.selectedVariant.imageUrls[0].url : value.productCatalogue.imageUrls[0].url} alt="" className="img-fluid w-100" />
+
+                        </Link> )
+
+:(                                     <img   src="/assets/images/no-image.jpg" alt="" className="img-fluid w-100" />
 )}
                   {/* <img src="assets/images/product/ferrero-rocher.png" alt="" className="img-fluid w-100" /> */}
                   <div className="text-center px-sm-3 mt-4"><button onClick={()=>addToCart(value._id,addToast)} className="btn btn-outline-primary rounded-pill btn-block">Add to Cart</button></div>
                 </div>
-              </div><div  onClick={()=>{
-                                    dispatch(productdetail(null))
-                                    dispatch(similarproduct([]))
-                                    setslug(value.slug)
-                                
-                                  setRedirect(true)}}  className="card-body text-center"><span href="/" className="card product product-simple">
+              </div>
+              <Link to={{ pathname: process.env.PUBLIC_URL + "/product-details/" + value.slug }}> 
+              <div  onClick={()=>{
+                        dispatch(productdetail(null))
+                        dispatch(similarproduct([]))}} 
+                          className="card-body text-center"><span href="/" className="card product product-simple">
                 </span><span href="/" className="mb-3 product-name">{value.catalogueName}</span>
                 <small> {value.selectedVariant.variant[0]?value.selectedVariant.variant[0].parentVariant.variantName:""}
                     {value.selectedVariant.variant[0]?"-":""}
@@ -112,6 +99,8 @@ setRedirect(true)}}  src="/assets/images/no-image.jpg" alt="" className="img-flu
                 {value.selectedVariant.variant[2]?value.selectedVariant.variant[2].value:""}</small>{value.selectedVariant.variant[2]?(<br></br>):null}
                 <p className="product-price"><i className="fas fa-rupee-sign" /> {value.price}</p>
               </div>
+
+          </Link>
             </div>
                                 )
                               })

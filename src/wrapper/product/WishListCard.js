@@ -72,7 +72,8 @@ const WishListCard = ({wishlist}) => {
                 <div className="col-md-20 col-12 py-sm-3 pb-3 d-md-flex justify-content-center align-items-center">
                   <div className="img-holder product-image d-flex">
                     {/* <img src="assets/images/product/aashirwad-atta.png" alt="" className="img-fluid w-100" /> */}
-                    {value.productCatalogue!==null&&value.productCatalogue.imageUrls[0]?(                                     <img src={value.productCatalogue.imageUrls[0].url} alt="" className="img-fluid w-100" />
+                    {value.productCatalogue!==null && (value.productCatalogue.imageUrls[0] || value.selectedVariant.imageUrls[0]) ?(                                    
+                       <img src={value.selectedVariant && value.selectedVariant.imageUrls.length>0 ? value.selectedVariant.imageUrls[0].url : value.productCatalogue.imageUrls[0].url} alt="" className="img-fluid w-100" />
 ):(                                     <img src="/assets/images/no-image.jpg" alt="" className="img-fluid w-100" />
 )}
                     </div>

@@ -80,7 +80,8 @@ useEffect(() => {
                                   <div className="card product">
                                   <div className="row mx-0 align-items-center">
                                     <div className="col-3 col-max-xxs-12 px-0 product-img">
-                                    {value.productCatalogue!==null&&value.productCatalogue.imageUrls[0]?(                                     <img src={value.productCatalogue.imageUrls[0].url} alt="" className="img-fluid" />
+                                    {value.productCatalogue!==null && (value.productCatalogue.imageUrls[0] || value.selectedVariant.imageUrls[0])?( 
+                                      <img src={value.selectedVariant && value.selectedVariant.imageUrls.length>0 ? value.selectedVariant.imageUrls[0].url : value.productCatalogue.imageUrls[0].url} alt="" className="img-fluid" />
 ):(                                     <img src="/assets/images/no-image.jpg" alt="" className="img-fluid" />
 )}
                                       {/* <img src="assets/images/product/roasted-cashew.png" alt="" className="img-fluid" /> */}
