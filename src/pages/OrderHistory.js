@@ -181,7 +181,7 @@ confirmAlert({
                                           </span>
                                           <br/>
 
-                                          {value.isDelivered===false ? 
+                                          {value.isDelivered===false && value.isCancelled===false ? 
                                             <span onClick={handleChange}  className="cancel-button btn-primary">Cancel</span>
                                           :null}
 
