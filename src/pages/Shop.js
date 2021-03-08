@@ -36,6 +36,7 @@ const Shop = () => {
     dispatch(loadProductbycategory())
     if(PAGINATION===3)
     dispatch(sortpagination())
+    window.scrollTo(0,0)
   }
   useEffect(() => {
     dispatch(activepage(parseInt(pageCount)))
@@ -47,6 +48,8 @@ const Shop = () => {
     dispatch(sortpagination())
   }, [dispatch,pageCount,PAGINATION]);
   useEffect(() => {
+    window.scrollTo(0,0)
+
     return () => {
      
                       dispatch(subcategoryslug(null))

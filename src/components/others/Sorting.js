@@ -2,9 +2,11 @@ import React from 'react';
 import '../../style/css/custom.css';
 import{sortproduct,loadProductbycategory} from '../../actions/product'
 import {  useDispatch } from "react-redux";
+import {useHistory } from 'react-router-dom';
 
 const Sorting = () => {
   const dispatch=useDispatch()
+  const history = useHistory();
 
     return (
       <div className="row justify-content-end align-items-center pt-1 mx-0">
@@ -13,26 +15,81 @@ const Sorting = () => {
         <div><h6 className="text-uppercase mb-0 ml-1"> Sort By</h6></div>
         <div className="col pr-xl-0">
           <select  
+          value={ new URLSearchParams(window.location.search).get('sortType')}
            onChange={(e)=>{
               if(parseInt(e.target.value)===1)
               {
+                let searchParams = new URLSearchParams(window.location.search);
+        searchParams.set('sortType', 1);
+                let newurl = window.location.protocol + "//" + window.location.host + window.location.pathname + '?' + searchParams.toString();
+                window.history.pushState({path: newurl}, '', newurl);
+    window.history.pushState({path:newurl},'',newurl);
+                // let currentUrlParams = new URLSearchParams(window.location.search);
+                // currentUrlParams.set('sortType', 1);
+  
+            
+  
+                // history.push(window.location.pathname + "?" + currentUrlParams.toString());
                 dispatch(sortproduct(0,10000000,"price",1))
                 return 0
               }
               if(parseInt(e.target.value)===2)
               {
+                // let currentUrlParams = new URLSearchParams(window.location.search);
+                // currentUrlParams.set('sortType', 2);
+  
+            
+  
+                // history.push(window.location.pathname + "?" + currentUrlParams.toString());
+                let searchParams = new URLSearchParams(window.location.search);
+                searchParams.set('sortType', 2);
+                        let newurl = window.location.protocol + "//" + window.location.host + window.location.pathname + '?' + searchParams.toString();
+                        window.history.pushState({path: newurl}, '', newurl);
+            window.history.pushState({path:newurl},'',newurl);
                 dispatch(sortproduct(0,10000000,"price",-1))
                 return 0
               }
               if(parseInt(e.target.value)===3)
               {
+                // let currentUrlParams = new URLSearchParams(window.location.search);
+                // currentUrlParams.set('sortType', 3);
+  
+            
+  
+                // history.push(window.location.pathname + "?" + currentUrlParams.toString());
+                let searchParams = new URLSearchParams(window.location.search);
+                searchParams.set('sortType', 3);
+                        let newurl = window.location.protocol + "//" + window.location.host + window.location.pathname + '?' + searchParams.toString();
+                        window.history.pushState({path: newurl}, '', newurl);
+            window.history.pushState({path:newurl},'',newurl);
                 dispatch(sortproduct(0,10000000,"datePosted",-1))
                 return 0
               }
               if(parseInt(e.target.value)===4)
               {
+                // let currentUrlParams = new URLSearchParams(window.location.search);
+                // currentUrlParams.set('sortType', 4);
+  
+            
+  
+                // history.push(window.location.pathname + "?" + currentUrlParams.toString());
+                let searchParams = new URLSearchParams(window.location.search);
+                searchParams.set('sortType', 4);
+                        let newurl = window.location.protocol + "//" + window.location.host + window.location.pathname + '?' + searchParams.toString();
+                        window.history.pushState({path: newurl}, '', newurl);
+            window.history.pushState({path:newurl},'',newurl);
                 dispatch(sortproduct(0,10000000,"views",-1))
                 return 0
+              }
+              const queryParams = new URLSearchParams(window.location.search)
+
+              if (queryParams.has('sortType')) {
+                // setError('There was a problem.')
+                queryParams.delete('sortType')
+
+                history.replace({
+                  search: queryParams.toString(),
+                })
               }
               dispatch(loadProductbycategory())
             }}
