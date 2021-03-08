@@ -1,4 +1,4 @@
-import React, {useEffect } from 'react';
+import React, {useEffect,useRef } from 'react';
 import '../../style/css/plugins.css'
 import { useDispatch,useSelector} from 'react-redux';
 import { Link} from 'react-router-dom';
@@ -13,7 +13,18 @@ const OfferForYou = () => {
   const { authenticated} = useSelector(state => state);
     const dispatch=useDispatch()
     const { addToast } = useToasts();
-
+    const myRefname = useRef(null);
+    const handleClick = () => {
+      // myRefname.current.focus();
+      myRefname.current.dispatchEvent(
+        new MouseEvent('click', {
+          view: window,
+          bubbles: true,
+          cancelable: true,
+          buttons: 1,
+        }),
+      );
+    }
     useEffect(()=>{
       dispatch(blockbusteroffers())
     },[dispatch])
@@ -22,7 +33,12 @@ const OfferForYou = () => {
     if(authenticated===true)
     dispatch(addcart(productId,1, addToast));
     else
-    addToast("Please Login", { appearance: "error", autoDismiss: true });
+    {
+      addToast("Please Login", { appearance: "error", autoDismiss: true });
+      handleClick()
+
+
+    }
 
   };
 
@@ -98,6 +114,8 @@ const OfferForYou = () => {
          
           
           </div>
+          <button style={{display:"none"}}   ref={myRefname} class="btn btns rounded-0 nav-link d-flex align-items-center login-signup-tab-open" data-toggle="modal" href="#login-signup-modal" aria-expanded="false" aria-controls="login-signup-modal-title" data-href="#login">
+            </button>
           <div className="row">
             <div className="col-12 text-center">
               <Link to={authenticated?"toyshopall":"/shopall"} className="btn btn-primary px-5">Explore All Offers</Link>
