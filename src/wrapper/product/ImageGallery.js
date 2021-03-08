@@ -12,11 +12,13 @@ const ImageGallery = ({product}) => {
     
     
         loadjs('/assets/plugins/slick/slick.min.js', function() {
-          loadjs('/assets/js/header.js', function() {
+          // loadjs('/assets/js/header.js', function() {
             loadjs('/assets/js/product.js', function() {
+              // setTimeout(function(){ setShow(true) }, 2000);
+
               setShow(true)
             });
-          });  
+          // });  
 
  })
  });

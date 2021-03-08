@@ -42,6 +42,8 @@ const Header = () => {
       dispatch(brandslug(null))
 
       dispatch(searchproduct(0,1000000));
+      if(window.location.href.includes("store"))
+      return 0
       setRedirect(true);
 
       // setRedirect(true);
@@ -97,6 +99,8 @@ dispatch(fetchcart())
                     dispatch(brandslug(null))
               
                     dispatch(searchproduct(0,1000000));
+                    if(window.location.href.includes("store"))
+                    return 0
                     setRedirect(true);
   
                   }

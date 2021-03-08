@@ -1,7 +1,7 @@
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 import '../../style/css/plugins.css'
 import '../../style/css/custom.css';
-import { Redirect} from 'react-router-dom';
+import { Link} from 'react-router-dom';
 import { useDispatch,useSelector} from 'react-redux';
 // import {productslug,loadProductDetails,productdetail} from '../../actions/product'
 
@@ -11,21 +11,13 @@ import { useToasts } from 'react-toast-notifications';
 
 const ProductCard = () => {
   const { PRODUCTLIST,authenticated} = useSelector(state => state);
-  const[slug,setslug]=useState(null)
-  const [redirect, setRedirect] = useState(false);
+
   const dispatch=useDispatch()
   const { addToast } = useToasts();
 
-    useEffect(()=>{
-      
-        // fetchAPI();
-     },[PRODUCTLIST]);
+ 
 
-  if(redirect===true)
-   {
-    return <Redirect to={process.env.PUBLIC_URL + `/product-details/`+slug}/>
 
-   }
 
        
    const addToCart = (productId, addToast) => {
@@ -50,35 +42,52 @@ const ProductCard = () => {
 
 
                                     {value.productCatalogue!==null && (value.productCatalogue.imageUrls[0] || value.selectedVariant.imageUrls[0])?
-                                    (<img 
+                                    (
+                                      <Link to={{ pathname: process.env.PUBLIC_URL + "/product-details/" + value.slug }}>
+                                     
+                                    <img 
                                     
                                     onClick={()=>{
                                       dispatch(productdetail(null))
                                       dispatch(similarproduct([]))
-                                      setslug(value.slug)
-                                      // dispatch(productslug(value.slug))
-                                      // dispatch(loadProductDetails())
-                                    setRedirect(true)}}
+                                    }}
                                     
-                                    src={value.selectedVariant && value.selectedVariant.imageUrls.length ? value.selectedVariant.imageUrls[0].url : value.productCatalogue.imageUrls[0].url} alt="" style={{height:'250px',  width:'100%'}} />)
+                                    src={value.selectedVariant && value.selectedVariant.imageUrls.length ? value.selectedVariant.imageUrls[0].url : value.productCatalogue.imageUrls[0].url} alt="" style={{height:'250px',  width:'100%'}} />
+                                 
+                                    </Link>)
                                     :
                                     (<img src="/assets/images/no-image.jpg" alt="" className="img-fluid" />)
                                     
-                                    // src={value.productCatalogue.imageUrls[0].url} alt="" style={{height:'250px',  width:'100%'}} />)
-                                    // :
-                                    // (<img src="/assets/images/no-image.jpg" alt="" className="img-fluid" />)
+                                  
 
                                     }
 
-                                      {/* <img src="/assets/images/product/product9.jpg" alt="" className="img-fluid" /> */}
-                                    {/* </Link> */}
                                     <div className="d-flex justify-content-between py-2 mb-3">
-                                      <p className="product-name">{value.catalogueName}<br /></p>
+                                    <Link to={{ pathname: process.env.PUBLIC_URL + "/product-details/" + value.slug }}>
 
-                                      <div><span className="badge badge-info">-{Math.abs(parseInt(((value.mrp - value.price) / value.mrp) * 100))}%</span></div>
+                                      <p onClick={()=>{
+                                      dispatch(productdetail(null))
+                                      dispatch(similarproduct([]))
+                                    }} className="product-name">{value.catalogueName}<br /></p>
+                                      </Link>
+                                      <div>
+                                      <Link to={{ pathname: process.env.PUBLIC_URL + "/product-details/" + value.slug }}>
+
+                                        <span onClick={()=>{
+                                      dispatch(productdetail(null))
+                                      dispatch(similarproduct([]))
+                                    }} className="badge badge-info">-{Math.abs(parseInt(((value.mrp - value.price) / value.mrp) * 100))}%</span>
+                                    </Link>
+                                    </div>
 
                                     </div>
-                                    <span className="product-name">
+
+                                    <Link to={{ pathname: process.env.PUBLIC_URL + "/product-details/" + value.slug }}>
+
+                                    <span onClick={()=>{
+                                      dispatch(productdetail(null))
+                                      dispatch(similarproduct([]))
+                                    }}  className="product-name">
                                                             <small> 
                                                             {value.selectedVariant.variant[0] ?value.selectedVariant.variant[0].parentVariant.variantName:""}
                                           {value.selectedVariant.variant[0]?"-":""}
@@ -91,18 +100,19 @@ const ProductCard = () => {
                                       {value.selectedVariant.variant[2]?value.selectedVariant.variant[2].value:""}</small>{value.selectedVariant.variant[2]?(<br></br>):null}
                                                             </span>
 
-
+</Link>
 
                                     <div className="d-flex justify-content-between align-items-end pb-2">
+                                    <Link to={{ pathname: process.env.PUBLIC_URL + "/product-details/" + value.slug }}>
+
                                       <div onClick={()=>{
                                                           dispatch(productdetail(null))
                                                           dispatch(similarproduct([]))
-                                                          setslug(value.slug)
-                                                      
-                                                        setRedirect(true)}} className="product-price">
+                                                        }} className="product-price">
                                         <span><i className="fas fa-rupee-sign" /> {value.price}</span>
                                         <span className="mx-2 cross pl-2"><span>₹</span>{value.mrp}</span>
                                       </div>
+                                      </Link>
                                       <div className="col px-0">
                                       <span onClick={()=>addToCart(value._id,addToast)} className="btn btn-outline-primary btn-sm d-block px-0 rounded-pill on-cart-button">Add to Cart</span>
                                       {/* <span onClick={()=>addToCart(value._id,addToast)} className="btn btn-outline-primary btn-sm d-block px-0 rounded-pill add-to-cart-btn">Add to Cart</span> */}

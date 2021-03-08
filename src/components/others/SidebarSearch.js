@@ -1,16 +1,18 @@
 import React,{useState,useEffect} from 'react';
 import '../../style/css/custom.css';
 import {  useSelector,useDispatch } from "react-redux";
-import{ loadbrand, searchproduct,searchpricefilter,searchcategory,searchsubcategory} from '../../actions/product'
+import{ loadbrand, searchproduct,searchpricefilter,searchcategory,sortsearchproductpagination,searchsubcategory,searchhigherprice,searchlowerprice} from '../../actions/product'
 // eslint-disable-next-line
 import Slider from '@material-ui/core/Slider';
 import { createMuiTheme } from '@material-ui/core/styles';
 // eslint-disable-next-line
 import { ThemeProvider } from '@material-ui/styles';
 import ShopColor from './ShopColorSearch'
+import { useToasts } from 'react-toast-notifications';
+
 const SidebarSearch = () => {
   const {
- NAVDATA,SUBCATEGORYDATAS
+ NAVDATA,SUBCATEGORYDATAS,PAGINATIONSEARCH
    } = useSelector((state) => state);
    // eslint-disable-next-line
    const dispatch=useDispatch()
@@ -19,6 +21,7 @@ const SidebarSearch = () => {
    const[active,setActive]=useState(null)
    const[activesub,setActivesub]=useState(null)
    const [lowerprice, setLowerPrice] = useState("");
+   const { addToast } = useToasts();
 
    const [higherprice, setHigherPrice] = useState("");
    // eslint-disable-next-line
@@ -84,11 +87,21 @@ const SidebarSearch = () => {
                                 {active===value.name?( <li onClick={()=>{
                                   setActive(null)
                                   dispatch(searchcategory(null))
+                                  if(PAGINATIONSEARCH===3)
+                                  {
+                                    dispatch(sortsearchproductpagination())
+                                  }
+                                  else
                                   dispatch(searchproduct())
                                 
                                   }}  style={{cursor:"pointer",textTransform: "capitalize"}} className="list-group-item active ">{value.name}</li>):( <li  onClick={()=>{
                                     setActive(value.name)
                                     dispatch(searchcategory(value.slug))
+                                    if(PAGINATIONSEARCH===3)
+                                    {
+                                      dispatch(sortsearchproductpagination())
+                                    }
+                                    else
                                     dispatch(searchproduct())
                                   
                                     }} style={{cursor:"pointer",textTransform: "capitalize"}} className="list-group-item ">{value.name}</li>)} 
@@ -115,13 +128,23 @@ const SidebarSearch = () => {
                                 {activesub===value.name?( <li onClick={()=>{
                                   setActivesub(null)
                                   dispatch(searchsubcategory(null))
+                                  if(PAGINATIONSEARCH===3)
+                                  {
+                                    dispatch(sortsearchproductpagination())
+                                  }
+                                  else
                                   dispatch(searchproduct())
                                   
                                 
                                   }}  style={{cursor:"pointer",textTransform: "capitalize"}} className="list-group-item active ">{value.name}</li>):( <li  onClick={()=>{
                                     setActivesub(value.name)
                                     dispatch(searchsubcategory(value.slug))
-                                    dispatch(searchproduct())
+                                    if(PAGINATIONSEARCH===3)
+                                  {
+                                    dispatch(sortsearchproductpagination())
+                                  }
+                                  else
+                                  dispatch(searchproduct())
                                 
                                   
                                     }} style={{cursor:"pointer",textTransform: "capitalize"}} className="list-group-item ">{value.name}</li>)} 
@@ -135,7 +158,7 @@ const SidebarSearch = () => {
               </div>
               </div>
             </div>
-            <div style={{ width: '70%', position: 'relative', margin: '0' }} className='row mt-10 pt-4'>
+            <div style={{ width: '100%', position: 'relative', margin: '0' }} className='row mt-10 pt-4'>
             <p className="text-dark font-weight-medium mb-0 py-2 text-uppercase">Price range</p>
           {/* <h5 style={{ display: 'block', width: '100%', marginBottom: '14px', fontSize: '16px', fontWeight: '500', color: '#333', marginTop: "20px" }}>Price Filter</h5> */}
           <div className='col-md-5' style={{ padding: '0', marginRight: '10px' }}>
@@ -145,6 +168,7 @@ const SidebarSearch = () => {
               placeholder='Min'
               min='1'
               max='10000'
+              value={lowerprice}
               onChange={(e) => setLowerPrice(e.target.value)}
               // onBlur={() =>
               //   dispatch(
@@ -164,29 +188,84 @@ const SidebarSearch = () => {
               placeholder='Max'
               min='1'
               max='10000'
+              value={higherprice}
               onChange={(e) => setHigherPrice(e.target.value)}
-              onBlur={() =>
-                dispatch(
-                  searchpricefilter(
-                    lowerprice===""?0:lowerprice,
-                   higherprice===""?1000000000:higherprice
-                  )
-                )
-              }
+              // onBlur={() =>
+              //   dispatch(
+              //     searchpricefilter(
+              //       lowerprice===""?0:lowerprice,
+              //      higherprice===""?1000000000:higherprice
+              //     )
+              //   )
+              // }
               onKeyPress={event => {
                 if (event.key === 'Enter') {
-                  dispatch(
-                    searchpricefilter(
-                      lowerprice===""?0:lowerprice,
-                     higherprice===""?1000000000:higherprice
-                    )
-                  )
+                  if(higherprice===''||lowerprice==='')
+                  {
+                    addToast('Please Enter Price Range', {
+                      appearance: 'warning',
+                      autoDismiss: true,
+                    });
+                    return 0
+                  }
+                  dispatch(searchhigherprice( higherprice===""?1000000000:higherprice))
+                  dispatch(searchlowerprice(lowerprice===""?0:lowerprice))
+                  if(PAGINATIONSEARCH===3)
+                  {
+                    dispatch(sortsearchproductpagination())
+                  }
+                  else
+                  dispatch(searchproduct())
+                  // dispatch(
+                  //   searchpricefilter(
+                  //     lowerprice===""?0:lowerprice,
+                  //    higherprice===""?1000000000:higherprice
+                  //   )
+                  // )
                   
                 }
               }}
               required
             />
           </div>
+          <button  style={{width:"45%"}} onClick={()=>{
+              if(higherprice===''||lowerprice==='')
+              {
+                addToast('Please Enter Price Range', {
+                  appearance: 'warning',
+                  autoDismiss: true,
+                });
+                return 0
+              }
+              dispatch(searchhigherprice( higherprice===""?1000000000:higherprice))
+              dispatch(searchlowerprice(lowerprice===""?0:lowerprice))
+              if(PAGINATIONSEARCH===3)
+              {
+                dispatch(sortsearchproductpagination())
+              }
+              else
+              dispatch(searchproduct())
+          }}>Apply</button>
+          <button  style={{width:"45%"}} onClick={()=>{
+              if(higherprice===''||lowerprice==='')
+              {
+                addToast('Please Enter Price Range', {
+                  appearance: 'warning',
+                  autoDismiss: true,
+                });
+                return 0
+              }
+              setLowerPrice("")
+              setHigherPrice("")
+              dispatch(searchhigherprice( 1000000000))
+              dispatch(searchlowerprice(0))
+              if(PAGINATIONSEARCH===3)
+              {
+                dispatch(sortsearchproductpagination())
+              }
+              else
+              dispatch(searchproduct())
+          }}>Clear</button>
         </div>
 
             {/* <div className="pt-4">

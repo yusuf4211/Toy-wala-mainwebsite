@@ -48,7 +48,7 @@ const OrderHistory = ({orders,load}) => {
     return <Redirect to={process.env.PUBLIC_URL + `/reorder`}/>
   }
   if (redirect1 === true) {
-    return <Redirect to={process.env.PUBLIC_URL + `/arjoishopall?page=1`}/>
+    return <Redirect to={process.env.PUBLIC_URL + `/shopall?page=1`}/>
   }
     return (
         <div
@@ -223,7 +223,7 @@ confirmAlert({
                               })
                               : (    <div>
                                  <div className="card-body">
-                  <p className="text-gray">You have not placed any order yet. <span  onClick={()=>{
+                  <p className="text-gray">You have not placed any order yet. <span style={{cursor:"pointer"}}  onClick={()=>{
                       dispatch(allcategoryslug(null))
                       dispatch(allsubcategoryslug(null))
                       dispatch(allbrandslug(null))
