@@ -1,4 +1,4 @@
-import React,{useEffect,useState} from 'react';
+import React, { useState,useEffect,useRef } from 'react';
 import '../../style/css/plugins.css'
 import { Redirect} from 'react-router-dom';
 
@@ -19,7 +19,18 @@ const MostViewedProducts = () => {
   const [redirect, setRedirect] = useState(false);
   const dispatch=useDispatch()
   const { addToast } = useToasts();
-
+  const myRefname = useRef(null);
+  const handleClick = () => {
+    // myRefname.current.focus();
+    myRefname.current.dispatchEvent(
+      new MouseEvent('click', {
+        view: window,
+        bubbles: true,
+        cancelable: true,
+        buttons: 1,
+      }),
+    );
+  }
   useEffect(() => {
 
    
@@ -50,11 +61,16 @@ const MostViewedProducts = () => {
     if(authenticated===true)
     dispatch(addcart(productId,1, addToast));
     else
-    addToast("Please Login", { appearance: "error", autoDismiss: true });
+    {
+      addToast("Please Login", { appearance: "error", autoDismiss: true });
+      handleClick()
+    
+    
+    }
 
   };
 
-
+ 
 
     return (
       <section style={{display:MOSTVIEWED.length>0?"":"none"}}  className="viewed-product pt-0">
@@ -65,6 +81,8 @@ const MostViewedProducts = () => {
               <span></span>
             </div>
           </div>):(null)}
+          <button  style={{display:"none"}}   ref={myRefname} class="btn btns rounded-0 nav-link d-flex align-items-center login-signup-tab-open" data-toggle="modal" href="#login-signup-modal" aria-expanded="false" aria-controls="login-signup-modal-title" data-href="#login">
+            </button>
         <div style={{display:show?"":"none"}} className="container">
           <div className="row section-heading text-center justify-content-center">
             <h2 className="main-heading">Most Viewed Toys</h2>

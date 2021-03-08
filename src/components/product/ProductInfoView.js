@@ -1,4 +1,4 @@
-import React, { useState}   from 'react';
+import React, { useState,useRef}   from 'react';
 import '../../style/css/plugins.css'
 
 import { useToasts } from 'react-toast-notifications';
@@ -15,21 +15,42 @@ const ProductInfoView = () => {
   const { PRODUCTBYSLUG,authenticated,WISHLIST} = useSelector(state => state);
   const [quantityCount, setQuantityCount] = useState(1);
   const [redirect, setRedirect] = useState(false);
-
+  const myRefname = useRef(null);
+  const handleClick = () => {
+    // myRefname.current.focus();
+    myRefname.current.dispatchEvent(
+      new MouseEvent('click', {
+        view: window,
+        bubbles: true,
+        cancelable: true,
+        buttons: 1,
+      }),
+    );
+  }
   const { addToast } = useToasts();
   const dispatch=useDispatch()
   const addToWishlist = (productId, addToast) => {
     if(authenticated===true)
     dispatch(deletewishlist([productId], addToast));
     else
-    addToast("Please Login", { appearance: "error", autoDismiss: true });
+    {
+      addToast("Please Login", { appearance: "error", autoDismiss: true });
+      handleClick()
+    
+    
+    }
 
   };
   const addToCart = (productId, addToast) => {
     if(authenticated===true)
     dispatch(addcart(productId,1, addToast));
     else
-    addToast("Please Login", { appearance: "error", autoDismiss: true });
+    {
+      addToast("Please Login", { appearance: "error", autoDismiss: true });
+      handleClick()
+    
+    
+    }
 
   };
 
@@ -37,11 +58,6 @@ const ProductInfoView = () => {
     return <Redirect to={process.env.PUBLIC_URL + `/buynow`}/>
   }
 
-  // useEffect(() => {
-  //  if(PRODUCTBYSLUG !== null){
-     
-  //  }
-  // }, [PRODUCTBYSLUG]);
 
     return (
       <div className="col-lg-7 p-lg-5 p-4">
@@ -116,6 +132,7 @@ const ProductInfoView = () => {
                 if(authenticated===false)
                 {
                   addToast("Please Login", { appearance: "error", autoDismiss: true });
+                  handleClick()
                 }
                 else{
                  dispatch(fetchbuynowslug(PRODUCTBYSLUG._id))
@@ -142,8 +159,11 @@ const ProductInfoView = () => {
             
             Add to Wishlist</span>
           </div>
+       
         </div>
       </div>
+      <button  style={{display:"none"}}   ref={myRefname} class="btn btns rounded-0 nav-link d-flex align-items-center login-signup-tab-open" data-toggle="modal" href="#login-signup-modal" aria-expanded="false" aria-controls="login-signup-modal-title" data-href="#login">
+            </button>
     </div>
     )
 }
