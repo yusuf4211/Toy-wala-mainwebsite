@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useEffect,useRef } from 'react';
 import '../../style/css/plugins.css'
 
 import '../../style/css/custom.css';
@@ -15,6 +15,18 @@ const ProductSimilar = ({ product }) => {
   const [show, setShow] = React.useState(false)
   const dispatch = useDispatch()
   const { authenticated } = useSelector(state => state);
+  const myRefname = useRef(null);
+  const handleClick = () => {
+    // myRefname.current.focus();
+    myRefname.current.dispatchEvent(
+      new MouseEvent('click', {
+        view: window,
+        bubbles: true,
+        cancelable: true,
+        buttons: 1,
+      }),
+    );
+  }
 
   const { addToast } = useToasts();
   useEffect(() => {
@@ -32,8 +44,13 @@ const ProductSimilar = ({ product }) => {
   const addToCart = (productId, addToast) => {
     if (authenticated === true)
       dispatch(addcart(productId, 1, addToast));
-    else
-      addToast("Please Login", { appearance: "error", autoDismiss: true });
+      else
+      {
+        addToast("Please Login", { appearance: "error", autoDismiss: true });
+        handleClick()
+      
+      
+      }
 
   };
 
@@ -116,7 +133,8 @@ const ProductSimilar = ({ product }) => {
           </div>
         </div>
       </section>
-
+      <button  style={{display:"none"}}   ref={myRefname} class="btn btns rounded-0 nav-link d-flex align-items-center login-signup-tab-open" data-toggle="modal" href="#login-signup-modal" aria-expanded="false" aria-controls="login-signup-modal-title" data-href="#login">
+            </button>
     </>
   )
 }

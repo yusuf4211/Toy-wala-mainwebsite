@@ -1,4 +1,4 @@
-import React from 'react';
+import React,{useRef} from 'react';
 import '../../style/css/plugins.css'
 import '../../style/css/custom.css';
 import { Link} from 'react-router-dom';
@@ -16,7 +16,18 @@ const ProductCard = () => {
   const { addToast } = useToasts();
 
  
-
+  const myRefname = useRef(null);
+  const handleClick = () => {
+    // myRefname.current.focus();
+    myRefname.current.dispatchEvent(
+      new MouseEvent('click', {
+        view: window,
+        bubbles: true,
+        cancelable: true,
+        buttons: 1,
+      }),
+    );
+  }
 
 
        
@@ -24,13 +35,18 @@ const ProductCard = () => {
     if(authenticated===true)
     dispatch(addcart(productId,1, addToast));
     else
-    addToast("Please Login", { appearance: "error", autoDismiss: true });
+    {
+      addToast("Please Login", { appearance: "error", autoDismiss: true });
+      handleClick()
+    
+    
+    }
 
   };
 
         return (
           <>
-
+ 
 {PRODUCTLIST && PRODUCTLIST.length > 0
                               ? PRODUCTLIST.map((value, index) => {
                                 return (
@@ -130,6 +146,8 @@ const ProductCard = () => {
                                </div>)
                                 
                                 }
+                                 <button  style={{display:"none"}}   ref={myRefname} class="btn btns rounded-0 nav-link d-flex align-items-center login-signup-tab-open" data-toggle="modal" href="#login-signup-modal" aria-expanded="false" aria-controls="login-signup-modal-title" data-href="#login">
+            </button>
         </>
     )
 }
