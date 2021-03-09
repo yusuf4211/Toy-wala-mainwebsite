@@ -6,6 +6,7 @@ import loadjs from 'loadjs';
 import { useToasts } from "react-toast-notifications";
 import {Link} from 'react-router-dom';
 import {updatecart,deletecart,smartbuy,emptycart} from '../actions/cart'
+import {productslug,loadProductDetails,loadSimilarProducts} from '../actions/product'
 
 const Cart = () => {
   const { CARTITEMS,CARTDETAIL} = useSelector(state => state);
@@ -81,13 +82,37 @@ useEffect(() => {
                                   <div className="row mx-0 align-items-center">
                                     <div className="col-3 col-max-xxs-12 px-0 product-img">
                                     {value.productCatalogue!==null && (value.productCatalogue.imageUrls[0] || value.selectedVariant.imageUrls[0])?( 
-                                      <img src={value.selectedVariant && value.selectedVariant.imageUrls.length>0 ? value.selectedVariant.imageUrls[0].url : value.productCatalogue.imageUrls[0].url} alt="" className="img-fluid" />
-):(                                     <img src="/assets/images/no-image.jpg" alt="" className="img-fluid" />
+                                                              <Link to={{ pathname: process.env.PUBLIC_URL + "/product-details/" + value.slug }}>                                 
+
+                                      <img style={{cursor:"pointer"}}  onClick={()=>{
+                                     dispatch(productslug(value.slug))
+                                     dispatch(loadProductDetails())
+                                     
+                                    dispatch(loadSimilarProducts(value.slug))
+                                   }}src={value.selectedVariant && value.selectedVariant.imageUrls.length>0 ? value.selectedVariant.imageUrls[0].url : value.productCatalogue.imageUrls[0].url} alt="" className="img-fluid" />
+                                      </Link>
+):( 
+  <Link to={{ pathname: process.env.PUBLIC_URL + "/product-details/" + value.slug }}>                                 
+
+  <img style={{cursor:"pointer"}}  onClick={()=>{
+                                     dispatch(productslug(value.slug))
+                                     dispatch(loadProductDetails())
+                                     
+                                    dispatch(loadSimilarProducts(value.slug))
+                                   }}src="/assets/images/no-image.jpg" alt="" className="img-fluid" />
+  </Link>
 )}
                                       {/* <img src="assets/images/product/roasted-cashew.png" alt="" className="img-fluid" /> */}
                                     </div>
+                                    <Link to={{ pathname: process.env.PUBLIC_URL + "/product-details/" + value.slug }}>                                 
+
                                     <div className="col col-max-xxs-12 flex-column justify-content-between pr-0">
-                                      <div className="text-dark small font-weight-medium text-capitalize">{value.productCatalogue.name} <span className="text-gray d-block text-uppercase"> 
+                                      <div style={{cursor:"pointer"}} onClick={()=>{
+                                     dispatch(productslug(value.slug))
+                                     dispatch(loadProductDetails())
+                                     
+                                    dispatch(loadSimilarProducts(value.slug))
+                                   }} className="text-dark small font-weight-medium text-capitalize">{value.productCatalogue.name} <span className="text-gray d-block text-uppercase"> 
                                       <small> {value.selectedVariant.variant[0]?value.selectedVariant.variant[0].parentVariant.variantName:""}
                     {value.selectedVariant.variant[0]?"-":""}
                 {value.selectedVariant.variant[0]?value.selectedVariant.variant[0].value:""}</small><br></br>
@@ -130,6 +155,9 @@ useEffect(() => {
                                         </div>
                                       </div>
                                     </div>
+                                
+                                    </Link>
+
                                   </div>
                                 </div>
                                 )

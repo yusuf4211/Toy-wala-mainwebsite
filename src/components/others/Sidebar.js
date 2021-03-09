@@ -200,7 +200,9 @@ const Sidebar = () => {
               required
             />
           </div>
-          <div className='col-md-5' style={{ padding: '0', marginRight: '10px' }}>
+          <div className='col-md-5' style={{ padding: '0'
+          , marginRight: '10px' 
+          }}>
             <input
               type='number'
               className='price_filter'
@@ -249,7 +251,11 @@ const Sidebar = () => {
             />
           </div>
           </div>
-          <button style={{width:"45%", marginRight:'2px'}} onClick={()=>{
+          
+
+        </div>
+<div>
+<button style={{width:"37%",marginLeft:window.innerWidth<1442?"8px":"-1px", marginRight:'5px',backgroundColor:"#ffffff","borderColor": "#e56c25",color: "#e56c25"}} onClick={()=>{
             if(higherprices===''||lowerprices==='')
             {
               addToast('Please Enter Price Range', {
@@ -273,7 +279,7 @@ const Sidebar = () => {
             else                              
             dispatch(loadProductbycategory())  
           }}>Apply</button>
-          <button  style={{width:"45%"}} onClick={()=>{
+          <button  style={{width:"37%",backgroundColor:"#ffffff","borderColor": "#e56c25",color: "#e56c25"}} onClick={()=>{
               const queryParams = new URLSearchParams(window.location.search)
 
               if (queryParams.has('higherprice')) {
@@ -296,9 +302,7 @@ const Sidebar = () => {
             else                              
             dispatch(loadProductbycategory())  
           }}>Clear</button>
-
-        </div>
-
+</div>
             {/* <div className="pt-4">
               <p className="text-dark font-weight-medium mb-0 py-2 text-uppercase">Price range</p>
               <ThemeProvider theme={muiTheme}>

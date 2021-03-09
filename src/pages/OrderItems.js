@@ -4,12 +4,15 @@ import ReactStars from "react-rating-stars-component";
 
 import '../style/css/custom.css'
 import axiosauth from '../Api/axios-auth'
+import {  useDispatch} from "react-redux";
 
 import { useToasts } from "react-toast-notifications";
 import { confirmAlert } from 'react-confirm-alert';
 
-
+import {  Link} from 'react-router-dom'
+import {productdetail,similarproduct} from '../actions/product'
 const OrderItems = ({items,load,orderId}) => {
+  const dispatch=useDispatch()
 
   const { addToast } = useToasts();
   const[i,seti]=useState(null)
@@ -22,7 +25,7 @@ const OrderItems = ({items,load,orderId}) => {
   // eslint-disable-next-line
   const [updateRating, setUpdateRating] = useState({
     review1: "",
-    rating1: 5,
+    rating1: 0,
   });
   const addReview=(id)=>{
     let obj={
@@ -108,14 +111,35 @@ const OrderItems = ({items,load,orderId}) => {
                                           <div className="img-holder product-image d-flex">
                        
                                           {value.productId!==null && value.productId.productCatalogue!==null && (value.productId.productCatalogue.imageUrls[0] || value.productId.selectedVariant.imageUrls[0])?(   
-                                            <img src={value.productId.selectedVariant && value.productId.selectedVariant.imageUrls.length>0 ? value.productId.selectedVariant.imageUrls[0].url : value.productId.productCatalogue.imageUrls[0].url} alt="" className="img-fluid w-100" />
-):(                                     <img src="/assets/images/no-image.jpg" alt="" className="img-fluid w-100" />
+                                                                                           <Link to={{ pathname: process.env.PUBLIC_URL + "/product-details/" + value.productId.slug }}>                                  
+
+                                            <img onClick={()=>{
+  dispatch(productdetail(null))
+  dispatch(similarproduct([]))
+  
+ }} src={value.productId.selectedVariant && value.productId.selectedVariant.imageUrls.length>0 ? value.productId.selectedVariant.imageUrls[0].url : value.productId.productCatalogue.imageUrls[0].url} alt="" className="img-fluid w-100" />
+                                            </Link>
+):(           
+  <Link to={{ pathname: process.env.PUBLIC_URL + "/product-details/" + value.productId.slug }}>                                  
+
+  <img onClick={()=>{
+  dispatch(productdetail(null))
+  dispatch(similarproduct([]))
+  
+ }} src="/assets/images/no-image.jpg" alt="" className="img-fluid w-100" />
+ </Link>
 )}
                                             {/* <img src="assets/images/product/organic-green-tea.png" alt="" className="img-fluid w-100" /> */}
                                             </div>
                                         </div>
                                         {value.productId!==null?(         <div className="col-md-20 col-9 py-md-3 py-1 d-md-flex justify-content-center align-items-center">
-                                          <div className="col-12 text-right px-0">
+                                        <Link to={{ pathname: process.env.PUBLIC_URL + "/product-details/" + value.productId.slug }}>                                  
+
+                                          <div style={{cursor:"pointer"}}  onClick={()=>{
+  dispatch(productdetail(null))
+  dispatch(similarproduct([]))
+  
+ }} className="col-12 text-right px-0">
                                             <p className="font-weight-medium mb-0">{value.productId.productCatalogue.name}</p>
                                             <p className="text-gray"><span className="text-gray d-block text-uppercase">  <small> 
                                                 {value.productId.selectedVariant.variant[0]?value.productId.selectedVariant.variant[0].parentVariant.variantName:""}
@@ -128,6 +152,7 @@ const OrderItems = ({items,load,orderId}) => {
                 {value.productId.selectedVariant.variant[2]?"-":""}
                 {value.productId.selectedVariant.variant[2]?value.selectedVariant.variant[2].value:""}</small>{value.productId.selectedVariant.variant[2]?(<br></br>):null}</span></p>
                                           </div>
+                                          </Link>
                                         </div>):null}
                                
                                         <div className="col-md-20 col-auto order-4 order-md-3 py-sm-3 mb-3 py-1 d-flex justify-content-center align-items-center text-right">
@@ -231,14 +256,15 @@ const OrderItems = ({items,load,orderId}) => {
                                         </div>
                                       </div>
                                       </div>
-                                      <span style={{"margin-left":"-57em"}}>Your review:</span>
+                                      <div className="row">
+                                      <span className="ml-4">Your review:</span>
 
-                                            <p style={{"margin-left":"-53em"}}>{value.productId.review}</p>
-                                                <div >
-                                                  <button style={{"margin-left":"-65em"}} onClick={()=>seti(null)} className="btn btn-sm my-3 btn-outline-primary">Ok</button>
-                                                 
+                                            <p >{value.productId.review}</p>
+                                               
                                                 </div>
-                                           
+                                                <div className="row ">
+                                                  <button  onClick={()=>seti(null)} className="btn btn-sm my-3 btn-outline-primary ml-4">Ok</button>
+                                                 </div>
                                             </div>
                                           </div>
                                         </div>

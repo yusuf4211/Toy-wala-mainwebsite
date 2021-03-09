@@ -14,6 +14,7 @@ import {  useDispatch,useSelector } from "react-redux";
 import { updateprofile,updateusername } from '../actions/address';
 import { reorder } from '../actions/cart';
 import { Redirect, Link} from 'react-router-dom'
+import {productdetail,similarproduct} from '../actions/product'
 
 const Account = ({order}) => {
   const dispatch=useDispatch()
@@ -349,15 +350,33 @@ if (redirect === true) {
                                       <div className="row col-xl-11 px-0">
                                         <div className="col-md-20 col-12 py-sm-3 pb-3 d-md-flex justify-content-center align-items-center">
                                           <div className="img-holder product-image d-flex">
-                                          {value.productId!==null && value.productId.productCatalogue!==null && (value.productId.productCatalogue.imageUrls[0] || value.productId.selectedVariant.imageUrls[0])?(                                    
-                                             <img src={value.productId.selectedVariant && value.productId.selectedVariant.imageUrls.length>0 ? value.productId.selectedVariant.imageUrls[0].url : value.productId.productCatalogue.imageUrls[0].url} alt="" className="img-fluid w-100" />
-):(                                     <img src="/assets/images/no-image.jpg" alt="" className="img-fluid w-100" />
+                                          {value.productId!==null && value.productId.productCatalogue!==null && (value.productId.productCatalogue.imageUrls[0] || value.productId.selectedVariant.imageUrls[0])?(      
+                                               <Link to={{ pathname: process.env.PUBLIC_URL + "/product-details/" + value.productId.slug }}>                                  
+                                             <img style={{cursor:"pointer"}} onClick={()=>{
+                                              dispatch(productdetail(null))
+                                              dispatch(similarproduct([]))
+                                             }} src={value.productId.selectedVariant && value.productId.selectedVariant.imageUrls.length>0 ? value.productId.selectedVariant.imageUrls[0].url : value.productId.productCatalogue.imageUrls[0].url} alt="" className="img-fluid w-100" />
+                                             </Link>
+):(        
+  <Link to={{ pathname: process.env.PUBLIC_URL + "/product-details/" + value.productId.slug }}>                                  
+
+  <img style={{cursor:"pointer"}} onClick={()=>{
+  dispatch(productdetail(null))
+  dispatch(similarproduct([]))
+  
+ }} src="/assets/images/no-image.jpg" alt="" className="img-fluid w-100" />
+ </Link>
 )}
                                             {/* <img src="assets/images/product/organic-green-tea.png" alt="" className="img-fluid w-100" /> */}
                                             </div>
                                         </div>
                               {value.productId!==null?(     <div className="col-md-20 col-9 py-md-3 py-1 d-md-flex justify-content-center align-items-center">
-                                          <div className="col-12 text-left px-0">
+                              <Link to={{ pathname: process.env.PUBLIC_URL + "/product-details/" + value.productId.slug }}>                                  
+
+                                          <div  style={{cursor:"pointer"}} onClick={()=>{
+                                              dispatch(productdetail(null))
+                                              dispatch(similarproduct([]))
+                                             }} className="col-12 text-left px-0">
                                             <p className="font-weight-medium mb-0">{value.productId.productCatalogue.name}</p>
                                             <p className="text-gray"><span className="text-gray d-block text-uppercase">  <small> 
                                                 {value.productId.selectedVariant.variant[0]?value.productId.selectedVariant.variant[0].parentVariant.variantName:""}
@@ -370,6 +389,7 @@ if (redirect === true) {
                 {value.productId.selectedVariant.variant[2]?"-":""}
                 {value.productId.selectedVariant.variant[2]?value.selectedVariant.variant[2].value:""}</small>{value.productId.selectedVariant.variant[2]?(<br></br>):null}</span></p>
                                           </div>
+                                          </Link>
                                         </div>):null}         
                           
                                         <div className="col-md-20 col-auto order-4 order-md-3 py-sm-3 mb-3 py-1 d-flex justify-content-center align-items-center">
