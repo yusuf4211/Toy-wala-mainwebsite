@@ -214,6 +214,14 @@ const ChangeMobileNumber = () => {
              sendactivationlink(res.sessionId)
              return 0
             }
+            if(res.data.profile.active===false)
+            {
+              setMessage("You have been banned from using this website")
+              setModalShow1(true)
+              return 0
+
+            }
+            
             localStorage.setItem("accesstoken", res.sessionId)
             localStorage.setItem("userData", JSON.stringify(res.data.profile))
             handleClick1()

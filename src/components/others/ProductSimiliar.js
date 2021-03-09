@@ -58,7 +58,7 @@ const ProductSimilar = ({ product }) => {
   return (
     <>
       <section className="sold-product pt-0">
-        <div className="container">
+        <div key='uniqueKey' className="container">
           <div className="row section-heading text-center justify-content-center">
             <h2 className="main-heading">Similar Toys</h2>
           </div>

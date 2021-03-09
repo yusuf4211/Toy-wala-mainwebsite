@@ -228,7 +228,10 @@ const SidebarSearch = () => {
               required
             />
           </div>
-          <button  style={{width:"45%"}} onClick={()=>{
+         
+        </div>
+<div className="pt-1">
+<button  style={{width:"37%",marginLeft:window.innerWidth<1442?"8px":"14px", marginRight:'5px',backgroundColor:"#ffffff","borderColor": "#e56c25",color: "#e56c25"}} onClick={()=>{
               if(higherprice===''||lowerprice==='')
               {
                 addToast('Please Enter Price Range', {
@@ -246,7 +249,7 @@ const SidebarSearch = () => {
               else
               dispatch(searchproduct())
           }}>Apply</button>
-          <button  style={{width:"45%"}} onClick={()=>{
+          <button   style={{width:"37%",backgroundColor:"#ffffff","borderColor": "#e56c25",color: "#e56c25"}} onClick={()=>{
               if(higherprice===''||lowerprice==='')
               {
                 addToast('Please Enter Price Range', {
@@ -266,8 +269,7 @@ const SidebarSearch = () => {
               else
               dispatch(searchproduct())
           }}>Clear</button>
-        </div>
-
+</div>
             {/* <div className="pt-4">
               <p className="text-dark font-weight-medium mb-0 py-2 text-uppercase">Price range</p>
               <ThemeProvider theme={muiTheme}>

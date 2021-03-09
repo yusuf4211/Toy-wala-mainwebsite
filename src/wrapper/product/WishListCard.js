@@ -6,6 +6,7 @@ import { useToasts } from 'react-toast-notifications';
 import { useDispatch } from "react-redux";
 import {addcart} from '../../actions/cart';
 import {Link} from 'react-router-dom';
+import {productdetail,similarproduct} from '../../actions/product'
 
 const WishListCard = ({wishlist}) => {
   const { addToast } = useToasts();
@@ -72,13 +73,31 @@ const WishListCard = ({wishlist}) => {
                 <div className="col-md-20 col-12 py-sm-3 pb-3 d-md-flex justify-content-center align-items-center">
                   <div className="img-holder product-image d-flex">
                     {/* <img src="assets/images/product/aashirwad-atta.png" alt="" className="img-fluid w-100" /> */}
-                    {value.productCatalogue!==null && (value.productCatalogue.imageUrls[0] || value.selectedVariant.imageUrls[0]) ?(                                    
-                       <img src={value.selectedVariant && value.selectedVariant.imageUrls.length>0 ? value.selectedVariant.imageUrls[0].url : value.productCatalogue.imageUrls[0].url} alt="" className="img-fluid w-100" />
-):(                                     <img src="/assets/images/no-image.jpg" alt="" className="img-fluid w-100" />
+                    {value.productCatalogue!==null && (value.productCatalogue.imageUrls[0] || value.selectedVariant.imageUrls[0]) ?(   
+                        <Link to={{ pathname: process.env.PUBLIC_URL + "/product-details/" + value.slug }}>                                 
+                       <img style={{cursor:"pointer"}} onClick={()=>{
+                                    dispatch(productdetail(null))
+                                    dispatch(similarproduct([]))
+                                   }} src={value.selectedVariant && value.selectedVariant.imageUrls.length>0 ? value.selectedVariant.imageUrls[0].url : value.productCatalogue.imageUrls[0].url} alt="" className="img-fluid w-100" />
+                       </Link>
+):( 
+  <Link  to={{ pathname: process.env.PUBLIC_URL + "/product-details/" + value.slug }}>                                 
+
+  <img style={{cursor:"pointer"}}  onClick={()=>{
+                                    dispatch(productdetail(null))
+                                    dispatch(similarproduct([]))
+                                   }} src="/assets/images/no-image.jpg" alt="" className="img-fluid w-100" />
+  </Link>
 )}
                     </div>
                 </div>
-                <div className="col-md-20 col-9 py-md-3 py-1 d-md-flex justify-content-center align-items-center">
+     
+                <div style={{cursor:"pointer"}} onClick={()=>{
+                                    dispatch(productdetail(null))
+                                    dispatch(similarproduct([]))
+                                   }} className="col-md-20 col-9 py-md-3 py-1 d-md-flex justify-content-center align-items-center">
+                                                     <Link  to={{ pathname: process.env.PUBLIC_URL + "/product-details/" + value.slug }}>                                 
+
                   <div className="col-12 text-md-center px-0">
                     <p className="font-weight-medium mb-0">{value.productCatalogue!==null?(value.productCatalogue.name):null}</p>
                     <p className="text-gray">  <small> {value.selectedVariant.variant[0]?value.selectedVariant.variant[0].parentVariant.variantName:""}
@@ -91,7 +110,10 @@ const WishListCard = ({wishlist}) => {
                 {value.selectedVariant.variant[2]?"-":""}
                 {value.selectedVariant.variant[2]?value.selectedVariant.variant[2].value:""}</small>{value.selectedVariant.variant[2]?(<br></br>):null}</p>
                   </div>
+                  </Link>
+
                 </div>
+
                 <div className="col-md-20 col-auto order-4 order-md-3 py-sm-3 py-1 d-flex justify-content-center align-items-center">
                   <p className="font-weight-medium text-light-success">₹<span>{value.price}</span></p>
                 </div>

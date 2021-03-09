@@ -290,6 +290,13 @@ const LoginRegister = () => {
           }
           else if(res.data.profile.mobileVerified===true&&res.data.profile.emailVerified===true)
           {
+            if(res.data.profile.active===false)
+            {
+              setMessage("You have been banned from using this website")
+              setModalShow1(true)
+              return 0
+
+            }
             setError1("")
             setError2("")
             setPasswordHide(true)
