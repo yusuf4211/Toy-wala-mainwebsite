@@ -165,7 +165,7 @@ const Header = () => {
               <span className><i className="ti-search" /></span>
             </a>
             <a class="btn btns rounded-0 nav-link d-flex align-items-center login-signup-tab-open" data-toggle="modal" href="#login-signup-modal" aria-expanded="false" aria-controls="login-signup-modal-title" data-href="#signup">
-            <span class="mr-1"><i class="fa fa-user log-out-icon"></i></span>
+            <span class="mr-1"><i class="fas fa-user "></i></span>
             <span class="name text-uppercase log-out-icon">Sign up</span>
           </a>
           <a class="btn btns rounded-0 nav-link d-flex align-items-center login-signup-tab-open" data-toggle="modal" href="#login-signup-modal" aria-expanded="false" aria-controls="login-signup-modal-title" data-href="#login">

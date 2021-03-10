@@ -231,7 +231,7 @@ const SidebarSearch = () => {
          
         </div>
 <div className="pt-1">
-<button  style={{width:"37%",marginLeft:window.innerWidth<1442?"8px":"14px", marginRight:'5px',backgroundColor:"#ffffff","borderColor": "#e56c25",color: "#e56c25"}} onClick={()=>{
+<button  style={{width:window.innerWidth<1442?"48%":"45%",borderRadius:"6px",marginLeft:window.innerWidth<1442?"-0px":"-1px", marginRight:'5px',backgroundColor:"#ffffff","borderColor": "#e56c25",color: "#e56c25"}} onClick={()=>{
               if(higherprice===''||lowerprice==='')
               {
                 addToast('Please Enter Price Range', {
@@ -249,7 +249,7 @@ const SidebarSearch = () => {
               else
               dispatch(searchproduct())
           }}>Apply</button>
-          <button   style={{width:"37%",backgroundColor:"#ffffff","borderColor": "#e56c25",color: "#e56c25"}} onClick={()=>{
+          <button   style={{width:window.innerWidth<1442?"48%":"45%",borderRadius:"6px",backgroundColor:"#ffffff","borderColor": "#e56c25",color: "#e56c25"}} onClick={()=>{
               if(higherprice===''||lowerprice==='')
               {
                 addToast('Please Enter Price Range', {
