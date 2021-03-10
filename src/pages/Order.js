@@ -688,7 +688,7 @@ const handleSubmit = (event) => {
 )}
                                       {/* <img src="assets/images/product/organic-green-tea.png" alt="" className="img-fluid w-100" /> */}
                                       </div>
-                                    <div className="product-card-content p-xl-2 px-3 d-flex align-items-center">
+                                    <div className="product-card-content p-xl-2 px-3 d-flex align-items-center text-capitalize">
                                       <div>
                                         <div className="mb-2">{value.productCatalogue.name}<span className="text-gray d-block text-uppercase">  <small> {value.selectedVariant.variant[0]?value.selectedVariant.variant[0].parentVariant.variantName:""}
                     {value.selectedVariant.variant[0]?"-":""}
