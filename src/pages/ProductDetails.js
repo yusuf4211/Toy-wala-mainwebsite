@@ -45,7 +45,7 @@ const ProductDetails = () => {
                   <nav aria-label="breadcrumb">
                     <ol class="breadcrumb pl-sm-0 main-heading custom-breadcrumb">
                       <li class="breadcrumb-item"><Link to="/">Home</Link></li>
-                    {CATSLUG!==null?( <li class="breadcrumb-item">{CATSLUG}</li>):null } 
+                    {CATSLUG!==null?( <li class="breadcrumb-item text-capitalize">{CATSLUG.replaceAll("-"," ")}</li>):null } 
 
                       {window.location.href.includes("product-details")?( <li style={{textTransform:"capitalize"}} className="breadcrumb-item active" aria-current="page">{PRODUCTBYSLUG.catalogueName}</li>):null}
                     </ol>

@@ -98,7 +98,7 @@ const WishListCard = ({wishlist}) => {
                                    }} className="col-md-20 col-9 py-md-3 py-1 d-md-flex justify-content-center align-items-center">
                                                      <Link  to={{ pathname: process.env.PUBLIC_URL + "/product-details/" + value.slug }}>                                 
 
-                  <div className="col-12 text-md-center px-0">
+                  <div className="col-12 text-md-center px-0 text-capitalize">
                     <p className="font-weight-medium mb-0">{value.productCatalogue!==null?(value.productCatalogue.name):null}</p>
                     <p className="text-gray">  <small> {value.selectedVariant.variant[0]?value.selectedVariant.variant[0].parentVariant.variantName:""}
                     {value.selectedVariant.variant[0]?"-":""}

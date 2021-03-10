@@ -376,7 +376,7 @@ if (redirect === true) {
                                           <div  style={{cursor:"pointer"}} onClick={()=>{
                                               dispatch(productdetail(null))
                                               dispatch(similarproduct([]))
-                                             }} className="col-12 text-left px-0">
+                                             }} className="col-12 text-left px-0 text-capitalize">
                                             <p className="font-weight-medium mb-0">{value.productId.productCatalogue.name}</p>
                                             <p className="text-gray"><span className="text-gray d-block text-uppercase">  <small> 
                                                 {value.productId.selectedVariant.variant[0]?value.productId.selectedVariant.variant[0].parentVariant.variantName:""}
