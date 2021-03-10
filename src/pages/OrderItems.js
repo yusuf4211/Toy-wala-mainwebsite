@@ -114,21 +114,21 @@ const OrderItems = ({items,load,orderId}) => {
                                                                                            <Link to={{ pathname: process.env.PUBLIC_URL + "/product-details/" + value.productId.slug }}>                                  
 
                                             <img onClick={()=>{
-  dispatch(productdetail(null))
-  dispatch(similarproduct([]))
-  
- }} src={value.productId.selectedVariant && value.productId.selectedVariant.imageUrls.length>0 ? value.productId.selectedVariant.imageUrls[0].url : value.productId.productCatalogue.imageUrls[0].url} alt="" className="img-fluid w-100" />
-                                            </Link>
-):(           
-  <Link to={{ pathname: process.env.PUBLIC_URL + "/product-details/" + value.productId.slug }}>                                  
+                                              dispatch(productdetail(null))
+                                              dispatch(similarproduct([]))
+                                              
+                                            }} src={value.productId.selectedVariant && value.productId.selectedVariant.imageUrls.length>0 ? value.productId.selectedVariant.imageUrls[0].url : value.productId.productCatalogue.imageUrls[0].url} alt="" className="img-fluid w-100" />
+                                                                                        </Link>
+                                            ):(           
+                                              <Link to={{ pathname: process.env.PUBLIC_URL + "/product-details/" + value.productId.slug }}>                                  
 
-  <img onClick={()=>{
-  dispatch(productdetail(null))
-  dispatch(similarproduct([]))
-  
- }} src="/assets/images/no-image.jpg" alt="" className="img-fluid w-100" />
- </Link>
-)}
+                                              <img onClick={()=>{
+                                              dispatch(productdetail(null))
+                                              dispatch(similarproduct([]))
+                                              
+                                            }} src="/assets/images/no-image.jpg" alt="" className="img-fluid w-100" />
+                                            </Link>
+                                            )}
                                             {/* <img src="assets/images/product/organic-green-tea.png" alt="" className="img-fluid w-100" /> */}
                                             </div>
                                         </div>
@@ -165,34 +165,42 @@ const OrderItems = ({items,load,orderId}) => {
                                           Status:Ordered */}
 
                                           {value.isReturn===false ?
-                      <span className="isShipped">{value.isShipped ===true && value.isDelivered===false && value.isCancelled===false ? "Shipped":
-                        <span className="isDelivered">{value.isShipped ===true && value.isDelivered===true && value.isCancelled===false ? "Delivered":
-                            <span className="isCancelled">{value.isCancelled ? "Cancelled":
-                            <span className="isProgress">In Progress</span>
-                            }
-                            </span>
-                            }
-                        </span>
-                        }
-                        </span>
-                        :
-                        null }
+                                          <>
+                                              
+                                                {value.isCancelled===true ?
+                                                  <span className="isCancelled">Cancelled</span> 
+                                                  :
+                                                    (value.isDelivered===true ?
+                                                    <span className="isDelivered">Delivered</span>
+                                                    :
+                                                    (value.isShipped ===true ?
+                                                      <span className="isShipped">Shipped</span>
+                                                      :
+                                                      <span className="isProgress">In Progress</span>
+                                                      )
+                                                    )
+                                                  }
 
-                              <br/><br/>
-                              {value.isDelivered===true ?
-                              <>
-                              {value.isReturn===false ?
-                                <button  className="return-button btn btn-primary" onClick={handleChange} >
-                                Return
-                                </button>
-                                :
-                                <>
-                                <span>Return Status</span><br/>
-                                <span className="isReturn">{value.returnStatus}</span>
-                                </>
-                                }
-                              </>
-                              :null}
+                                                </>
+
+                                                :
+                                                null }
+
+                                          <br/><br/>
+                                          {value.isDelivered===true ?
+                                          <>
+                                          {value.isReturn===false ?
+                                            <button  className="return-button btn btn-primary" onClick={handleChange} >
+                                            Return
+                                            </button>
+                                            :
+                                            <>
+                                            <span>Return Status</span><br/>
+                                            <span className="isReturn">{value.returnStatus}</span>
+                                            </>
+                                            }
+                                          </>
+                                          :null}
 
 
                                           </div>

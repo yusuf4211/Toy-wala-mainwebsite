@@ -1,9 +1,9 @@
 import React,{useEffect,useState} from 'react';
 // import shopList from '../wrapper/shop/ShopList';
 import '../style/css/plugins.css'
-
+import axiosauth from '../Api/axios-auth'
 import '../style/css/custom.css'
-
+import { confirmAlert } from 'react-confirm-alert';
 // import '../style/scss/custom.scss'
 import loadjs from 'loadjs';
 
@@ -16,7 +16,7 @@ import { reorder } from '../actions/cart';
 import { Redirect, Link} from 'react-router-dom'
 import {productdetail,similarproduct} from '../actions/product'
 
-const Account = ({order}) => {
+const Account = ({order, load}) => {
   const dispatch=useDispatch()
   const {LOADPROFILE, ACTIVEACCOUNT} = useSelector(state => state);
   const [redirect, setRedirect] = useState(false);
@@ -136,6 +136,50 @@ useEffect(()=>{
 if (redirect === true) {
   return <Redirect to={process.env.PUBLIC_URL + `/reorder`}/>
 }
+
+
+const handleChangeStatus=()=>{
+
+  confirmAlert({
+                // title: 'Change Status',
+                message: 'Are you sure you want to Cancel this Order?',
+                buttons: [
+                    {
+                        label: 'Yes',
+                        onClick: () => {
+                         
+                    let obj = {
+                          "orderId":order.orderId,
+                          "isCancelled":true
+                      }
+  
+                      console.log("Cancel===>", obj)
+  
+  
+                    axiosauth.post('/order/update-orders', obj)
+                      .then(async (response) => {
+                        let res = JSON.parse(response.data)
+                        if (res.success === true) {
+                          addToast("Order Cancelled", { appearance: "warning", autoDismiss: true });
+                          load();
+                        } else {
+                        }
+                      })
+                      .catch((error) => {
+                        console.log(error);
+                    })
+                         
+                        }
+                    },
+                    {
+                        label: 'No',
+                        onClick: () => console.log("Hello")
+                    }
+                ]
+            });
+  
+  }
+
 
 
     return (
@@ -300,6 +344,10 @@ if (redirect === true) {
                     <div className="col font-weight-medium">
                       Order Total
                     </div>
+
+                    <div className="col font-weight-medium">
+                      Status
+                    </div>
                   
                     <div className="col font-weight-medium">
                       Action
@@ -326,6 +374,31 @@ if (redirect === true) {
                       {/* Rs.{order.amount} */}
                       Rs.{order.products[0].quantity*order.products[0].price}
                     </div>
+
+                    <div className="col">
+                                
+
+                          {order.products[0].isCancelled===true ?
+                          <span className="isCancelled">Cancelled</span> 
+                          :
+                            (order.products[0].isDelivered===true ?
+                            <span className="isDelivered">Delivered</span>
+                            :
+                            (order.products[0].isShipped ===true ?
+                              <span className="isShipped">Shipped</span>
+                              :
+                              <span className="isProgress">In Progress</span>
+                              )
+                            )
+                          }
+
+                          <br/>
+
+                          {order.products[0].isDelivered===false && order.products[0].isCancelled===false ? 
+                            <span onClick={handleChangeStatus}  className="cancel-button btn-primary">Cancel</span>
+                          :null}
+
+                        </div>
                  
                     <div className="col">
                       <div className="btn btn-group btn-drop p-0 ml-sm-3">
@@ -343,8 +416,53 @@ if (redirect === true) {
                     </div>
                     {order.products && order.products.length > 0
                               ? order.products.map((value, index) => {
+
+
+                                const handleChangeRetuen=()=>{
+                                  confirmAlert({
+                                                // title: 'Change Status',
+                                                message: 'Are you sure you want to Return this Product?',
+                                                buttons: [
+                                                    {
+                                                        label: 'Yes',
+                                                        onClick: () => {
+                                                         
+                                                    let obj = {
+                                                          "orderId":order.orderId,
+                                                          "productId":(value.productId ? value.productId._id :null),
+                                                          "returnStatus":"requested",
+                                                          "isReturn":true,
+                                                      }
+
+                                                     
+                                                    axiosauth.post('/order/update-order-product', obj)
+                                                      .then(async (response) => {
+                                                        let res = JSON.parse(response.data)
+                                                        if (res.success === true) {
+                                                          addToast("Return Requested", { appearance: "warning", autoDismiss: true });
+                                                          load();
+                                                        } else {
+                                                        }
+                                                      })
+                                                      .catch((error) => {
+                                                        console.log(error);
+                                                    })
+                                                         
+                                                        }
+                                                    },
+                                                    {
+                                                        label: 'No',
+                                                        onClick: () => console.log("Hello")
+                                                    }
+                                                ]
+                                            });
+
+                                }
+
+
+
                                 return (
-                                  <div className="col-12">
+                                  <div className="col-12" key={index}>
                                   <div className="collapse pt-3" id="view-detail1">
                                     <div className="card card-body border-0 bg-white p-0">
                                       <div className="row col-xl-11 px-0">
@@ -357,16 +475,16 @@ if (redirect === true) {
                                               dispatch(similarproduct([]))
                                              }} src={value.productId.selectedVariant && value.productId.selectedVariant.imageUrls.length>0 ? value.productId.selectedVariant.imageUrls[0].url : value.productId.productCatalogue.imageUrls[0].url} alt="" className="img-fluid w-100" />
                                              </Link>
-):(        
-  <Link to={{ pathname: process.env.PUBLIC_URL + "/product-details/" + value.productId.slug }}>                                  
+                                        ):(        
+                                          <Link to={{ pathname: process.env.PUBLIC_URL + "/product-details/" + value.productId.slug }}>                                  
 
-  <img style={{cursor:"pointer"}} onClick={()=>{
-  dispatch(productdetail(null))
-  dispatch(similarproduct([]))
-  
- }} src="/assets/images/no-image.jpg" alt="" className="img-fluid w-100" />
- </Link>
-)}
+                                          <img style={{cursor:"pointer"}} onClick={()=>{
+                                          dispatch(productdetail(null))
+                                          dispatch(similarproduct([]))
+                                          
+                                        }} src="/assets/images/no-image.jpg" alt="" className="img-fluid w-100" />
+                                        </Link>
+                                        )}
                                             {/* <img src="assets/images/product/organic-green-tea.png" alt="" className="img-fluid w-100" /> */}
                                             </div>
                                         </div>
@@ -380,14 +498,14 @@ if (redirect === true) {
                                             <p className="font-weight-medium mb-0">{value.productId.productCatalogue.name}</p>
                                             <p className="text-gray"><span className="text-gray d-block text-uppercase">  <small> 
                                                 {value.productId.selectedVariant.variant[0]?value.productId.selectedVariant.variant[0].parentVariant.variantName:""}
-                    {value.productId.selectedVariant.variant[0]?"-":""}
-                {value.productId.selectedVariant.variant[0]?value.productId.selectedVariant.variant[0].value:""}</small><br></br>
-                <small>{value.productId.selectedVariant.variant[1]?" "+value.productId.selectedVariant.variant[1].parentVariant.variantName:""}
-                {value.productId.selectedVariant.variant[1]?"-":""}
-                {value.productId.selectedVariant.variant[1]?value.productId.selectedVariant.variant[1].value:""}</small>{value.productId.selectedVariant.variant[1]?(<br></br>):null}
-               <small> {value.productId.selectedVariant.variant[2]?" "+value.productId.selectedVariant.variant[2].parentVariant.variantName:""}
-                {value.productId.selectedVariant.variant[2]?"-":""}
-                {value.productId.selectedVariant.variant[2]?value.selectedVariant.variant[2].value:""}</small>{value.productId.selectedVariant.variant[2]?(<br></br>):null}</span></p>
+                                              {value.productId.selectedVariant.variant[0]?"-":""}
+                                          {value.productId.selectedVariant.variant[0]?value.productId.selectedVariant.variant[0].value:""}</small><br></br>
+                                          <small>{value.productId.selectedVariant.variant[1]?" "+value.productId.selectedVariant.variant[1].parentVariant.variantName:""}
+                                          {value.productId.selectedVariant.variant[1]?"-":""}
+                                          {value.productId.selectedVariant.variant[1]?value.productId.selectedVariant.variant[1].value:""}</small>{value.productId.selectedVariant.variant[1]?(<br></br>):null}
+                                        <small> {value.productId.selectedVariant.variant[2]?" "+value.productId.selectedVariant.variant[2].parentVariant.variantName:""}
+                                          {value.productId.selectedVariant.variant[2]?"-":""}
+                                          {value.productId.selectedVariant.variant[2]?value.selectedVariant.variant[2].value:""}</small>{value.productId.selectedVariant.variant[2]?(<br></br>):null}</span></p>
                                           </div>
                                           </Link>
                                         </div>):null}         
@@ -397,7 +515,63 @@ if (redirect === true) {
                                         </div>
                                         <div className="col-lg-20 col order-5 order-md-4 py-md-3 pl-md-3 pl-sm-0 py-2 d-md-flex justify-content-center align-items-center">
                                           <div className="mb-4 pb-2">
-                                          Ordered
+                                          {/* Ordered */}
+
+{/* 
+                                          {value.isCancelled===true ?
+                                          <span className="isCancelled">Cancelled</span> 
+                                          :
+                                            (value.isDelivered===true ?
+                                            <span className="isDelivered">Delivered</span>
+                                            :
+                                            (value.isShipped ===true ?
+                                              <span className="isShipped">Shipped</span>
+                                              :
+                                              <span className="isProgress">In Progress</span>
+                                              )
+                                            )
+                                          } */}
+
+
+                                          {value.isReturn===false ?
+                                          <>
+                                              
+                                                {value.isCancelled===true ?
+                                                  <span className="isCancelled">Cancelled</span> 
+                                                  :
+                                                    (value.isDelivered===true ?
+                                                    <span className="isDelivered">Delivered</span>
+                                                    :
+                                                    (value.isShipped ===true ?
+                                                      <span className="isShipped">Shipped</span>
+                                                      :
+                                                      <span className="isProgress">In Progress</span>
+                                                      )
+                                                    )
+                                                  }
+
+                                                </>
+
+                                                :
+                                                null }
+
+                                          <br/><br/>
+                                          {value.isDelivered===true ?
+                                          <>
+                                          {value.isReturn===false ?
+                                            <button  className="return-button btn btn-primary" onClick={handleChangeRetuen} >
+                                            Return
+                                            </button>
+                                            :
+                                            <>
+                                            <span>Return Status</span><br/>
+                                            <span className="isReturn">{value.returnStatus}</span>
+                                            </>
+                                            }
+                                          </>
+                                          :null}
+
+
 
                                           </div>
                                         </div>
