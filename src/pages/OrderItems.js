@@ -225,7 +225,7 @@ const OrderItems = ({items,load,orderId}) => {
                                                 <textarea value={updateRating.review1} required={true} onChange={(e)=>    setUpdateRating({ ...updateRating, review1: e.target.value })
 } name id rows={2} className="form-control bg-light-gray border-0" placeholder="Type  Here.." defaultValue={""} />
                                                 <div className="text-right col-12">
-                                                  <button onClick={()=>seti1(null)} data-toggle="collapse" data-target="#view-detail1-review1" aria-expanded="false" aria-controls="view-detail1-review1" className="btn btn-sm my-3 btn-outline-primary">Cancel</button>
+                                                  <button onClick={()=>seti1(null)} data-toggle="collapse" data-target="#view-detail1-review1" aria-expanded="false" aria-controls="view-detail1-review1" className="btn btn-sm my-3 btn-outline-primary mr-2">Cancel</button>
                                                   <button data-toggle="collapse" data-target="#view-detail1-review1" aria-expanded="false" aria-controls="view-detail1-review1" 
                                                    onClick={()=>addReview(value.productId.productId)} 
                                                     className="btn btn-sm my-3 btn-primary">Submit</button>

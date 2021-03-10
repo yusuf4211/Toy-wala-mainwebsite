@@ -255,7 +255,7 @@ const Sidebar = () => {
 
         </div>
 <div>
-<button style={{width:"37%",marginLeft:window.innerWidth<1442?"8px":"-1px", marginRight:'5px',backgroundColor:"#ffffff","borderColor": "#e56c25",color: "#e56c25"}} onClick={()=>{
+<button style={{width:window.innerWidth<1442?"50%":"45%",marginLeft:window.innerWidth<1442?"-14px":"-15px",borderRadius:"6px", marginRight:window.innerWidth<1442?'5px':'5px',backgroundColor:"#ffffff","borderColor": "#e56c25",color: "#e56c25"}} onClick={()=>{
             if(higherprices===''||lowerprices==='')
             {
               addToast('Please Enter Price Range', {
@@ -279,7 +279,7 @@ const Sidebar = () => {
             else                              
             dispatch(loadProductbycategory())  
           }}>Apply</button>
-          <button  style={{width:"37%",backgroundColor:"#ffffff","borderColor": "#e56c25",color: "#e56c25"}} onClick={()=>{
+          <button  style={{width:window.innerWidth<1442?"50%":"45%",backgroundColor:"#ffffff","borderColor": "#e56c25",borderRadius:"6px",color: "#e56c25"}} onClick={()=>{
               const queryParams = new URLSearchParams(window.location.search)
 
               if (queryParams.has('higherprice')) {
