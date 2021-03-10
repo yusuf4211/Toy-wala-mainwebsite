@@ -141,13 +141,6 @@ confirmAlert({
 }
 
 
-
-
-
-
-
-
-                                console.log("===>",value)
                                 return (
                                   <div className="history-card col-12 px-0">
                                   <div className="card border-0 bg-none mx-auto">
@@ -167,27 +160,27 @@ confirmAlert({
                                           Rs.{value.voucherCash.toFixed(2)}
                                         </div>
                                         <div className="col">
-                                         
+                                
 
-                                        <span className="isShipped">{value.isShipped ===true && value.isDelivered===false && value.isCancelled===false ? "Shipped":
-                                          <span className="isDelivered">{value.isShipped ===true && value.isDelivered===true && value.isCancelled===false ? "Delivered":
-                                              <span className="isCancelled">{value.isCancelled ? "Cancelled":
+                                          {value.isCancelled===true ?
+                                          <span className="isCancelled">Cancelled</span> 
+                                          :
+                                            (value.isDelivered===true ?
+                                            <span className="isDelivered">Delivered</span>
+                                            :
+                                            (value.isShipped ===true ?
+                                              <span className="isShipped">Shipped</span>
+                                              :
                                               <span className="isProgress">In Progress</span>
-                                              }
-                                              </span>
-                                              }
-                                          </span>
+                                              )
+                                            )
                                           }
-                                          </span>
+
                                           <br/>
 
                                           {value.isDelivered===false && value.isCancelled===false ? 
                                             <span onClick={handleChange}  className="cancel-button btn-primary">Cancel</span>
                                           :null}
-
-
-                                                                           
-
 
                                         </div>
                                         <div className="col">
