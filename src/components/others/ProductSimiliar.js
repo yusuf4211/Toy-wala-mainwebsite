@@ -108,7 +108,7 @@ const ProductSimilar = ({ product }) => {
                     <div onClick={()=>{
                                     dispatch(productdetail(null))
                                     dispatch(similarproduct([]))
-                                   }}  className="card-body text-center"><span href="#dc" className="card product product-simple">
+                                   }}  className="card-body text-center text-capitalize"><span href="#dc" className="card product product-simple">
                     </span><span href="/" className="mb-3 product-name">{value.productCatalogue !== null ? value.productCatalogue.name : ""}
                         <small> {value.selectedVariant.variant[0] ? value.selectedVariant.variant[0].parentVariant.variantName : ""}
                           {value.selectedVariant.variant[0] ? "-" : ""}

@@ -104,9 +104,10 @@ useEffect(() => {
 )}
                                       {/* <img src="assets/images/product/roasted-cashew.png" alt="" className="img-fluid" /> */}
                                     </div>
-                                    <Link to={{ pathname: process.env.PUBLIC_URL + "/product-details/" + value.slug }}>                                 
 
                                     <div className="col col-max-xxs-12 flex-column justify-content-between pr-0">
+                                    <Link to={{ pathname: process.env.PUBLIC_URL + "/product-details/" + value.slug }}>                                 
+
                                       <div style={{cursor:"pointer"}} onClick={()=>{
                                      dispatch(productslug(value.slug))
                                      dispatch(loadProductDetails())
@@ -122,6 +123,8 @@ useEffect(() => {
                <small> {value.selectedVariant.variant[2]?" "+value.selectedVariant.variant[2].parentVariant.variantName:""}
                 {value.selectedVariant.variant[2]?"-":""}
                 {value.selectedVariant.variant[2]?value.selectedVariant.variant[2].value:""}</small>{value.selectedVariant.variant[2]?(<br></br>):null}</span></div>
+                </Link>
+
                                       <div className="d-flex align-items-center justify-content-between product-quantity">
                                         <div className="d-flex align-items-center">
                                           <div className="input-group add-minus-item">
@@ -156,7 +159,6 @@ useEffect(() => {
                                       </div>
                                     </div>
                                 
-                                    </Link>
 
                                   </div>
                                 </div>

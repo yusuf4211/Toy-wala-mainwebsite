@@ -84,7 +84,7 @@ const ProductCard = () => {
                                       <p onClick={()=>{
                                       dispatch(productdetail(null))
                                       dispatch(similarproduct([]))
-                                    }} className="product-name">{value.catalogueName}<br /></p>
+                                    }} className="product-name text-capitalize">{value.catalogueName}<br /></p>
                                       </Link>
                                       <div>
                                       <Link to={{ pathname: process.env.PUBLIC_URL + "/product-details/" + value.slug }}>
@@ -103,7 +103,7 @@ const ProductCard = () => {
                                     <span onClick={()=>{
                                       dispatch(productdetail(null))
                                       dispatch(similarproduct([]))
-                                    }}  className="product-name">
+                                    }}  className="product-name text-capitalize">
                                                             <small> 
                                                             {value.selectedVariant.variant[0] ?value.selectedVariant.variant[0].parentVariant.variantName:""}
                                           {value.selectedVariant.variant[0]?"-":""}
