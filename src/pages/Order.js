@@ -24,7 +24,7 @@ const Order = () => {
   const { addToast } = useToasts();
   const [discount, setDiscount] = useState('');
   const [message, setmessage] = useState('');
-
+  const[paymentmode,setpaymentmode]=useState('cod')
   const[modalShow,setModalShow]=useState("")
   const [redirect, setRedirect] = useState(false);
 
@@ -141,12 +141,94 @@ const handleSubmit = (event) => {
     dispatch(fetchcart())
 
   },[dispatch])
+  const makePayment=()=>
+{
+getData({amount:CARTDETAIL.total.toFixed(2),email:'abc@gmail.com'})
+}
+function post(details) {
+  const form = buildForm(details)
+  console.log("jdjd",form.form)
+  
+  document.body.appendChild(form)
+  form.submit()
+  form.remove()
+}
+function buildForm({ action, params }) {
+    
+  const form = document.createElement('form')
+  form.setAttribute('method', 'post')
+  form.setAttribute('action', action)
+
+  Object.keys(params).forEach(key => {
+    const input = document.createElement('input')
+    input.setAttribute('type', 'hidden')
+    input.setAttribute('name', key)
+    input.setAttribute('value', stringifyValue(params[key]))
+    form.appendChild(input)
+  })
+
+  return form
+}
+
+function isDate(val) {
+  // Cross realm comptatible
+  return Object.prototype.toString.call(val) === '[object Date]'
+}
+
+function isObj(val) {
+  return typeof val === 'object'
+}
+
+ function stringifyValue(val) {
+  if (isObj(val) && !isDate(val)) {
+    return JSON.stringify(val)
+  } else {
+    return val
+  }
+}
+const getData=(data)=>
+{
+
+  axios.post('/transaction/create-transaction', data).then(response => {
+    let res = JSON.parse(response.data)
+
+    if (res.success === true) {
+      // let paytmParams = {
+      //   ...params,
+      //   CHECKSUMHASH: checksum,
+      // };
+      let paytm=res.data
+      paytm.MID="Ganpat24704337507557"
+      var information={
+        action:"https://securegw-stage.paytm.in/order/process",
+        params:  paytm
+      }
+    
+    post(information)
+       
+
+    }
+    else {
+      // seterror(res.message)
+      addToast(res.message, { appearance: "error", autoDismiss: true });
+    } }).catch((error) => {
+      console.log(error);
+  }).then(() => {
+      console.log("-----always executes");
+  })
+
+}
   const orderNow=(event)=>{
     event.preventDefault();
 
     let obj = {address:[address,address1],walletCash:false,voucherCode:discount}
       
-    
+    if(paymentmode==="paytm")
+    {
+      makePayment()
+      localStorage.setItem("orderKaro",JSON.stringify(obj))
+      return 0
+    }
       axios.post('/order/create-orders', obj).then(response => {
         let res = JSON.parse(response.data)
 
@@ -626,17 +708,17 @@ const handleSubmit = (event) => {
 
                     <form action>
                       <div className="row mx-0 mb-3">
-                        <div className="custom-radio col-auto mt-2">
+                        <div onClick={()=>setpaymentmode("cod")} className="custom-radio col-auto mt-2">
                           <input className="custom-radio-input" type="radio" name="paymentmode" id="paymentmode1" defaultValue="option1" defaultChecked hidden />
                           <label className="custom-radio-label" htmlFor="paymentmode1">
                             Cash on Delivery
 
                           </label>
                         </div>
-                        <div className="custom-radio col-auto mt-2">
+                        <div  onClick={()=>setpaymentmode("paytm")} className="custom-radio col-auto mt-2">
                           <input className="custom-radio-input" type="radio" name="paymentmode" id="paymentmode2" defaultValue="option2" hidden />
                           <label className="custom-radio-label" htmlFor="paymentmode2">
-                            Credit / Debit Card
+                            Paytm
                           </label>
                         </div>
                       </div>

@@ -59,6 +59,7 @@ const EmailVerify = lazy(() => import('./pages/EmailVerify'));
 const NotFound = lazy(() => import('./pages/NotFound'));
 const ShopSearch = lazy(() => import('./pages/ShopSearch'));
 const ShopAll = lazy(() => import('./pages/ShopAll'));
+const Success = lazy(() => import('./pages/Success'));
 
 
 const ReOrder = lazy(() => import('./pages/ReOrder'));
@@ -174,6 +175,11 @@ function App() {
             exact
             path={process.env.PUBLIC_URL + '/reorder'}
             component={requireAuth(ReOrder)}
+          />
+ <Route
+            exact
+            path={process.env.PUBLIC_URL + '/successorder'}
+            component={Success}
           />
 
           <Route
