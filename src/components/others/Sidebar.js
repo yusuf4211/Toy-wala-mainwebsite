@@ -11,7 +11,7 @@ import{loadProductbycategory,loadSubcategorybycategory, pricefilter,sortpaginati
 import ShopColor from './ShopColor'
 import { useHistory } from 'react-router-dom';
 import { useToasts } from 'react-toast-notifications';
-
+import './sidebar.scss'
 const Sidebar = () => {
   const history = useHistory();
   const { addToast } = useToasts();
@@ -177,13 +177,146 @@ const Sidebar = () => {
 
 
 
+            <div className='sidebar-widget mt-4'>
+            <p className="text-dark font-weight-medium mb-0 py-2 text-uppercase">Price range</p>       
 
+            <div style={{ width: '100%', position: 'relative', margin: '0' }} className='row mt-10 '>
+               <div className='col-md-4' style={{ padding: '0'}}>
+            <input
+         
+              type='number'
+              className='price_filter'
+              placeholder='Min'
+              min='1'
+              max='10000'
+              value={lowerprices}
+              onChange={(e) => setLowerPrice(e.target.value)}
+              // onBlur={() =>
+              //   dispatch(
+              //     sortbasedonprice(
+              //       dataReducer.catandsubcat.categoryid,
+              //       dataReducer.catandsubcat.subcategoryid,
 
+              //       lowerprice===''?0 : lowerprice,
+              //       higherprice===''?1000000:higherprice,
+              //       addToast,
+              //       1
+              //     )
+              //   )
+              // }
+              required
+            />
+          </div>
+          <div className='col-md-4 ' style={{ padding: '0'}}>
+            <input
+              type='number'
+              className='price_filter'
+              placeholder='Max'
+              min='1'
+              max='10000'
+              value={higherprices}
 
+              onChange={(e) =>{ setHigherPrice(e.target.value)
+                if(e.target.value===''||lowerprices===""||lowerprices===null)
+                {
+                  addToast('Please Enter Price Range', {
+                    appearance: 'warning',
+                    autoDismiss: true,
+                  });
+                  return 0
+                }
+                let searchParams = new URLSearchParams(window.location.search);
+                searchParams.set('lowerprice', lowerprices===""?0:lowerprices);
+                searchParams.set('higherprice', e.target.value);
+    
+                        let newurl = window.location.protocol + "//" + window.location.host + window.location.pathname + '?' + searchParams.toString();
+                        window.history.pushState({path: newurl}, '', newurl);
+                dispatch(higherprice(e.target.value))
+                dispatch(lowerprice(  lowerprices===""?0:lowerprices))
+                if(PAGINATION===3)
+                {
+                  dispatch(sortpagination())
+                }   
+                else                              
+                dispatch(loadProductbycategory())  
+            
+              }}
+              // onBlur={() =>
+              //   dispatch(
+              //     sortbasedonprice(
+              //       dataReducer.catandsubcat.categoryid,
+              //       dataReducer.catandsubcat.subcategoryid,
+              //       lowerprice===''?0 : lowerprice,
+              //       higherprice===''?1000000:higherprice,
+              //       addToast,
+              //       1
+              //     )
+              //   )
+              // }
+              onKeyPress={event => {
+                if (event.key === 'Enter') {
+                  if(higherprices===''||lowerprices===''||lowerprices===null||higherprices===null)
+                  {
+                    addToast('Please Enter Price Range', {
+                      appearance: 'warning',
+                      autoDismiss: true,
+                    });
+                    return 0
+                  }
+                  let searchParams = new URLSearchParams(window.location.search);
+                  searchParams.set('lowerprice', lowerprices===""?0:lowerprices);
+                  searchParams.set('higherprice', higherprices===""?1000000000:higherprices);
 
-            <div style={{ width: '100%', position: 'relative', marginLeft: '15px' }} className='row mt-10 pt-4'>
+                          let newurl = window.location.protocol + "//" + window.location.host + window.location.pathname + '?' + searchParams.toString();
+                          window.history.pushState({path: newurl}, '', newurl);
+              window.history.pushState({path:newurl},'',newurl);
+                  dispatch(higherprice(higherprices===""?1000000000:higherprices))
+                  dispatch(lowerprice(  lowerprices===""?0:lowerprices))
+                 
+                  if(PAGINATION===3)
+                  {
+                    dispatch(sortpagination())
+                  }   
+                  else                              
+                  dispatch(loadProductbycategory())  
+                 
+                }
+              }}
+              required
+            />
+          </div>
+          <div style={{marginLeft:"15px"}} className="col-md-2">
+<img onClick={()=>{
+    const queryParams = new URLSearchParams(window.location.search)
+
+    if (queryParams.has('higherprice')) {
+      // setError('There was a problem.')
+      queryParams.delete('higherprice')
+      queryParams.delete('lowerprice')
+
+      history.replace({
+        search: queryParams.toString(),
+      })
+    }
+  setHigherPrice("")
+  setLowerPrice("")
+  dispatch(higherprice(1000000000))
+  dispatch(lowerprice( 0))
+  if(PAGINATION===3)
+  {
+    dispatch(sortpagination())
+  }   
+  else                              
+  dispatch(loadProductbycategory())  
+}} src={"/assets/images/price.png"} alt="rohan">
+
+</img>
+</div>
+        </div>
+
+</div>
+            {/* <div style={{ width: '100%', position: 'relative', marginLeft: '15px' }} className='row mt-10 pt-4'>
             <p className="text-dark font-weight-medium mb-0 py-2 text-uppercase">Price range</p>
-          {/* <h5 style={{ display: 'block', width: '100%', marginBottom: '14px', fontSize: '16px', fontWeight: '500', color: '#333', marginTop: "20px" }}>Price Filter</h5> */}
           <div className="row mb-1">
           <div className='col-md-5' style={{ padding: '0', marginRight: '10px' }}>
             <input
@@ -236,12 +369,7 @@ const Sidebar = () => {
                   }   
                   else                              
                   dispatch(loadProductbycategory())  
-                  // let currentUrlParams = new URLSearchParams(window.location.search);
-                  // currentUrlParams.set('lowerprice', lowerprices===""?0:lowerprices);
-    
-                  // currentUrlParams.set('higherprice', higherprices===""?1000000000:higherprices);
-    
-                  // history.push(window.location.pathname + "?" + currentUrlParams.toString());
+                 
                   
                 }
               }}
@@ -251,8 +379,8 @@ const Sidebar = () => {
           </div>
           
 
-        </div>
-<div>
+        </div> */}
+{/* <div>
 <button style={{width:window.innerWidth<1442?"50%":"45%",marginLeft:window.innerWidth<1442?"1px":"0px",borderRadius:"6px", marginRight:window.innerWidth<1442?'5px':'5px',backgroundColor:"#ffffff","borderColor": "#e56c25",color: "#e56c25"}} onClick={()=>{
             if(higherprices===''||lowerprices==='')
             {
@@ -300,7 +428,7 @@ const Sidebar = () => {
             else                              
             dispatch(loadProductbycategory())  
           }}>Clear</button>
-</div>
+</div> */}
             {/* <div className="pt-4">
               <p className="text-dark font-weight-medium mb-0 py-2 text-uppercase">Price range</p>
               <ThemeProvider theme={muiTheme}>
