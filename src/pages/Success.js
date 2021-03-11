@@ -29,29 +29,84 @@ const Success = () => {
     handleClick()};
     
     useEffect(() => {
-        axios.post('/order/create-orders', JSON.parse(localStorage.getItem("orderKaro"))).then(response => {
-            let res = JSON.parse(response.data)
-    
-            if (res.success === true) {
-              // alert("OTP Sent Successfully")
-            //    setModalShow(true)
-               dispatch(fetchcart())
-               setShow1(true)
+     if( JSON.parse(localStorage.getItem("orderKaro")).type==="order")
+     {
+      axios.post('/order/create-orders', JSON.parse(localStorage.getItem("orderKaro"))).then(response => {
+        let res = JSON.parse(response.data)
 
-               // addToast("OTP Sent", { appearance: "success", autoDismiss: true });
-               
-    
-            }
-            else {
-              // seterror(res.message)
-            //   addToast(res.message, { appearance: "error", autoDismiss: true });
-            }
-    
-        }).catch((error) => {
-            console.log(error);
-        }).then(() => {
-            console.log("-----always executes");
-        })
+        if (res.success === true) {
+          // alert("OTP Sent Successfully")
+        //    setModalShow(true)
+           dispatch(fetchcart())
+           setShow1(true)
+
+           // addToast("OTP Sent", { appearance: "success", autoDismiss: true });
+           
+
+        }
+        else {
+          // seterror(res.message)
+        //   addToast(res.message, { appearance: "error", autoDismiss: true });
+        }
+
+    }).catch((error) => {
+        console.log(error);
+    }).then(() => {
+        console.log("-----always executes");
+    })
+     }
+     if( JSON.parse(localStorage.getItem("orderKaro")).type==="buynow")
+     {
+      axios.post('/order/buy-now', JSON.parse(localStorage.getItem("orderKaro"))).then(response => {
+        let res = JSON.parse(response.data)
+
+        if (res.success === true) {
+          // alert("OTP Sent Successfully")
+        //    setModalShow(true)
+           dispatch(fetchcart())
+           setShow1(true)
+
+           // addToast("OTP Sent", { appearance: "success", autoDismiss: true });
+           
+
+        }
+        else {
+          // seterror(res.message)
+        //   addToast(res.message, { appearance: "error", autoDismiss: true });
+        }
+
+    }).catch((error) => {
+        console.log(error);
+    }).then(() => {
+        console.log("-----always executes");
+    })
+     }
+     if( JSON.parse(localStorage.getItem("orderKaro")).type==="reorder")
+     {
+      axios.post('/order/re-order', JSON.parse(localStorage.getItem("orderKaro"))).then(response => {
+        let res = JSON.parse(response.data)
+
+        if (res.success === true) {
+          // alert("OTP Sent Successfully")
+        //    setModalShow(true)
+           dispatch(fetchcart())
+           setShow1(true)
+
+           // addToast("OTP Sent", { appearance: "success", autoDismiss: true });
+           
+
+        }
+        else {
+          // seterror(res.message)
+        //   addToast(res.message, { appearance: "error", autoDismiss: true });
+        }
+
+    }).catch((error) => {
+        console.log(error);
+    }).then(() => {
+        console.log("-----always executes");
+    })
+     }
         }, [dispatch]);
 
     return (

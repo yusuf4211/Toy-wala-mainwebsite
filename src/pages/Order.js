@@ -143,7 +143,7 @@ const handleSubmit = (event) => {
   },[dispatch])
   const makePayment=()=>
 {
-getData({amount:CARTDETAIL.total.toFixed(2),email:'abc@gmail.com'})
+getData({amount:CARTDETAIL.total.toFixed(2)})
 }
 function post(details) {
   const form = buildForm(details)
@@ -226,6 +226,7 @@ const getData=(data)=>
     if(paymentmode==="paytm")
     {
       makePayment()
+      obj.type="order"
       localStorage.setItem("orderKaro",JSON.stringify(obj))
       return 0
     }

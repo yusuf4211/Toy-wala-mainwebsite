@@ -25,6 +25,7 @@ const ReOrder = () => {
   const [checked1, setChecked1] = React.useState(true);
   const { LOADADDRESS,CARTITEMS,ORDERID,REORDERITEMS } = useSelector(state => state);
   const [discount, setDiscount] = useState('');
+  const[paymentmode,setpaymentmode]=useState('cod')
 
   const [message, setmessage] = useState('');
   // eslint-disable-next-line
@@ -160,6 +161,83 @@ const handleSubmit = (event) => {
     dispatch(fetchcart())
 
   },[dispatch,ORDERID])
+  const makePayment=()=>
+  {
+  getData({amount:REORDERITEMS.total.toFixed(2)})
+  }
+  function post(details) {
+    const form = buildForm(details)
+    console.log("jdjd",form.form)
+    
+    document.body.appendChild(form)
+    form.submit()
+    form.remove()
+  }
+  function buildForm({ action, params }) {
+      
+    const form = document.createElement('form')
+    form.setAttribute('method', 'post')
+    form.setAttribute('action', action)
+  
+    Object.keys(params).forEach(key => {
+      const input = document.createElement('input')
+      input.setAttribute('type', 'hidden')
+      input.setAttribute('name', key)
+      input.setAttribute('value', stringifyValue(params[key]))
+      form.appendChild(input)
+    })
+  
+    return form
+  }
+  
+  function isDate(val) {
+    // Cross realm comptatible
+    return Object.prototype.toString.call(val) === '[object Date]'
+  }
+  
+  function isObj(val) {
+    return typeof val === 'object'
+  }
+  
+   function stringifyValue(val) {
+    if (isObj(val) && !isDate(val)) {
+      return JSON.stringify(val)
+    } else {
+      return val
+    }
+  }
+  const getData=(data)=>
+  {
+  
+    axios.post('/transaction/create-transaction', data).then(response => {
+      let res = JSON.parse(response.data)
+  
+      if (res.success === true) {
+        // let paytmParams = {
+        //   ...params,
+        //   CHECKSUMHASH: checksum,
+        // };
+        let paytm=res.data
+        paytm.MID="Ganpat24704337507557"
+        var information={
+          action:"https://securegw-stage.paytm.in/order/process",
+          params:  paytm
+        }
+      
+      post(information)
+         
+  
+      }
+      else {
+        // seterror(res.message)
+        addToast(res.message, { appearance: "error", autoDismiss: true });
+      } }).catch((error) => {
+        console.log(error);
+    }).then(() => {
+        console.log("-----always executes");
+    })
+  
+  }
   const orderNow=(event)=>{
     event.preventDefault();
 
@@ -167,7 +245,13 @@ const handleSubmit = (event) => {
     "walletCash":walletcash,
         "voucherCode":discount,
     address:[address,address1]}
-      
+    if(paymentmode==="paytm")
+    {
+      makePayment()
+      obj.type="reorder"
+      localStorage.setItem("orderKaro",JSON.stringify(obj))
+      return 0
+    }
     
       axios.post('/order/re-order', obj).then(response => {
         let res = JSON.parse(response.data)
@@ -642,17 +726,17 @@ const handleSubmit = (event) => {
 
                     <form action>
                       <div className="row mx-0 mb-3">
-                        <div className="custom-radio col-auto mt-2">
+                        <div onClick={()=>setpaymentmode("cod")} className="custom-radio col-auto mt-2">
                           <input className="custom-radio-input" type="radio" name="paymentmode" id="paymentmode1" defaultValue="option1" defaultChecked hidden />
                           <label className="custom-radio-label" htmlFor="paymentmode1">
                             Cash on Delivery
 
                           </label>
                         </div>
-                        <div className="custom-radio col-auto mt-2">
+                        <div  onClick={()=>setpaymentmode("paytm")} className="custom-radio col-auto mt-2">
                           <input className="custom-radio-input" type="radio" name="paymentmode" id="paymentmode2" defaultValue="option2" hidden />
                           <label className="custom-radio-label" htmlFor="paymentmode2">
-                            Credit / Debit Card
+                            Paytm
                           </label>
                         </div>
                       </div>
