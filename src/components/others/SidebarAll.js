@@ -10,6 +10,7 @@ import { ThemeProvider } from '@material-ui/styles';
 import ShopColor from './ShopColorAll'
 import { useToasts } from 'react-toast-notifications';
 import { useHistory } from 'react-router-dom';
+import './sidebar.scss'
 
 const SidebarAll = () => {
   const {
@@ -160,10 +161,12 @@ const SidebarAll = () => {
               </div>
               </div>
             </div>
-            <div style={{ width: '100%', position: 'relative', margin: '0' }} className='row mt-10 pt-4'>
+            <div className='sidebar-widget mt-4'>
             <p className="text-dark font-weight-medium mb-0 py-2 text-uppercase">Price range</p>
+
+            <div style={{ width: '100%', position: 'relative', margin: '0' }} className='row mt-10 pt-4'>
           {/* <h5 style={{ display: 'block', width: '100%', marginBottom: '14px', fontSize: '16px', fontWeight: '500', color: '#333', marginTop: "20px" }}>Price Filter</h5> */}
-          <div className='col-md-5' style={{ padding: '0', marginRight: '10px' }}>
+          <div className='col-md-3' style={{ padding: '0', marginRight: '10px' }}>
             <input
               type='number'
               className='price_filter'
@@ -183,7 +186,7 @@ const SidebarAll = () => {
               required
             />
           </div>
-          <div className='col-md-5' style={{ padding: '0', marginRight: '10px' }}>
+          <div className='col-md-3' style={{ padding: '0', marginRight: '10px' }}>
             <input
               type='number'
               className='price_filter'
@@ -191,7 +194,40 @@ const SidebarAll = () => {
               min='1'
               max='10000'
               value={higherprice}
-              onChange={(e) => setHigherPrice(e.target.value)}
+              onChange={(e) => {setHigherPrice(e.target.value)
+                if(e.target.value===''||lowerprice===''||lowerprice==null)
+                {
+                  addToast('Please Enter Price Range', {
+                    appearance: 'warning',
+                    autoDismiss: true,
+                  });
+                  return 0
+                }
+                dispatch(allhigherprice(e.target.value))
+                dispatch(alllowerprice(lowerprice===""?0:lowerprice))
+                if(PAGINATIONALL===3)
+                {
+                  dispatch(sortallproductpagination())
+                }
+                else
+                dispatch(allproduct())
+                let searchParams = new URLSearchParams(window.location.search);
+                searchParams.set('lowerprice', lowerprice===""?0:lowerprice);
+                searchParams.set('higherprice', e.target.value);
+
+                        let newurl = window.location.protocol + "//" + window.location.host + window.location.pathname + '?' + searchParams.toString();
+                        window.history.pushState({path: newurl}, '', newurl);
+            window.history.pushState({path:newurl},'',newurl);
+                // dispatch(
+                //   allproduct(
+                //     lowerprice===""?0:lowerprice,
+                //    higherprice===""?1000000000:higherprice
+                //   )
+                // )
+                
+              
+              
+              }}
               // onBlur={() =>
               //   dispatch(
               //     allpricefilter(
@@ -202,7 +238,7 @@ const SidebarAll = () => {
               // }
               onKeyPress={event => {
                 if (event.key === 'Enter') {
-                  if(higherprice===''||lowerprice==='')
+                  if(higherprice===''||lowerprice===''||lowerprice===null||higherprice===null)
                   {
                     addToast('Please Enter Price Range', {
                       appearance: 'warning',
@@ -237,9 +273,37 @@ const SidebarAll = () => {
               required
             />
           </div>
-        
+          <div style={{marginLeft:"18px"}} className="col-md-2">
+<img onClick={()=>{
+              const queryParams = new URLSearchParams(window.location.search)
+
+              if (queryParams.has('higherprice')) {
+                // setError('There was a problem.')
+                queryParams.delete('higherprice')
+                queryParams.delete('lowerprice')
+
+                history.replace({
+                  search: queryParams.toString(),
+                })
+              }
+            setHigherPrice("")
+            setLowerPrice("")
+            dispatch(allhigherprice(1000000000))
+            dispatch(alllowerprice( 0))
+            if(PAGINATIONALL===3)
+            {
+              dispatch(sortallproductpagination())
+            }   
+            else                              
+            dispatch(allproduct())  
+          }} src={"/assets/images/price.png"} alt="rohan">
+
+</img>
+</div>
         </div>
-        <div className="pt-1">
+      </div>
+      
+        {/* <div className="pt-1">
         <button style={{width:window.innerWidth<1442?"48%":"45%",borderRadius:"6px",marginLeft:window.innerWidth<1442?"-0px":"-1px", marginRight:'5px',backgroundColor:"#ffffff","borderColor": "#e56c25",color: "#e56c25"}}
           onClick={()=>{
             if(higherprice===''||lowerprice==='')
@@ -289,7 +353,9 @@ const SidebarAll = () => {
             else                              
             dispatch(allproduct())  
           }}>Clear</button>
-        </div>
+        </div> */}
+
+
 {/*        
             <div className="pt-4">
               <p className="text-dark font-weight-medium mb-0 py-2 text-uppercase">Price range</p>
