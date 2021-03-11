@@ -221,15 +221,18 @@ const getData=(data)=>
   const orderNow=(event)=>{
     event.preventDefault();
 
-    let obj = {address:[address,address1],walletCash:false,voucherCode:discount}
+    let obj = {address:[address,address1],walletCash:false,voucherCode:discount,paymentType:"cod"}
       
     if(paymentmode==="paytm")
     {
       makePayment()
       obj.type="order"
+      obj.paymentType="online"
       localStorage.setItem("orderKaro",JSON.stringify(obj))
       return 0
     }
+    localStorage.removeItem("orderKaro")
+
       axios.post('/order/create-orders', obj).then(response => {
         let res = JSON.parse(response.data)
 

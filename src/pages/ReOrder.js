@@ -244,15 +244,19 @@ const handleSubmit = (event) => {
     let obj = { "orderId":ORDERID,
     "walletCash":walletcash,
         "voucherCode":discount,
-    address:[address,address1]}
+    address:[address,address1],
+  paymentType:"cod"}
     if(paymentmode==="paytm")
     {
       makePayment()
       obj.type="reorder"
+      obj.paymentType="online"
+
       localStorage.setItem("orderKaro",JSON.stringify(obj))
       return 0
     }
-    
+    localStorage.removeItem("orderKaro")
+
       axios.post('/order/re-order', obj).then(response => {
         let res = JSON.parse(response.data)
 

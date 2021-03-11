@@ -226,15 +226,20 @@ const handleSubmit = (event) => {
     let obj = {productId:SLUGBUYNOW,address:[address,address1],
       walletCash:false,
       voucherCode:discount,
-    quantity:QUANTITYBUYNOW}
+    quantity:QUANTITYBUYNOW,
+  paymentType:"cod"}
       
     if(paymentmode==="paytm")
     {
       makePayment()
       obj.type="buynow"
+      obj.paymentType="online"
+
       localStorage.setItem("orderKaro",JSON.stringify(obj))
       return 0
     }
+    localStorage.removeItem("orderKaro")
+
       axios.post('/order/buy-now', obj).then(response => {
         let res = JSON.parse(response.data)
 
