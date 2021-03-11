@@ -912,7 +912,7 @@ export function blockbusteroffers() {
       "field":"max",
       
       "sortBy":{
-        "type":"offer",
+        "type":"discount",
         "order":-1
       }
       }
