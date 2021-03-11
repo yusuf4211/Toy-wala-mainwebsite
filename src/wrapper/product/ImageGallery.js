@@ -1,83 +1,90 @@
-import React,{useEffect} from 'react';
-import loadjs from 'loadjs';
+import React,{useEffect,useState} from 'react';
 import '../../style/css/custom.css';
 import '../../style/css/plugins.css'
 
+import ReactImageVideoLightbox from './index.js';
 const ImageGallery = ({product}) => {
-  const [show, setShow] = React.useState(false)
-
+  const [show, setShow] = React.useState(true)
+  const[data,setdata]=useState([])
+console.log("Dd",product)
   useEffect(()=>{
-      
-    loadjs('/assets/js/jquery.min.js', function() {
-    
-    
-        loadjs('/assets/plugins/slick/slick.min.js', function() {
-          // loadjs('/assets/js/header.js', function() {
-            loadjs('/assets/js/product.js', function() {
-              // setTimeout(function(){ setShow(true) }, 2000);
+      if(product!==undefined)
+      {
+        if(product.length===1)
+        {
+          setdata([
+            { url: product[0].url, type: 'photo', altTag: 'some image' },
+           
+            { url: 'https://www.youtube.com/embed/ScMzIvxBSi4', type: 'video', altTag: 'some other video' }
+        ]) 
+        }
+        if(product.length===2)
+        {
+          setdata([
+            { url: product[0].url, type: 'photo', altTag: 'some image' },
+            { url: product[1].url, type: 'photo', altTag: 'some video' },
+            { url: 'https://www.youtube.com/embed/ScMzIvxBSi4', type: 'video', altTag: 'some other video' }
+        ])
+        }
+        if(product.length===3){
+          setdata([
+            { url: product[0].url, type: 'photo', altTag: 'some image' },
+            { url: product[1].url, type: 'photo', altTag: 'some video' },
+            { url: product[2].url, type: 'photo', altTag: 'some other image' },
+            { url: 'https://www.youtube.com/embed/ScMzIvxBSi4', type: 'video', altTag: 'some other video' }
+        ])
+        }
+        if(product.length===4)
+        {
+          setdata([
+            { url: product[0].url, type: 'photo', altTag: 'some image' },
+            { url: product[1].url, type: 'photo', altTag: 'some video' },
+            { url: product[2].url, type: 'photo', altTag: 'some other image' },
+            { url: product[3].url, type: 'photo', altTag: 'some other image' },
 
-              setShow(true)
-            });
-          // });  
+            { url: 'https://www.youtube.com/embed/ScMzIvxBSi4', type: 'video', altTag: 'some other video' }
+        ])
+        }
+        if(product.length===5)
+        {
+          setdata([
+            { url: product[0].url, type: 'photo', altTag: 'some image' },
+            { url: product[1].url, type: 'photo', altTag: 'some video' },
+            { url: product[2].url, type: 'photo', altTag: 'some other image' },
+            { url: product[3].url, type: 'photo', altTag: 'some other image' },
 
- })
- });
+            { url: product[4].url, type: 'photo', altTag: 'some other image' },
+
+            { url: 'https://www.youtube.com/embed/ScMzIvxBSi4', type: 'video', altTag: 'some other video' }
+        ])
+        }
+     
+      setShow(true)
+      }
+
+              // setShow(true)
+            
+            
+
+
+ 
   },[product])
    
     return (
        
      <>
       {show===true?(<div className="col-lg-5 pt-3">
-        <div className="product-item-show">
-          <div className="card product product-simple">
-            <div className="product-simple-top shadow-none">
-              <div className="product-item-view" id="product-item-view">
-                <div>
-                  <div className="d-flex justify-content-end">
-                    <button type="button" className="btn" data-toggle="modal" data-target="#product-item-show-modal">
-                      <span className="sprite-icon icon-full-screen w-30p" />
-                    </button>
-                  </div>
-                  <div className="img-holer">
-                    <img src={product[0]? product[0].url:"/assets/images/no-image.jpg"} alt="" className="img-fluid w-100" style={{height:'300px'}} />
-                  </div>
-                </div>
-              </div>
-              <div className="product-item-images">
+      
+      <ReactImageVideoLightbox
+        data={data}
+        startIndex={0}
+        // showResourceCount={true}
+        // onCloseCallback={this.callbackFunction} 
+        />
 
 
-              {product && product.length > 0
-                ? product.map((value, index) => {
-                 
-                  return (
-                    <div className="product-item-images-holer">
-                      <img src={value.url} alt="" className="img-fluid w-100" style={{height:'100px'}} />
-                    </div>
-                        )
-                      })
-                      : (    <div>
-                                  <img src="/assets/images/no-image.jpg" alt="" className="img-fluid" />
-                                </div>    )}
-
-
-
-
-                {/* <div className="product-item-images-holer">
-                  <img src="/assets/images/product/product4.jpg" alt="" className="img-fluid w-100" />
-                </div>
-                <div className="product-item-images-holer">
-                  <img src="/assets/images/product/product4.jpg" alt="" className="img-fluid w-100" />
-                </div>
-                <div className="product-item-images-holer">
-                  <img src="/assets/images/product/product5.jpg" alt="" className="img-fluid w-100" />
-                </div>
-                <div className="product-item-images-holer">
-                  <img src="/assets/images/product/product5.jpg" alt="" className="img-fluid w-100" />
-                </div> */}
-              </div>
-            </div>
-          </div>
-        </div>
+          
+        
 
 
 

@@ -62,12 +62,12 @@ const ProductSimilar = ({ product }) => {
           <div className="row section-heading text-center justify-content-center">
             <h2 className="main-heading">Similar Toys</h2>
           </div>
-          {show===false?(  <div className='flone-preloader-wrapper'>
+          {/* {show===false?(  <div className='flone-preloader-wrapper'>
             <div className='flone-preloader'>
               <span></span>
               <span></span>
             </div>
-          </div>):(null)}
+          </div>):(null)} */}
           <div style={{ display: show ? "" : "none" }} className="product-items-carousel">
             {product && product.length > 0
               ? product.map((value, index) => {

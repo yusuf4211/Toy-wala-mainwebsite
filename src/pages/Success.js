@@ -24,6 +24,7 @@ const Success = () => {
       }),
     );
   }
+  const[show,setShow]=useState(false)
   const [show1, setShow1] = useState(false);
   const handleClose1 = () => {setShow1(false)
     handleClick()};
@@ -37,6 +38,7 @@ const Success = () => {
         if (res.success === true) {
           // alert("OTP Sent Successfully")
         //    setModalShow(true)
+        setShow(true)
            dispatch(fetchcart())
            setShow1(true)
 
@@ -63,6 +65,8 @@ const Success = () => {
         if (res.success === true) {
           // alert("OTP Sent Successfully")
         //    setModalShow(true)
+        setShow(true)
+
            dispatch(fetchcart())
            setShow1(true)
 
@@ -89,6 +93,8 @@ const Success = () => {
         if (res.success === true) {
           // alert("OTP Sent Successfully")
         //    setModalShow(true)
+        setShow(true)
+
            dispatch(fetchcart())
            setShow1(true)
 
@@ -123,11 +129,36 @@ const Success = () => {
           </div>
         </div>
       </div>
+      {show===false?(<div className='flone-preloader-wrapper'>
+      <span className="mr-20" style={{  "position":"absolute",
+    "height": window.innerHeight ,
+    "width": window.innerWidth,
+
+    "left":"50%",
+    // "top":"50%",
+    "marginTop":"50px" ,
+    "marginLeft":- (window.innerHeight/3) }}>Please Do Not Reload or Navigate From this page</span>
+      <span style={{  "position":"absolute",
+    "height": window.innerHeight ,
+    "width": window.innerWidth,
+
+    "left":"50%",
+    // "top":"50%",
+    "marginTop":"30px" ,
+    "marginLeft":- window.innerHeight/3 }}>Please Wait While We Process  Your Order</span>
+
+            <div className='flone-preloader'>
+              <span></span>
+              <span></span>
+            </div>
+          </div>):null}
       <NavLink
                     to="/my-account"
                   
                     className="nav-link"
                   >    <button   onClick={()=>{
+                    localStorage.removeItem("orderKaro")
+
                     dispatch(ActiveAccount('myOrder'))
                     setShow1(false)
                  }} ref={myRefname} style={{display:"none"}}  className="btn-style px-5">Next</button>
@@ -153,6 +184,8 @@ const Success = () => {
           <Link to="/my-account">
              <button 
               onClick={()=>{
+                localStorage.removeItem("orderKaro")
+
                 dispatch(ActiveAccount('myOrder'))
                 setShow1(false)
              }}
