@@ -120,7 +120,6 @@ const Sidebar = () => {
             </div>
           </div>
           <div className="sidebar-filter-body">
-            <div className="pt-3 product-categories">
             
             <div className="pt-3">
               <p className="text-dark font-weight-medium mb-0 py-2 text-uppercase pb-3 mt-2">{CATSLUG}</p>
@@ -175,7 +174,6 @@ const Sidebar = () => {
           
 
 
-            </div>
 
 
 
@@ -183,7 +181,7 @@ const Sidebar = () => {
 
 
 
-            <div style={{ width: '100%', position: 'relative', margin: '0' }} className='row mt-10 pt-4'>
+            <div style={{ width: '100%', position: 'relative', marginLeft: '15px' }} className='row mt-10 pt-4'>
             <p className="text-dark font-weight-medium mb-0 py-2 text-uppercase">Price range</p>
           {/* <h5 style={{ display: 'block', width: '100%', marginBottom: '14px', fontSize: '16px', fontWeight: '500', color: '#333', marginTop: "20px" }}>Price Filter</h5> */}
           <div className="row mb-1">
@@ -255,7 +253,7 @@ const Sidebar = () => {
 
         </div>
 <div>
-<button style={{width:window.innerWidth<1442?"50%":"45%",marginLeft:window.innerWidth<1442?"-14px":"-15px",borderRadius:"6px", marginRight:window.innerWidth<1442?'5px':'5px',backgroundColor:"#ffffff","borderColor": "#e56c25",color: "#e56c25"}} onClick={()=>{
+<button style={{width:window.innerWidth<1442?"50%":"45%",marginLeft:window.innerWidth<1442?"1px":"0px",borderRadius:"6px", marginRight:window.innerWidth<1442?'5px':'5px',backgroundColor:"#ffffff","borderColor": "#e56c25",color: "#e56c25"}} onClick={()=>{
             if(higherprices===''||lowerprices==='')
             {
               addToast('Please Enter Price Range', {
