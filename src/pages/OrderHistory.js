@@ -166,7 +166,12 @@ confirmAlert({
                                           <span className="isCancelled">Cancelled</span> 
                                           :
                                             (value.isDelivered===true ?
-                                            <span className="isDelivered">Delivered</span>
+                                              <>
+                                            <div className="isDelivered">Delivered</div>
+                                            <div  onClick={()=>{
+                window.location.href=value.invoiceLink
+            }} className="cancel-button btn-primary mt-4">Download Invoice</div>
+                                            </>
                                             :
                                             (value.isShipped ===true ?
                                               <span className="isShipped">Shipped</span>
