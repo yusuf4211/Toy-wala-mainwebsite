@@ -73,8 +73,10 @@ console.log("Dd",product)
     return (
        
      <>
-      {show===true?(<div className="col-lg-5 pt-3">
-      
+      {show===true?(<div 
+      style={{height:window.innerWidth<=1000?"50vh":"75vh"}}  
+       className="col-lg-5 pt-3 product-simple-top">
+      <div >
       <ReactImageVideoLightbox
         data={data}
         startIndex={0}
@@ -88,23 +90,7 @@ console.log("Dd",product)
 
 
 
-                  <div className="modal fade" id="product-item-show-modal" tabIndex={-1} role="dialog" aria-labelledby="product-item-show-modalTitle" aria-hidden="true">
-                  <div className="modal-dialog modal-lg modal-dialog-centered" role="document">
-                    <div className="modal-content">
-                      <div className="modal-header bg-light-primary">
-                        {/* <h5 className="modal-title" id="product-item-show-modalTitle">Modal title</h5> */}
-                        <button type="button" className="close" data-dismiss="modal" aria-label="Close">
-                          <span className="text-warning fa" aria-hidden="true">×</span>
-                        </button>
-                      </div>
-                      <div className="modal-body bg-light-primary">
-                        <div className="img-holder">
-                          <img src alt="product-img" id="product-item-show-large" className="img-fluid w-100" />
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
+                 </div>
 
 
 
