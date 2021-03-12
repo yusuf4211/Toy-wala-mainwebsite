@@ -286,7 +286,7 @@ class ReactImageVideoLightbox extends React.Component {
                     flexDirection: 'row',
                     height: '100%',
                     width: '100%',
-                    backgroundColor: 'rgba(0,0,0,1)'
+                    backgroundColor: '#fff'
                 }}>
 
                 {
@@ -310,7 +310,7 @@ class ReactImageVideoLightbox extends React.Component {
                         top: '0px',
                         right: '0px',
                         padding: '10px',
-                        color: '#FFFFFF',
+                        color: '#fff',
                         cursor: 'pointer',
                         fontSize: `${this.state.iconSize * 0.8}px`
                     }}
@@ -322,7 +322,7 @@ class ReactImageVideoLightbox extends React.Component {
                       position: 'absolute',
                       left: '0px',
                       zIndex: 1,
-                      color: '#FFFFFF',
+                      color: '#e56c25',
                       cursor: 'pointer',
                       fontSize: `${this.state.iconSize}px`
                   }}
@@ -337,7 +337,7 @@ class ReactImageVideoLightbox extends React.Component {
                         position: 'absolute',
                         right: '0px',
                         zIndex: 1,
-                        color: '#FFFFFF',
+                        color: '#e56c25',
                         cursor: 'pointer',
                         fontSize: `${this.state.iconSize}px`
                     }}
