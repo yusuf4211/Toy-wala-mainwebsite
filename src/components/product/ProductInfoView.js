@@ -62,7 +62,7 @@ const ProductInfoView = () => {
     return (
       <div className="col-lg-7 p-lg-5 p-4">
       <div className="product-view-details">
-        <h5 className="product-name text-capitalize" id="product-name">
+        <h5 style={{marginTop:window.innerWidth<=1000?"":"-48px"}} className="product-name text-capitalize" id="product-name">
             {PRODUCTBYSLUG!==null?(PRODUCTBYSLUG.catalogueName):""}
         </h5>
         <p className="text-gray">By Toyvala</p><br/>

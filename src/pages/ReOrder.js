@@ -63,7 +63,17 @@ const ReOrder = () => {
 };
 const handleSubmit = (event) => {
   event.preventDefault();
-  let obj = {voucherTitle:discount}
+  let catarray=[]
+  let productarray=[]
+  console.log("order",orders)
+  for(let i=0;i<orders.products.length;i++)
+  {
+    catarray.push(orders.products[i].productId.productCatalogue.category.cat._id)
+    productarray.push(orders.products[i].productId._id)
+  }
+  let obj = {voucherTitle:discount,
+  category:catarray,
+product:productarray}
       
     
   axios.post('/vouchers/validate-voucher', obj).then(response => {

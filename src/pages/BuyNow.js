@@ -34,7 +34,16 @@ const BuyNow = () => {
 };
 const handleSubmit = (event) => {
   event.preventDefault();
-  let obj = {voucherTitle:discount}
+  let catarray=[]
+  let productarray=[]
+  for(let i=0;i<BUYNOWDETAILS.length;i++)
+  {
+    catarray.push(BUYNOWDETAILS[i].productCatalogue.category.cat._id)
+    productarray.push(BUYNOWDETAILS[i]._id)
+  }
+  let obj = {voucherTitle:discount,
+  category:catarray,
+product:productarray}
       
     
   axios.post('/vouchers/validate-voucher', obj).then(response => {
