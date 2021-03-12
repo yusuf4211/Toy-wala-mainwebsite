@@ -57,7 +57,7 @@ const ProductDetails = () => {
             <div className="row">
            
          {show===true?(
-           <ImageGallery product={PRODUCTBYSLUG.selectedVariant && PRODUCTBYSLUG.selectedVariant.imageUrls.length>0 ? PRODUCTBYSLUG.selectedVariant.imageUrls : PRODUCTBYSLUG.productCatalogue.imageUrls}/>
+           <ImageGallery youtube={PRODUCTBYSLUG.selectedVariant && PRODUCTBYSLUG.selectedVariant.imageUrls.length>0 ? PRODUCTBYSLUG.selectedVariant.youtubeUrl : PRODUCTBYSLUG.productCatalogue.youtubeUrl} product={PRODUCTBYSLUG.selectedVariant && PRODUCTBYSLUG.selectedVariant.imageUrls.length>0 ? PRODUCTBYSLUG.selectedVariant.imageUrls : PRODUCTBYSLUG.productCatalogue.imageUrls}/>
            ):null} 
              <ProductInfoView/>
       
