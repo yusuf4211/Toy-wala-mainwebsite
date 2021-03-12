@@ -3,7 +3,7 @@ import '../../style/css/custom.css';
 import '../../style/css/plugins.css'
 
 import ReactImageVideoLightbox from './index.js';
-const ImageGallery = ({product}) => {
+const ImageGallery = ({product,youtube}) => {
   const [show, setShow] = React.useState(true)
   const[data,setdata]=useState([])
 console.log("Dd",product)
@@ -12,51 +12,108 @@ console.log("Dd",product)
       {
         if(product.length===1)
         {
-          setdata([
-            { url: product[0].url, type: 'photo', altTag: 'some image' },
-           
-            { url: 'https://www.youtube.com/embed/ScMzIvxBSi4', type: 'video', altTag: 'some other video' }
-        ]) 
+          console.log("yoruru",youtube)
+          if(youtube!==""&&youtube!==null)
+          {
+            setdata([
+              { url: product[0].url, type: 'photo', altTag: 'some image' },
+             
+              { url: youtube, type: 'video', altTag: 'some other video' }
+          ]) 
+          }
+          else{
+            setdata([
+              { url: product[0].url, type: 'photo', altTag: 'some image' }          ]) 
+          }
+        
         }
         if(product.length===2)
         {
-          setdata([
-            { url: product[0].url, type: 'photo', altTag: 'some image' },
-            { url: product[1].url, type: 'photo', altTag: 'some video' },
-            { url: 'https://www.youtube.com/embed/ScMzIvxBSi4', type: 'video', altTag: 'some other video' }
-        ])
+          if(youtube!==""&&youtube!==null)
+          {
+            setdata([
+              { url: product[0].url, type: 'photo', altTag: 'some image' },
+              { url: product[1].url, type: 'photo', altTag: 'some video' },
+              { url: youtube, type: 'video', altTag: 'some other video' }
+          ])
+          }
+          else{
+            setdata([
+              { url: product[0].url, type: 'photo', altTag: 'some image' },
+              { url: product[1].url, type: 'photo', altTag: 'some video' },
+          ])
+          }
         }
         if(product.length===3){
-          setdata([
-            { url: product[0].url, type: 'photo', altTag: 'some image' },
-            { url: product[1].url, type: 'photo', altTag: 'some video' },
-            { url: product[2].url, type: 'photo', altTag: 'some other image' },
-            { url: 'https://www.youtube.com/embed/ScMzIvxBSi4', type: 'video', altTag: 'some other video' }
-        ])
+          if(youtube!==""&&youtube!==null)
+          {
+            setdata([
+              { url: product[0].url, type: 'photo', altTag: 'some image' },
+              { url: product[1].url, type: 'photo', altTag: 'some video' },
+              { url: product[2].url, type: 'photo', altTag: 'some other image' },
+              { url: youtube, type: 'video', altTag: 'some other video' }
+          ])
+          }
+          else{
+            setdata([
+              { url: product[0].url, type: 'photo', altTag: 'some image' },
+              { url: product[1].url, type: 'photo', altTag: 'some video' },
+              { url: product[2].url, type: 'photo', altTag: 'some other image' },
+          ])
+          }
+       
         }
         if(product.length===4)
         {
-          setdata([
-            { url: product[0].url, type: 'photo', altTag: 'some image' },
-            { url: product[1].url, type: 'photo', altTag: 'some video' },
-            { url: product[2].url, type: 'photo', altTag: 'some other image' },
-            { url: product[3].url, type: 'photo', altTag: 'some other image' },
-
-            { url: 'https://www.youtube.com/embed/ScMzIvxBSi4', type: 'video', altTag: 'some other video' }
-        ])
+          if(youtube!==""&&youtube!==null)
+          {
+            setdata([
+              { url: product[0].url, type: 'photo', altTag: 'some image' },
+              { url: product[1].url, type: 'photo', altTag: 'some video' },
+              { url: product[2].url, type: 'photo', altTag: 'some other image' },
+              { url: product[3].url, type: 'photo', altTag: 'some other image' },
+  
+              { url: youtube, type: 'video', altTag: 'some other video' }
+          ])
+          }
+          else{
+            setdata([
+              { url: product[0].url, type: 'photo', altTag: 'some image' },
+              { url: product[1].url, type: 'photo', altTag: 'some video' },
+              { url: product[2].url, type: 'photo', altTag: 'some other image' },
+              { url: product[3].url, type: 'photo', altTag: 'some other image' },
+  
+          ])
+          }
+        
         }
         if(product.length===5)
         {
-          setdata([
-            { url: product[0].url, type: 'photo', altTag: 'some image' },
-            { url: product[1].url, type: 'photo', altTag: 'some video' },
-            { url: product[2].url, type: 'photo', altTag: 'some other image' },
-            { url: product[3].url, type: 'photo', altTag: 'some other image' },
-
-            { url: product[4].url, type: 'photo', altTag: 'some other image' },
-
-            { url: 'https://www.youtube.com/embed/ScMzIvxBSi4', type: 'video', altTag: 'some other video' }
-        ])
+          if(youtube!==""&&youtube!==null)
+          {
+            setdata([
+              { url: product[0].url, type: 'photo', altTag: 'some image' },
+              { url: product[1].url, type: 'photo', altTag: 'some video' },
+              { url: product[2].url, type: 'photo', altTag: 'some other image' },
+              { url: product[3].url, type: 'photo', altTag: 'some other image' },
+  
+              { url: product[4].url, type: 'photo', altTag: 'some other image' },
+  
+              { url: youtube, type: 'video', altTag: 'some other video' }
+          ])
+          }
+          else{
+            setdata([
+              { url: product[0].url, type: 'photo', altTag: 'some image' },
+              { url: product[1].url, type: 'photo', altTag: 'some video' },
+              { url: product[2].url, type: 'photo', altTag: 'some other image' },
+              { url: product[3].url, type: 'photo', altTag: 'some other image' },
+  
+              { url: product[4].url, type: 'photo', altTag: 'some other image' },
+  
+          ])
+          }
+         
         }
      
       setShow(true)
@@ -68,7 +125,7 @@ console.log("Dd",product)
 
 
  
-  },[product])
+  },[product,youtube])
    
     return (
        
