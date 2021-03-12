@@ -74,7 +74,7 @@ console.log("Dd",product)
        
      <>
       {show===true?(<div 
-      style={{height:window.innerWidth<=1000?"50vh":"75vh"}}  
+      style={{height:window.innerWidth<=1000?"50vh":"67.5vh"}}  
        className="col-lg-5 pt-3 product-simple-top">
       <div >
       <ReactImageVideoLightbox
