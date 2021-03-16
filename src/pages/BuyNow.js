@@ -702,7 +702,7 @@ product:productarray}
                           <form onSubmit={handleSubmit}>
                             <input  onChange={handleChange('discount')} type="text" className="form-control bg-none" placeholder="Type Coupon Code" aria-describedby="basic-addon1" />
                             <div className="input-group-append">
-                              <button type='submit' className="input-group-text font-weight-medium bg-none text-warning save-details">Apply</button>
+                              <button  type='submit' className="input-group-text font-weight-medium bg-none text-warning save-details">Apply</button>
                             </div>
                             </form>
                             <p>{message}</p>
