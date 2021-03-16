@@ -39,10 +39,12 @@ const handleSubmit = (event) => {
   for(let i=0;i<CARTITEMS.length;i++)
   {
     catarray.push(CARTITEMS[i].productCatalogue.category.cat._id)
-    productarray.push(CARTITEMS[i]._id)
+    productarray.push(CARTITEMS[i].productCatalogue._id,
+     )
   }
   let obj = {voucherTitle:discount,
   category:catarray,
+  amount:CARTDETAIL.total.toFixed(2),
 product:productarray}
       
     
