@@ -2,6 +2,7 @@ import React, { useState,useRef}   from 'react';
 import '../../style/css/plugins.css'
 
 import { useToasts } from 'react-toast-notifications';
+import {Link} from 'react-router-dom';
 
 import '../../style/css/custom.css';
 import '../../style/css/product.scss';
@@ -10,9 +11,10 @@ import { useSelector,useDispatch } from "react-redux";
 import {deletewishlist} from '../../actions/wishlist'
 import {addcart,fetchbuynowslug,fetchbuynowquantity,buynowcart} from '../../actions/cart';
 import {Redirect} from 'react-router-dom';
+import {productdetail,similarproduct} from '../../actions/product'
 
 const ProductInfoView = () => {
-  const { PRODUCTBYSLUG,authenticated,WISHLIST} = useSelector(state => state);
+  const { PRODUCTBYSLUG,authenticated,WISHLIST,AVAILABLEVARIANTS} = useSelector(state => state);
   const [quantityCount, setQuantityCount] = useState(1);
   const [redirect, setRedirect] = useState(false);
   const myRefname = useRef(null);
@@ -72,9 +74,9 @@ const ProductInfoView = () => {
           <small>(you save ₹{PRODUCTBYSLUG!==null?(PRODUCTBYSLUG.mrp-PRODUCTBYSLUG.price):""}) </small>
         </p>
 
-            <div>
-                <p class="mb-2">variants</p>
-                <small> {PRODUCTBYSLUG!==null&&PRODUCTBYSLUG.selectedVariant.variant[0]?PRODUCTBYSLUG.selectedVariant.variant[0].parentVariant.variantName:""}
+            <div class="mt-4">
+                <p class="mb-2">Variants</p>
+                {/* <small> {PRODUCTBYSLUG!==null&&PRODUCTBYSLUG.selectedVariant.variant[0]?PRODUCTBYSLUG.selectedVariant.variant[0].parentVariant.variantName:""}
                     {PRODUCTBYSLUG.selectedVariant.variant[0]?"-":""}
                 {PRODUCTBYSLUG.selectedVariant.variant[0]?PRODUCTBYSLUG.selectedVariant.variant[0].value:""}</small><br></br>
                 <small>{PRODUCTBYSLUG.selectedVariant.variant[1]?" "+PRODUCTBYSLUG.selectedVariant.variant[1].parentVariant.variantName:""}
@@ -82,22 +84,67 @@ const ProductInfoView = () => {
                 {PRODUCTBYSLUG.selectedVariant.variant[1]?PRODUCTBYSLUG.selectedVariant.variant[1].value:""}</small>{PRODUCTBYSLUG.selectedVariant.variant[1]?(<br></br>):null}
                <small> {PRODUCTBYSLUG.selectedVariant.variant[2]?" "+PRODUCTBYSLUG.selectedVariant.variant[2].parentVariant.variantName:""}
                 {PRODUCTBYSLUG.selectedVariant.variant[2]?"-":""}
-                {PRODUCTBYSLUG.selectedVariant.variant[2]?PRODUCTBYSLUG.selectedVariant.variant[2].value:""}</small>{PRODUCTBYSLUG.selectedVariant.variant[2]?(<br></br>):null}
+                {PRODUCTBYSLUG.selectedVariant.variant[2]?PRODUCTBYSLUG.selectedVariant.variant[2].value:""}</small>{PRODUCTBYSLUG.selectedVariant.variant[2]?(<br></br>):null} */}
             </div>
        
+            {AVAILABLEVARIANTS && AVAILABLEVARIANTS.length > 0
+          ? AVAILABLEVARIANTS.map((value, index) => {
+            console.log("array Array 1----->",value);
+            if (index === 10000) {
+              return (
+                <p>Select Value</p>
+              );
+            }
+            else {
+              return (
+               <>
+                 <Link to={{ pathname: process.env.PUBLIC_URL + "/product-details/" + value.slug }}>                                 
+
+                <span  onClick={()=>{
+                                    dispatch(productdetail(null))
+                                    dispatch(similarproduct([]))
+                                   }} style={{
+                   height: "60px",
+                   width: "40px",
+                   paddingLeft:"10px",
+                   marginTop:"10px",
+                   paddingRight:"10px",
+                   paddingTop:"6px",
+                   paddingBottom:"6px",
+                   fontSize:"12px",
+                  //  fontFamily: "auto",
+                   whiteSpace: "nowrap",
+                  //  textTransform: "capitalize",
+                   cursor: "pointer",
+                   textAlign: "center",
+                   marginBottom: "30px",
+                   marginRight: "5px",
+                   border: PRODUCTBYSLUG.slug===value.slug ? ("2px solid #e56c25") : "1px solid rgb(0, 0, 0,0.7)"
+                }}>
+                  {value.selectedVariant.variant[0]?(value.selectedVariant.variant[0].parentVariant.variantName):null}
+                  {value.selectedVariant.variant[0]?("-"):null}
+                  {value.selectedVariant.variant[0]?(value.selectedVariant.variant[0].value):null}
+                
+                  {value.selectedVariant.variant[1]?(","):null}
+                  {value.selectedVariant.variant[1]?(value.selectedVariant.variant[1].parentVariant.variantName):null}
+                  {value.selectedVariant.variant[1]?("-"):null}
+                  {value.selectedVariant.variant[1]?(value.selectedVariant.variant[1].value):null}
+                  {value.selectedVariant.variant[2]?",":null}
+
+                  {value.selectedVariant.variant[2]?(value.selectedVariant.variant[2].parentVariant.variantName):null}
+                  {value.selectedVariant.variant[2]?("-"):null}
+                  {value.selectedVariant.variant[2]?(value.selectedVariant.variant[2].value):null}
+                  </span>
+                </Link>
+                </>
+              );
+            }
+          })
+          : null}
+
+
        
-       
-       {/* <div>
-                 <p class="mb-2">Available Sizes</p>
-                <div class="btn-group-toggle custom-radio-btn" data-toggle="buttons">
-                  <label class="btn">
-                    <input type="radio" name="options" id="option1" autocomplete="off" checked/> 5 Kg
-                  </label>
-                  <label class="btn">
-                    <input type="radio" name="options" id="option2" autocomplete="off"/> 10 Kg
-                  </label>
-                </div>
-              </div> */}
+   
 
               <div className='pro-details-quality'>
           <div className='cart-plus-minus'>

@@ -42,13 +42,22 @@ import {
   PAGINATIONCASEALL,
   AGEGROUP,
   AGEGROUPSEARCH,
-  AGEGROUPALL
+  AGEGROUPALL,
+  VARIANTAVAILABLE
 } from '../constants/types';
 
 export function GLOBALTITLE(state = null, action) {
   switch (action.type) {
     case SEARCHGLOBALTITLE:
       return action.global;
+    default:
+      return state;
+  }
+}
+export function AVAILABLEVARIANTS(state = [], action) {
+  switch (action.type) {
+    case VARIANTAVAILABLE:
+      return action.product;
     default:
       return state;
   }

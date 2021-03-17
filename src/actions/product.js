@@ -43,7 +43,8 @@ import {
   PAGINATIONCASEALL,
   AGEGROUP,
   AGEGROUPSEARCH,
-  AGEGROUPALL
+  AGEGROUPALL,
+  VARIANTAVAILABLE
 } from '../constants/types';
 import { SUB_CATEGORY_URL,BRAND_URL,PRODUCT_URL,PRODUCT_BY_SLUG,SIMILAR_PRODUCTS,PRODUCT_REVIEW_URL } from '../Api/constants';
 
@@ -58,6 +59,12 @@ export function productlist(data) {
   };
 }
 
+export function variantavailable(data) {
+  return {
+    type: VARIANTAVAILABLE,
+    product: data,
+  };
+}
 export function ageGroup(data) {
   return {
     type: AGEGROUP,
@@ -369,8 +376,10 @@ export function loadProductDetails(slug) {
         .then((response) => {
           const res = JSON.parse(response.data);
           if (res.success === true) {
+            
             dispatch(productdetail(res.data.product))  
             dispatch(lastviewed(res.data.product))
+            dispatch(variantavailable(res.data.availableVariants))
             dispatch(loadSimilarProducts(res.data.product.slug))         
             // setMessage(catMsg)
 
