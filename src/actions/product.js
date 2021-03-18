@@ -44,7 +44,8 @@ import {
   AGEGROUP,
   AGEGROUPSEARCH,
   AGEGROUPALL,
-  VARIANTAVAILABLE
+  VARIANTAVAILABLE,
+  SELECTEDOPTION
 } from '../constants/types';
 import { SUB_CATEGORY_URL,BRAND_URL,PRODUCT_URL,PRODUCT_BY_SLUG,SIMILAR_PRODUCTS,PRODUCT_REVIEW_URL } from '../Api/constants';
 
@@ -58,7 +59,12 @@ export function productlist(data) {
     product: data,
   };
 }
-
+export function optionselect(data) {
+  return {
+    type: SELECTEDOPTION,
+    product: data,
+  };
+}
 export function variantavailable(data) {
   return {
     type: VARIANTAVAILABLE,
@@ -366,10 +372,10 @@ export function loadSimilarProducts(slug) {
 export function loadProductDetails(slug) {
   return async(dispatch,getState) => {
     console.log("rihn",getState())
+  
     try {
       let obj = {
         "slug":getState().SLUG,
-        // "productId":getState().SLUG
       }
       axiosauth
         .post(PRODUCT_BY_SLUG, obj)
@@ -379,12 +385,98 @@ export function loadProductDetails(slug) {
             
             dispatch(productdetail(res.data.product))  
             dispatch(lastviewed(res.data.product))
-            dispatch(variantavailable(res.data.availableVariants))
-            dispatch(loadSimilarProducts(res.data.product.slug))         
-            // setMessage(catMsg)
 
+            function mapVariantFromResponse(res) {
+              return res.availableVariants.map(v => {
+                  return v.selectedVariant.variant.map(e => {
+                      return {
+                          name: e.parentVariant.variantName,
+                          label: e.value,
+                          slug: v.slug
+                      };
+                  });
+              }).flat();
+          }
+          
+          function partitionByName(variantArray) {
+              var obj = {};
+              variantArray.forEach(e => {
+                  if (obj[e.name] === undefined) {
+                      obj[e.name] = [];
+                  }
+                  obj[e.name].push({
+                      label: e.label,
+                      value: e.slug
+                  });
+              });
+          
+              
+          
+              return obj;
+          }
+          
+          function deDuplicate(obj) {
+              var finalObj = {};
+          
+              Object.keys(obj).forEach(k => {
+                  finalObj[k] = _getUnduplicated(obj[k]);
+                  // console.log('ud', k, finalObj[k]);
+              });
+          
+              return finalObj;
+          }
+          
+          function _getUnduplicated(arr) {
+              if (arr.length > 0) {
+                  var idx = arr.findIndex(e => {
+                      return e.slug ===  getState().SLUG
+                  });
+                  if (idx === -1) {
+                      idx = 0;
+                  }
+                  var preseveredEntry = arr.splice(idx, 1);
+                  // console.log('first',preseveredEntry);
+                   // eslint-disable-next-line
+                  var restIdx = arr.filter(e => e.slug !== getState().SLUG).forEach(e => {
+                      if (!_checkIfExist(preseveredEntry, e)) {
+                          preseveredEntry.push(e);
+                      }
+                  });
+                  return preseveredEntry;
+              }
+              return arr;
+          }
+          
+          function _checkIfExist(array, obj) {
+              if (array.length >0) {
+                  return array.findIndex(e => e.label === obj.label) !== -1;
+              }
+          
+              return false;
+          }
+          
+console.log(
+  "jdjdj",
+  deDuplicate(
+      partitionByName(
+          mapVariantFromResponse(res.data)
+      )
+  )
+);
+let obj=deDuplicate(
+  partitionByName(
+      mapVariantFromResponse(res.data)
+  )
+)
+let result = Object.keys(obj).map(
+  (key,index) => ({
+    name: key,
+    value:obj[key],
+  })
+);
+            dispatch(variantavailable(result))
+            dispatch(loadSimilarProducts(res.data.product.slug))         
            
-            // setSubDropdown(categoryUseList);
           } else {
             console.log(res.message);
           }

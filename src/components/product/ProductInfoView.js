@@ -1,4 +1,4 @@
-import React, { useState,useRef}   from 'react';
+import React, { useState,useRef,useEffect}   from 'react';
 import '../../style/css/plugins.css'
 
 import { useToasts } from 'react-toast-notifications';
@@ -11,16 +11,65 @@ import { useSelector,useDispatch } from "react-redux";
 import {deletewishlist} from '../../actions/wishlist'
 import {addcart,fetchbuynowslug,fetchbuynowquantity,buynowcart} from '../../actions/cart';
 import {Redirect} from 'react-router-dom';
-import {productdetail,similarproduct} from '../../actions/product'
+import {productdetail,productslug} from '../../actions/product'
+import Select from 'react-select';
 
 const ProductInfoView = () => {
-  const { PRODUCTBYSLUG,authenticated,WISHLIST,AVAILABLEVARIANTS} = useSelector(state => state);
+  const { PRODUCTBYSLUG,authenticated,WISHLIST,AVAILABLEVARIANTS,SLUG} = useSelector(state => state);
   const [quantityCount, setQuantityCount] = useState(1);
+  // eslint-disable-next-line
+  const [selectedOption, setselectedOption] = useState('');
+  const handleChange = (selectedOption) => {
+    setselectedOption(selectedOption);
+     if(PRODUCTBYSLUG.slug!==selectedOption.value)
+     {
+ dispatch(productslug(selectedOption.value))
+        setTimeout(function(){  handleClick1() 
+          dispatch(productdetail(null))}, 500);
+
+     }
+       
+       
+
+      
+      
+    
+  };
+    const myRefname1 = useRef(null);
+    // const customStyles = {
+    //   option: (provided, state) => ({
+    //     ...provided,
+    //     borderBottom: '1px dotted pink',
+    //     color: state.isSelected ? 'red' : 'blue',
+    //     padding: 20,
+    //   }),
+    //   control: () => ({
+    //     // none of react-select's styles are passed to <Control />
+    //     width: 200,
+    //   }),
+    //   singleValue: (provided, state) => {
+    //     const opacity = state.isDisabled ? 0.5 : 1;
+    //     const transition = 'opacity 300ms';
+    
+    //     return { ...provided, opacity, transition };
+    //   }
+    // }
   const [redirect, setRedirect] = useState(false);
   const myRefname = useRef(null);
   const handleClick = () => {
     // myRefname.current.focus();
     myRefname.current.dispatchEvent(
+      new MouseEvent('click', {
+        view: window,
+        bubbles: true,
+        cancelable: true,
+        buttons: 1,
+      }),
+    );
+  }
+  const handleClick1 = () => {
+    // myRefname.current.focus();
+    myRefname1.current.dispatchEvent(
       new MouseEvent('click', {
         view: window,
         bubbles: true,
@@ -55,7 +104,26 @@ const ProductInfoView = () => {
     }
 
   };
+  useEffect(()=>{
+    // dispatch(productreviews([]))
+    //   dispatch(productslug((window.location.href.split("/"))[4]))
+    //   dispatch(loadProductDetails())
+    //   dispatch(loadSimilarProducts((window.location.href.split("/"))[4]))        
+    //   dispatch(loadProductReviews((window.location.href.split("/"))[4],0))         
+    //   // setTimeout(function(){ setShow(true) }, 1000);
 
+  //  if(PRODUCTBYSLUG.slug){
+
+  //  }
+  // var index = AVAILABLEVARIANTS.findIndex(
+  //   (x) => x.value === (window.location.href.split("/"))[4]
+  // );
+  // console.log("rohan",index)
+  // setselectedOption({
+  //   "label":AVAILABLEVARIANTS[index].label,
+  //   "value":AVAILABLEVARIANTS[index].value
+  // })
+  },[AVAILABLEVARIANTS])
   if (redirect === true) {
     return <Redirect to={process.env.PUBLIC_URL + `/buynow`}/>
   }
@@ -86,7 +154,59 @@ const ProductInfoView = () => {
                 {PRODUCTBYSLUG.selectedVariant.variant[2]?"-":""}
                 {PRODUCTBYSLUG.selectedVariant.variant[2]?PRODUCTBYSLUG.selectedVariant.variant[2].value:""}</small>{PRODUCTBYSLUG.selectedVariant.variant[2]?(<br></br>):null} */}
             </div>
-       
+             <div style={{display:"none"}}>
+             <Link to={{ pathname: process.env.PUBLIC_URL + "/product-details/" + SLUG }}>  
+             <button ref={myRefname1} >
+               </button>   
+             </Link>
+             </div>
+            <div style={{width:"100%"}}>
+            <div className="row">
+                     
+            {AVAILABLEVARIANTS && AVAILABLEVARIANTS.length > 0
+          ? AVAILABLEVARIANTS.map((value, index) => {
+            console.log("array Array 1----->",value);
+            if (index === 10000) {
+              return (
+                <p>Select Value</p>
+              );
+            }
+            else  {
+              return (
+           
+              
+                   <div className="col-md-4">
+                     {/* {alert(PRODUCTBYSLUG.selectedVariant.variant[0].value)} */}
+               <p className="text-capitalize">{value.name}</p>
+                 <Select
+                  // styles={customStyles}
+                  theme={theme => ({
+                    ...theme,
+                    borderRadius: 0,
+                    marginRight:15,
+                    colors: {
+                      ...theme.colors,
+                      // primary25: '#e56c25',
+                      primary: '#e56c25',
+                    },
+                  })}
+            defaultValue={{
+              "label":PRODUCTBYSLUG.selectedVariant.variant[index].value,
+              "value":PRODUCTBYSLUG.slug
+            }}
+            onChange={handleChange}
+            options={value.value}
+          />
+          </div>
+         
+              );
+            }
+          })
+          : null}
+           </div>
+           
+          </div>
+{/*        
             {AVAILABLEVARIANTS && AVAILABLEVARIANTS.length > 0
           ? AVAILABLEVARIANTS.map((value, index) => {
             console.log("array Array 1----->",value);
@@ -140,13 +260,16 @@ const ProductInfoView = () => {
               );
             }
           })
-          : null}
+          : null} */}
 
 
        
-   
+<div className='pro-details-quality'>
 
-              <div className='pro-details-quality'>
+<span style={{marginRight:"6em"}} onClick={()=>addToCart(PRODUCTBYSLUG._id,addToast)} className="btn button-padding btn-outline-primary text-uppercase mr-5">
+            {/* <span onClick={()=>addToCart(PRODUCTBYSLUG._id,addToast)} className="btn btn-block px-xl-5 py-md-3 btn-outline-primary text-uppercase"> */}
+              <span className="fas fa-shopping-cart mr-2" style={{marginTop:'12px'}} /> Add to Cart</span>
+
           <div className='cart-plus-minus'>
             <button
               onClick={() =>
@@ -169,8 +292,11 @@ const ProductInfoView = () => {
               +
             </button>
           </div>
+
+        
           </div>
 
+            
 
         <div className="pt-sm-5 pt-4 row mx-lg-0">
           <div className="col-lg-4 col-md-6 col-max-xs-6 col-max-xxs-12 order-md-1 px-lg-0 mb-sm-4 mb-3">
@@ -192,12 +318,12 @@ const ProductInfoView = () => {
              className="btn btn-primary text-uppercase button-padding">
              Buy Now
             </button>
+          
+            
           </div>
-          <div className="col-lg-5 col-md-6 col-max-xs-6 col-max-xxs-12 order-md-3 px-lg-0 mb-sm-4 mb-3">
-            <span onClick={()=>addToCart(PRODUCTBYSLUG._id,addToast)} className="btn button-padding btn-outline-primary text-uppercase">
-            {/* <span onClick={()=>addToCart(PRODUCTBYSLUG._id,addToast)} className="btn btn-block px-xl-5 py-md-3 btn-outline-primary text-uppercase"> */}
-              <span className="fas fa-shopping-cart mr-2" style={{marginTop:'12px'}} /> Add to Cart</span>
-          </div>
+       
+
+        
           <div className="col-lg-6 col-md-6 col-max-xs-12 order-md-2 px-lg-0 mb-sm-4 mb-3">
             <span onClick={()=>addToWishlist(PRODUCTBYSLUG.productId,addToast)} className="btn btn-block px-xl-5 py-md-3 text-warning text-uppercase">
             { WISHLIST.findIndex(
