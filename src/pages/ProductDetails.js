@@ -8,7 +8,7 @@ import { Link} from 'react-router-dom';
 // eslint-disable-next-line
 // import ImageGallery from '../wrapper/product/ImageGallery';
 import {  useDispatch,useSelector } from "react-redux";
-import {productslug,loadProductDetails,loadSimilarProducts,loadProductReviews,productreviews} from '../actions/product'
+import {productslug,loadProductDetails,loadSimilarProducts,variantavailable,loadProductReviews,productreviews} from '../actions/product'
 
 import ProductInfoView from "../components/product/ProductInfoView";
 // import ProductSimilar from "../components/others/ProductSimiliar";
@@ -20,13 +20,14 @@ const ProductSimilar = lazy(() => import('../components/others/ProductSimiliar')
 const ProductDetails = () => {
   const dispatch=useDispatch()
   // eslint-disable-next-line
-  const { PRODUCTBYSLUG,PRODUCTSIMILAR,authenticated,CATSLUG} = useSelector(state => state);
+  const { PRODUCTBYSLUG,PRODUCTSIMILAR,authenticated,CATSLUG,AVAILABLEVARIANTS} = useSelector(state => state);
   const slug=window.location.href.split("/")[4]
   // eslint-disable-next-line
   const[show,setShow]=useState(true)
   useEffect(()=>{
     dispatch(productreviews([]))
       dispatch(productslug((window.location.href.split("/"))[4]))
+      dispatch(variantavailable([]))
       dispatch(loadProductDetails())
       dispatch(loadSimilarProducts((window.location.href.split("/"))[4]))        
       dispatch(loadProductReviews((window.location.href.split("/"))[4],0))         
@@ -36,7 +37,7 @@ const ProductDetails = () => {
   },[dispatch,slug,authenticated])
     return (
       <>
-      {PRODUCTBYSLUG!==null?( <Layout>
+      {PRODUCTBYSLUG!==null&&AVAILABLEVARIANTS.length>0?( <Layout>
             <div>
           
             <div class="py-3 bg-white">
