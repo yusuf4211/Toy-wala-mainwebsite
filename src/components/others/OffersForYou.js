@@ -118,7 +118,7 @@ const OfferForYou = () => {
             </button>
           <div className="row">
             <div className="col-12 text-center">
-              <Link to={authenticated?"shopall?page=1":"shopall?page=1"} className="btn btn-primary px-5">Explore All Offers</Link>
+              <Link to={authenticated?"shopall?page=1":"shopall?page=1"} className="btn btn-primary px-5">Explore All Products</Link>
             </div>
           </div>
         </div>

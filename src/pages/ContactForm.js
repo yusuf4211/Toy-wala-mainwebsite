@@ -1,8 +1,58 @@
-import React, {useEffect} from 'react';
+import React, {useEffect,useState} from 'react';
 import Layout from '../layout/LayoutOne';
+import axios from '../Api/axios-auth'
+import { Modal } from "react-bootstrap";
 
 const ContactForm = () => {
-   
+   const[contact,setcontact]=useState({
+     "name":"",
+     "email":"",
+     "mobile":"",
+     "enquiry":""
+   })
+   const handleChange1 = (name) => (event) => {
+    if (name === "mobile") {
+      if (event.target.value.length <= 10) {
+        setcontact({ ...contact, error: false, [name]: event.target.value });
+      }
+    }
+    else
+    setcontact({ ...contact, error: false, [name]: event.target.value });
+  };
+  const [modalIsOpen, setModalIsOpen] = useState(false)
+
+  const handleSubmit1 = (event) => {
+    event.preventDefault();
+    let obj= {html:`
+    <h3 style="color: #757575;">Name:${name}</h3><br/>
+    <h3 style="color: #757575;">Email:${email}</h3><br/>
+    <h3 style="color: #757575;">Mobile Number: ${mobile}</h3><br/>
+    <h3 style="color: #757575;">Reason: ${localStorage.getItem("contactTitle")}</h3><br/>
+    <h3 style="color: #757575;">Enquiry For: ${enquiry}</h3><br/>
+
+    <h4 style="color: #757575;">Cheers!</h4>
+    <h4 style="color: #757575;">Toyvala Team</h4>"
+    `}
+    axios
+      .post("/contact/contact", obj)
+      .then((Response) => {
+        let res = JSON.parse(Response.data);
+       console.log("rjha",res)
+        if (res.success === true) {
+        setModalIsOpen(true)
+          // alert("Thank You!")
+
+        } else {
+          // setError1(res.message)
+
+        }
+      })
+      .catch((error) => {
+        console.log(error);
+      });
+  };
+
+   const{name,email,mobile,enquiry}=contact
     useEffect(() => {
       window.scrollTo(0, 0);
     }, []);
@@ -24,6 +74,39 @@ const ContactForm = () => {
           </div>
         </div>
       </div>
+      <Modal
+        show={modalIsOpen}
+        centered
+      >
+        <Modal.Body className="p-0">
+        
+        <div className="modal-content custom-modal-content">
+          <div className="modal-body custom-modal-body pt-0">
+            <div className="text-center mt-4">
+              <p className="brand-color h6-max-xxs font-weight-bold">
+              Thank You For Contacting Us!
+                </p>
+                   <h6 className="h6-max-xxs font-weight-medium">Your Info has been recorded!</h6>
+              {/* <h6 className="h6-max-xxs font-weight-medium">Please Login again.</h6> */}
+            </div>
+          </div>
+          <div className="col-sm-8 mx-auto mb-4">
+             <button 
+              onClick={()=>{
+                setcontact({
+                  name:"",
+                  email:"",
+                  mobile:"",
+                  enquiry:""
+                })
+                setModalIsOpen(false)
+                  }}
+              className="btn btn-primary btn-block mb-4">Ok</button>
+          </div>
+        </div>
+        </Modal.Body>
+       
+      </Modal>
 
       <section class="pt-4 px-lg-5 px-md-4 px-3">
         <div class="container-fluid pb-4 px-md-0 pl-sm-3">
@@ -48,25 +131,28 @@ const ContactForm = () => {
 
 
 
-                <form className="contact-form">
+                <form onSubmit={handleSubmit1} className="contact-form">
                 <div class="form-group">
                     <label for="name">Your Name<span>*</span></label>
-                    <input type="text" class="form-control custom-form" id="name" placeholder="Enter Your Name"/>
+                    <input value={name} onChange={handleChange1("name")} required={true} type="text" class="form-control custom-form" id="name" placeholder="Enter Your Name"/>
                 </div>
 
                  <div class="form-group">
                     <label for="email">Your E-Mail Address<span>*</span></label>
-                    <input type="email" class="form-control custom-form" id="email" placeholder="Enter Your E-Mail Address"/>
+                    <input value={email} onChange={handleChange1("email")} required={true} type="text"
+pattern="^([a-zA-Z0-9_\-\.]+)@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.)|(([a-zA-Z0-9\-]+\.)+))([a-zA-Z]{2,4}|[0-9]{1,3})(\]?)$" title="Please Enter Valid Email" class="form-control custom-form" id="email" placeholder="Enter Your E-Mail Address"/>
                 </div>
 
                  <div class="form-group">
                     <label for="phone">Your Mobile Number<span>*</span></label>
-                    <input type="number" class="form-control custom-form" id="phone" placeholder="Enter Your Mobile Number"/>
+                    <input value={mobile} onChange={handleChange1("mobile")} name="phoneNumber" id="phoneNumber" title="Please use a 10 digit telephone number with no dashes or dots" pattern="[0-9]{10}"  maxLength={10} minLength={10}  required={true}  type="tel" className="form-control custom-form" placeholder="Mobile Number" />
+
+                    {/* <input required={true} type="tel" name="phoneNumber" id="phoneNumber" title="Please use a 10 digit telephone number with no dashes or dots" pattern="[0-9]{10}"  maxLength={10} minLength={10} class="form-control custom-form"  placeholder="Enter Your Mobile Number"/> */}
                 </div>
 
                 <div class="form-group">
                     <label for="contacttext">Your Enquiry<span>*</span></label>
-                    <textarea class="form-control input-area" id="contacttext" placeholder="Enter Your Enquiry" rows="4"></textarea>
+                    <textarea value={enquiry} onChange={handleChange1("enquiry")} type="text" required={true} class="form-control input-area" id="contacttext" placeholder="Enter Your Enquiry" rows="4"></textarea>
                 </div>
 
                 <aside class="text-right">
