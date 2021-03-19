@@ -24,14 +24,14 @@ const ContactForm = () => {
   const handleSubmit1 = (event) => {
     event.preventDefault();
     let obj= {html:`
-    <h3 style="color: #757575;">Name:${name}</h3><br/>
-    <h3 style="color: #757575;">Email:${email}</h3><br/>
-    <h3 style="color: #757575;">Mobile Number: ${mobile}</h3><br/>
-    <h3 style="color: #757575;">Reason: ${localStorage.getItem("contactTitle")}</h3><br/>
-    <h3 style="color: #757575;">Enquiry For: ${enquiry}</h3><br/>
+    <h3 style=>Name: ${name}</h3><br/>
+    <h3 style=>Email: ${email}</h3><br/>
+    <h3 style=>Mobile Number: ${mobile}</h3><br/>
+    <h3 style=>Reason: ${localStorage.getItem("contactTitle")}</h3><br/>
+    <h3 style=>Enquiry For: ${enquiry}</h3><br/>
 
-    <h4 style="color: #757575;">Cheers!</h4>
-    <h4 style="color: #757575;">Toyvala Team</h4>"
+    <h4 style=>Cheers!</h4>
+    <h4 style=>Toyvala Team</h4>
     `}
     axios
       .post("/contact/contact", obj)
