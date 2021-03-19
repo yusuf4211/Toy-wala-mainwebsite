@@ -134,7 +134,7 @@ const ContactForm = () => {
                 <form onSubmit={handleSubmit1} className="contact-form">
                 <div class="form-group">
                     <label for="name">Your Name<span>*</span></label>
-                    <input value={name} onChange={handleChange1("name")} required={true} type="text" class="form-control custom-form" id="name" placeholder="Enter Your Name"/>
+                    <input  title="Please enter on alphabets only. " pattern="^[A-Za-z -]+$" oninvalid="setCustomValidity('Please enter on alphabets only. ')" value={name} onChange={handleChange1("name")} required={true} type="text" class="form-control custom-form" id="name" placeholder="Enter Your Name"/>
                 </div>
 
                  <div class="form-group">

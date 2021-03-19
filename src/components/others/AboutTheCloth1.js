@@ -64,7 +64,7 @@ axios.post('/banner/load-banner', obj)
       
         {HOMEDATA&&HOMEDATA.length>0?(
            <div className="carousel-item active">
-  
+           <a href={HOMEDATA[0].link}  target="_blank" rel="noopener noreferrer">
             <picture>
 
               {/* <source media="(min-width:1440px)" srcSet="assets/images/banners/banner3.png" />
@@ -76,56 +76,60 @@ axios.post('/banner/load-banner', obj)
               {/* <img src="assets/images/banners/banner3.png" alt="" className="img-fluid w-100" /> */}
               <img  src={`https://arjoi-assets.s3.ap-south-1.amazonaws.com${HOMEDATA[0].image}`} alt="" className="img-fluid w-100" />
             </picture>
-
-            <a href={HOMEDATA[0].link} target="_blank" rel="noopener noreferrer" className="btn banner-button">Explore All Product</a>
+            </a>
+            {/* <a href={HOMEDATA[0].link} target="_blank" rel="noopener noreferrer" className="btn banner-button">Explore All Product</a> */}
       </div>
       ):null} 
 
       {HOMEDATA&&HOMEDATA.length>1?(
            <div className="carousel-item">
-  
+             <a href={HOMEDATA[1].link}  target="_blank" rel="noopener noreferrer">
+
             <picture>
 
               <img  src={`https://arjoi-assets.s3.ap-south-1.amazonaws.com${HOMEDATA[1].image}`} alt="" className="img-fluid w-100" />
             </picture>
-
-            <a href={HOMEDATA[1].link} target="_blank" rel="noopener noreferrer" className="btn banner-button">Explore All Product</a>
+             </a>
+            {/* <a href={HOMEDATA[1].link} target="_blank" rel="noopener noreferrer" className="btn banner-button">Explore All Product</a> */}
       </div>
       ):null} 
 
       {HOMEDATA&&HOMEDATA.length>2?(
            <div className="carousel-item">
-  
+               <a href={HOMEDATA[2].link}  target="_blank" rel="noopener noreferrer">
+
             <picture>
 
               <img  src={`https://arjoi-assets.s3.ap-south-1.amazonaws.com${HOMEDATA[2].image}`} alt="" className="img-fluid w-100" />
             </picture>
-
-            <a href={HOMEDATA[2].link} target="_blank" rel="noopener noreferrer" className="btn banner-button">Explore All Product</a>
+            </a>
+            {/* <a href={HOMEDATA[2].link} target="_blank" rel="noopener noreferrer" className="btn banner-button">Explore All Product</a> */}
       </div>
       ):null} 
 
       {HOMEDATA&&HOMEDATA.length>3?(
            <div className="carousel-item">
-  
+               <a href={HOMEDATA[3].link}  target="_blank" rel="noopener noreferrer">
+
             <picture>
 
               <img  src={`https://arjoi-assets.s3.ap-south-1.amazonaws.com${HOMEDATA[3].image}`} alt="" className="img-fluid w-100" />
             </picture>
-
-            <a href={HOMEDATA[3].link} target="_blank" rel="noopener noreferrer" className="btn banner-button">Explore All Product</a>
+            </a>
+            {/* <a href={HOMEDATA[3].link} target="_blank" rel="noopener noreferrer" className="btn banner-button">Explore All Product</a> */}
       </div>
       ):null} 
 
       {HOMEDATA&&HOMEDATA.length>4?(
            <div className="carousel-item">
-  
+               <a href={HOMEDATA[4].link}  target="_blank" rel="noopener noreferrer">
+
             <picture>
 
               <img  src={`https://arjoi-assets.s3.ap-south-1.amazonaws.com${HOMEDATA[4].image}`} alt="" className="img-fluid w-100" />
             </picture>
-
-            <a href={HOMEDATA[4].link} target="_blank" rel="noopener noreferrer" className="btn banner-button">Explore All Product</a>
+          </a>
+            {/* <a href={HOMEDATA[4].link} target="_blank" rel="noopener noreferrer" className="btn banner-button">Explore All Product</a> */}
       </div>
       ):null} 
 

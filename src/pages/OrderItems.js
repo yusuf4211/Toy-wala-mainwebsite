@@ -148,9 +148,14 @@ const OrderItems = ({items,load,orderId}) => {
                 <small>{value.productId.selectedVariant.variant[1]?" "+value.productId.selectedVariant.variant[1].parentVariant.variantName:""}
                 {value.productId.selectedVariant.variant[1]?"-":""}
                 {value.productId.selectedVariant.variant[1]?value.productId.selectedVariant.variant[1].value:""}</small>{value.productId.selectedVariant.variant[1]?(<br></br>):null}
-               <small> {value.productId.selectedVariant.variant[2]?" "+value.productId.selectedVariant.variant[2].parentVariant.variantName:""}
-                {value.productId.selectedVariant.variant[2]?"-":""}
-                {value.productId.selectedVariant.variant[2]?value.selectedVariant.variant[2].value:""}</small>{value.productId.selectedVariant.variant[2]?(<br></br>):null}</span></p>
+               <small>
+                  {/* {value.productId.selectedVariant.variant[2]?" "+value.productId.selectedVariant.variant[2].parentVariant.variantName:""} */}
+                {/* {value.productId.selectedVariant.variant[2]?"-":""} */}
+                {/* {value.productId.selectedVariant.variant[2]?value.selectedVariant.variant[2].value:""} */}
+                </small>
+                {/* {value.productId.selectedVariant.variant[2]?(<br></br>):null} */}
+                </span>
+                </p>
                                           </div>
                                           </Link>
                                         </div>):null}

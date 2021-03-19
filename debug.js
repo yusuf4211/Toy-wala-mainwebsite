@@ -335,10 +335,10 @@ function deDuplicate(obj) {
 function _getUnduplicated(arr) {
     if (arr.length > 0) {
         var idx = arr.findIndex(e => {
-            return e.slug === SLUG
+            return e.value.trim().toLowerCase() === SLUG.trim().toLowerCase();
         });
         if (idx == -1) {
-            idx = 0;
+            throw new Error('something is wrong');
         }
         var preseveredEntry = arr.splice(idx, 1);
         // console.log('first',preseveredEntry);
@@ -359,7 +359,13 @@ function _checkIfExist(array, obj) {
 
     return false;
 }
-
+console.log(
+   
+        partitionByName(
+            mapVariantFromResponse(jsonResponse)
+        )
+    
+);
 console.log(
     deDuplicate(
         partitionByName(

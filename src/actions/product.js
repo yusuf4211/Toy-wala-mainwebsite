@@ -429,7 +429,7 @@ export function loadProductDetails(slug) {
           function _getUnduplicated(arr) {
               if (arr.length > 0) {
                   var idx = arr.findIndex(e => {
-                      return e.slug ===  getState().SLUG
+                      return e.value ===  getState().SLUG
                   });
                   if (idx === -1) {
                       idx = 0;

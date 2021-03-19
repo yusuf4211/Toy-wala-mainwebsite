@@ -495,7 +495,9 @@ const handleChangeStatus=()=>{
                                               dispatch(productdetail(null))
                                               dispatch(similarproduct([]))
                                              }} className="col-12 text-left px-0 text-capitalize">
+                                               
                                             <p className="font-weight-medium mb-0">{value.productId.productCatalogue.name}</p>
+                                            
                                             <p className="text-gray"><span className="text-gray d-block text-uppercase">  <small> 
                                                 {value.productId.selectedVariant.variant[0]?value.productId.selectedVariant.variant[0].parentVariant.variantName:""}
                                               {value.productId.selectedVariant.variant[0]?"-":""}
@@ -503,9 +505,14 @@ const handleChangeStatus=()=>{
                                           <small>{value.productId.selectedVariant.variant[1]?" "+value.productId.selectedVariant.variant[1].parentVariant.variantName:""}
                                           {value.productId.selectedVariant.variant[1]?"-":""}
                                           {value.productId.selectedVariant.variant[1]?value.productId.selectedVariant.variant[1].value:""}</small>{value.productId.selectedVariant.variant[1]?(<br></br>):null}
-                                        <small> {value.productId.selectedVariant.variant[2]?" "+value.productId.selectedVariant.variant[2].parentVariant.variantName:""}
+                                        <small> 
+                                          {/* {value.productId.selectedVariant.variant[2]?(value.productId.selectedVariant.variant[2].parentVariant.variantName):""}
                                           {value.productId.selectedVariant.variant[2]?"-":""}
-                                          {value.productId.selectedVariant.variant[2]?value.selectedVariant.variant[2].value:""}</small>{value.productId.selectedVariant.variant[2]?(<br></br>):null}</span></p>
+                                          {value.productId.selectedVariant.variant[2]?value.selectedVariant.variant[2].value:""} */}
+                                          </small>
+                                          {value.productId.selectedVariant.variant[2]?(<br></br>):null}
+                                          
+                                          </span></p>
                                           </div>
                                           </Link>
                                         </div>):null}         
