@@ -390,7 +390,21 @@ const loginSuccessMessage = () =>{
         <NavLink  to="/home"
                   
                   className="nav-link"
-                >    <button ref={myRefname} type="button" className="close" data-dismiss="modal" aria-label="Close">
+                >    <button onClick={()=>{
+                  setError1("")
+                  setError2("")
+                  setPasswordHide(true)
+                  setPasswordHide1(true)
+                  setSignup({ userEmail: '',
+                  userName: "",
+                  mobile: '',
+                  password: '',
+                  confirmpassword:'',
+                  firstName: '',
+                  lastName: ''})
+                  setSignin({  loginId: '',
+                  loginPassword: ''})
+                }} ref={myRefname} type="button" className="close" data-dismiss="modal" aria-label="Close">
               <span onClick={()=>{
                 setError1("")
                 setError2("")
