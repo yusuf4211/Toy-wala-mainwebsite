@@ -98,7 +98,14 @@ const AdditionalInformation = () => {
                 <span className="text-gray">Type</span>
                 <span>{PRODUCTBYSLUG !== null ? (PRODUCTBYSLUG.productCatalogue.foodType) : ""}</span>
               </li>
-
+              <li className="list-group-item">
+                <span className="text-gray">HSN Code</span>
+                <span>{PRODUCTBYSLUG !== null ? (PRODUCTBYSLUG.hsnCode) : ""}</span>
+              </li>
+              <li className="list-group-item">
+                <span className="text-gray">Country Of Origin</span>
+                <span>{PRODUCTBYSLUG !== null ? (PRODUCTBYSLUG.countryOfOrigin) : ""}</span>
+              </li>
               {PRODUCTBYSLUG !== null ? (
                 PRODUCTBYSLUG.selectedVariant.variant.map((varValue, index) => {
                   return (

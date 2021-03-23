@@ -31,7 +31,10 @@ const MyAccount = () => {
     const loadOrders=()=>{
 
       let obj = {count:0,
-      limit:1000}
+      limit:1000,
+    "sortBy":{
+      "createdOn":-1
+    }}
       
         axios.post('/order/load-orders', obj).then(response => {
           let res = JSON.parse(response.data)
@@ -58,7 +61,13 @@ const MyAccount = () => {
 
   const load=()=>{
     let obj = {count:0,
-    limit:1000}
+    limit:1000,
+    "sortBy":{
+      "createdOn":-1
+    }
+      
+  
+  }
     
       axios.post('/order/load-orders', obj).then(response => {
         let res = JSON.parse(response.data)
