@@ -506,9 +506,9 @@ const handleChangeStatus=()=>{
                                           {value.productId.selectedVariant.variant[1]?"-":""}
                                           {value.productId.selectedVariant.variant[1]?value.productId.selectedVariant.variant[1].value:""}</small>{value.productId.selectedVariant.variant[1]?(<br></br>):null}
                                         <small> 
-                                          {/* {value.productId.selectedVariant.variant[2]?(value.productId.selectedVariant.variant[2].parentVariant.variantName):""}
+                                          {value.productId.selectedVariant.variant[2]?(value.productId.selectedVariant.variant[2].parentVariant.variantName):""}
                                           {value.productId.selectedVariant.variant[2]?"-":""}
-                                          {value.productId.selectedVariant.variant[2]?value.selectedVariant.variant[2].value:""} */}
+                                          {value.productId.selectedVariant.variant[2]?value.productId.selectedVariant.variant[2].value:""}
                                           </small>
                                           {value.productId.selectedVariant.variant[2]?(<br></br>):null}
                                           
