@@ -74,7 +74,9 @@ const Shop = () => {
                   <nav aria-label="breadcrumb">
                     <ol class="breadcrumb pl-sm-0 main-heading custom-breadcrumb">
                       <li class="breadcrumb-item"><Link to="/">Home</Link></li>
-                      <li class="breadcrumb-item active text-capitalize" aria-current="page">{GLOBALTITLE!==null?"STORE":CATSLUG!==null?CATSLUG.replaceAll("-"," "):CATSLUG + (SUBCATSLUG!==null ? " / "+SUBCATSLUG.replaceAll("-"," ") :"")}</li>
+                      <li class="breadcrumb-item active text-capitalize" aria-current="page">
+                        {GLOBALTITLE!==null?"STORE":CATSLUG!==null?CATSLUG.replaceAll("-"," ").replace(/\d/g,''):CATSLUG + 
+                        (SUBCATSLUG!==null ? " / "+SUBCATSLUG.replaceAll("-"," ").replace(/\d/g,'') :"")}</li>
                     </ol>
                   </nav>
                 </div>

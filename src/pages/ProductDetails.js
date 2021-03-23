@@ -46,7 +46,7 @@ const ProductDetails = () => {
                   <nav aria-label="breadcrumb">
                     <ol class="breadcrumb pl-sm-0 main-heading custom-breadcrumb">
                       <li class="breadcrumb-item"><Link to="/">Home</Link></li>
-                    {CATSLUG!==null?( <li class="breadcrumb-item text-capitalize">{CATSLUG.replaceAll("-"," ")}</li>):null } 
+                    {CATSLUG!==null?( <li class="breadcrumb-item text-capitalize">{CATSLUG.replaceAll("-"," ").replace(/\d/g,'')}</li>):null } 
 
                       {window.location.href.includes("product-details")?( <li style={{textTransform:"capitalize"}} className="breadcrumb-item active" aria-current="page">{PRODUCTBYSLUG.catalogueName}</li>):null}
                     </ol>
@@ -70,7 +70,7 @@ const ProductDetails = () => {
       
         </section>
         
-     {PRODUCTSIMILAR&&PRODUCTSIMILAR.length>2?( <ProductSimilar product={PRODUCTSIMILAR}/>):null} 
+     {PRODUCTSIMILAR&&PRODUCTSIMILAR.length>3?( <ProductSimilar product={PRODUCTSIMILAR}/>):null} 
       </div>
         </Layout>):(  <div className='flone-preloader-wrapper'>
             <div className='flone-preloader'>
