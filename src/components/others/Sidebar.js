@@ -122,7 +122,7 @@ const Sidebar = () => {
           <div className="sidebar-filter-body">
             
             <div className="pt-3">
-              <p className="text-dark font-weight-medium mb-0 py-2 text-uppercase pb-3 mt-2">{CATSLUG}</p>
+              <p className="text-dark font-weight-medium mb-0 py-2 text-uppercase pb-3 mt-2">{CATSLUG!==null?(CATSLUG.replaceAll("-"," ").replace(/\d/g,'')):null}</p>
               <div className="customscroll">
               <div  className="card overflowscroll">
 
