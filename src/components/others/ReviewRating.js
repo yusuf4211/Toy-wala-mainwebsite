@@ -20,7 +20,7 @@ const ReviewRating = ({review,product}) => {
               <div className="card rating-card">
                 <div className="card-header pb-0">
                   <div className="card-header-content pb-3">
-                    <h5 className="text-success"><i className="fas fa-star mr-1" /><span>{product.ratingsAverage}</span></h5>
+                    <h5 className="text-success"><i className="fas fa-star mr-1" /><span>{product.ratingsAverage.toFixed(1)}</span></h5>
                     <span className="font-weight-medium">{product.reviewCount} ratings &amp; Reviews</span>
                   </div>
                 </div>
@@ -34,7 +34,7 @@ const ReviewRating = ({review,product}) => {
                     </div>
                     <div className="col px-0">
                       <div className="progress"> 
-                        <div className="progress-bar bg-success" role="progressbar" style={{width: '85%'}} aria-valuenow={100} aria-valuemin={0} aria-valuemax={100} />
+                        <div className="progress-bar bg-success" role="progressbar" style={{width: ((product.reviewStat.five/product.ratingSum)*100).toFixed(2)+"%"}} aria-valuenow={100} aria-valuemin={0} aria-valuemax={100} />
                       </div>
                     </div>
                     <div className="col-auto px-0">
@@ -50,7 +50,8 @@ const ReviewRating = ({review,product}) => {
                     </div>
                     <div className="col px-0">
                       <div className="progress"> 
-                        <div className="progress-bar bg-success" role="progressbar" style={{width: '80%'}} aria-valuenow={100} aria-valuemin={0} aria-valuemax={100} />
+                        <div className="progress-bar bg-success" role="progressbar" style={{width: ((product.reviewStat.four/product.ratingSum)*100).toFixed(2)+"%"}}  
+                        aria-valuenow={100} aria-valuemin={0} aria-valuemax={100} />
                       </div>
                     </div>
                     <div className="col-auto px-0">
@@ -66,7 +67,9 @@ const ReviewRating = ({review,product}) => {
                     </div>
                     <div className="col px-0">
                       <div className="progress"> 
-                        <div className="progress-bar bg-success" role="progressbar" style={{width: '40%'}} aria-valuenow={100} aria-valuemin={0} aria-valuemax={100} />
+                        <div className="progress-bar bg-success" role="progressbar" 
+                       style={{width: ((product.reviewStat.three/product.ratingSum)*100).toFixed(2)+"%"}} 
+                         aria-valuenow={100} aria-valuemin={0} aria-valuemax={100} />
                       </div>
                     </div>
                     <div className="col-auto px-0">
@@ -82,7 +85,8 @@ const ReviewRating = ({review,product}) => {
                     </div>
                     <div className="col px-0">
                       <div className="progress"> 
-                        <div className="progress-bar bg-success" role="progressbar" style={{width: '20%'}} aria-valuenow={100} aria-valuemin={0} aria-valuemax={100} />
+                        <div className="progress-bar bg-success" role="progressbar" 
+style={{width: ((product.reviewStat.two/product.ratingSum)*100).toFixed(2)+"%"}}                         aria-valuenow={100} aria-valuemin={0} aria-valuemax={100} />
                       </div>
                     </div>
                     <div className="col-auto px-0">
@@ -98,7 +102,9 @@ const ReviewRating = ({review,product}) => {
                     </div>
                     <div className="col px-0">
                       <div className="progress"> 
-                        <div className="progress-bar bg-success" role="progressbar" style={{width: '10%'}} aria-valuenow={100} aria-valuemin={0} aria-valuemax={100} />
+                        <div className="progress-bar bg-success" role="progressbar" 
+                        
+                        style={{width: ((product.reviewStat.one/product.ratingSum)*100).toFixed(2)+"%"}}                          aria-valuenow={100} aria-valuemin={0} aria-valuemax={100} />
                       </div>
                     </div>
                     <div className="col-auto px-0">
