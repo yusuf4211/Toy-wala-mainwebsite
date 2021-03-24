@@ -99,6 +99,7 @@ product:productarray}
     }
     else {
       dispatch(reordercart(walletcash,null))
+      setDiscount('')
 
       setmessage('')
      addToast('Invalid coupon', { appearance: 'error', autoDismiss: true });   

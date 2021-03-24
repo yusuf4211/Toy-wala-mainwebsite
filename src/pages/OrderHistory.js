@@ -205,11 +205,16 @@ confirmAlert({
                                             </button>
                                           </div>
                                         </div>
-                                        <div onClick={()=>{dispatch(reorder(value.orderId))
+                                        { value.products.findIndex(
+                (x) => x.productId.delete === true
+              )===-1 ?(   <div onClick={()=>{dispatch(reorder(value.orderId))
                                         dispatch(reordercart())
                                         setRedirect(true)}} style={{cursor:"pointer"}} className="col text-primary">
                                           REORDER
-                                        </div>
+                                        </div>):(<div onClick={()=>{alert("This Product is currently unavailable")}} style={{cursor:"pointer"}} className="col text-primary">
+                                          REORDER
+                                        </div>)
+                              }
                                     {i===index?( <OrderItems load={load} items={value.products}  orderId={value.orderId}/>):null}   
                                    {//orderitems}
                               }

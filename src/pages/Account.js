@@ -12,7 +12,7 @@ import { useToasts } from "react-toast-notifications";
 import axios from '../Api/axios-auth'
 import {  useDispatch,useSelector } from "react-redux";
 import { updateprofile,updateusername } from '../actions/address';
-import { reorder } from '../actions/cart';
+import { reorder,reordercart } from '../actions/cart';
 import { Redirect, Link} from 'react-router-dom'
 import {productdetail,similarproduct} from '../actions/product'
 
@@ -408,12 +408,16 @@ const handleChangeStatus=()=>{
                         </button>
                       </div>
                     </div>
-                    <div
-                    onClick={()=>{dispatch(reorder(order.orderId))
-                                        setRedirect(true)}} style={{cursor:"pointer"}}
-                    className="col text-primary">
-                      REORDER
-                    </div>
+                    { order.products.findIndex(
+                (x) => x.productId.delete === true
+              )===-1 ?(   <div onClick={()=>{dispatch(reorder(order.orderId))
+                                        dispatch(reordercart())
+                                        setRedirect(true)}} style={{cursor:"pointer"}} className="col text-primary">
+                                          REORDER
+                                        </div>):(<div onClick={()=>{alert("This Product is currently unavailable")}} style={{cursor:"pointer"}} className="col text-primary">
+                                          REORDER
+                                        </div>)
+                              }
                     {order.products && order.products.length > 0
                               ? order.products.map((value, index) => {
 
@@ -468,55 +472,89 @@ const handleChangeStatus=()=>{
                                       <div className="row col-xl-11 px-0">
                                         <div className="col-md-20 col-12 py-sm-3 pb-3 d-md-flex justify-content-center align-items-center">
                                           <div className="img-holder product-image d-flex">
-                                          {value.productId!==null && value.productId.productCatalogue!==null && (value.productId.productCatalogue.imageUrls[0] || value.productId.selectedVariant.imageUrls[0])?(      
-                                               <Link to={{ pathname: process.env.PUBLIC_URL + "/product-details/" + value.productId.slug }}>                                  
-                                             <img style={{cursor:"pointer"}} onClick={()=>{
+                                          {value.productId.delete===false?(<>  {value.productId!==null && value.productId.productCatalogue!==null && (value.productId.productCatalogue.imageUrls[0] || value.productId.selectedVariant.imageUrls[0])?(   
+                                                                                           <Link to={{ pathname: process.env.PUBLIC_URL + "/product-details/" + value.productId.slug }}>                                  
+
+                                            <img style={{cursor:"pointer"}} onClick={()=>{
                                               dispatch(productdetail(null))
                                               dispatch(similarproduct([]))
-                                             }} src={value.productId.selectedVariant && value.productId.selectedVariant.imageUrls.length>0 ? value.productId.selectedVariant.imageUrls[0].url : value.productId.productCatalogue.imageUrls[0].url} alt="" className="img-fluid w-100" />
-                                             </Link>
-                                        ):(        
-                                          <Link to={{ pathname: process.env.PUBLIC_URL + "/product-details/" + value.productId.slug }}>                                  
+                                              
+                                            }} src={value.productId.selectedVariant && value.productId.selectedVariant.imageUrls.length>0 ? value.productId.selectedVariant.imageUrls[0].url : value.productId.productCatalogue.imageUrls[0].url} alt="" className="img-fluid w-100" />
+                                                                                        </Link>
+                                            ):(           
+                                              <Link to={{ pathname: process.env.PUBLIC_URL + "/product-details/" + value.productId.slug }}>                                  
 
-                                          <img style={{cursor:"pointer"}} onClick={()=>{
-                                          dispatch(productdetail(null))
-                                          dispatch(similarproduct([]))
-                                          
-                                        }} src="/assets/images/no-image.jpg" alt="" className="img-fluid w-100" />
-                                        </Link>
-                                        )}
+                                              <img style={{cursor:"pointer"}} onClick={()=>{
+                                              dispatch(productdetail(null))
+                                              dispatch(similarproduct([]))
+                                              
+                                            }} src="/assets/images/no-image.jpg" alt="" className="img-fluid w-100" />
+                                            </Link>
+                                            )}
+                                            </>):( <> {value.productId!==null && value.productId.productCatalogue!==null && (value.productId.productCatalogue.imageUrls[0] || value.productId.selectedVariant.imageUrls[0])?(   
+
+<img  src={value.productId.selectedVariant && value.productId.selectedVariant.imageUrls.length>0 ? value.productId.selectedVariant.imageUrls[0].url : value.productId.productCatalogue.imageUrls[0].url} alt="" className="img-fluid w-100" />
+):(           
+
+ <img src="/assets/images/no-image.jpg" alt="" className="img-fluid w-100" />
+)}
+</>)}
                                             {/* <img src="assets/images/product/organic-green-tea.png" alt="" className="img-fluid w-100" /> */}
                                             </div>
                                         </div>
-                              {value.productId!==null?(     <div className="col-md-20 col-9 py-md-3 py-1 d-md-flex justify-content-center align-items-center">
-                              <Link to={{ pathname: process.env.PUBLIC_URL + "/product-details/" + value.productId.slug }}>                                  
+                                        {value.productId.delete===false?(<>
+                                          {value.productId!==null?(         <div className="col-md-20 col-9 py-md-3 py-1 d-md-flex justify-content-center align-items-center">
+                                        <Link to={{ pathname: process.env.PUBLIC_URL + "/product-details/" + value.productId.slug }}>                                  
 
-                                          <div  style={{cursor:"pointer"}} onClick={()=>{
-                                              dispatch(productdetail(null))
-                                              dispatch(similarproduct([]))
-                                             }} className="col-12 text-left px-0 text-capitalize">
-                                               
+                                          <div style={{cursor:"pointer"}}  onClick={()=>{
+  dispatch(productdetail(null))
+  dispatch(similarproduct([]))
+  
+ }} className="col-12 text-right px-0 text-capitalize">
                                             <p className="font-weight-medium mb-0">{value.productId.productCatalogue.name}</p>
-                                            
                                             <p className="text-gray"><span className="text-gray d-block text-uppercase">  <small> 
                                                 {value.productId.selectedVariant.variant[0]?value.productId.selectedVariant.variant[0].parentVariant.variantName:""}
-                                              {value.productId.selectedVariant.variant[0]?"-":""}
-                                          {value.productId.selectedVariant.variant[0]?value.productId.selectedVariant.variant[0].value:""}</small><br></br>
-                                          <small>{value.productId.selectedVariant.variant[1]?" "+value.productId.selectedVariant.variant[1].parentVariant.variantName:""}
-                                          {value.productId.selectedVariant.variant[1]?"-":""}
-                                          {value.productId.selectedVariant.variant[1]?value.productId.selectedVariant.variant[1].value:""}</small>{value.productId.selectedVariant.variant[1]?(<br></br>):null}
-                                        <small> 
-                                          {value.productId.selectedVariant.variant[2]?(value.productId.selectedVariant.variant[2].parentVariant.variantName):""}
-                                          {value.productId.selectedVariant.variant[2]?"-":""}
-                                          {value.productId.selectedVariant.variant[2]?value.productId.selectedVariant.variant[2].value:""}
-                                          </small>
-                                          {value.productId.selectedVariant.variant[2]?(<br></br>):null}
-                                          
-                                          </span></p>
+                    {value.productId.selectedVariant.variant[0]?"-":""}
+                {value.productId.selectedVariant.variant[0]?value.productId.selectedVariant.variant[0].value:""}</small><br></br>
+                <small>{value.productId.selectedVariant.variant[1]?" "+value.productId.selectedVariant.variant[1].parentVariant.variantName:""}
+                {value.productId.selectedVariant.variant[1]?"-":""}
+                {value.productId.selectedVariant.variant[1]?value.productId.selectedVariant.variant[1].value:""}</small>{value.productId.selectedVariant.variant[1]?(<br></br>):null}
+               <small>
+                  {value.productId.selectedVariant.variant[2]?" "+value.productId.selectedVariant.variant[2].parentVariant.variantName:""}
+                {value.productId.selectedVariant.variant[2]?"-":""}
+                {value.productId.selectedVariant.variant[2]?value.productId.selectedVariant.variant[2].value:""}
+                </small>
+                {value.productId.selectedVariant.variant[2]?(<br></br>):null}
+                </span>
+                </p>
                                           </div>
                                           </Link>
-                                        </div>):null}         
-                          
+                                        </div>):null}
+                                        </>):(<>
+                                        
+                                          {value.productId!==null?(         <div className="col-md-20 col-9 py-md-3 py-1 d-md-flex justify-content-center align-items-center">
+
+                                          <div    className="col-12 text-right px-0 text-capitalize">
+                                            <p className="font-weight-medium mb-0">{value.productId.productCatalogue.name}</p>
+                                            <p className="text-gray"><span className="text-gray d-block text-uppercase">  <small> 
+                                                {value.productId.selectedVariant.variant[0]?value.productId.selectedVariant.variant[0].parentVariant.variantName:""}
+                    {value.productId.selectedVariant.variant[0]?"-":""}
+                {value.productId.selectedVariant.variant[0]?value.productId.selectedVariant.variant[0].value:""}</small><br></br>
+                <small>{value.productId.selectedVariant.variant[1]?" "+value.productId.selectedVariant.variant[1].parentVariant.variantName:""}
+                {value.productId.selectedVariant.variant[1]?"-":""}
+                {value.productId.selectedVariant.variant[1]?value.productId.selectedVariant.variant[1].value:""}</small>{value.productId.selectedVariant.variant[1]?(<br></br>):null}
+               <small>
+                  {value.productId.selectedVariant.variant[2]?" "+value.productId.selectedVariant.variant[2].parentVariant.variantName:""}
+                {value.productId.selectedVariant.variant[2]?"-":""}
+                {value.productId.selectedVariant.variant[2]?value.productId.selectedVariant.variant[2].value:""}
+                </small>
+                {value.productId.selectedVariant.variant[2]?(<br></br>):null}
+                </span>
+                </p>
+                                          </div>
+                                        </div>):null}
+                                        </>)}
+                                     
                                         <div className="col-md-20 col-auto order-4 order-md-3 py-sm-3 mb-3 py-1 d-flex justify-content-center align-items-center">
                                           <p className="font-weight-medium text-light-success">₹<span>{value.price}</span><span className="text-gray ml-1">x {value.quantity}</span></p>
                                         </div>
