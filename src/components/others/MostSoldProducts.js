@@ -57,7 +57,7 @@ else
 
 
     return (
-        <section style={{display:MOSTSOLD.length>0?"":"none"}} className="sold-product">
+        <section style={{display:MOSTSOLD.length>3?"":"none"}} className="sold-product">
            {show===false?(  <div className='flone-preloader-wrapper'>
             <div className='flone-preloader'>
               <span></span>

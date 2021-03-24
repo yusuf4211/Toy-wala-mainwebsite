@@ -42,7 +42,7 @@ const Layout = (props) => {
             <MostViewedProducts/>
             <Banner2/>
             {/* <ArjoiPremium/> */}
-            {LASTVIEWED&&LASTVIEWED.length>2?(<LastViewedProducts/>):null} 
+            {LASTVIEWED&&LASTVIEWED.length>3?(<LastViewedProducts/>):null} 
             {/* <ImportantDetails/> */}
             </main>
             <Footer />

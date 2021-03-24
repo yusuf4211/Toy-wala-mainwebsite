@@ -69,6 +69,7 @@ product:productarray}
     }
     else {
       dispatch(buynowcart(false,null))
+      setDiscount('')
 
       setmessage('')
      addToast('Invalid coupon', { appearance: 'error', autoDismiss: true });   

@@ -62,7 +62,7 @@ const MostViewedProducts = () => {
  
 
     return (
-      <section style={{display:MOSTVIEWED.length>0?"":"none"}}  className="viewed-product pt-0">
+      <section style={{display:MOSTVIEWED.length>3?"":"none"}}  className="viewed-product pt-0">
         {/* <section style={{display:MOSTVIEWED.length>0?"":"none"}} className="viewed-product pt-0"> */}
            {show===false?(  <div className='flone-preloader-wrapper'>
             <div className='flone-preloader'>
