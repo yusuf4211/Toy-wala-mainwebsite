@@ -20,12 +20,16 @@ const OrderItems = ({items,load,orderId}) => {
 
   const ratingChanged1 = (newRating) => {
     console.log("new Update Rating", newRating);
-    setUpdateRating({ ...updateRating, rating1: newRating });
+    if(newRating>=1)
+    {
+      setUpdateRating({ ...updateRating, rating1: newRating });
+
+    }
   };
   // eslint-disable-next-line
   const [updateRating, setUpdateRating] = useState({
     review1: "",
-    rating1: 0,
+    rating1: 1,
   });
   const addReview=(id)=>{
     let obj={
@@ -165,6 +169,7 @@ const OrderItems = ({items,load,orderId}) => {
                 {value.productId.selectedVariant.variant[2]?(<br></br>):null}
                 </span>
                 </p>
+                
                                           </div>
                                           </Link>
                                         </div>):null}
@@ -189,6 +194,7 @@ const OrderItems = ({items,load,orderId}) => {
                 {value.productId.selectedVariant.variant[2]?(<br></br>):null}
                 </span>
                 </p>
+                <p style={{color:"red"}}>Currently Unavailable</p>
                                           </div>
                                         </div>):null}
                                         </>)}

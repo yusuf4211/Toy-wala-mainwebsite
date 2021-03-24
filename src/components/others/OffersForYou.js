@@ -72,9 +72,14 @@ const OfferForYou = () => {
 :(                                     <img src="/assets/images/no-image.jpg" alt="" className="img-fluid w-100" />
 )}
                                       {/* <img src="assets/images/product/ferrero-rocher.png" alt="" className="img-fluid w-100" />  */}
-                                      <div className="text-center px-sm-3 mt-4">
+                                   
+                               {value.stock===0?( <div className="text-center px-sm-3 mt-4">
+                                 <p style={{color:"red"}}>Out Of Stock</p>
+                                        {/* <button onClick={()=>addToCart(value._id,addToast)} className="btn btn-outline-primary rounded-pill btn-block">Add to Cart</button> */}
+                                      </div>):( <div className="text-center px-sm-3 mt-4">
                                         <button onClick={()=>addToCart(value._id,addToast)} className="btn btn-outline-primary rounded-pill btn-block">Add to Cart</button>
-                                      </div>
+                                      </div>)}    
+                                     
                                     </div>
                                   </div>
 
@@ -86,15 +91,23 @@ const OfferForYou = () => {
 
                                       className="card-body text-center text-capitalize"><span href="/" className="card product product-simple">
                                     </span><span href="/" className="mb-3 product-name text-capitalize">{value.catalogueName}</span>
-                                    <small> {value.selectedVariant.variant[0]?value.selectedVariant.variant[0].parentVariant.variantName:""}
+                                    <small>
+                                       {value.selectedVariant.variant[0]?value.selectedVariant.variant[0].parentVariant.variantName:""}
                                           {value.selectedVariant.variant[0]?"-":""}
-                                      {value.selectedVariant.variant[0]?value.selectedVariant.variant[0].value:""}</small><br></br>
-                                      <small>{value.selectedVariant.variant[1]?" "+value.selectedVariant.variant[1].parentVariant.variantName:""}
+                                      {value.selectedVariant.variant[0]?value.selectedVariant.variant[0].value:""}
+                                      </small><br></br>
+                                      <small>
+                                        {value.selectedVariant.variant[1]?" "+value.selectedVariant.variant[1].parentVariant.variantName:""}
                                       {value.selectedVariant.variant[1]?"-":""}
-                                      {value.selectedVariant.variant[1]?value.selectedVariant.variant[1].value:""}</small>{value.selectedVariant.variant[1]?(<br></br>):null}
-                                    <small> {value.selectedVariant.variant[2]?" "+value.selectedVariant.variant[2].parentVariant.variantName:""}
+                                      {value.selectedVariant.variant[1]?value.selectedVariant.variant[1].value:""}
+                                      </small>
+                                      {value.selectedVariant.variant[1]?(<br></br>):null}
+                                    <small> 
+                                      {value.selectedVariant.variant[2]?" "+value.selectedVariant.variant[2].parentVariant.variantName:""}
                                       {value.selectedVariant.variant[2]?"-":""}
-                                      {value.selectedVariant.variant[2]?value.selectedVariant.variant[2].value:""}</small>{value.selectedVariant.variant[2]?(<br></br>):null}
+                                      {value.selectedVariant.variant[2]?value.selectedVariant.variant[2].value:""}
+                                      </small>
+                                      {value.selectedVariant.variant[2]?(<br></br>):null}
                                     <p className="product-price"><i className="fas fa-rupee-sign" /> {value.price}</p>
                                   </div>
 

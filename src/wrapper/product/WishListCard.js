@@ -117,9 +117,12 @@ const WishListCard = ({wishlist}) => {
                 <div className="col-md-20 col-auto order-4 order-md-3 py-sm-3 py-1 d-flex justify-content-center align-items-center">
                   <p className="font-weight-medium text-light-success">₹<span>{value.price}</span></p>
                 </div>
-                <div className="col-lg-20 col order-5 order-md-4 py-md-3 pl-md-3 pl-sm-0 py-1 d-md-flex justify-content-center align-items-center">
+                {value.stock===0?( <div className="col-lg-20 col order-5 order-md-4 py-md-3 pl-md-3 pl-sm-0 py-1 d-md-flex justify-content-center align-items-center">
+                <p style={{color:"red"}}>Out Of Stock</p>
+                </div>):( <div className="col-lg-20 col order-5 order-md-4 py-md-3 pl-md-3 pl-sm-0 py-1 d-md-flex justify-content-center align-items-center">
                   <button  onClick={()=>addToCart(value._id,addToast)} className="btn btn-outline-primary btn-block px-md-3 px-2">Add to cart</button>
-                </div>
+                </div>)}
+               
                 <div className="col-lg-20 col-md-auto col-auto order-3 order-md-6 py-md-3 p-0 d-md-flex justify-content-center align-items-center">
                   <button onClick={()=>addToWishlist(value.productId,addToast)} className="btn text-warning"><i className="fas fa-trash-alt" /></button>
                 </div>
