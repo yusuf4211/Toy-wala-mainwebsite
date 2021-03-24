@@ -211,7 +211,26 @@ confirmAlert({
                                         dispatch(reordercart())
                                         setRedirect(true)}} style={{cursor:"pointer"}} className="col text-primary">
                                           REORDER
-                                        </div>):(<div onClick={()=>{alert("This Product is currently unavailable")}} style={{cursor:"pointer"}} className="col text-primary">
+                                        </div>):(<div onClick={()=>{
+                                          let count =0
+                                          for(var i=0;i<value.products.length;i++)
+                                          {
+                                            if(value.products[i].productId.delete===true)
+                                            {
+                                              count++
+                                            }
+                                          }
+                                          if(count===1)
+                                          {
+                                            let txt=count +" Product is currently unavailable"
+                                            alert(txt)
+
+                                          }
+                                          else{
+                                            let txt=count +" Products is currently unavailable"
+                                            alert(txt)
+                                          }
+                                          }} style={{cursor:"pointer"}} className="col text-primary">
                                           REORDER
                                         </div>)
                               }

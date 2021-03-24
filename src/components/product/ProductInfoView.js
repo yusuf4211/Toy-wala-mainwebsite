@@ -11,7 +11,7 @@ import { useSelector,useDispatch } from "react-redux";
 import {deletewishlist} from '../../actions/wishlist'
 import {addcart,fetchbuynowslug,fetchbuynowquantity,buynowcart} from '../../actions/cart';
 import {Redirect} from 'react-router-dom';
-import {productdetail,productslug} from '../../actions/product'
+import {productdetail,productslug,} from '../../actions/product'
 import Select from 'react-select';
 
 const ProductInfoView = () => {
@@ -92,9 +92,9 @@ const ProductInfoView = () => {
     }
 
   };
-  const addToCart = (productId, addToast) => {
+  const addToCart = (productId,quantity, addToast) => {
     if(authenticated===true)
-    dispatch(addcart(productId,1, addToast));
+    dispatch(addcart(productId,quantity, addToast));
     else
     {
       addToast("Please Login", { appearance: "error", autoDismiss: true });
@@ -262,15 +262,16 @@ const ProductInfoView = () => {
           })
           : null} */}
 
+{PRODUCTBYSLUG.stock===0?(<p className="mt-4" style={{color:"#e56c25",fontWeight:"bold",fontSize:"30px"}}>Out Of Stock</p>):null}
 
-       
+       {PRODUCTBYSLUG.stock>0&&PRODUCTBYSLUG.stock<10?(<p className="mt-4" style={{color:"#e56c25",fontWeight:"bold"}}>{PRODUCTBYSLUG.stock} Units Left</p>):null}
 <div className='pro-details-quality'>
 
-<span style={{marginRight:"6em"}} onClick={()=>addToCart(PRODUCTBYSLUG._id,addToast)} className="btn button-padding btn-outline-primary text-uppercase mr-5">
+<span style={{marginRight:"6em",display:PRODUCTBYSLUG.stock>0?"":"none"}} onClick={()=>addToCart(PRODUCTBYSLUG._id,quantityCount,addToast)} className="btn button-padding btn-outline-primary text-uppercase mr-5">
             {/* <span onClick={()=>addToCart(PRODUCTBYSLUG._id,addToast)} className="btn btn-block px-xl-5 py-md-3 btn-outline-primary text-uppercase"> */}
               <span className="fas fa-shopping-cart mr-2" style={{marginTop:'12px'}} /> Add to Cart</span>
 
-          <div className='cart-plus-minus'>
+          <div style={{display:PRODUCTBYSLUG.stock>0?"":"none"}}  className='cart-plus-minus'>
             <button
               onClick={() =>
                 setQuantityCount(quantityCount > 1 ? quantityCount - 1 : 1)
@@ -286,7 +287,13 @@ const ProductInfoView = () => {
               readOnly
             />
             <button
-              onClick={() => setQuantityCount(quantityCount + 1)}
+              onClick={() => {
+                if((quantityCount+1)>PRODUCTBYSLUG.stock)
+                {
+                  alert("You have added all available stock")
+                  return 0
+                }
+                setQuantityCount(quantityCount + 1)}}
               className='inc qtybutton'
             >
               +
@@ -298,7 +305,7 @@ const ProductInfoView = () => {
 
             
 
-        <div className="pt-sm-5 pt-4 row mx-lg-0">
+        <div style={{display:PRODUCTBYSLUG.stock>0?"":"none"}} className="pt-sm-5 pt-4 row mx-lg-0">
           <div className="col-lg-4 col-md-6 col-max-xs-6 col-max-xxs-12 order-md-1 px-lg-0 mb-sm-4 mb-3">
             <button 
             onClick={()=>{
@@ -334,6 +341,14 @@ const ProductInfoView = () => {
           </div>
        
         </div>
+        {PRODUCTBYSLUG.stock===0?(    <div className="col-lg-6 col-md-6 col-max-xs-12 order-md-2 px-lg-0 mb-sm-4 mb-3">
+            <span onClick={()=>addToWishlist(PRODUCTBYSLUG.productId,addToast)} className="btn btn-block px-xl-5 py-md-3 text-warning text-uppercase">
+            { WISHLIST.findIndex(
+                (x) => x.productId === PRODUCTBYSLUG.productId
+              )===-1?(<i className="ti-heart mr-2" />):(<i className="fa fa-heart mr-2" />)}
+            
+            Add to Wishlist</span>
+          </div>):null}
       </div>
       <button  style={{display:"none"}}   ref={myRefname} class="btn btns rounded-0 nav-link d-flex align-items-center login-signup-tab-open" data-toggle="modal" href="#login-signup-modal" aria-expanded="false" aria-controls="login-signup-modal-title" data-href="#login">
             </button>

@@ -87,8 +87,12 @@ else
                             :(    <img    src="/assets/images/no-image.jpg" alt="" className="img-fluid w-100" />
                             )}
                   {/* <img src="assets/images/product/ferrero-rocher.png" alt="" className="img-fluid w-100" /> */}
-                  <div className="text-center px-sm-3 mt-4"><button onClick={()=>addToCart(value._id,addToast)} className="btn btn-outline-primary rounded-pill btn-block">Add to Cart</button></div>
-                </div>
+                  {value.stock===0?( <div className="text-center px-sm-3 mt-4">
+                                 <p style={{color:"red"}}>Out Of Stock</p>
+                                        {/* <button onClick={()=>addToCart(value._id,addToast)} className="btn btn-outline-primary rounded-pill btn-block">Add to Cart</button> */}
+                                      </div>):( <div className="text-center px-sm-3 mt-4">
+                                        <button onClick={()=>addToCart(value._id,addToast)} className="btn btn-outline-primary rounded-pill btn-block">Add to Cart</button>
+                                      </div>)}                 </div>
               </div>
               <Link to={{ pathname: process.env.PUBLIC_URL + "/product-details/" + value.slug }}>
               <div  onClick={()=>{

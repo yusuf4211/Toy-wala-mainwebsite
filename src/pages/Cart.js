@@ -141,6 +141,11 @@ useEffect(() => {
                                             <input type="text" className="form-control quantity-number" value={value.quantity} />
                                             <div className="input-group-append ml-1">
                                               <button onClick={()=>{
+                                                if(value.stock<(value.quantity+1))
+                                                {
+                                                  alert("You have added all available stock")
+                                                  return 0
+                                                }
                                                 dispatch(updatecart(value.productId,value.quantity+1))
                                               }} className="input-group-text add-quantity">
                                                 <i className="fas fa-plus" />

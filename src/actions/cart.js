@@ -150,6 +150,8 @@ export const deleteFromCart = (item, addToast) => {
                 dispatch(fetchcartdetailsbuynow([res.products]))    
              
             } else {
+              // addToast(res.message, { appearance: "error", autoDismiss: true });
+                  alert(res.message)
               console.log(res.message);
             
             }
@@ -181,6 +183,7 @@ export const deleteFromCart = (item, addToast) => {
                 // dispatch(fetchcartdetail(res.cart_details))    
              
             } else {
+              alert(res.message)
               console.log(res.message);
             
             }

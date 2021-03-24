@@ -414,7 +414,24 @@ const handleChangeStatus=()=>{
                                         dispatch(reordercart())
                                         setRedirect(true)}} style={{cursor:"pointer"}} className="col text-primary">
                                           REORDER
-                                        </div>):(<div onClick={()=>{alert("This Product is currently unavailable")}} style={{cursor:"pointer"}} className="col text-primary">
+                                        </div>):(<div onClick={()=>{ let count =0
+                                          for(var i=0;i<order.products.length;i++)
+                                          {
+                                            if(order.products[i].productId.delete===true)
+                                            {
+                                              count++
+                                            }
+                                          }
+                                          if(count===1)
+                                          {
+                                            let txt=count +" Product is currently unavailable"
+                                            alert(txt)
+
+                                          }
+                                          else{
+                                            let txt=count +" Products is currently unavailable"
+                                            alert(txt)
+                                          }}} style={{cursor:"pointer"}} className="col text-primary">
                                           REORDER
                                         </div>)
                               }
@@ -551,6 +568,8 @@ const handleChangeStatus=()=>{
                 {value.productId.selectedVariant.variant[2]?(<br></br>):null}
                 </span>
                 </p>
+                <p style={{color:"red"}}>Currently Unavailable</p>
+
                                           </div>
                                         </div>):null}
                                         </>)}
