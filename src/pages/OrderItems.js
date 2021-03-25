@@ -1,4 +1,4 @@
-import React,{useState} from 'react';
+import React,{useState,useRef} from 'react';
 // import shopList from '../wrapper/shop/ShopList';
 import ReactStars from "react-rating-stars-component";
 
@@ -13,6 +13,19 @@ import {  Link} from 'react-router-dom'
 import {productdetail,similarproduct} from '../actions/product'
 const OrderItems = ({items,load,orderId}) => {
   const dispatch=useDispatch()
+  const myRefname = useRef(null);
+  const handleClick = () => {
+    // myRefname.current.focus();
+    myRefname.current.dispatchEvent(
+      new MouseEvent('click', {
+        view: window,
+        bubbles: true,
+        cancelable: true,
+        buttons: 1,
+      }),
+    );
+  }
+
 
   const { addToast } = useToasts();
   const[i,seti]=useState(null)
@@ -29,9 +42,14 @@ const OrderItems = ({items,load,orderId}) => {
   // eslint-disable-next-line
   const [updateRating, setUpdateRating] = useState({
     review1: "",
-    rating1: 1,
+    rating1:0,
   });
   const addReview=(id)=>{
+    if(updateRating.rating1<1)
+    {
+      alert("Please give Rating")
+      return 0
+    }
     let obj={
       "productId": id,
 
@@ -44,11 +62,12 @@ const OrderItems = ({items,load,orderId}) => {
       const res = JSON.parse(response.data);
       if (res.success === true) {
               addToast("Review Added Successfully", { appearance: "success", autoDismiss: true });
+              handleClick()
               seti1(null)
                load()
        
       } else {
-        addToast(res.message, { appearance: "success", autoDismiss: true });
+        addToast(res.message, { appearance: "error", autoDismiss: true });
 
         console.log(res.message);
       }
@@ -235,7 +254,7 @@ const OrderItems = ({items,load,orderId}) => {
                                           {value.isDelivered===true ?
                                           <>
                                           {value.isReturn===false ?
-                                            <button  className="return-button btn btn-primary" onClick={handleChange} >
+                                            <button   className="return-button btn btn-primary" onClick={handleChange} >
                                             Return
                                             </button>
                                             :
@@ -275,12 +294,14 @@ const OrderItems = ({items,load,orderId}) => {
                                         </div>
                                       </div>
                                       </div>
-                                                <textarea value={updateRating.review1} required={true} onChange={(e)=>    setUpdateRating({ ...updateRating, review1: e.target.value })
+                                                <textarea value={updateRating.review1} onChange={(e)=>    setUpdateRating({ ...updateRating, review1: e.target.value })
 } name id rows={2} className="form-control bg-light-gray border-0" placeholder="Type  Here.." defaultValue={""} />
                                                 <div className="text-right col-12">
                                                   <button onClick={()=>seti1(null)} data-toggle="collapse" data-target="#view-detail1-review1" aria-expanded="false" aria-controls="view-detail1-review1" className="btn btn-sm my-3 btn-outline-primary mr-2">Cancel</button>
-                                                  <button data-toggle="collapse" data-target="#view-detail1-review1" aria-expanded="false" aria-controls="view-detail1-review1" 
+                                                  <button  
                                                    onClick={()=>addReview(value.productId.productId)} 
+                                                    className="btn btn-sm my-3 btn-primary">Submit</button>
+                                                      <button ref={myRefname} style={{display:"none"}} data-toggle="collapse" data-target="#view-detail1-review1" aria-expanded="false" aria-controls="view-detail1-review1" 
                                                     className="btn btn-sm my-3 btn-primary">Submit</button>
                                                 </div>
                                               </form>
