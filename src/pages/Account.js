@@ -12,7 +12,7 @@ import { useToasts } from "react-toast-notifications";
 import axios from '../Api/axios-auth'
 import {  useDispatch,useSelector } from "react-redux";
 import { updateprofile,updateusername } from '../actions/address';
-import { reorder,reordercart } from '../actions/cart';
+import { reorder,fetchcartsreorder } from '../actions/cart';
 import { Redirect, Link} from 'react-router-dom'
 import {productdetail,similarproduct} from '../actions/product'
 
@@ -411,8 +411,30 @@ const handleChangeStatus=()=>{
                     { order.products.findIndex(
                 (x) => x.productId.delete === true
               )===-1 ?(   <div onClick={()=>{dispatch(reorder(order.orderId))
-                                        dispatch(reordercart())
-                                        setRedirect(true)}} style={{cursor:"pointer"}} className="col text-primary">
+                let obj = {
+                  orderId:order.orderId,
+                    
+                 }; 
+                axiosauth
+                  .post('/products/re-order-cart', obj)
+                  .then((response) => {
+                    const res = JSON.parse(response.data);
+                    if (res.status === true) {
+                        dispatch(fetchcartsreorder(res.cart_details));
+                        // dispatch(fetchcartdetail(res.cart_details))    
+                        setRedirect(true)
+                    } else {
+                      alert(res.message)
+                      console.log(res.message);
+                    
+                    }
+              }).catch((error) => {
+                  console.log(error);
+              }).then(() => {
+                  console.log("-----always executes");
+              })
+                                        // dispatch(reordercart())
+                                      }} style={{cursor:"pointer"}} className="col text-primary">
                                           REORDER
                                         </div>):(<div onClick={()=>{ let count =0
                                           for(var i=0;i<order.products.length;i++)

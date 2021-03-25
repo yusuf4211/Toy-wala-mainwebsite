@@ -9,7 +9,7 @@ import { useToasts } from "react-toast-notifications";
 import OrderItems from './OrderItems'
 import { Redirect} from 'react-router-dom';
 import { useDispatch } from "react-redux";
-import { reorder,reordercart } from '../actions/cart';
+import { reorder,fetchcartsreorder } from '../actions/cart';
 import{allcategoryslug,allsubcategoryslug,allbrandslug,allhigherprice,alllowerprice,casepaginationall,allsorttype,allsortorder} from '../actions/product'
 
 
@@ -208,8 +208,30 @@ confirmAlert({
                                         { value.products.findIndex(
                 (x) => x.productId.delete === true
               )===-1 ?(   <div onClick={()=>{dispatch(reorder(value.orderId))
-                                        dispatch(reordercart())
-                                        setRedirect(true)}} style={{cursor:"pointer"}} className="col text-primary">
+                                        // dispatch(reordercart())
+                                        let obj = {
+                                          orderId:value.orderId,
+                                            
+                                         }; 
+                                        axiosauth
+                                          .post('/products/re-order-cart', obj)
+                                          .then((response) => {
+                                            const res = JSON.parse(response.data);
+                                            if (res.status === true) {
+                                                dispatch(fetchcartsreorder(res.cart_details));
+                                                // dispatch(fetchcartdetail(res.cart_details))    
+                                                setRedirect(true)
+                                            } else {
+                                              alert(res.message)
+                                              console.log(res.message);
+                                            
+                                            }
+                                      }).catch((error) => {
+                                          console.log(error);
+                                      }).then(() => {
+                                          console.log("-----always executes");
+                                      })
+                                        }} style={{cursor:"pointer"}} className="col text-primary">
                                           REORDER
                                         </div>):(<div onClick={()=>{
                                           let count =0
