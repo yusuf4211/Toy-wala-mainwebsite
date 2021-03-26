@@ -1,7 +1,7 @@
 import React,{useState,useRef} from 'react';
 // import shopList from '../wrapper/shop/ShopList';
-import ReactStars from "react-rating-stars-component";
 
+import StarRatings from 'react-star-ratings';
 import '../style/css/custom.css'
 import axiosauth from '../Api/axios-auth'
 import {  useDispatch} from "react-redux";
@@ -223,7 +223,7 @@ const OrderItems = ({items,load,orderId}) => {
                                           <p style={{marginLeft:"8em"}} className="font-weight-medium text-light-success ">₹<span>{value.price}</span>{"\n"}<span className="text-gray ml-1">x </span>{"\n"}<span className="text-gray ">{value.quantity}</span></p>
                                         </div>
                                         <div className="col-lg-20 col order-5 order-md-4 py-md-3 pl-md-3 pl-sm-0 py-2 d-md-flex justify-content-center align-items-center">
-                                          <div style={{marginLeft:"11em"}}  className="mb-4 pb-2">
+                                          <div style={{marginLeft:"4em"}}  className="mb-4 pb-2">
                                            {/* {value.isCancelled===true&&value.isDelivered===false?"Cancelled":"" }
                                            {value.isCancelled===true&&value.isDelivered===false?"Cancelled":"" }
                                           Status:Ordered */}
@@ -284,18 +284,26 @@ const OrderItems = ({items,load,orderId}) => {
                                       <div className="star-box ml-4">
                                         <span>Your rating:</span>
                                         <div className="ratting-star">
-                                          <ReactStars
+                                          {/* <ReactStars
                                             count={5}
                                             value={updateRating.rating1}
                                             onChange={ratingChanged1}
                                             size={24}
                                             activeColor="#ffd700"
-                                          />
+                                          /> */}
+                                           <StarRatings
+          rating={updateRating.rating1}
+          starRatedColor="#ffd700"
+          starHoverColor="#ffd700"
+          changeRating={ratingChanged1}
+          numberOfStars={5}
+          name='rating'
+        />
                                         </div>
                                       </div>
                                       </div>
                                                 <textarea value={updateRating.review1} onChange={(e)=>    setUpdateRating({ ...updateRating, review1: e.target.value })
-} name id rows={2} className="form-control bg-light-gray border-0" placeholder="Type  Here.." defaultValue={""} />
+} name id rows={2} className="form-control bg-light-gray border-0 mt-3" placeholder="Write a Review..." defaultValue={""} />
                                                 <div className="text-right col-12">
                                                   <button onClick={()=>{
                                                       setUpdateRating({
@@ -327,13 +335,21 @@ const OrderItems = ({items,load,orderId}) => {
                                       <div className="star-box ml-4">
                                         <span>Your rating:</span>
                                         <div className="ratting-star">
-                                          <ReactStars
+                                          {/* <ReactStars
                                             count={5}
                                             value={value.productId.rating}
                                            
                                             size={24}
                                             activeColor="#ffd700"
-                                          />
+                                          /> */}
+                                            <StarRatings
+          rating={value.productId.rating}
+          starRatedColor="#ffd700"
+          starHoverColor="#ffd700"
+          // changeRating={ratingChanged1}
+          numberOfStars={5}
+          name='rating'
+        />
                                         </div>
                                       </div>
                                       </div>

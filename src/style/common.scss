@@ -374,7 +374,21 @@ main {
     font-weight: 600;
     font-size: 14px;
 }
+.star-box {
+    display: flex;
 
+    margin: 6px 0 20px;
+    span {
+      margin: 16px 15px 0 0;
+    }
+    .ratting-star {
+      font-size: 12px;
+
+      margin: 2px 0 0;
+
+      color: #ffa900;
+    }
+  }
 .isCancelled {
     color: #F42B0C;
     font-weight: 600;
