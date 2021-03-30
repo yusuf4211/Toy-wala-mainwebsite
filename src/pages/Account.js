@@ -424,7 +424,7 @@ const handleChangeStatus=()=>{
                         // dispatch(fetchcartdetail(res.cart_details))    
                         setRedirect(true)
                     } else {
-                      alert(res.message)
+                      addToast(res.message, { appearance: "error", autoDismiss: true });
                       console.log(res.message);
                     
                     }
@@ -447,12 +447,12 @@ const handleChangeStatus=()=>{
                                           if(count===1)
                                           {
                                             let txt=count +" Product is currently unavailable"
-                                            alert(txt)
+                                            addToast(txt, { appearance: "error", autoDismiss: true });
 
                                           }
                                           else{
                                             let txt=count +" Products is currently unavailable"
-                                            alert(txt)
+                                            addToast(txt, { appearance: "error", autoDismiss: true });
                                           }}} style={{cursor:"pointer"}} className="col text-primary">
                                           REORDER
                                         </div>)
