@@ -290,7 +290,7 @@ const ProductInfoView = () => {
               onClick={() => {
                 if((quantityCount+1)>PRODUCTBYSLUG.stock)
                 {
-                  alert("You have added all available stock")
+                  addToast("You have added all available stock", { appearance: "error", autoDismiss: true });
                   return 0
                 }
                 setQuantityCount(quantityCount + 1)}}

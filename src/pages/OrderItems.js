@@ -47,7 +47,7 @@ const OrderItems = ({items,load,orderId}) => {
   const addReview=(id)=>{
     if(updateRating.rating1<1)
     {
-      alert("Please give Rating")
+      addToast("Please give Rating", { appearance: "error", autoDismiss: true });
       return 0
     }
     let obj={
@@ -282,7 +282,7 @@ const OrderItems = ({items,load,orderId}) => {
                                               <form onSubmit={(e)=>e.preventDefault()} action>
                                               <div className="row">
                                       <div className="star-box ml-4">
-                                        <span>Your rating:</span>
+                                        {/* <span>Your rating:</span> */}
                                         <div className="ratting-star">
                                           {/* <ReactStars
                                             count={5}
@@ -295,6 +295,8 @@ const OrderItems = ({items,load,orderId}) => {
           rating={updateRating.rating1}
           starRatedColor="#ffd700"
           starHoverColor="#ffd700"
+          starDimension="40px"
+          starSpacing="15px"
           changeRating={ratingChanged1}
           numberOfStars={5}
           name='rating'
@@ -333,7 +335,7 @@ const OrderItems = ({items,load,orderId}) => {
                                             
                                               <div className="row">
                                       <div className="star-box ml-4">
-                                        <span>Your rating:</span>
+                                        {/* <span>Your rating:</span> */}
                                         <div className="ratting-star">
                                           {/* <ReactStars
                                             count={5}
@@ -347,6 +349,8 @@ const OrderItems = ({items,load,orderId}) => {
           starRatedColor="#ffd700"
           starHoverColor="#ffd700"
           // changeRating={ratingChanged1}
+          starDimension="40px"
+          starSpacing="15px"
           numberOfStars={5}
           name='rating'
         />
