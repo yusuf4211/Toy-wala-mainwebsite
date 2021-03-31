@@ -1,18 +1,22 @@
-import React, {useEffect,useRef } from 'react';
+import React, {useEffect,useState,useRef } from 'react';
 import '../../style/css/plugins.css'
 import { useDispatch,useSelector} from 'react-redux';
-import { Link} from 'react-router-dom';
+import { Link,Redirect} from 'react-router-dom';
 
 import '../../style/css/custom.css';
 import {productdetail,similarproduct,blockbusteroffers} from '../../actions/product'
 import { useToasts } from 'react-toast-notifications';
 import {addcart} from '../../actions/cart'
+import{allcategoryslug,allsubcategoryslug,allbrandslug,allhigherprice,alllowerprice,casepaginationall,allsorttype,allsortorder} from '../../actions/product'
 
 const OfferForYou = () => {
   const { BLOCKBUSTER } = useSelector(state => state);
   const { authenticated} = useSelector(state => state);
     const dispatch=useDispatch()
     const { addToast } = useToasts();
+    
+    const [redirect, setRedirect] = useState(false);
+
     const myRefname = useRef(null);
     const handleClick = () => {
       // myRefname.current.focus();
@@ -42,7 +46,9 @@ const OfferForYou = () => {
 
   };
 
-
+  if (redirect === true) {
+    return <Redirect to={process.env.PUBLIC_URL + `/shopall?page=1`}/>
+  }
 
     return (
         <section style={{display:BLOCKBUSTER.length>0?"":"none"}} className="offers">
@@ -131,7 +137,18 @@ const OfferForYou = () => {
             </button>
           <div className="row">
             <div className="col-12 text-center">
-              <Link to={authenticated?"shopall?page=1":"shopall?page=1"} className="btn btn-primary px-5">Explore All Products</Link>
+              <span onClick={()=>{
+                      dispatch(allcategoryslug(null))
+                      dispatch(allsubcategoryslug(null))
+                      dispatch(allbrandslug(null))
+                      dispatch(allhigherprice(1000000))
+                      dispatch(alllowerprice(0))
+                      dispatch(casepaginationall(1))
+
+                      dispatch(allsorttype(null))
+                      dispatch(allsortorder(1))
+                      setRedirect(true)
+                    }}  className="btn btn-primary px-5">Explore All Products</span>
             </div>
           </div>
         </div>

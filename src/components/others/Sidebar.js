@@ -103,7 +103,8 @@ const Sidebar = () => {
 
    setHigherPrice(higher)
    setLowerPrice(lower)
-  }, [dispatch,CATSLUG,PAGINATION]);
+   //eslint-disable-next-line
+  }, [dispatch,CATSLUG]);
 
     return (
       <div className="col-xxxl-2 col-xl-2">
@@ -134,14 +135,16 @@ const Sidebar = () => {
                                 {active===value.slug?( <li onClick={()=>{
                                   setActive(null)
                                    dispatch(subcategoryslug(null))
+                                   let searchParams = new URLSearchParams(window.location.search);
+                                   searchParams.set('page', 1);
                                    if(authenticated===true)
-                                   window.history.pushState({}, null, "/toyvala-shop/"+CATSLUG+"?"+(new URLSearchParams(window.location.search)).toString());
+                                   window.history.pushState({}, null, "/toyvala-shop/"+CATSLUG+"?"+searchParams);
                                     else
-                                    window.history.pushState({}, null, "/shop/"+CATSLUG+"?"+(new URLSearchParams(window.location.search)).toString());  
+                                    window.history.pushState({}, null, "/shop/"+CATSLUG+"?"+searchParams);  
 
-                                    let currentUrlParams = new URLSearchParams(window.location.search);
-                                    currentUrlParams.set('page', 1);
-                                    history.push(window.location.pathname + "?" + currentUrlParams.toString());
+                                    // let currentUrlParams = new URLSearchParams(window.location.search);
+                                    // currentUrlParams.set('page', 1);
+                                    // history.push(window.location.pathname + "?" + currentUrlParams.toString());
                                     if(PAGINATION===3)
                                     {
                                       dispatch(sortpagination())
@@ -152,14 +155,16 @@ const Sidebar = () => {
                                   }}  style={{cursor:"pointer",textTransform: "capitalize"}} className="list-group-item active ">{value.name}</li>):( <li  onClick={()=>{
                                     setActive(value.slug)
                                      dispatch(subcategoryslug(value.slug))
+                                     let searchParams = new URLSearchParams(window.location.search);
+                                     searchParams.set('page', 1);
                                      if(authenticated===true)
-                                   window.history.pushState({}, null, "/toyvala-shop/"+CATSLUG+"/"+ value.slug+"?"+(new URLSearchParams(window.location.search)).toString());
+                                   window.history.pushState({}, null, "/toyvala-shop/"+CATSLUG+"/"+ value.slug+"?"+searchParams);
                                     else
-                                    window.history.pushState({}, null, "/shop/"+CATSLUG+"/"+ value.slug+"?"+(new URLSearchParams(window.location.search)).toString());      
+                                    window.history.pushState({}, null, "/shop/"+CATSLUG+"/"+ value.slug+"?"+searchParams);      
                                   
-                                    let currentUrlParams = new URLSearchParams(window.location.search);
-                                    currentUrlParams.set('page', 1);
-                                    history.push(window.location.pathname + "?" + currentUrlParams.toString());
+                                    // let currentUrlParams = new URLSearchParams(window.location.search);
+                                    // currentUrlParams.set('page', 1);
+                                    // history.push(window.location.pathname + "?" + currentUrlParams.toString());
                                   
                                     if(PAGINATION===3)
                                     {
@@ -234,17 +239,18 @@ const Sidebar = () => {
                   });
                   return 0
                 }
+                dispatch(higherprice(e.target.value))
+                dispatch(lowerprice(  lowerprices===""?0:lowerprices))
                 let searchParams = new URLSearchParams(window.location.search);
                 searchParams.set('lowerprice', lowerprices===""?0:lowerprices);
                 searchParams.set('higherprice', e.target.value);
-    
+                searchParams.set('page',1)
                         let newurl = window.location.protocol + "//" + window.location.host + window.location.pathname + '?' + searchParams.toString();
                         window.history.pushState({path: newurl}, '', newurl);
-                dispatch(higherprice(e.target.value))
-                dispatch(lowerprice(  lowerprices===""?0:lowerprices))
-                let currentUrlParams = new URLSearchParams(window.location.search);
-                currentUrlParams.set('page', 1);
-                history.push(window.location.pathname + "?" + currentUrlParams.toString());
+               
+                // let currentUrlParams = new URLSearchParams(window.location.search);
+                // currentUrlParams.set('page', 1);
+                // history.push(window.location.pathname + "?" + currentUrlParams.toString());
                 if(PAGINATION===3)
                 {
                   dispatch(sortpagination())
@@ -275,18 +281,19 @@ const Sidebar = () => {
                     });
                     return 0
                   }
+                  dispatch(higherprice(higherprices===""?1000000000:higherprices))
+                  dispatch(lowerprice(  lowerprices===""?0:lowerprices))
                   let searchParams = new URLSearchParams(window.location.search);
                   searchParams.set('lowerprice', lowerprices===""?0:lowerprices);
                   searchParams.set('higherprice', higherprices===""?1000000000:higherprices);
-
+                  searchParams.set('page',1)
                           let newurl = window.location.protocol + "//" + window.location.host + window.location.pathname + '?' + searchParams.toString();
                           window.history.pushState({path: newurl}, '', newurl);
-              window.history.pushState({path:newurl},'',newurl);
-                  dispatch(higherprice(higherprices===""?1000000000:higherprices))
-                  dispatch(lowerprice(  lowerprices===""?0:lowerprices))
-                  let currentUrlParams = new URLSearchParams(window.location.search);
-                                  currentUrlParams.set('page', 1);
-                                  history.push(window.location.pathname + "?" + currentUrlParams.toString());
+              // window.history.pushState({path:newurl},'',newurl);
+                
+                  // let currentUrlParams = new URLSearchParams(window.location.search);
+                  //                 currentUrlParams.set('page', 1);
+                  //                 history.push(window.location.pathname + "?" + currentUrlParams.toString());
                   if(PAGINATION===3)
                   {
                     dispatch(sortpagination())
@@ -301,8 +308,12 @@ const Sidebar = () => {
           </div>
           <div style={{marginLeft:"15px"}} className="col-md-2">
 <img onClick={()=>{
+    setHigherPrice("")
+    setLowerPrice("")
+    dispatch(higherprice(1000000000))
+    dispatch(lowerprice( 0))
     const queryParams = new URLSearchParams(window.location.search)
-
+       queryParams.set("page",1)
     if (queryParams.has('higherprice')) {
       // setError('There was a problem.')
       queryParams.delete('higherprice')
@@ -312,13 +323,10 @@ const Sidebar = () => {
         search: queryParams.toString(),
       })
     }
-  setHigherPrice("")
-  setLowerPrice("")
-  dispatch(higherprice(1000000000))
-  dispatch(lowerprice( 0))
-  let currentUrlParams = new URLSearchParams(window.location.search);
-  currentUrlParams.set('page', 1);
-  history.push(window.location.pathname + "?" + currentUrlParams.toString());
+
+  // let currentUrlParams = new URLSearchParams(window.location.search);
+  // currentUrlParams.set('page', 1);
+  // history.push(window.location.pathname + "?" + currentUrlParams.toString());
   if(PAGINATION===3)
   {
     dispatch(sortpagination())

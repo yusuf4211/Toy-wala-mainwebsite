@@ -7,6 +7,7 @@ import { useHistory } from 'react-router-dom';
 const SidebarSortingAll = () => {
   const dispatch=useDispatch()
   const { LOWERPRICESLUG,HIGHERPRICESEARCH} = useSelector(state => state);
+  // eslint-disable-next-line
   const history = useHistory();
 
     return (
@@ -16,9 +17,14 @@ const SidebarSortingAll = () => {
           <div><h6 className="text-uppercase mb-0 ml-1"> Sort By</h6></div>
           <div className="col pr-xl-0">
             <select onChange={(e)=>{
-                  let currentUrlParams = new URLSearchParams(window.location.search);
-                  currentUrlParams.set('page', 1);
-                  history.push(window.location.pathname + "?" + currentUrlParams.toString());
+                  // let currentUrlParams = new URLSearchParams(window.location.search);
+                  // currentUrlParams.set('page', 1);
+                  // history.push(window.location.pathname + "?" + currentUrlParams.toString());
+                  let searchParams = new URLSearchParams(window.location.search);
+                  searchParams.set('page',1)
+                          let newurl = window.location.protocol + "//" + window.location.host + window.location.pathname + '?' + searchParams.toString();
+                          window.history.pushState({path: newurl}, '', newurl);
+              window.history.pushState({path:newurl},'',newurl);
               if(parseInt(e.target.value)===1)
               {
                 dispatch(sortsearchproduct(LOWERPRICESLUG,HIGHERPRICESEARCH,"price",1))

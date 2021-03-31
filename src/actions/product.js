@@ -45,7 +45,8 @@ import {
   AGEGROUPSEARCH,
   AGEGROUPALL,
   VARIANTAVAILABLE,
-  SELECTEDOPTION
+  SELECTEDOPTION,
+  PRODUCTREVIEWSCOUNT
 } from '../constants/types';
 import { SUB_CATEGORY_URL,BRAND_URL,PRODUCT_URL,PRODUCT_BY_SLUG,SIMILAR_PRODUCTS,PRODUCT_REVIEW_URL } from '../Api/constants';
 
@@ -56,6 +57,13 @@ import axiosauth from '../Api/axios-auth';
 export function productlist(data) {
   return {
     type: PRODUCTLISTDATA,
+    product: data,
+  };
+}
+
+export function reviewcount(data) {
+  return {
+    type: PRODUCTREVIEWSCOUNT,
     product: data,
   };
 }
@@ -533,6 +541,7 @@ export function loadProductReviews(slug,count) {
         .then((response) => {
           const res = JSON.parse(response.data);
           if (res.success === true) {
+            dispatch(reviewcount(res.data.reviewCount))
             var newArray = getState().REVIEWS.slice();
             for(var i=0;i<res.data.reviews.length;i++)
             newArray.push(res.data.reviews[i]);
@@ -1186,8 +1195,7 @@ export function sortsearchproductpagination(lower,higher,sorttype,order) {
       .post(PRODUCT_URL, obj).then(response => {
         let res = JSON.parse(response.data)
         if (res.success === true) {  
-          dispatch(SEARCHSORTTYPE(sorttype))
-          dispatch(SEARCHSORTORDER(order))
+        
             dispatch(productlist(res.data.products))   
             dispatch(countproductsearch(res.data.total))        
         }
@@ -1305,8 +1313,7 @@ export function sortallproductpagination(lower,higher,sorttype,order) {
       .post(PRODUCT_URL, obj).then(response => {
         let res = JSON.parse(response.data)
         if (res.success === true) {  
-          dispatch(ALLSORTTYPE(sorttype))
-          dispatch(ALLSORTORDER(order))
+         
           dispatch(casepaginationall(3))        
 
             dispatch(productlist(res.data.products))   

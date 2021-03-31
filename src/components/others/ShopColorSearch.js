@@ -8,6 +8,7 @@ const ShopColor = ({ colors }) => {
     // eslint-disable-next-line
     const [varinatsArray1, setVariantsArray1] = useState([]);
     const dispatch=useDispatch()
+    // eslint-disable-next-line
     const history = useHistory();
 
     const {
@@ -58,9 +59,11 @@ const ShopColor = ({ colors }) => {
                           varinatsArray1.splice(i,1)
                         }
                         dispatch(ageGroupSearch(varinatsArray1))
-                        let currentUrlParams = new URLSearchParams(window.location.search);
-                        currentUrlParams.set('page', 1);
-                        history.push(window.location.pathname + "?" + currentUrlParams.toString());
+                        let searchParams = new URLSearchParams(window.location.search);
+                    
+                        searchParams.set('page',1)
+                                let newurl = window.location.protocol + "//" + window.location.host + window.location.pathname + '?' + searchParams.toString();
+                                window.history.pushState({path: newurl}, '', newurl);
                         if(PAGINATIONSEARCH===3)
                         {
                           dispatch(sortsearchproductpagination())
