@@ -129,13 +129,14 @@ const ProductCard = () => {
                                         <span className="mx-2 cross pl-2"><span>₹</span>{value.mrp}</span>
                                       </div>
                                       </Link>
-                                      <div className="col px-0">
-                                      {value.stock===0?( <div className="text-center px-sm-3 mt-4">
-                                 <p style={{color:"red"}}>Out Of Stock</p>
-                                      </div>):(                                      <span onClick={()=>addToCart(value._id,addToast)} className="btn btn-outline-primary btn-sm d-block px-0 rounded-pill on-cart-button">Add to Cart</span>
-)} 
-                                      {/* <span onClick={()=>addToCart(value._id,addToast)} className="btn btn-outline-primary btn-sm d-block px-0 rounded-pill add-to-cart-btn">Add to Cart</span> */}
-                                      </div>
+                                      {value.stock===0?( <div className="col px-0">
+                                 <span className="btn btn-outline-primary btn-sm d-block px-0 rounded-pill on-cart-button" >Out Of Stock</span>
+                                        {/* <button onClick={()=>addToCart(value._id,addToast)} className="btn btn-outline-primary rounded-pill btn-block">Add to Cart</button> */}
+                                      </div>):( <div className="col px-0">
+
+<span onClick={()=>addToCart(value._id,addToast)} className="btn btn-outline-primary btn-sm d-block px-0 rounded-pill on-cart-button">Add to Cart</span>
+{/* <span onClick={()=>addToCart(value._id,addToast)} className="btn btn-outline-primary btn-sm d-block px-0 rounded-pill add-to-cart-btn">Add to Cart</span> */}
+</div>)}   
                                     </div>
                                   </div>
                                 </div>

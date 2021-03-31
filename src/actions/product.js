@@ -1057,7 +1057,8 @@ export function sortproduct(lower,higher,sorttype,order) {
           "category.sub1.slug":getState().SUBCATSLUG,
           "brand":getState().BRASLUG,
           "range":{ "price":{ "min":getState().LOWER, "max":getState().HIGHER }},
-         
+          "ageGroup":getState().AGE.length>0?getState().AGE:null,
+
       },
       "sortBy":{
         "type":sorttype,
@@ -1225,6 +1226,8 @@ export function sortsearchproduct(lower,higher,sorttype,order) {
         "category.category.slug":getState().CATEGORYSEARCHSLUG,
         "category.sub1.slug":getState().SUBCATEGORYSEARCHSLUG,
         "brand":getState().BRANDSEARCHSLUG,
+        "ageGroup":getState().AGESEARCH.length>0?getState().AGESEARCH:null,
+
                   "range":{ "price":{ "min":getState().LOWERPRICESLUG, "max":getState().HIGHERPRICESEARCH }},
         //   "location":{
         //     "longitude":getState().LONG,
@@ -1344,6 +1347,8 @@ export function sortallproduct(lower,higher,sorttype,order) {
         "category.category.slug":getState().CATEGORYALLSLUG,
         "category.sub1.slug":getState().SUBCATEGORYALLSLUG,
         "brand":getState().BRANDALLSLUG,
+        "ageGroup":getState().AGEALL.length>0?getState().AGEALL:null,
+
                   "range":{ "price":{ "min":getState().LOWERPRICEALLSLUG, "max":getState().HIGHERPRICEALLSLUG }},
         //   "location":{
         //     "longitude":getState().LONG,
@@ -1387,7 +1392,7 @@ export function sortallproduct(lower,higher,sorttype,order) {
 }
 export function loadProductbycategory(cslug,sslug) {
   return async(dispatch,getState) => {
-   
+  
     try {
       let count1
       if (getState().PAGEACTIVE === 1) {

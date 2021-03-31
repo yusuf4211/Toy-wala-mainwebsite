@@ -1,4 +1,4 @@
-import React,{useEffect} from 'react';
+import React,{useEffect,useState} from 'react';
 // import Layout from '../layout/LayoutTwo';
 import '../style/css/custom.css'
 import { useDispatch,useSelector } from 'react-redux';
@@ -7,12 +7,15 @@ import { useToasts } from "react-toast-notifications";
 import {Link} from 'react-router-dom';
 import {updatecart,deletecart,smartbuy,emptycart} from '../actions/cart'
 import {productslug,loadProductDetails,loadSimilarProducts} from '../actions/product'
+import{allcategoryslug,allsubcategoryslug,allbrandslug,allhigherprice,alllowerprice,casepaginationall,allsorttype,allsortorder} from '../actions/product'
+import { Redirect} from 'react-router-dom';
 
 const Cart = () => {
   const { CARTITEMS,CARTDETAIL} = useSelector(state => state);
 // console.log("rjha----->",CARTITEMS,CARTDETAIL)
 const { addToast } = useToasts();
 const [checked1, setChecked1] = React.useState(false);
+const [redirect, setRedirect] = useState(false);
 
 useEffect(() => {
 
@@ -24,6 +27,9 @@ useEffect(() => {
   useEffect(()=>{
   // dispatch(fetchcart())
 },[dispatch])
+if (redirect === true) {
+  return <Redirect to={process.env.PUBLIC_URL + `/shopall?page=1`}/>
+}
     return (
         <div className="collapse sidebar-cart" id="sidebar-cart">
             <div className="sidebar-cart-content">
@@ -66,7 +72,18 @@ useEffect(() => {
                   <div className="card-body">
                   <p className="empty-cart">Your Cart is Empty</p>
                     <p className="text-gray empty-cart-p">You haven't added any toys item in your cart yet!</p><br/>
-                    <Link to="/shopall?page=1" className="btn customButton btn-block mt-3 py-3">Browse Products</Link>
+                    <span  onClick={()=>{
+                      dispatch(allcategoryslug(null))
+                      dispatch(allsubcategoryslug(null))
+                      dispatch(allbrandslug(null))
+                      dispatch(allhigherprice(1000000))
+                      dispatch(alllowerprice(0))
+                      dispatch(casepaginationall(1))
+
+                      dispatch(allsorttype(null))
+                      dispatch(allsortorder(1))
+                      setRedirect(true)
+                    }} className="btn customButton btn-block mt-3 py-3">Browse Products</span>
                   </div>
                 </div>
               </div> ):null}
