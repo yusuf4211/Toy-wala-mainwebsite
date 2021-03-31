@@ -90,6 +90,9 @@ const SidebarAll = () => {
                                 {active===value.name?( <li onClick={()=>{
                                   setActive(null)
                                   dispatch(allcategoryslug(null))
+                                  let currentUrlParams = new URLSearchParams(window.location.search);
+                                  currentUrlParams.set('page', 1);
+                                  history.push(window.location.pathname + "?" + currentUrlParams.toString());
                                   if(PAGINATIONALL===3)
                                   {
                                     dispatch(sortallproductpagination())
@@ -100,6 +103,9 @@ const SidebarAll = () => {
                                   }}  style={{cursor:"pointer",textTransform: "capitalize"}} className="list-group-item active ">{value.name}</li>):( <li  onClick={()=>{
                                     setActive(value.name)
                                     dispatch(allcategoryslug(value.slug))
+                                    let currentUrlParams = new URLSearchParams(window.location.search);
+                                    currentUrlParams.set('page', 1);
+                                    history.push(window.location.pathname + "?" + currentUrlParams.toString());
                                     if(PAGINATIONALL===3)
                                     {
                                       dispatch(sortallproductpagination())
@@ -131,6 +137,9 @@ const SidebarAll = () => {
                                 {activesub===value.name?( <li onClick={()=>{
                                   setActivesub(null)
                                   dispatch(allsubcategoryslug(null))
+                                  let currentUrlParams = new URLSearchParams(window.location.search);
+                                  currentUrlParams.set('page', 1);
+                                  history.push(window.location.pathname + "?" + currentUrlParams.toString());
                                   if(PAGINATIONALL===3)
                   {
                     dispatch(sortallproductpagination())
@@ -142,6 +151,9 @@ const SidebarAll = () => {
                                   }}  style={{cursor:"pointer",textTransform: "capitalize"}} className="list-group-item active ">{value.name}</li>):( <li  onClick={()=>{
                                     setActivesub(value.name)
                                     dispatch(allsubcategoryslug(value.slug))
+                                    let currentUrlParams = new URLSearchParams(window.location.search);
+                                    currentUrlParams.set('page', 1);
+                                    history.push(window.location.pathname + "?" + currentUrlParams.toString());
                                     if(PAGINATIONALL===3)
                                     {
                                       dispatch(sortallproductpagination())
@@ -205,6 +217,9 @@ const SidebarAll = () => {
                 }
                 dispatch(allhigherprice(e.target.value))
                 dispatch(alllowerprice(lowerprice===""?0:lowerprice))
+                let currentUrlParams = new URLSearchParams(window.location.search);
+                currentUrlParams.set('page', 1);
+                history.push(window.location.pathname + "?" + currentUrlParams.toString());
                 if(PAGINATIONALL===3)
                 {
                   dispatch(sortallproductpagination())
@@ -248,6 +263,9 @@ const SidebarAll = () => {
                   }
                   dispatch(allhigherprice(higherprice===""?1000000000:higherprice))
                   dispatch(alllowerprice(lowerprice===""?0:lowerprice))
+                  let currentUrlParams = new URLSearchParams(window.location.search);
+                  currentUrlParams.set('page', 1);
+                  history.push(window.location.pathname + "?" + currentUrlParams.toString());
                   if(PAGINATIONALL===3)
                   {
                     dispatch(sortallproductpagination())
@@ -290,6 +308,9 @@ const SidebarAll = () => {
             setLowerPrice("")
             dispatch(allhigherprice(1000000000))
             dispatch(alllowerprice( 0))
+            let currentUrlParams = new URLSearchParams(window.location.search);
+            currentUrlParams.set('page', 1);
+            history.push(window.location.pathname + "?" + currentUrlParams.toString());
             if(PAGINATIONALL===3)
             {
               dispatch(sortallproductpagination())

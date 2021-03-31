@@ -10,6 +10,7 @@ import { ThemeProvider } from '@material-ui/styles';
 import ShopColor from './ShopColorSearch'
 import { useToasts } from 'react-toast-notifications';
 import './sidebar.scss'
+import { useHistory } from 'react-router-dom';
 
 const SidebarSearch = () => {
   const {
@@ -23,6 +24,8 @@ const SidebarSearch = () => {
    const[activesub,setActivesub]=useState(null)
    const [lowerprice, setLowerPrice] = useState("");
    const { addToast } = useToasts();
+   const history = useHistory();
+
 
    const [higherprice, setHigherPrice] = useState("");
    // eslint-disable-next-line
@@ -88,6 +91,9 @@ const SidebarSearch = () => {
                                 {active===value.name?( <li onClick={()=>{
                                   setActive(null)
                                   dispatch(searchcategory(null))
+                                  let currentUrlParams = new URLSearchParams(window.location.search);
+                                  currentUrlParams.set('page', 1);
+                                  history.push(window.location.pathname + "?" + currentUrlParams.toString());
                                   if(PAGINATIONSEARCH===3)
                                   {
                                     dispatch(sortsearchproductpagination())
@@ -98,6 +104,9 @@ const SidebarSearch = () => {
                                   }}  style={{cursor:"pointer",textTransform: "capitalize"}} className="list-group-item active ">{value.name}</li>):( <li  onClick={()=>{
                                     setActive(value.name)
                                     dispatch(searchcategory(value.slug))
+                                    let currentUrlParams = new URLSearchParams(window.location.search);
+                                    currentUrlParams.set('page', 1);
+                                    history.push(window.location.pathname + "?" + currentUrlParams.toString());
                                     if(PAGINATIONSEARCH===3)
                                     {
                                       dispatch(sortsearchproductpagination())
@@ -129,6 +138,9 @@ const SidebarSearch = () => {
                                 {activesub===value.name?( <li onClick={()=>{
                                   setActivesub(null)
                                   dispatch(searchsubcategory(null))
+                                  let currentUrlParams = new URLSearchParams(window.location.search);
+                                  currentUrlParams.set('page', 1);
+                                  history.push(window.location.pathname + "?" + currentUrlParams.toString());
                                   if(PAGINATIONSEARCH===3)
                                   {
                                     dispatch(sortsearchproductpagination())
@@ -140,6 +152,9 @@ const SidebarSearch = () => {
                                   }}  style={{cursor:"pointer",textTransform: "capitalize"}} className="list-group-item active ">{value.name}</li>):( <li  onClick={()=>{
                                     setActivesub(value.name)
                                     dispatch(searchsubcategory(value.slug))
+                                    let currentUrlParams = new URLSearchParams(window.location.search);
+                                    currentUrlParams.set('page', 1);
+                                    history.push(window.location.pathname + "?" + currentUrlParams.toString());
                                     if(PAGINATIONSEARCH===3)
                                   {
                                     dispatch(sortsearchproductpagination())
@@ -204,6 +219,9 @@ const SidebarSearch = () => {
                 }
                 dispatch(searchhigherprice( e.target.value===""?1000000000:e.target.value))
                 dispatch(searchlowerprice(lowerprice===""?0:lowerprice))
+                let currentUrlParams = new URLSearchParams(window.location.search);
+                currentUrlParams.set('page', 1);
+                history.push(window.location.pathname + "?" + currentUrlParams.toString());
                 if(PAGINATIONSEARCH===3)
                 {
                   dispatch(sortsearchproductpagination())
@@ -239,6 +257,9 @@ const SidebarSearch = () => {
                   }
                   dispatch(searchhigherprice( higherprice===""?1000000000:higherprice))
                   dispatch(searchlowerprice(lowerprice===""?0:lowerprice))
+                  let currentUrlParams = new URLSearchParams(window.location.search);
+                  currentUrlParams.set('page', 1);
+                  history.push(window.location.pathname + "?" + currentUrlParams.toString());
                   if(PAGINATIONSEARCH===3)
                   {
                     dispatch(sortsearchproductpagination())
@@ -271,6 +292,9 @@ const SidebarSearch = () => {
      setHigherPrice("")
      dispatch(searchhigherprice( 1000000000))
      dispatch(searchlowerprice(0))
+     let currentUrlParams = new URLSearchParams(window.location.search);
+     currentUrlParams.set('page', 1);
+     history.push(window.location.pathname + "?" + currentUrlParams.toString());
      if(PAGINATIONSEARCH===3)
      {
        dispatch(sortsearchproductpagination())

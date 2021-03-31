@@ -135,9 +135,13 @@ const Sidebar = () => {
                                   setActive(null)
                                    dispatch(subcategoryslug(null))
                                    if(authenticated===true)
-                                   window.history.pushState({}, null, "/toywala-shop/"+CATSLUG+"?"+(new URLSearchParams(window.location.search)).toString());
+                                   window.history.pushState({}, null, "/toyvala-shop/"+CATSLUG+"?"+(new URLSearchParams(window.location.search)).toString());
                                     else
                                     window.history.pushState({}, null, "/shop/"+CATSLUG+"?"+(new URLSearchParams(window.location.search)).toString());  
+
+                                    let currentUrlParams = new URLSearchParams(window.location.search);
+                                    currentUrlParams.set('page', 1);
+                                    history.push(window.location.pathname + "?" + currentUrlParams.toString());
                                     if(PAGINATION===3)
                                     {
                                       dispatch(sortpagination())
@@ -149,9 +153,14 @@ const Sidebar = () => {
                                     setActive(value.slug)
                                      dispatch(subcategoryslug(value.slug))
                                      if(authenticated===true)
-                                   window.history.pushState({}, null, "/toywala-shop/"+CATSLUG+"/"+ value.slug+"?"+(new URLSearchParams(window.location.search)).toString());
+                                   window.history.pushState({}, null, "/toyvala-shop/"+CATSLUG+"/"+ value.slug+"?"+(new URLSearchParams(window.location.search)).toString());
                                     else
                                     window.history.pushState({}, null, "/shop/"+CATSLUG+"/"+ value.slug+"?"+(new URLSearchParams(window.location.search)).toString());      
+                                  
+                                    let currentUrlParams = new URLSearchParams(window.location.search);
+                                    currentUrlParams.set('page', 1);
+                                    history.push(window.location.pathname + "?" + currentUrlParams.toString());
+                                  
                                     if(PAGINATION===3)
                                     {
                                       dispatch(sortpagination())
@@ -233,6 +242,9 @@ const Sidebar = () => {
                         window.history.pushState({path: newurl}, '', newurl);
                 dispatch(higherprice(e.target.value))
                 dispatch(lowerprice(  lowerprices===""?0:lowerprices))
+                let currentUrlParams = new URLSearchParams(window.location.search);
+                currentUrlParams.set('page', 1);
+                history.push(window.location.pathname + "?" + currentUrlParams.toString());
                 if(PAGINATION===3)
                 {
                   dispatch(sortpagination())
@@ -272,7 +284,9 @@ const Sidebar = () => {
               window.history.pushState({path:newurl},'',newurl);
                   dispatch(higherprice(higherprices===""?1000000000:higherprices))
                   dispatch(lowerprice(  lowerprices===""?0:lowerprices))
-                 
+                  let currentUrlParams = new URLSearchParams(window.location.search);
+                                  currentUrlParams.set('page', 1);
+                                  history.push(window.location.pathname + "?" + currentUrlParams.toString());
                   if(PAGINATION===3)
                   {
                     dispatch(sortpagination())
@@ -302,6 +316,9 @@ const Sidebar = () => {
   setLowerPrice("")
   dispatch(higherprice(1000000000))
   dispatch(lowerprice( 0))
+  let currentUrlParams = new URLSearchParams(window.location.search);
+  currentUrlParams.set('page', 1);
+  history.push(window.location.pathname + "?" + currentUrlParams.toString());
   if(PAGINATION===3)
   {
     dispatch(sortpagination())

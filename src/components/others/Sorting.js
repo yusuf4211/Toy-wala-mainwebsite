@@ -27,7 +27,9 @@ const Sorting = () => {
                 // let currentUrlParams = new URLSearchParams(window.location.search);
                 // currentUrlParams.set('sortType', 1);
   
-            
+                let currentUrlParams = new URLSearchParams(window.location.search);
+                        currentUrlParams.set('page', 1);
+                        history.push(window.location.pathname + "?" + currentUrlParams.toString());
   
                 // history.push(window.location.pathname + "?" + currentUrlParams.toString());
                 dispatch(sortproduct(0,10000000,"price",1))
@@ -46,6 +48,9 @@ const Sorting = () => {
                         let newurl = window.location.protocol + "//" + window.location.host + window.location.pathname + '?' + searchParams.toString();
                         window.history.pushState({path: newurl}, '', newurl);
             window.history.pushState({path:newurl},'',newurl);
+            let currentUrlParams = new URLSearchParams(window.location.search);
+            currentUrlParams.set('page', 1);
+            history.push(window.location.pathname + "?" + currentUrlParams.toString());
                 dispatch(sortproduct(0,10000000,"price",-1))
                 return 0
               }
@@ -63,6 +68,9 @@ const Sorting = () => {
                         window.history.pushState({path: newurl}, '', newurl);
             window.history.pushState({path:newurl},'',newurl);
                 dispatch(sortproduct(0,10000000,"datePosted",-1))
+                let currentUrlParams = new URLSearchParams(window.location.search);
+                currentUrlParams.set('page', 1);
+                history.push(window.location.pathname + "?" + currentUrlParams.toString());
                 return 0
               }
               if(parseInt(e.target.value)===4)
@@ -78,7 +86,11 @@ const Sorting = () => {
                         let newurl = window.location.protocol + "//" + window.location.host + window.location.pathname + '?' + searchParams.toString();
                         window.history.pushState({path: newurl}, '', newurl);
             window.history.pushState({path:newurl},'',newurl);
+            let currentUrlParams = new URLSearchParams(window.location.search);
+            currentUrlParams.set('page', 1);
+            history.push(window.location.pathname + "?" + currentUrlParams.toString());
                 dispatch(sortproduct(0,10000000,"views",-1))
+                
                 return 0
               }
               const queryParams = new URLSearchParams(window.location.search)
@@ -91,6 +103,9 @@ const Sorting = () => {
                   search: queryParams.toString(),
                 })
               }
+              let currentUrlParams = new URLSearchParams(window.location.search);
+              currentUrlParams.set('page', 1);
+              history.push(window.location.pathname + "?" + currentUrlParams.toString());
               dispatch(loadProductbycategory())
             }}
            className="custom-select select-arrow-warning bg-white">

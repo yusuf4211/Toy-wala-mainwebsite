@@ -7,6 +7,8 @@ import { useDispatch } from "react-redux";
 import {addcart} from '../../actions/cart';
 import {Link} from 'react-router-dom';
 import {productdetail,similarproduct} from '../../actions/product'
+import{allcategoryslug,allsubcategoryslug,allbrandslug,allhigherprice,alllowerprice,casepaginationall,allsorttype,allsortorder} from '../../actions/product'
+import { Redirect} from 'react-router-dom';
 
 const WishListCard = ({wishlist}) => {
   const { addToast } = useToasts();
@@ -18,8 +20,11 @@ const WishListCard = ({wishlist}) => {
   const addToCart = (productId, addToast) => {
     dispatch(addcart(productId,1, addToast));
   };
+  const [redirect, setRedirect] = React.useState(false);
 
-
+  if (redirect === true) {
+    return <Redirect to={process.env.PUBLIC_URL + `/shopall?page=1`}/>
+  }
     return (
         <section className="pt-4 px-lg-5 px-md-4 px-3">
         <div className="container-fluid pb-4 px-md-0 pl-sm-3">
@@ -33,7 +38,18 @@ const WishListCard = ({wishlist}) => {
                   <img src="assets/images/icons/empty-wishlist.png" alt="" className="img-cat" />                </div>
                 <div className="card-body pt-1">
                   <p className="text-gray">Empty Wishlist!</p>
-                  <Link to="/shopall?page=1" className="btn customButton mt-2">Start Shopping</Link>
+                  <span onClick={()=>{
+                      dispatch(allcategoryslug(null))
+                      dispatch(allsubcategoryslug(null))
+                      dispatch(allbrandslug(null))
+                      dispatch(allhigherprice(1000000))
+                      dispatch(alllowerprice(0))
+                      dispatch(casepaginationall(1))
+
+                      dispatch(allsorttype(null))
+                      dispatch(allsortorder(1))
+                      setRedirect(true)
+                    }} className="btn customButton mt-2">Start Shopping</span>
                 </div>
               </div>
             </div>

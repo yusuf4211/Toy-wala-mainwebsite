@@ -358,7 +358,7 @@ const OrderItems = ({items,load,orderId}) => {
                                       </div>
                                       </div>
                                       <div className="row">
-                                      <span className="ml-4">Your review:</span>
+                                      <span className="ml-4">Your review: </span>
 
                                             <p >{value.productId.review}</p>
                                                

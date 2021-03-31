@@ -15,11 +15,13 @@ import { updateprofile,updateusername } from '../actions/address';
 import { reorder,fetchcartsreorder } from '../actions/cart';
 import { Redirect, Link} from 'react-router-dom'
 import {productdetail,similarproduct} from '../actions/product'
+import{allcategoryslug,allsubcategoryslug,allbrandslug,allhigherprice,alllowerprice,casepaginationall,allsorttype,allsortorder} from '../actions/product'
 
 const Account = ({order, load}) => {
   const dispatch=useDispatch()
   const {LOADPROFILE, ACTIVEACCOUNT} = useSelector(state => state);
   const [redirect, setRedirect] = useState(false);
+  const [redirect1, setRedirect1] = React.useState(false);
 
   console.log("orderdd",order)
   const [resetpassword, setResetPassword] = useState({
@@ -137,7 +139,9 @@ if (redirect === true) {
   return <Redirect to={process.env.PUBLIC_URL + `/reorder`}/>
 }
 
-
+if (redirect1 === true) {
+  return <Redirect to={process.env.PUBLIC_URL + `/shopall?page=1`}/>
+}
 const handleChangeStatus=()=>{
 
   confirmAlert({
@@ -326,7 +330,18 @@ const handleChangeStatus=()=>{
                   Current Order
                 </div>
                 {order===undefined?( <div className="card-body">
-                  <p className="text-gray">You have not placed any order yet. <Link to="/shopall?page=1" className="text-warning">Start Shopping!</Link></p>
+                  <p className="text-gray">You have not placed any order yet. <span onClick={()=>{
+                      dispatch(allcategoryslug(null))
+                      dispatch(allsubcategoryslug(null))
+                      dispatch(allbrandslug(null))
+                      dispatch(allhigherprice(1000000))
+                      dispatch(alllowerprice(0))
+                      dispatch(casepaginationall(1))
+
+                      dispatch(allsorttype(null))
+                      dispatch(allsortorder(1))
+                      setRedirect1(true)
+                    }} className="text-warning">Start Shopping!</span></p>
                 </div>
 ):null}
                 <div className="w-100">

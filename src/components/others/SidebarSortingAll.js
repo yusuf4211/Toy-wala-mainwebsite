@@ -2,10 +2,12 @@ import React from 'react';
 import '../../style/css/custom.css';
 import{sortsearchproduct, searchproduct} from '../../actions/product'
 import {  useDispatch,useSelector } from "react-redux";
+import { useHistory } from 'react-router-dom';
 
 const SidebarSortingAll = () => {
   const dispatch=useDispatch()
   const { LOWERPRICESLUG,HIGHERPRICESEARCH} = useSelector(state => state);
+  const history = useHistory();
 
     return (
         <div className="row justify-content-end align-items-center pt-1 mx-0">
@@ -14,6 +16,9 @@ const SidebarSortingAll = () => {
           <div><h6 className="text-uppercase mb-0 ml-1"> Sort By</h6></div>
           <div className="col pr-xl-0">
             <select onChange={(e)=>{
+                  let currentUrlParams = new URLSearchParams(window.location.search);
+                  currentUrlParams.set('page', 1);
+                  history.push(window.location.pathname + "?" + currentUrlParams.toString());
               if(parseInt(e.target.value)===1)
               {
                 dispatch(sortsearchproduct(LOWERPRICESLUG,HIGHERPRICESEARCH,"price",1))

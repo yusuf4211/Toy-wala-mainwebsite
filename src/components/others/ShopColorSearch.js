@@ -1,13 +1,18 @@
 import React,{useState} from "react";
 import "./sidebar.scss"
-import{agefiltersearch} from '../../actions/product'
-import {  useDispatch } from "react-redux";
+import{ageGroupSearch,sortsearchproductpagination,searchproduct} from '../../actions/product'
+import { useSelector, useDispatch } from "react-redux";
+import { useHistory } from 'react-router-dom';
 
 const ShopColor = ({ colors }) => {
     // eslint-disable-next-line
     const [varinatsArray1, setVariantsArray1] = useState([]);
     const dispatch=useDispatch()
+    const history = useHistory();
 
+    const {
+     PAGINATIONSEARCH
+        } = useSelector((state) => state);
      const setActiveSort = (e,like) => {
       
         if(like===false)
@@ -52,8 +57,16 @@ const ShopColor = ({ colors }) => {
                         {
                           varinatsArray1.splice(i,1)
                         }
-                        dispatch(agefiltersearch(varinatsArray1))
-
+                        dispatch(ageGroupSearch(varinatsArray1))
+                        let currentUrlParams = new URLSearchParams(window.location.search);
+                        currentUrlParams.set('page', 1);
+                        history.push(window.location.pathname + "?" + currentUrlParams.toString());
+                        if(PAGINATIONSEARCH===3)
+                        {
+                          dispatch(sortsearchproductpagination())
+                        }
+                        else
+                        dispatch(searchproduct())
                         setActiveSort(e,like);
                         // dispatch(agefilter(varinatsArray1))
                       }}
