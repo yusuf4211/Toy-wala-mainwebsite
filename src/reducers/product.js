@@ -43,13 +43,23 @@ import {
   AGEGROUP,
   AGEGROUPSEARCH,
   AGEGROUPALL,
-  VARIANTAVAILABLE
+  VARIANTAVAILABLE,
+  PRODUCTREVIEWSCOUNT
 } from '../constants/types';
 
 export function GLOBALTITLE(state = null, action) {
   switch (action.type) {
     case SEARCHGLOBALTITLE:
       return action.global;
+    default:
+      return state;
+  }
+}
+
+export function REVIEWCOUNT(state = null, action) {
+  switch (action.type) {
+    case PRODUCTREVIEWSCOUNT:
+      return action.product;
     default:
       return state;
   }

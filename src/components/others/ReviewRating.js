@@ -5,12 +5,12 @@ import {loadProductReviews
 } from '../../actions/product'
 
 const ReviewRating = ({review,product}) => {
-  const {REVIEWS} = useSelector(state => state);
+  const {REVIEWS,REVIEWCOUNT} = useSelector(state => state);
   const dispatch=useDispatch()
 
         return (
         <>
-            <div style={{display:review.length===0?"none":""}} className="row section pb-0 pb-0 px-3 px-sm-0">
+            <div style={{display:REVIEWCOUNT===0?"none":""}} className="row section pb-0 pb-0 px-3 px-sm-0">
         <div className="product-detail-card col-12 px-0">
           <h6 className>Ratings &amp; Reviews</h6>
         </div>
@@ -150,7 +150,7 @@ style={{width: ((product.reviewStat.two/product.ratingSum)*100).toFixed(2)+"%"}}
                   
                 </ul>
               </div>
-              <div style={{display:REVIEWS.length<review.length?"":"none"}} className="text-center my-3">
+              <div style={{display:REVIEWS.length<REVIEWCOUNT?"":"none"}} className="text-center my-3">
                 <button onClick={()=>{
                   dispatch(loadProductReviews(product.slug,REVIEWS.length))
                 }} className="btn btn-outline-primary px-sm-5 px-4">View More</button>
