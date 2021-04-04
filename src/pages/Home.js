@@ -1,18 +1,20 @@
-import React, {lazy,Suspense, useEffect,useRef,useState } from 'react'
+import React, {lazy, useEffect,useRef,useState } from 'react'
 import Layout from '../layout/Layout';
 import { useDispatch, useSelector } from 'react-redux';
 import { Modal } from "react-bootstrap";
 import { sessionexpire } from '../actions/login';
 import{categoryslug} from '../actions/homepage'
+import '../style/css/_preloader.scss'
 
 const Categories = lazy(() => import('../components/others/Categories'));
 
 
 const Home = () => {
-  const { sessionExpiry } = useSelector(state => state);
+  const { sessionExpiry,NAVDATA } = useSelector(state => state);
   const [modalIsOpen, setModalIsOpen] = useState(false)
   const dispatch = useDispatch();
   const myRefname1 = useRef(null);
+  const [show, setShow] = useState(false)
 
   const myRefname = useRef(null);
   const handleClick = () => {
@@ -37,6 +39,9 @@ const Home = () => {
     return (false);
   }
   useEffect(()=>{
+    setTimeout(function(){  setShow(true)
+     }, 1000);
+  
     dispatch(categoryslug(null))
 
     console.log("email------->",getQueryVariable("email"))
@@ -49,7 +54,7 @@ const Home = () => {
         cancelable: true,
         buttons: 1,
       }),
-    ); }, 300);
+    ); }, 1100);
   
       //  handleClick()
     }
@@ -68,7 +73,12 @@ const Home = () => {
 
     return (
         <Layout>
-    
+      {show===false?(  <div className='flone-preloader-wrapper'>
+            <div className='flone-preloader'>
+              <span></span>
+              <span></span>
+            </div>
+          </div>):(null)}
     <Modal
         show={modalIsOpen}
         centered
@@ -97,18 +107,11 @@ const Home = () => {
         </Modal.Body>
        
       </Modal>
-
-           <Suspense
-         fallback={
-          <div className='flone-preloader-wrapper'>
-            <div className='flone-preloader'>
-              <span></span>
-              <span></span>
-            </div>
-          </div>
-        }>
+         {NAVDATA&&NAVDATA.length>0?(
           <Categories/>
-          </Suspense>
+          // </Suspense>
+          ):null}
+           
           <button style={{display:"none"}} ref={myRefname1} onClick={()=>handleClick()} >click me</button>
 
           <button style={{display:"none"}} ref={myRefname} type="submit" className="btn btn-primary btn-block mb-4" data-target="#new-password-modal" data-toggle="modal" data-dismiss="modal" aria-expanded="false" aria-controls="new-modal-title">Ok</button>

@@ -5,6 +5,8 @@ import '../style/css/custom.css'
 import SideTab from '../components/others/SideTab'
 // import '../style/scss/custom.scss'
 import Account from './Account'
+import '../style/css/pagination.scss';
+
 // import Wallet from './Wallet'
 import OrderHistory from './OrderHistory'
 import Address from './Address';
@@ -15,6 +17,7 @@ import ChangeMobileNumber from '../components/others/ChangeMobileNumber'
 import DeliveryAddressModal from '../components/others/DeliveryAddressModal'
 import BillingAddressModal from '../components/others/BillingAddressModal';
 // import loadjs from 'loadjs';
+import Pagination from "react-js-pagination";
 
 import { useDispatch,useSelector } from 'react-redux';
 import { loadaddress, loadprofile } from "../actions/address"
@@ -23,15 +26,18 @@ import {Link} from 'react-router-dom';
 const MyAccount = () => {
   const dispatch = useDispatch();
   const { ACTIVEACCOUNT} = useSelector(state => state);
-
-  const[orders,setorders]=useState([])
-  useEffect(()=>{
-    dispatch(loadaddress())
-  dispatch(loadprofile())
-    const loadOrders=()=>{
-
-      let obj = {count:0,
-      limit:1000,
+  const [activePage, setActivePage] = useState(1);
+  const[total,settotal]=useState(0)
+  const handlePageChange = (pageNumber) => {
+    setActivePage(pageNumber)
+    let count1
+    if (pageNumber === 1) {
+      count1 = 0;
+    } else {
+      count1 = (pageNumber - 1) * 10;
+    }
+    let obj = {count:count1,
+      limit:10,
     "sortBy":{
       "createdOn":-1
     }}
@@ -40,7 +46,71 @@ const MyAccount = () => {
           let res = JSON.parse(response.data)
   
           if (res.success === true) {
-            setorders(res.data.orders.reverse())
+            setorders1(res.data.orders)
+            settotal(res.data.total)
+             
+  
+          }
+          else {
+          
+          }
+  
+      }).catch((error) => {
+          console.log(error);
+      }).then(() => {
+          console.log("-----always executes");
+      })
+    // window.scrollTo(0,0)
+  }
+  const[orders,setorders]=useState([])
+  const[orders1,setorders1]=useState([])
+  const load1=()=>{
+
+    let obj = {count:0,
+    limit:10,
+    "sortBy":{
+      "type":"createdOn",
+      "order":-1
+    }}
+      axios.post('/order/load-orders', obj).then(response => {
+        let res = JSON.parse(response.data)
+
+        if (res.success === true) {
+          setorders(res.data.orders.reverse())
+        
+           
+
+        }
+        else {
+        
+        }
+
+    }).catch((error) => {
+        console.log(error);
+    }).then(() => {
+        console.log("-----always executes");
+    })
+  }
+  useEffect(()=>{
+    dispatch(loadaddress())
+  dispatch(loadprofile())
+ 
+    const loadOrders=()=>{
+
+      let obj = {count:0,
+        limit:10,
+  "sortBy":{
+      "type":"createdOn",
+      "order":-1
+    }}
+      
+        axios.post('/order/load-orders', obj).then(response => {
+          let res = JSON.parse(response.data)
+  
+          if (res.success === true) {
+            loadOrders1()
+
+            setorders(res.data.orders)
           
              
   
@@ -56,12 +126,46 @@ const MyAccount = () => {
       })
     }
     loadOrders()
+    const loadOrders1=()=>{
+
+      let obj = {count:0,
+      limit:10,
+      "sortBy":{
+        "type":"createdOn",
+        "order":-1
+      }}
+      
+        axios.post('/order/load-orders', obj).then(response => {
+          let res = JSON.parse(response.data)
+  
+          if (res.success === true) {
+            setorders1(res.data.orders)
+            settotal(res.data.total)
+             
+  
+          }
+          else {
+          
+          }
+  
+      }).catch((error) => {
+          console.log(error);
+      }).then(() => {
+          console.log("-----always executes");
+      })
+    }
   },[dispatch, ACTIVEACCOUNT])
 
 
   const load=()=>{
-    let obj = {count:0,
-    limit:1000,
+    let count1
+    if (activePage === 1) {
+      count1 = 0;
+    } else {
+      count1 = (activePage - 1) * 10;
+    }
+    let obj = {count:count1,
+    limit:10,
     "sortBy":{
       "createdOn":-1
     }
@@ -72,8 +176,8 @@ const MyAccount = () => {
       axios.post('/order/load-orders', obj).then(response => {
         let res = JSON.parse(response.data)
         if (res.success === true) {
-          setorders(res.data.orders.reverse())
-        
+          setorders1(res.data.orders)
+          settotal(res.data.total)
            
         }
         else {
@@ -125,10 +229,34 @@ const MyAccount = () => {
            <SideTab/>
             <div className="col-xl-10 col-lg-9 py-3 pl-lg-5">
               <div className="tab-content h-100" id="v-pills-tabContent">
-              <Account order={orders[0]} load={load}/>
+              <Account order={orders[0]!==undefined?orders[0]:undefined} load1={load1}/>
               <Address />
                {/* <Wallet /> */}
-               <OrderHistory orders={orders} load={load} />
+               <OrderHistory orders={orders1} load={load} />
+               <div className="row justify-content-center mx-0">
+              <div 
+                  className="pro-pagination-style active text-center mt-100"
+                  style={{ display:   ACTIVEACCOUNT==="myOrder"?"flex":"none",marginTop:"-1em" }}
+                >
+                  {" "}
+                  <Pagination
+                    activePage={activePage}
+                    itemsCountPerPage={10}
+                    totalItemsCount={total}
+                    pageRangeDisplayed={5}
+                    disabledClass={true}
+                    hideDisabled={true}
+                    onChange={handlePageChange}
+                    hideFirstLastPages={true}
+
+                    pageContainerClass="mb-0 mt-0"
+                    pagePrevText="«"
+                    pageNextText="»"
+                  //   onChange={}
+                  />
+                </div>
+              
+              </div>
                 <div className="tab-pane fade" id="logout" role="tabpanel" aria-labelledby="logout-tab">...</div>
               </div>
             </div>

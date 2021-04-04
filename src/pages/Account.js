@@ -17,7 +17,7 @@ import { Redirect, Link} from 'react-router-dom'
 import {productdetail,similarproduct} from '../actions/product'
 import{allcategoryslug,allsubcategoryslug,allbrandslug,allhigherprice,alllowerprice,casepaginationall,allsorttype,allsortorder} from '../actions/product'
 
-const Account = ({order, load}) => {
+const Account = ({order, load1}) => {
   const dispatch=useDispatch()
   const {LOADPROFILE, ACTIVEACCOUNT} = useSelector(state => state);
   const [redirect, setRedirect] = useState(false);
@@ -165,7 +165,7 @@ const handleChangeStatus=()=>{
                         let res = JSON.parse(response.data)
                         if (res.success === true) {
                           addToast("Order Cancelled", { appearance: "warning", autoDismiss: true });
-                          load();
+                          load1();
                         } else {
                         }
                       })
@@ -498,7 +498,7 @@ const handleChangeStatus=()=>{
                                                         let res = JSON.parse(response.data)
                                                         if (res.success === true) {
                                                           addToast("Return Requested", { appearance: "warning", autoDismiss: true });
-                                                          load();
+                                                          load1();
                                                         } else {
                                                         }
                                                       })

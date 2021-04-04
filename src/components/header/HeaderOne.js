@@ -18,7 +18,7 @@ import {ActiveAccount} from '../../actions/address'
 
 import { fetchcart } from '../../actions/cart';
 const Header = () => {
-  const { CARTITEMS} = useSelector(state => state);
+  const { CARTITEMS,GLOBALTITLE} = useSelector(state => state);
 
   const[fullname,setfullname]=useState("")
   const [redirect, setRedirect] = useState(false);
@@ -29,16 +29,15 @@ const Header = () => {
       if(userData!==null)
       setfullname(userData.firstName+" "+userData.lastName)
     },[])
-    const [search, setSearch] = useState('');
   const search1 = () => {
-    if (search.length < 3) {
+    if (GLOBALTITLE.length < 3) {
       alert('Title Length should be greater than or equal to 3')
       // addToast('Title Length should be greater than or equal to 3', {
       //   appearance: 'warning',
       //   autoDismiss: true,
       // });
     } else {
-      dispatch(title(search))
+      dispatch(title(GLOBALTITLE))
       dispatch(brandslug(null))
 
       dispatch(searchproduct(0,1000000));
@@ -86,16 +85,16 @@ dispatch(fetchcart())
             </div> */}
             <div className="col d-none d-md-block">
               <div className="input-group">
-              <input type="search"               onKeyPress={event => {
+              <input type="search"     value={GLOBALTITLE}          onKeyPress={event => {
                 if (event.key === 'Enter') {
-                  if(search.length<3)
+                  if(GLOBALTITLE.length<3)
                   {
                     alert('Title Length should be greater than or equal to 3')
 
                   }
                   else
                   {
-                    dispatch(title(search))
+                    dispatch(title(GLOBALTITLE))
                     dispatch(brandslug(null))
               
                     dispatch(searchproduct(0,1000000));
@@ -107,7 +106,8 @@ dispatch(fetchcart())
 
                 
                 }
-              }}        onChange={(e) => setSearch(e.target.value)}
+              }}        onChange={(e) =>       dispatch(title(e.target.value))
+              }
  className="form-control required border-0 bg-light-gray" placeholder="Search Products..." />
                <div className="input-group-append">
                   <span style={{cursor:"pointer"}}  onClick={() => search1()} className="input-group-text border-0 bg-white">

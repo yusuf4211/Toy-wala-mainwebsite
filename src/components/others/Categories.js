@@ -20,7 +20,7 @@ const Categories = () => {
   useEffect(() => {
     loadjs('/assets/js/jquery.min.js', function() {
         loadjs('/assets/plugins/slick/slick.min.js', function(){
-        loadjs('/assets/js/custom.min.js', function() {
+        loadjs('/assets/js/category.js', function() {
           setShow(true)
         })
    })
@@ -32,13 +32,13 @@ const Categories = () => {
       <section className="categories-product pt-0 pb-2 px-sm-3">
       <div className="container-fluid">
         <div className="row">
-
+{/* 
         {show===false?(  <div className='flone-preloader-wrapper'>
             <div className='flone-preloader'>
               <span></span>
               <span></span>
             </div>
-          </div>):(null)}
+          </div>):(null)} */}
 
 
           <div  style={{display:show?"":"none"}} className="col-12 categories-product-slider">

@@ -391,9 +391,10 @@ const getData=(data)=>
               <div className="col-lg-9 py-3">
 
                 <div className="card mb-3">
-                  <div className="card-header bg-none d-flex justify-content-between w-100">
+                  <div                                 onClick={() => setopen(!open)}
+ className="card-header bg-none d-flex justify-content-between w-100">
                     <div>
-                      <span className="font-weight-medium">Delivery Address</span>
+                      <span className="font-weight-medium">Delivery Address </span>
                       <span className="text-success"><i className="fas fa-check-circle" /></span>
                       <div className="edit-right-top">
                         <button className="btn bg-none pb-1 pl-2 p-0 text-warning" >
@@ -524,9 +525,10 @@ const getData=(data)=>
                   </div>
                 </div>
                 <div style={{display:checked1===true?"none":""}} className="card mb-3">
-                  <div className="card-header bg-none d-flex justify-content-between w-100">
+                  <div                                 onClick={() => setopen1(!open1)}
+ className="card-header bg-none d-flex justify-content-between w-100">
                     <div>
-                      <span className="font-weight-medium">Billing Address</span>
+                      <span className="font-weight-medium">Billing Address </span>
                       <span className="text-success"><i className="fas fa-check-circle" /></span>
                       <div className="edit-right-top">
                         <button className="btn bg-none pb-1 pl-2 p-0 text-warning" >
