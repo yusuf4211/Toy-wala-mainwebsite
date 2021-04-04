@@ -2,6 +2,7 @@ import React, { useState,useRef } from 'react';
 import { useDispatch } from 'react-redux';
 import '../style/css/plugins.css'
 import { NavLink } from "react-router-dom";
+import { useToasts } from 'react-toast-notifications';
 
 import '../style/css/custom.css'
 import '../style/css/modal.scss'
@@ -11,6 +12,8 @@ import axios from '../Api/axios-auth'
 import { REGISTER_NEW_USER,LOGIN_USER,BASE_URL } from '../Api/constants';
 import { loginSuccess, authenticated,signupmobile,loginState } from "../actions/login"
 const LoginRegister = () => {
+  const { addToast } = useToasts();
+
   const dispatch = useDispatch();
   const [signup, setSignup] = useState({
     userEmail: '',
@@ -312,8 +315,13 @@ const LoginRegister = () => {
             loginPassword: ''})
             localStorage.setItem("accesstoken", res.sessionId)
           localStorage.setItem("userData", JSON.stringify(res.data.profile))
-          setLoginPopup(true);
+          // setLoginPopup(true);
           handleClick()
+
+          dispatch(loginSuccess(true));
+          dispatch(authenticated(true));
+          addToast("Login Successful", { appearance: "success", autoDismiss: true });
+
           // dispatch(loginSuccess(true));
           // dispatch(authenticated(true));
           // window.location.reload()
@@ -495,6 +503,8 @@ const loginSuccessMessage = () =>{
                       </div>
                      
                     </div>
+                    <button style={{display:"none"}} type="submit" className="btn btn-primary btn-block mb-4 py-3">Login</button>
+
                     <div >
                         <button className="btn input-group-text text-warning" data-target="#forget-password-modal" data-toggle="modal" data-dismiss="modal" aria-expanded="false" aria-controls="forget-password-modal-title">
                           {/* <span className="d-sm-none"><i className="fas fa-question-circle" /></span> */}

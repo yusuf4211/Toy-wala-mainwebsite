@@ -10,7 +10,7 @@ import{searchproduct,activepagesearch,ageGroupSearch, sortsearchproductpaginatio
 
 import Sidebar from '../components/others/SidebarSearch'
 import Sorting from '../components/others/SidebarSortingAll'
-import {title,latitude,longitude,value} from '../actions/product'
+import {latitude,longitude,value} from '../actions/product'
 import {loadSubData} from '../actions/homepage'
 import {useHistory, Link } from 'react-router-dom';
 
@@ -56,7 +56,7 @@ const ShopSearch = () => {
       dispatch(searchsortingorder(1))
       dispatch(searchhigherprice(1000000))
       dispatch(searchlowerprice(0))
-      dispatch(title(null))
+      // dispatch(title(null))
       dispatch(latitude(null))
       dispatch(longitude(null))
       dispatch(value(null))

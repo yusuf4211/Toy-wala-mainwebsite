@@ -5,7 +5,7 @@ import { Link} from 'react-router-dom';
 
 import '../../style/css/custom.css';
 import loadjs from 'loadjs';
-import '../../style/css/_preloader.scss'
+// import '../../style/css/_preloader.scss'
 
 import {productdetail,similarproduct} from '../../actions/product'
 import { useToasts } from 'react-toast-notifications';
@@ -58,12 +58,12 @@ else
 
     return (
         <section style={{display:MOSTSOLD.length>3?"":"none"}} className="sold-product">
-           {show===false?(  <div className='flone-preloader-wrapper'>
+           {/* {show===false?(  <div className='flone-preloader-wrapper'>
             <div className='flone-preloader'>
               <span></span>
               <span></span>
             </div>
-          </div>):(null)}
+          </div>):(null)} */}
           <button  style={{display:"none"}}   ref={myRefname} class="btn btns rounded-0 nav-link d-flex align-items-center login-signup-tab-open" data-toggle="modal" href="#login-signup-modal" aria-expanded="false" aria-controls="login-signup-modal-title" data-href="#login">
             </button>
         <div style={{display:show?"":"none"}}  className="container">

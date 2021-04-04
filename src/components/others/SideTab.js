@@ -30,7 +30,7 @@ const SideTab = () => {
             <span className="text">Order History</span>
           </a>
           <a onClick={()=>{dispatch(logoutUser())
-                window.location.reload()} } className="nav-link" id="logout-tab" data-toggle="pill" href="#logout" role="tab" aria-controls="logout" aria-selected="false">
+               } } className="nav-link" id="logout-tab" data-toggle="pill" href="#logout" role="tab" aria-controls="logout" aria-selected="false">
             <i className="sprite-icon icon-logout-gray w-20p mr-1" />
             <span className="text">Logout</span>
           </a>

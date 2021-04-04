@@ -23,7 +23,7 @@ import NewPassword from '../pages/NewPassword'
 import {  useSelector } from "react-redux";
 const Layout = (props) => {
     const {
-        LASTVIEWED,authenticated
+        LASTVIEWED,authenticated,MOSTSOLD,MOSTVIEWED,BLOCKBUSTER
       } = useSelector((state) => state);
 
     return (
@@ -35,11 +35,11 @@ const Layout = (props) => {
             {/* <AboutTheCloth /> */}
             {/* <Banner3/> */}
             {/* <StaticContent /> */}
-            <OffersForYou />
+         {BLOCKBUSTER&&BLOCKBUSTER.length>0?( <OffersForYou />):null}  
            
-            <MostSoldProducts/>
+           {MOSTSOLD&&MOSTSOLD.length>3?(<MostSoldProducts/>):null} 
             <OfferBanner/>
-            <MostViewedProducts/>
+          {MOSTVIEWED&&MOSTVIEWED.length>3?( <MostViewedProducts/>):null} 
             <Banner2/>
             {/* <ArjoiPremium/> */}
             {LASTVIEWED&&LASTVIEWED.length>3?(<LastViewedProducts/>):null} 

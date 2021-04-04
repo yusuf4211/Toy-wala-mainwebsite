@@ -4,7 +4,7 @@ import { Link} from 'react-router-dom';
 
 import '../../style/css/custom.css';
 import loadjs from 'loadjs';
-import '../../style/css/_preloader.scss'
+// import '../../style/css/_preloader.scss'
 
 import { useDispatch,useSelector} from 'react-redux';
 import {productdetail,similarproduct} from '../../actions/product'
@@ -64,12 +64,12 @@ const MostViewedProducts = () => {
     return (
       <section style={{display:MOSTVIEWED.length>3?"":"none"}}  className="viewed-product pt-0">
         {/* <section style={{display:MOSTVIEWED.length>0?"":"none"}} className="viewed-product pt-0"> */}
-           {show===false?(  <div className='flone-preloader-wrapper'>
+           {/* {show===false?(  <div className='flone-preloader-wrapper'>
             <div className='flone-preloader'>
               <span></span>
               <span></span>
             </div>
-          </div>):(null)}
+          </div>):(null)} */}
           <button  style={{display:"none"}}   ref={myRefname} class="btn btns rounded-0 nav-link d-flex align-items-center login-signup-tab-open" data-toggle="modal" href="#login-signup-modal" aria-expanded="false" aria-controls="login-signup-modal-title" data-href="#login">
             </button>
         <div style={{display:show?"":"none"}} className="container">
