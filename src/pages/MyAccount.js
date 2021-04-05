@@ -38,9 +38,7 @@ const MyAccount = () => {
     }
     let obj = {count:count1,
       limit:10,
-    "sortBy":{
-      "createdOn":-1
-    }}
+  }
       
         axios.post('/order/load-orders', obj).then(response => {
           let res = JSON.parse(response.data)
@@ -68,15 +66,12 @@ const MyAccount = () => {
 
     let obj = {count:0,
     limit:10,
-    "sortBy":{
-      "type":"createdOn",
-      "order":-1
-    }}
+   }
       axios.post('/order/load-orders', obj).then(response => {
         let res = JSON.parse(response.data)
 
         if (res.success === true) {
-          setorders(res.data.orders.reverse())
+          setorders(res.data.orders)
         
            
 
@@ -99,10 +94,7 @@ const MyAccount = () => {
 
       let obj = {count:0,
         limit:10,
-  "sortBy":{
-      "type":"createdOn",
-      "order":-1
-    }}
+      }
       
         axios.post('/order/load-orders', obj).then(response => {
           let res = JSON.parse(response.data)
@@ -130,10 +122,7 @@ const MyAccount = () => {
 
       let obj = {count:0,
       limit:10,
-      "sortBy":{
-        "type":"createdOn",
-        "order":-1
-      }}
+    }
       
         axios.post('/order/load-orders', obj).then(response => {
           let res = JSON.parse(response.data)
@@ -166,9 +155,7 @@ const MyAccount = () => {
     }
     let obj = {count:count1,
     limit:10,
-    "sortBy":{
-      "createdOn":-1
-    }
+  
       
   
   }

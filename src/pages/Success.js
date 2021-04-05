@@ -24,6 +24,8 @@ const Success = () => {
       }),
     );
   }
+  const[orderId,setOrderId]=useState("")
+
   const[show,setShow]=useState(false)
   const [show1, setShow1] = useState(false);
   const handleClose1 = () => {setShow1(false)
@@ -38,6 +40,7 @@ const Success = () => {
         if (res.success === true) {
           // alert("OTP Sent Successfully")
         //    setModalShow(true)
+        setOrderId(res.data.orderId)
         setShow(true)
            dispatch(fetchcart())
            setShow1(true)
@@ -65,6 +68,8 @@ const Success = () => {
         if (res.success === true) {
           // alert("OTP Sent Successfully")
         //    setModalShow(true)
+        setOrderId(res.data.orderId)
+
         setShow(true)
 
            dispatch(fetchcart())
@@ -93,6 +98,8 @@ const Success = () => {
         if (res.success === true) {
           // alert("OTP Sent Successfully")
         //    setModalShow(true)
+        setOrderId(res.data.orderId)
+
         setShow(true)
 
            dispatch(fetchcart())
@@ -174,10 +181,15 @@ const Success = () => {
         <div className="modal-content custom-modal-content">
           <div className="modal-body custom-modal-body pt-0">
             <div className="text-center mt-4">
-              <p className="text-success h6-max-xxs font-weight-bold">
-              Your Order has been Placed
+            <p className="text-success h6-max-xxs font-weight-bold">
+              Your Order has been Placed.
                 </p>
-              <h6 className="h6-max-xxs font-weight-medium">Thank You!</h6>
+                <p className="text-success h6-max-xxs font-weight-bold">
+              OrderId: {orderId}
+                </p>
+                <p className="text-success h6-max-xxs font-weight-bold">
+              Please Check Your Email For Invoice
+                </p>
             </div>
           </div>
           <div className="col-sm-8 mx-auto mb-4">

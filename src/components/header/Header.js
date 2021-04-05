@@ -6,7 +6,7 @@ import{searchcategory,searchsubcategory,searchbrand,searchhigherprice,searchlowe
 
 import '../../pages/LoginRegister'
 import loadjs from 'loadjs';
-import {  useDispatch} from "react-redux";
+import {  useDispatch,useSelector} from "react-redux";
 
 // import { useToasts } from 'react-toast-notifications';
 // eslint-disable-next-line
@@ -16,23 +16,22 @@ import { useToasts } from 'react-toast-notifications';
 
 const Header = () => {
   const { addToast } = useToasts();
-  // const {
-  //   VAL
-  //   } = useSelector((state) => state);
+  const {
+    GLOBALTITLE
+    } = useSelector((state) => state);
   const dispatch=useDispatch()
   const [redirect, setRedirect] = useState(false);
  
 
-  const [search, setSearch] = useState('');
   const search1 = () => {
-    if (search.length < 3) {
+    if (GLOBALTITLE.length < 3) {
       alert('Title Length should be greater than or equal to 3')
       // addToast('Title Length should be greater than or equal to 3', {
       //   appearance: 'warning',
       //   autoDismiss: true,
       // });
     } else {
-      dispatch(title(search))
+      dispatch(title(GLOBALTITLE))
       dispatch(searchcategory(null))
       dispatch(searchsubcategory(null))
       dispatch(searchbrand(null))
@@ -110,22 +109,22 @@ const Header = () => {
             </div> */}
             <div className="col d-none d-md-block">
               <div className="input-group">
-                <input type="search"               onKeyPress={event => {
+                <input type="search"      value={GLOBALTITLE}             onKeyPress={event => {
                 if (event.key === 'Enter') {
-                  if(search.length===1)
+                  if(GLOBALTITLE.length===1)
                   {
                     // dispatch(title(null))
                     // dispatch(searchproduct(0,1000000));
 
                   }
-                  if(search.length<3)
+                  if(GLOBALTITLE.length<3)
                   {
                     alert('Title Length should be greater than or equal to 3')
 
                   }
                   else
                   {
-                    dispatch(title(search))
+                    dispatch(title(GLOBALTITLE))
                     dispatch(searchcategory(null))
                     dispatch(searchsubcategory(null))
                     dispatch(searchbrand(null))
@@ -152,7 +151,7 @@ const Header = () => {
 
 
                 }
-                setSearch(e.target.value)}}
+                dispatch(title(e.target.value))}}
  className="form-control required border-0 bg-light-gray" placeholder="Search Products..." />
                 <div className="input-group-append">
                   <span style={{cursor:"pointer"}}  onClick={() => search1()} className="input-group-text border-0 bg-white">
