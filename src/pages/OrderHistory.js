@@ -183,7 +183,12 @@ confirmAlert({
 
                                           <br/>
 
-                                          {value.isDelivered===false && value.isCancelled===false ? 
+                                          {value.isDelivered===false && value.isCancelled===false
+                                          
+                                          &&   value.products.findIndex(
+                                            (x) => x.isDelivered === true
+                                          )===-1
+                                          ? 
                                             <span onClick={handleChange}  className="cancel-button btn-primary">Cancel</span>
                                           :null}
 

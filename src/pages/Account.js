@@ -387,31 +387,42 @@ const handleChangeStatus=()=>{
                     </div>
                     <div className="col">
                       {/* Rs.{order.amount} */}
-                      Rs.{order.products[0].quantity*order.products[0].price}
+                      Rs.{order.total}
                     </div>
 
                     <div className="col">
                                 
 
-                          {order.products[0].isCancelled===true ?
-                          <span className="isCancelled">Cancelled</span> 
-                          :
-                            (order.products[0].isDelivered===true ?
-                            <span className="isDelivered">Delivered</span>
-                            :
-                            (order.products[0].isShipped ===true ?
-                              <span className="isShipped">Shipped</span>
-                              :
-                              <span className="isProgress">In Progress</span>
-                              )
-                            )
-                          }
+                    {order.isCancelled===true ?
+                                          <span className="isCancelled">Cancelled</span> 
+                                          :
+                                            (order.isDelivered===true ?
+                                              <>
+                                            <div className="isDelivered">Delivered</div>
+                                            <div  onClick={()=>{
+                window.location.href=order.invoiceLink
+            }} className="cancel-button btn-primary mt-4">Download Invoice</div>
+                                            </>
+                                            :
+                                            (order.isShipped ===true ?
+                                              <span className="isShipped">Shipped</span>
+                                              :
+                                              <span className="isProgress">In Progress</span>
+                                              )
+                                            )
+                                          }
 
-                          <br/>
+                                          <br/>
 
-                          {order.products[0].isDelivered===false && order.products[0].isCancelled===false ? 
-                            <span onClick={handleChangeStatus}  className="cancel-button btn-primary">Cancel</span>
-                          :null}
+                                          {order.isDelivered===false && order.isCancelled===false
+                                          
+                                          &&   order.products.findIndex(
+                                            (x) => x.isDelivered === true
+                                          )===-1
+                                          ? 
+                                            <span onClick={handleChangeStatus}  className="cancel-button btn-primary">Cancel</span>
+                                          :null}
+
 
                         </div>
                  
