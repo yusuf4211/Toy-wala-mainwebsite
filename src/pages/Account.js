@@ -383,7 +383,7 @@ const handleChangeStatus=()=>{
                       {order.orderId}
                     </div>
                     <div className="col">
-                    {showDate(order.products[0].addedOn)}
+                    {showDate(order.createdOn)}
                     </div>
                     <div className="col">
                       {/* Rs.{order.amount} */}

@@ -26,6 +26,7 @@ const ReOrder = () => {
   const { LOADADDRESS,CARTITEMS,ORDERID,REORDERITEMS } = useSelector(state => state);
   const [discount, setDiscount] = useState('');
   const[paymentmode,setpaymentmode]=useState('cod')
+  const[orderId,setOrderId]=useState("")
 
   const [message, setmessage] = useState('');
   // eslint-disable-next-line
@@ -274,6 +275,7 @@ product:productarray}
 
         if (res.success === true) {
           // alert("OTP Sent Successfully")
+          setOrderId(res.data.orderId)
            setModalShow(true)
            dispatch(fetchcart())
 
@@ -338,17 +340,25 @@ product:productarray}
      <Modal
         show={modalShow}
         centered
-        onHide={()=>setModalShow(false)}
+        onHide={()=>{
+          dispatch(ActiveAccount('myOrder'))
+          setModalShow(false)
+          window.location.href="/my-account"}}
       >
         <Modal.Body className="p-0">
         
         <div className="modal-content custom-modal-content">
           <div className="modal-body custom-modal-body pt-0">
             <div className="text-center mt-4">
-              <p className="text-success h6-max-xxs font-weight-bold">
-              Your Order has been Placed
+            <p className="text-success h6-max-xxs font-weight-bold">
+              Your Order has been Placed.
                 </p>
-              <h6 className="h6-max-xxs font-weight-medium">Thank You!</h6>
+                <p className="text-success h6-max-xxs font-weight-bold">
+              OrderId: {orderId}
+                </p>
+                <p className="text-success h6-max-xxs font-weight-bold">
+              Please Check Your Email For Invoice
+                </p>
             </div>
           </div>
           <div className="col-sm-8 mx-auto mb-4">

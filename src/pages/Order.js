@@ -27,6 +27,7 @@ const Order = () => {
   const[paymentmode,setpaymentmode]=useState('cod')
   const[modalShow,setModalShow]=useState("")
   const [redirect, setRedirect] = useState(false);
+  const[orderId,setOrderId]=useState("")
 
   const [checked1, setChecked1] = React.useState(true);
   const handleChange = (name) => (event) => {
@@ -250,6 +251,7 @@ const getData=(data)=>
 
         if (res.success === true) {
           // alert("OTP Sent Successfully")
+          setOrderId(res.data.orderId)
            setModalShow(true)
            dispatch(fetchcart())
 
@@ -341,17 +343,25 @@ const getData=(data)=>
       <Modal
         show={modalShow}
         centered
-        onHide={()=>setModalShow(false)}
+        onHide={()=>{
+          dispatch(ActiveAccount('myOrder'))
+          setModalShow(false)
+          window.location.href="/my-account"}}
       >
         <Modal.Body className="p-0">
         
         <div className="modal-content custom-modal-content">
           <div className="modal-body custom-modal-body pt-0">
             <div className="text-center mt-4">
-              <p className="text-success h6-max-xxs font-weight-bold">
-              Your Order has been Placed
+            <p className="text-success h6-max-xxs font-weight-bold">
+              Your Order has been Placed.
                 </p>
-              <h6 className="h6-max-xxs font-weight-medium">Thank You!</h6>
+                <p className="text-success h6-max-xxs font-weight-bold">
+              OrderId: {orderId}
+                </p>
+                <p className="text-success h6-max-xxs font-weight-bold">
+              Please Check Your Email For Invoice
+                </p>
             </div>
           </div>
           <div className="col-sm-8 mx-auto mb-4">
