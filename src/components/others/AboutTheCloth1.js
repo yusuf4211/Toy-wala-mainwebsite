@@ -23,25 +23,32 @@ const AboutTheCloth = () => {
           </ol>
           <div className="carousel-inner">
          {HOMEDATA&&HOMEDATA.length>0?(  <div className="carousel-item active">
-             
-                    <img   src={`https://arjoi-assets.s3.ap-south-1.amazonaws.com${HOMEDATA[0].image}`}
+         <a href={HOMEDATA[0].link} target="_blank" rel="noopener noreferrer" >
+                    <img   src={`${HOMEDATA[0].image}`}
                     // src="assets/images/home-organic-products.png" 
                     alt="" className="img-fluid" />
+                    </a>
                  
             </div>):null}  
         {HOMEDATA&&HOMEDATA.length>1?(    <div className="carousel-item">
-            
-                    <img  src={`https://arjoi-assets.s3.ap-south-1.amazonaws.com${HOMEDATA[1].image}`} alt="" className="img-fluid" />
+        <a href={HOMEDATA[1].link} target="_blank" rel="noopener noreferrer" >
+
+                    <img  src={`${HOMEDATA[1].image}`} alt="" className="img-fluid" />
+                    </a>
                   
             </div>):null}
         {HOMEDATA&&HOMEDATA.length>2?( <div className="carousel-item">
-            
-                    <img src={`https://arjoi-assets.s3.ap-south-1.amazonaws.com${HOMEDATA[2].image}`} alt="" className="img-fluid" />
+        <a href={HOMEDATA[2].link} target="_blank" rel="noopener noreferrer" >
+
+                    <img src={`${HOMEDATA[2].image}`} alt="" className="img-fluid" />
+                    </a>
                  
             </div>):null}
            {HOMEDATA&&HOMEDATA.length>3?(    <div className="carousel-item">
-              
-                    <img src={`https://arjoi-assets.s3.ap-south-1.amazonaws.com${HOMEDATA[3].image}`} alt="" className="img-fluid" />
+           <a href={HOMEDATA[3].link} target="_blank" rel="noopener noreferrer" >
+
+                    <img src={`${HOMEDATA[3].image}`} alt="" className="img-fluid" />
+                    </a>
                  
             </div>):null}
         

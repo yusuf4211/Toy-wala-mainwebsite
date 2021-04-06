@@ -212,6 +212,7 @@ export const deleteFromCart = (item, addToast) => {
             dispatch(fetchcart()) 
              
             } else {
+              alert(res.message)
               console.log(res.message);
             }
       }).catch((error) => {
