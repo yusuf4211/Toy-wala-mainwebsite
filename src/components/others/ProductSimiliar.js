@@ -112,21 +112,32 @@ const ProductSimilar = ({ product }) => {
 
                     <div onClick={()=>{
                                     dispatch(productdetail(null))
-                                    dispatch(similarproduct([]))
-                                   }}  className="card-body text-center text-capitalize"><span href="#dc" className="card product product-simple">
-                    </span><span href="/" className="mb-3 product-name">{value.productCatalogue !== null ? value.productCatalogue.name : ""}
-                        <small> {value.selectedVariant.variant[0] ? value.selectedVariant.variant[0].parentVariant.variantName : ""}
-                          {value.selectedVariant.variant[0] ? "-" : ""}
-                          {value.selectedVariant.variant[0] ? value.selectedVariant.variant[0].value : ""}</small><br></br>
-                        <small>{value.selectedVariant.variant[1] ? " " + value.selectedVariant.variant[1].parentVariant.variantName : ""}
-                          {value.selectedVariant.variant[1] ? "-" : ""}
-                          {value.selectedVariant.variant[1] ? value.selectedVariant.variant[1].value : ""}</small>{value.selectedVariant.variant[1] ? (<br></br>) : null}
-                        <small> {value.selectedVariant.variant[2] ? " " + value.selectedVariant.variant[2].parentVariant.variantName : ""}
-                          {value.selectedVariant.variant[2] ? "-" : ""}
-                          {value.selectedVariant.variant[2] ? value.selectedVariant.variant[2].value : ""}</small>{value.selectedVariant.variant[2] ? (<br></br>) : null}
-                      </span>
-                      <p className="product-price"><i className="fas fa-rupee-sign" />{value.price}</p>
-                    </div>
+                                    dispatch(similarproduct([]))}}
+
+                                      className="card-body text-center text-capitalize"><span href="/" className="card product product-simple">
+                                    </span><span href="/" className="mb-3 product-name text-capitalize">{value.productCatalogue !== null ? value.productCatalogue.name : ""}</span>
+                                    <br/>
+                                    <small>
+                                       {value.selectedVariant.variant[0]?"("+value.selectedVariant.variant[0].parentVariant.variantName:""}
+                                          {value.selectedVariant.variant[0]?"-":""}
+                                      {value.selectedVariant.variant[0]?value.selectedVariant.variant[0].value:""}
+                                      </small>
+                                      <small>
+                                        {value.selectedVariant.variant[1]?", "+value.selectedVariant.variant[1].parentVariant.variantName:""}
+                                      {value.selectedVariant.variant[1]?"-":""}
+                                      {value.selectedVariant.variant[1]?value.selectedVariant.variant[1].value:""}
+                                      </small>
+                                      {value.selectedVariant.variant[2]?",":""}
+                                      {value.selectedVariant.variant[1]?(<br></br>):null}
+                                    <small> 
+                                      {value.selectedVariant.variant[2]?" "+value.selectedVariant.variant[2].parentVariant.variantName:""}
+                                      {value.selectedVariant.variant[2]?"-":""}
+                                      {value.selectedVariant.variant[2]?value.selectedVariant.variant[2].value+")":""}
+                                      </small>
+                                      {value.selectedVariant.variant[2]?(<br></br>):null}
+                                    <p className="product-price"><i className="fas fa-rupee-sign" /> {value.price}</p>
+                                  </div>
+
                     </Link>
                   </div>
                 )
