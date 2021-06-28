@@ -714,10 +714,19 @@ product:productarray}
                           <p className="text-dark h6 mt-2">Coupon</p>
                           <div className="input-group input-group-lg  inputs mt-3 mb-1 ">
                           <form onSubmit={handleSubmit}>
-                            <input  onChange={handleChange('discount')} type="text" className="form-control bg-none" placeholder="Type Coupon Code" aria-describedby="basic-addon1" />
-                            <div className="input-group-append">
-                              <button  type='submit' className="input-group-text font-weight-medium bg-none text-warning save-details">Apply</button>
+                            <div className="row">
+
+                              <div className="col-md-8">
+                              <input  onChange={handleChange('discount')} type="text" className="form-control bg-none" placeholder="Type Coupon Code" aria-describedby="basic-addon1" />
+
+                              </div>
+                              <div className="col">
+                              <div className="input-group-append">
+                              <button type='submit' className="input-group-text font-weight-medium bg-none text-warning save-details">Apply</button>
                             </div>
+                            </div>
+                            </div>
+                           
                             </form>
                             <p>{message}</p>
                           </div>

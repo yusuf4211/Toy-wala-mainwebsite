@@ -417,7 +417,7 @@ const handleChangeStatus=()=>{
                                           {order.isDelivered===false && order.isCancelled===false
                                           
                                           &&   order.products.findIndex(
-                                            (x) => x.isDelivered === true
+                                            (x) => x.isShipped === true
                                           )===-1
                                           ? 
                                             <span onClick={handleChangeStatus}  className="cancel-button btn-primary">Cancel</span>

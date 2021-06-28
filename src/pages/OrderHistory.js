@@ -186,7 +186,7 @@ confirmAlert({
                                           {value.isDelivered===false && value.isCancelled===false
                                           
                                           &&   value.products.findIndex(
-                                            (x) => x.isDelivered === true
+                                            (x) => x.isShipped === true
                                           )===-1
                                           ? 
                                             <span onClick={handleChange}  className="cancel-button btn-primary">Cancel</span>

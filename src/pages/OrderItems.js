@@ -269,9 +269,21 @@ const OrderItems = ({items,load,orderId}) => {
 
                                           </div>
                                         </div>
-                                        {value.productId!==null?(  <div  className="col-lg-20 col-md-auto col-auto order-3 order-md-6 py-md-3 mb-3 p-0 d-md-flex justify-content-center align-items-center">
-                                     {value.productId.canReview===true?( <button onClick={()=>seti1(index)} style={{marginLeft:"15em"}}   className="btn btn-sm text-warning text-uppercase mb-3" type="button" data-toggle="collapse" data-target="#view-detail1-review1" aria-expanded="false" aria-controls="view-detail1-review1">WRITE A REVIEW</button>):( <button onClick={()=>seti(index)} style={{marginLeft:"15em"}}   className="btn btn-sm text-warning text-uppercase mb-3" type="button" >View</button>)}    
-                                        </div>):null}
+                                        {value.productId!==null&&value.productId.canReview===true&&value.isDelivered===true&&value.isReturn===false?(  <div  className="col-lg-20 col-md-auto col-auto order-3 order-md-6 py-md-3 mb-3 p-0 d-md-flex justify-content-center align-items-center">
+                                   <button onClick={()=>seti1(index)}    className="btn btn-sm text-warning text-uppercase mb-3" type="button" data-toggle="collapse" data-target="#view-detail1-review1" aria-expanded="false" aria-controls="view-detail1-review1">WRITE A REVIEW</button>
+                                   </div>):null
+                                   }
+                                     {value.productId!==null&&value.productId.canReview===false&&value.isDelivered===true&&value.isReturn===false?(  <div  className="col-lg-20 col-md-auto col-auto order-3 order-md-6 py-md-3 mb-3 p-0 d-md-flex justify-content-center align-items-center">
+                                     <button onClick={()=>{if(i===null)
+                                     {
+
+                                      seti(index)
+                                     }
+                                    else{
+                                      seti(null)
+                                    }
+                                    }}    className="btn btn-sm text-warning text-uppercase mb-3" type="button" >View Review</button>                                   </div>):null
+                                   }   
                                       
                                       </div>
                                       <div style={{display:i1===index?"":"none"}} className="row">

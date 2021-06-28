@@ -19,7 +19,7 @@ const SideTab = () => {
           </a>
           <a onClick={()=> dispatch(ActiveAccount('myAddress'))} className={ACTIVEACCOUNT==="myAddress" ? "nav-link active" :"nav-link" } id="my-address-tab" data-toggle="pill" href="#my-address" role="tab" aria-controls="my-address" aria-selected="false">
             <i className="sprite-icon icon-map-marker-gray w-20p mr-1" />
-            <span className="text">My Addreses</span>
+            <span className="text">My Addresses</span>
           </a>
           {/* <a className="nav-link" id="my-wallet-tab" data-toggle="pill" href="#my-wallet" role="tab" aria-controls="my-wallet" aria-selected="false">
             <i className="sprite-icon icon-my-wallet-gray w-20p mr-1" />
