@@ -367,7 +367,7 @@ const handleChangeStatus=()=>{
                     <div className="col font-weight-medium">
                       Action
                     </div>
-                    <div className="col font-weight-medium invisible">
+                    <div className="col font-weight-medium ml-2">
                       REORDER
                     </div>
                   </div>
@@ -436,7 +436,8 @@ const handleChangeStatus=()=>{
                     </div>
                     { order.products.findIndex(
                 (x) => x.productId.delete === true
-              )===-1 ?(   <div onClick={()=>{dispatch(reorder(order.orderId))
+              )===-1 ?(   <div   className="col text-primary">
+                                        <button onClick={()=>{dispatch(reorder(order.orderId))
                 let obj = {
                   orderId:order.orderId,
                     
@@ -460,9 +461,13 @@ const handleChangeStatus=()=>{
                   console.log("-----always executes");
               })
                                         // dispatch(reordercart())
-                                      }} style={{cursor:"pointer"}} className="col text-primary">
-                                          REORDER
-                                        </div>):(<div onClick={()=>{ let count =0
+                                      }} style={{cursor:"pointer",
+                                          padding:0,
+                                          border:"none",
+                                          background:"none"}}  className="text-primary">REORDER</button>
+                                          
+                                        </div>):(<div  className="col text-primary">
+                                          <button onClick={()=>{ let count =0
                                           for(var i=0;i<order.products.length;i++)
                                           {
                                             if(order.products[i].productId.delete===true)
@@ -479,8 +484,11 @@ const handleChangeStatus=()=>{
                                           else{
                                             let txt=count +" Products is currently unavailable"
                                             addToast(txt, { appearance: "error", autoDismiss: true });
-                                          }}} style={{cursor:"pointer"}} className="col text-primary">
-                                          REORDER
+                                          }}} style={{cursor:"pointer",
+                                          padding:0,
+                                          border:"none",
+                                          background:"none"}} className="text-primary">REORDER</button>
+                                          
                                         </div>)
                               }
                     {order.products && order.products.length > 0

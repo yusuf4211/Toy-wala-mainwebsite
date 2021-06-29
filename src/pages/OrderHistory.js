@@ -87,7 +87,7 @@ const OrderHistory = ({orders,load}) => {
                     <div className="col font-weight-medium">
                       Action
                     </div>
-                    <div className="col font-weight-medium invisible">
+                    <div className="col font-weight-medium  ml-2">
                       REORDER
                     </div>
                   </div>
@@ -212,7 +212,8 @@ confirmAlert({
                                         </div>
                                         { value.products.findIndex(
                 (x) => x.productId.delete === true
-              )===-1 ?(   <div onClick={()=>{dispatch(reorder(value.orderId))
+              )===-1 ?(   <div  className="col text-primary ml-2">
+                                          <button onClick={()=>{dispatch(reorder(value.orderId))
                                         // dispatch(reordercart())
                                         let obj = {
                                           orderId:value.orderId,
@@ -236,9 +237,13 @@ confirmAlert({
                                       }).then(() => {
                                           console.log("-----always executes");
                                       })
-                                        }} style={{cursor:"pointer"}} className="col text-primary">
-                                          REORDER
-                                        </div>):(<div onClick={()=>{
+                                        }} className="text-primary" style={{cursor:"pointer",
+                                        padding:0,
+                                        border:"none",
+                                        background:"none"}}>REORDER</button>
+                                          
+                                        </div>):(<div  className="col text-primary">
+                                          <button onClick={()=>{
                                           let count =0
                                           for(var i=0;i<value.products.length;i++)
                                           {
@@ -257,8 +262,13 @@ confirmAlert({
                                             let txt=count +" Products is currently unavailable"
                                             addToast(txt, { appearance: "error", autoDismiss: true });
                                           }
-                                          }} style={{cursor:"pointer"}} className="col text-primary">
+                                          }} style={{cursor:"pointer",
+                                          padding:0,
+                                          border:"none",
+                                          background:"none"}} className="text-primary">
                                           REORDER
+
+                                          </button>
                                         </div>)
                               }
                                     {i===index?( <OrderItems load={load} items={value.products}  orderId={value.orderId}/>):null}   
