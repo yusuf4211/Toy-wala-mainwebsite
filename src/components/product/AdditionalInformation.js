@@ -4,6 +4,7 @@ import '../../style/css/plugins.css'
 
 import '../../style/css/custom.css';
 import { useSelector } from "react-redux";
+import ReactHtmlParser from 'react-html-parser';
 
 const AdditionalInformation = () => {
   const { PRODUCTBYSLUG} = useSelector(state => state);
@@ -34,8 +35,8 @@ const AdditionalInformation = () => {
       <div className="container">
       <div className="row section pb-0 px-3 px-sm-0">
         <div className="product-detail-card">
-          <h6>Long Description</h6>
-       <p>  {PRODUCTBYSLUG!==null?(PRODUCTBYSLUG.productCatalogue.longDescription):""}</p> 
+          <h6>Short Description</h6>
+       <p >  {PRODUCTBYSLUG!==null?( ReactHtmlParser(PRODUCTBYSLUG.productCatalogue.shortDescription)):""}</p> 
           {/* <p>Known for their numerous health benefits, Millets have been a part of the Indian food culture for thousands of years. Millets can be used to prepare a range of mouth-watering dishes.</p>
           <p>
             At Aashirvaad, we value the goodness that comes from tradition. Aashirvaad brings to you Superfoods to make your family Super Fit. Aashirvaad Nature's Superfoods have been expertly sourced, carefully processed and hygienically packed to ensure you the best of nutrition and taste. All these Superfoods come loaded with nutritional benefits - Rich in Dietary Fibre, Source of Protein, Naturally Gluten Free. Further, each Superfood offers additional nutritional benefits specific to the flour!</p> */}
@@ -43,9 +44,9 @@ const AdditionalInformation = () => {
       </div>
       <div className="row section pb-0 pb-0 px-3 px-sm-0">
         <div className="product-detail-card">
-        <h6>Short Description</h6>
+        <h6>Long Description</h6>
 
-          <p>  {PRODUCTBYSLUG!==null?(PRODUCTBYSLUG.productCatalogue.shortDescription):""}</p> 
+          <p>  {PRODUCTBYSLUG!==null?( ReactHtmlParser(PRODUCTBYSLUG.productCatalogue.longDescription)):""}</p> 
    
           {/* <p>Jowar Flour, Flaked Rice Flour, Starch, Ragi Flour, Dehydrated Potato, Milk Solids, Thickener (INS 415), Psyllium Husk Powder, Emulsifier (INS 471) and Iodised Salt.
           </p> */}
