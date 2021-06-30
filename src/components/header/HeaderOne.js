@@ -66,10 +66,10 @@ dispatch(fetchcart())
     }
     return (
 
-      <header id="top-header" className="site-header custom-shadow"> 
+      <header style={{backgroundColor:"#2874f0 "}} id="top-header" className="site-header custom-shadow"> 
         <nav className="navbar container navbar-expand-xl px-md-0 py-0 navbar-dark">
         <Link to="/" className="navbar-brand">
-            <img src="/assets/images/logo_toyvala.png" alt="logo" className="logo toyvala-logo img-fluid"/>
+            <img style={{backgroundColor:"#fff"}} src="/assets/images/logo_toyvala.png" alt="logo" className="logo toyvala-logo img-fluid"/>
             </Link>
           <div className="nav-btns nav-item ml-auto col px-0 px-ms-3 d-flex align-items-center justify-content-end"> 
             {/* <div className="input-group col-lg-2 col-md-3 col px-0 d-none d-sm-flex">

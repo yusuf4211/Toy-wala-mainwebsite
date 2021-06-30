@@ -88,10 +88,10 @@ const Header = () => {
     }
     return (
 
-        <header id="top-header" className="site-header"> 
+        <header style={{backgroundColor:"#2874f0 "}} id="top-header" className="site-header"> 
         <nav className="navbar container navbar-expand-xl px-md-0 py-0 navbar-dark">
         <Link className="navbar-brand"  to={process.env.PUBLIC_URL + '/'}>
-        <img src="/assets/images/logo_toyvala.png" alt="logo" class="logo toyvala-logo img-fluid"/>
+        <img style={{backgroundColor:"#fff"}} src="/assets/images/logo_toyvala.png" alt="logo" class="logo toyvala-logo img-fluid"/>
 
           </Link>
          
