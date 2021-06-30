@@ -69,7 +69,7 @@ dispatch(fetchcart())
       <header style={{backgroundColor:"#2874f0 "}} id="top-header" className="site-header custom-shadow"> 
         <nav className="navbar container navbar-expand-xl px-md-0 py-0 navbar-dark">
         <Link to="/" className="navbar-brand">
-            <img style={{backgroundColor:"#fff"}} src="/assets/images/logo_toyvala.png" alt="logo" className="logo toyvala-logo img-fluid"/>
+            <img  src="/assets/images/logo_toyvala 2.png" alt="logo" className="logo toyvala-logo img-fluid"/>
             </Link>
           <div className="nav-btns nav-item ml-auto col px-0 px-ms-3 d-flex align-items-center justify-content-end"> 
             {/* <div className="input-group col-lg-2 col-md-3 col px-0 d-none d-sm-flex">
@@ -119,7 +119,7 @@ dispatch(fetchcart())
             <div className="btn  btn-group btn-drop px-0 py-0 ml-sm-3" data-toggle="collapse" href="#searchdrop" aria-expanded="false" aria-controls="searchdrop">
               <button type="button" className="btn btn-danger dropdown-toggle mb-0" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                 <span className="mr-1"><i className="fas fa-user" /></span>
-                <span className="name user-name">{fullname}</span>
+                <span style={{color:"#fff"}} className="name user-name">{fullname}</span>
               </button>
               {/* <div className="dropdown-menu my-0" id="my-account-dropdown">
                 <a className="dropdown-item" href="/premium">Arjoi Premium</a>
@@ -166,7 +166,7 @@ dispatch(fetchcart())
             </div>
             <Link to={process.env.PUBLIC_URL + `/wishlist`}>    <div className="btn btns rounded-0 nav-link d-none d-sm-block" href="/wishlist">
               <span className="mr-1"><i className="fas fa-heart" /></span>
-              <span className="name wish-list">Wishlist</span>
+              <span style={{color:"#fff"}} className="name wish-list">Wishlist</span>
             </div></Link>
             <a onClick={()=>dispatch(fetchcart())} className="btn btns px-0 nav-link d-flex" data-toggle="collapse" href="#sidebar-cart" aria-expanded="false" aria-controls="searchdrop">
               <div className="btn-cart rounded">

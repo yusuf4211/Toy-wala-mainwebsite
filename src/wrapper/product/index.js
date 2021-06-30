@@ -215,7 +215,8 @@ class ReactImageVideoLightbox extends React.Component {
                     <>
                     <Zoom
                     img={resource.url}
-                    zoomScale={1.7}
+                    zoomScale={3}
+             
                     // style={{
                     //     pointerEvents: this.state.scale === 1 ? 'auto' : 'none',
                     //     maxWidth: '100%',
