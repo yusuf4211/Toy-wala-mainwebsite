@@ -91,7 +91,7 @@ const Header = () => {
         <header style={{backgroundColor:"#2874f0 "}} id="top-header" className="site-header"> 
         <nav className="navbar container navbar-expand-xl px-md-0 py-0 navbar-dark">
         <Link className="navbar-brand"  to={process.env.PUBLIC_URL + '/'}>
-        <img style={{backgroundColor:"#fff"}} src="/assets/images/logo_toyvala.png" alt="logo" class="logo toyvala-logo img-fluid"/>
+        <img src="/assets/images/logo_toyvala 2.png" alt="logo" class="logo toyvala-logo img-fluid"/>
 
           </Link>
          
@@ -165,12 +165,12 @@ const Header = () => {
             </a>
             <a class="btn btns rounded-0 nav-link d-flex align-items-center login-signup-tab-open" data-toggle="modal" href="#login-signup-modal" aria-expanded="false" aria-controls="login-signup-modal-title" data-href="#signup">
             <span class="mr-1"><i class="fas fa-user "></i></span>
-            <span class="name text-uppercase log-out-icon">Sign up</span>
+            <span style={{color:"#fff"}} class="name text-uppercase log-out-icon">Sign up</span>
           </a>
           <a class="btn btns rounded-0 nav-link d-flex align-items-center login-signup-tab-open" data-toggle="modal" href="#login-signup-modal" aria-expanded="false" aria-controls="login-signup-modal-title" data-href="#login">
           <img src="/assets/images/sign.png" alt="" className="img-fluid mr-1" />
             <span class="sprite-icon icon-sigin-alt w-20p log-out-icon"></span>
-            <span class="name text-uppercase log-out-icon">Login</span>
+            <span style={{color:"#fff"}} class="name text-uppercase log-out-icon">Login</span>
           </a>
             {/* <a class="btn text-dark btns rounded-0 nav-link signup-tab-open" data-backdrop="static" data-keyboard="false" data-toggle="modal" href="#login-signup-modal" aria-expanded="false" aria-controls="login-signup-modal-title"
            data-href="#signup">
@@ -200,7 +200,7 @@ const Header = () => {
                 });
             }} className="btn btns rounded-0 nav-link d-none d-sm-block">
               <span className="mr-1"><i className="fas fa-heart" /></span>
-              <span className="name text-uppercase log-out-icon">Wishlist</span>
+              <span style={{color:"#fff"}} className="name text-uppercase log-out-icon">Wishlist</span>
             </a>
             <span onClick={()=>{
                  addToast('Please Login', {
