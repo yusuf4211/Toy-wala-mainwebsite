@@ -1,12 +1,70 @@
 import React,{useEffect,useState} from 'react';
 import '../../style/css/custom.css';
 import '../../style/css/plugins.css'
+import ImageGallery from 'react-image-gallery';
+// import ReactImageVideoLightbox from './index.js';
+import Zoom from 'react-img-zoom';
 
-import ReactImageVideoLightbox from './index.js';
-const ImageGallery = ({product,youtube}) => {
+const Image = ({product,youtube}) => {
   const [show, setShow] = React.useState(true)
   const[data,setdata]=useState([])
 console.log("Dd",product)
+const _renderVideo=(item)=> {
+  return (
+    <div >
+     
+          <div className='video-wrapper'>
+              <a
+              href="abcd"
+                className='close-video'
+                
+              >
+              </a>
+              <iframe
+                width='450'
+                height='500'
+                title={Math.random(10)}
+                src={item.embedUrl}
+                frameBorder='0'
+                allowFullScreen
+              >
+              </iframe>
+          </div>
+       
+    </div>
+  );
+}
+const _renderImage=(item)=> {
+  return (
+    <div >
+     
+          <div className='video-wrapper'>
+              <a
+              href="abcd"
+                className='close-video'
+                
+              >
+              </a>
+              <Zoom
+                    img={item.original}
+                        width='500'
+                height='500'
+                    zoomScale={1.7}
+              // <img
+              // alt=""
+              //   width='450'
+              //   height='500'
+              //   title={Math.random(10)}
+              //   src={item.original}
+              
+              // >
+              // </img>
+              />
+              </div>
+       
+    </div>
+  );
+}
   useEffect(()=>{
       if(product!==undefined)
       {
@@ -16,14 +74,25 @@ console.log("Dd",product)
           if(youtube!==""&&youtube!==null)
           {
             setdata([
-              { url: product[0].url, type: 'photo', altTag: 'some image' },
+              { original: product[0].url,
              
-              { url: youtube, type: 'video', altTag: 'some other video' }
+               thumbnail: product[0].url,
+              renderItem:_renderImage },
+               {
+                thumbnail: "http://img.youtube.com/vi/"+youtube.split("https://www.youtube.com/embed/")[1]+"/hqdefault.jpg",
+                original: "http://img.youtube.com/vi/"+youtube.split("https://www.youtube.com/embed/")[1]+"/hqdefault.jpg",
+                embedUrl: youtube,
+                description: '',
+                renderItem: _renderVideo
+              },
           ]) 
           }
           else{
             setdata([
-              { url: product[0].url, type: 'photo', altTag: 'some image' }          ]) 
+              { original: product[0].url,
+             
+               thumbnail: product[0].url ,
+               renderItem:_renderImage }     ]) 
           }
         
         }
@@ -32,15 +101,32 @@ console.log("Dd",product)
           if(youtube!==""&&youtube!==null)
           {
             setdata([
-              { url: product[0].url, type: 'photo', altTag: 'some image' },
-              { url: product[1].url, type: 'photo', altTag: 'some video' },
-              { url: youtube, type: 'video', altTag: 'some other video' }
-          ])
+              { original: product[0].url,
+             
+               thumbnail: product[0].url,  renderItem:_renderImage },
+               { original: product[1].url,
+             
+                thumbnail: product[1].url ,
+                renderItem:_renderImage },
+               {
+                thumbnail: "http://img.youtube.com/vi/"+youtube.split("https://www.youtube.com/embed/")[1]+"/hqdefault.jpg",
+                original: "http://img.youtube.com/vi/"+youtube.split("https://www.youtube.com/embed/")[1]+"/hqdefault.jpg",
+                embedUrl: youtube,
+                description: '',
+                renderItem: _renderVideo
+              },
+          ]) 
           }
           else{
             setdata([
-              { url: product[0].url, type: 'photo', altTag: 'some image' },
-              { url: product[1].url, type: 'photo', altTag: 'some video' },
+              { original: product[0].url,
+             
+                thumbnail: product[0].url,
+                renderItem:_renderImage  },
+                { original: product[1].url,
+              
+                 thumbnail: product[1].url ,  renderItem:_renderImage },
+                 
           ])
           }
         }
@@ -48,17 +134,36 @@ console.log("Dd",product)
           if(youtube!==""&&youtube!==null)
           {
             setdata([
-              { url: product[0].url, type: 'photo', altTag: 'some image' },
-              { url: product[1].url, type: 'photo', altTag: 'some video' },
-              { url: product[2].url, type: 'photo', altTag: 'some other image' },
-              { url: youtube, type: 'video', altTag: 'some other video' }
+              { original: product[0].url,
+             
+                thumbnail: product[0].url,
+                renderItem:_renderImage },
+                { original: product[1].url,
+              
+                 thumbnail: product[1].url,  renderItem:_renderImage  },
+                 { original: product[2].url,
+              
+                  thumbnail: product[2].url,  renderItem:_renderImage  },
+                {
+                 thumbnail: "http://img.youtube.com/vi/"+youtube.split("https://www.youtube.com/embed/")[1]+"/hqdefault.jpg",
+                 original: "http://img.youtube.com/vi/"+youtube.split("https://www.youtube.com/embed/")[1]+"/hqdefault.jpg",
+                 embedUrl: youtube,
+                 description: '',
+                 renderItem: _renderVideo
+               },
           ])
           }
           else{
             setdata([
-              { url: product[0].url, type: 'photo', altTag: 'some image' },
-              { url: product[1].url, type: 'photo', altTag: 'some video' },
-              { url: product[2].url, type: 'photo', altTag: 'some other image' },
+              { original: product[0].url,
+             
+                thumbnail: product[0].url,  renderItem:_renderImage },
+                { original: product[1].url,
+              
+                 thumbnail: product[1].url,  renderItem:_renderImage  },
+                 { original: product[2].url,
+              
+                  thumbnail: product[2].url,  renderItem:_renderImage  },
           ])
           }
        
@@ -68,20 +173,42 @@ console.log("Dd",product)
           if(youtube!==""&&youtube!==null)
           {
             setdata([
-              { url: product[0].url, type: 'photo', altTag: 'some image' },
-              { url: product[1].url, type: 'photo', altTag: 'some video' },
-              { url: product[2].url, type: 'photo', altTag: 'some other image' },
-              { url: product[3].url, type: 'photo', altTag: 'some other image' },
-  
-              { url: youtube, type: 'video', altTag: 'some other video' }
+              { original: product[0].url,
+             
+                thumbnail: product[0].url,  renderItem:_renderImage  },
+                { original: product[1].url,
+              
+                 thumbnail: product[1].url,  renderItem:_renderImage  },
+                 { original: product[2].url,
+              
+                  thumbnail: product[2].url,  renderItem:_renderImage  },
+                  { original: product[3].url,
+              
+                    thumbnail: product[3].url,  renderItem:_renderImage  },
+                  
+                {
+                 thumbnail: "http://img.youtube.com/vi/"+youtube.split("https://www.youtube.com/embed/")[1]+"/hqdefault.jpg",
+                 original: "http://img.youtube.com/vi/"+youtube.split("https://www.youtube.com/embed/")[1]+"/hqdefault.jpg",
+                 embedUrl: youtube,
+                 description: '',
+                 renderItem: _renderVideo
+               },
           ])
           }
           else{
             setdata([
-              { url: product[0].url, type: 'photo', altTag: 'some image' },
-              { url: product[1].url, type: 'photo', altTag: 'some video' },
-              { url: product[2].url, type: 'photo', altTag: 'some other image' },
-              { url: product[3].url, type: 'photo', altTag: 'some other image' },
+              { original: product[0].url,
+             
+                thumbnail: product[0].url,  renderItem:_renderImage  },
+                { original: product[1].url,
+              
+                 thumbnail: product[1].url,  renderItem:_renderImage  },
+                 { original: product[2].url,
+              
+                  thumbnail: product[2].url,  renderItem:_renderImage  },
+                  { original: product[3].url,
+              
+                    thumbnail: product[3].url,  renderItem:_renderImage  },
   
           ])
           }
@@ -92,25 +219,50 @@ console.log("Dd",product)
           if(youtube!==""&&youtube!==null)
           {
             setdata([
-              { url: product[0].url, type: 'photo', altTag: 'some image' },
-              { url: product[1].url, type: 'photo', altTag: 'some video' },
-              { url: product[2].url, type: 'photo', altTag: 'some other image' },
-              { url: product[3].url, type: 'photo', altTag: 'some other image' },
-  
-              { url: product[4].url, type: 'photo', altTag: 'some other image' },
-  
-              { url: youtube, type: 'video', altTag: 'some other video' }
+              { original: product[0].url,
+             
+                thumbnail: product[0].url,  renderItem:_renderImage  },
+                { original: product[1].url,
+              
+                 thumbnail: product[1].url,  renderItem:_renderImage  },
+                 { original: product[2].url,
+              
+                  thumbnail: product[2].url,  renderItem:_renderImage  },
+                  { original: product[3].url,
+              
+                    thumbnail: product[3].url,  renderItem:_renderImage  },
+                    { original: product[4].url,
+              
+                      thumbnail: product[4].url,  renderItem:_renderImage  },
+                  
+                {
+                 thumbnail: "http://img.youtube.com/vi/"+youtube.split("https://www.youtube.com/embed/")[1]+"/hqdefault.jpg",
+                 original: "http://img.youtube.com/vi/"+youtube.split("https://www.youtube.com/embed/")[1]+"/hqdefault.jpg",
+                 embedUrl: youtube,
+                 description: '',
+                 renderItem: _renderVideo
+               },
           ])
           }
           else{
             setdata([
-              { url: product[0].url, type: 'photo', altTag: 'some image' },
-              { url: product[1].url, type: 'photo', altTag: 'some video' },
-              { url: product[2].url, type: 'photo', altTag: 'some other image' },
-              { url: product[3].url, type: 'photo', altTag: 'some other image' },
-  
-              { url: product[4].url, type: 'photo', altTag: 'some other image' },
-  
+              { original: product[0].url,
+             
+                thumbnail: product[0].url,  renderItem:_renderImage  },
+                { original: product[1].url,
+              
+                 thumbnail: product[1].url,  renderItem:_renderImage  },
+                 { original: product[2].url,
+              
+                  thumbnail: product[2].url,  renderItem:_renderImage  },
+                  { original: product[3].url,
+              
+                    thumbnail: product[3].url,  renderItem:_renderImage  },
+                    { original: product[4].url,
+              
+                      thumbnail: product[4].url,  renderItem:_renderImage  },
+                  
+               
           ])
           }
          
@@ -131,18 +283,10 @@ console.log("Dd",product)
        
      <>
       {show===true?(<div 
-      style={{height:window.innerWidth<=1000?"50vh":"67.5vh"}}  
+        
        className="col-lg-5 pt-3 product-simple-top">
       <div >
-      <ReactImageVideoLightbox
-        data={data}
-        startIndex={0}
-        // showResourceCount={true}
-        // onCloseCallback={this.callbackFunction} 
-        />
-
-
-          
+      <ImageGallery showFullscreenButton={false} showNav={false} showPlayButton={false} disableThumbnailScroll={true} autoPlay={false} items={data} />
         
 
 
@@ -158,4 +302,4 @@ console.log("Dd",product)
     )
 }
 
-export default ImageGallery
+export default Image
