@@ -288,6 +288,10 @@ const ProductInfoView = () => {
             />
             <button
               onClick={() => {
+                if(quantityCount+1>2){
+                  addToast("Maximum quantity of 2 can be added for this product",{appearance:"error",autoDismiss:true})
+                  return 0
+                }
                 if((quantityCount+1)>PRODUCTBYSLUG.stock)
                 {
                   addToast("You have added all available stock", { appearance: "error", autoDismiss: true });

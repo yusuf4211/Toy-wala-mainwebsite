@@ -22,7 +22,7 @@ const Account = ({order, load1}) => {
   const {LOADPROFILE, ACTIVEACCOUNT} = useSelector(state => state);
   const [redirect, setRedirect] = useState(false);
   const [redirect1, setRedirect1] = React.useState(false);
-
+ 
   console.log("orderdd",order)
   const [resetpassword, setResetPassword] = useState({
     OldPassword:'',
@@ -493,9 +493,26 @@ const handleChangeStatus=()=>{
                               }
                     {order.products && order.products.length > 0
                               ? order.products.map((value, index) => {
+                                const checkreturn=()=>{
 
+                                  var myDate = new Date(order.createdOn);
+                                
+                                  //add a day to the date
+                                  myDate.setDate(myDate.getDate() + value.productId.returnDays);
+                                  if(new Date()>myDate)
+                                  {
+                                return false
+                                  }
+                                  else{
+                                    return true
+                                  }
+                                 }
 
                                 const handleChangeRetuen=()=>{
+                                  if(value.productId.isReturnable===false){
+                                    addToast("Product not returnable", { appearance: "error", autoDismiss: true });
+                                    return 0
+                                  }
                                   confirmAlert({
                                                 // title: 'Change Status',
                                                 message: 'Are you sure you want to Return this Product?',
@@ -678,7 +695,7 @@ const handleChangeStatus=()=>{
                                           <br/><br/>
                                           {value.isDelivered===true ?
                                           <>
-                                          {value.isReturn===false ?
+                                          {value.isReturn===false&&checkreturn() ?
                                             <button  className="return-button btn btn-primary" onClick={handleChangeRetuen} >
                                             Return
                                             </button>
