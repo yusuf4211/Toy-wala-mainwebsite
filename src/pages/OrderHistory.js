@@ -271,7 +271,7 @@ confirmAlert({
                                           </button>
                                         </div>)
                               }
-                                    {i===index?( <OrderItems load={load} items={value.products}  orderId={value.orderId}/>):null}   
+                                    {i===index?( <OrderItems load={load} items={value.products} createdOn={value.createdOn}  orderId={value.orderId}/>):null}   
                                    {//orderitems}
                               }
                                       </div>

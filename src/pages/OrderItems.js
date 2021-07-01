@@ -11,7 +11,7 @@ import { confirmAlert } from 'react-confirm-alert';
 
 import {  Link} from 'react-router-dom'
 import {productdetail,similarproduct} from '../actions/product'
-const OrderItems = ({items,load,orderId}) => {
+const OrderItems = ({items,load,orderId,createdOn}) => {
   const dispatch=useDispatch()
   const myRefname = useRef(null);
   const handleClick = () => {
@@ -27,6 +27,7 @@ const OrderItems = ({items,load,orderId}) => {
   }
 
 
+  
   const { addToast } = useToasts();
   const[i,seti]=useState(null)
   const[i1,seti1]=useState(null)
@@ -83,8 +84,25 @@ const OrderItems = ({items,load,orderId}) => {
         <div className="col-12">
                     {items && items.length > 0
                               ? items.map((value, index) => {
+                                const checkreturn=()=>{
+
+                                  var myDate = new Date(createdOn);
                                 
+                                  //add a day to the date
+                                  myDate.setDate(myDate.getDate() + value.productId.returnDays);
+                                  if(new Date()>myDate)
+                                  {
+                                return false
+                                  }
+                                  else{
+                                    return true
+                                  }
+                                 }
                                 const handleChange=()=>{
+                                  if(value.productId.isReturnable===false){
+                                    addToast("Product not returnable", { appearance: "error", autoDismiss: true });
+                                    return 0
+                                  }
                                   confirmAlert({
                                                 // title: 'Change Status',
                                                 message: 'Are you sure you want to Return this Product?',
@@ -253,7 +271,7 @@ const OrderItems = ({items,load,orderId}) => {
                                           <br/><br/>
                                           {value.isDelivered===true ?
                                           <>
-                                          {value.isReturn===false ?
+                                          {value.isReturn===false&&checkreturn() ?
                                             <button   className="return-button btn btn-primary" onClick={handleChange} >
                                             Return
                                             </button>
