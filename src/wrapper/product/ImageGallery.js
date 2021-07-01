@@ -14,15 +14,10 @@ const _renderVideo=(item)=> {
     <div >
      
           <div className='video-wrapper'>
-              <a
-              href="abcd"
-                className='close-video'
-                
-              >
-              </a>
+             
               <iframe
-                width='450'
-                height='500'
+                width='430'
+                height='430'
                 title={Math.random(10)}
                 src={item.embedUrl}
                 frameBorder='0'
@@ -39,16 +34,11 @@ const _renderImage=(item)=> {
     <div >
      
           <div className='video-wrapper'>
-              <a
-              href="abcd"
-                className='close-video'
-                
-              >
-              </a>
+             
               <Zoom
                     img={item.original}
-                        width='500'
-                height='500'
+                        width='430'
+                height='430'
                     zoomScale={1.7}
               // <img
               // alt=""
