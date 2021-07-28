@@ -66,7 +66,7 @@ const Shop = () => {
     return (
         <Layout>
              <section className="pt-4">
-
+{/* {console.log("rihan",SUBCATSLUG.replaceAll("-"," ").replace(/\d/g,''))} */}
 
              <div class="py-3 bg-white">
               <div class="container">
@@ -74,9 +74,19 @@ const Shop = () => {
                   <nav aria-label="breadcrumb">
                     <ol class="breadcrumb pl-sm-0 main-heading custom-breadcrumb">
                       <li class="breadcrumb-item"><Link to="/">Home</Link></li>
-                      <li class="breadcrumb-item active text-capitalize" aria-current="page">
-                        {GLOBALTITLE!==null?"STORE":CATSLUG!==null?CATSLUG.replaceAll("-"," ").replace(/\d/g,''):CATSLUG + 
-                        (SUBCATSLUG!==null ? " / "+SUBCATSLUG.replaceAll("-"," ").replace(/\d/g,'') :"")}</li>
+                   {CATSLUG&&SUBCATSLUG?( <li class="breadcrumb-item active text-capitalize" aria-current="page">
+                       
+                       {CATSLUG.replaceAll("-"," ").replace(/\d/g,'')+" / "+SUBCATSLUG.replaceAll("-"," ").replace(/\d/g,'')}
+                       </li>):null}  
+                       {CATSLUG&&SUBCATSLUG===null?( <li class="breadcrumb-item active text-capitalize" aria-current="page">
+                       
+                       {CATSLUG.replaceAll("-"," ").replace(/\d/g,'')}
+                       </li>):null}
+
+                       {GLOBALTITLE!==null?(<li class="breadcrumb-item active text-capitalize" aria-current="page">
+                       
+                       STORE
+                       </li>):null}
                     </ol>
                   </nav>
                 </div>
