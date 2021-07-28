@@ -20,7 +20,7 @@ const ProductSimilar = lazy(() => import('../components/others/ProductSimiliar')
 const ProductDetails = () => {
   const dispatch=useDispatch()
   // eslint-disable-next-line
-  const { PRODUCTBYSLUG,PRODUCTSIMILAR,authenticated,CATSLUG,AVAILABLEVARIANTS} = useSelector(state => state);
+  const { PRODUCTBYSLUG,PRODUCTSIMILAR,authenticated,AVAILABLEVARIANTS} = useSelector(state => state);
   const slug=window.location.href.split("/")[4]
   // eslint-disable-next-line
   const[show,setShow]=useState(true)
@@ -46,9 +46,10 @@ const ProductDetails = () => {
                   <nav aria-label="breadcrumb">
                     <ol class="breadcrumb pl-sm-0 main-heading custom-breadcrumb">
                       <li class="breadcrumb-item"><Link to="/">Home</Link></li>
-                    {CATSLUG!==null?( <li class="breadcrumb-item text-capitalize">{CATSLUG.replaceAll("-"," ").replace(/\d/g,'')}</li>):null } 
+                    {PRODUCTBYSLUG&&PRODUCTBYSLUG.category&&PRODUCTBYSLUG.category.category?( <li class="breadcrumb-item text-capitalize">{PRODUCTBYSLUG.category.category.slug.replaceAll("-"," ").replace(/\d/g,'')}</li>):null } 
+                    {PRODUCTBYSLUG&&PRODUCTBYSLUG.category&&PRODUCTBYSLUG.category.sub1?( <li class="breadcrumb-item text-capitalize">{PRODUCTBYSLUG.category.sub1.slug.replaceAll("-"," ").replace(/\d/g,'')}</li>):null } 
 
-                      {window.location.href.includes("product-details")?( <li style={{textTransform:"capitalize"}} className="breadcrumb-item active" aria-current="page">{PRODUCTBYSLUG.catalogueName}</li>):null}
+                      {/* {window.location.href.includes("product-details")?( <li style={{textTransform:"capitalize"}} className="breadcrumb-item active" aria-current="page">{PRODUCTBYSLUG.catalogueName}</li>):null} */}
                     </ol>
                   </nav>
                 </div>

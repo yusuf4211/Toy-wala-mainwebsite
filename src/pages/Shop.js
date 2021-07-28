@@ -83,7 +83,7 @@ const Shop = () => {
                        {CATSLUG.replaceAll("-"," ").replace(/\d/g,'')}
                        </li>):null}
 
-                       {GLOBALTITLE!==null?(<li class="breadcrumb-item active text-capitalize" aria-current="page">
+                       {GLOBALTITLE!==null&&CATSLUG===null&&SUBCATSLUG===null?(<li class="breadcrumb-item active text-capitalize" aria-current="page">
                        
                        STORE
                        </li>):null}
