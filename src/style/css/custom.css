@@ -2481,8 +2481,25 @@ html {
 
 .product {
   border: 0;
+} 
+.image-gallery-thumbnails::-webkit-scrollbar {
+  width: 15px;
+  height: 15px;
+  scrollbar-width: thin;
+}
+.image-gallery-thumbnails {
+  overflow-x: auto;
+  scrollbar-color: #e56c25 #ffffff;
+  scrollbar-width: thin;
+}
+.image-gallery-thumbnails::-webkit-scrollbar-track-piece  {
+  background-color: #ffffff ;
 }
 
+/* .image-gallery-thumbnails::-webkit-scrollbar-thumb:vertical {
+  height: 30px;
+  background-color: #e56c25 ;
+} */
 .product-simple-top {
   background: #ffffff;
   border: 1px solid #F1C7BA;
