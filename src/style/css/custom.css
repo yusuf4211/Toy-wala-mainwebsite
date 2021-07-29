@@ -2507,6 +2507,9 @@ html {
   background-color: #ffffff ;
 }
 
+.image-gallery-slide.center{
+  z-index: 1000;
+} 
 /* .image-gallery-thumbnails::-webkit-scrollbar-thumb:vertical {
   height: 30px;
   background-color: #e56c25 ;
