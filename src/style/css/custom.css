@@ -2483,15 +2483,26 @@ html {
   border: 0;
 } 
 .image-gallery-thumbnails::-webkit-scrollbar {
-  width: 15px;
-  height: 15px;
+  /* width: 10px; */
+  height: 2px;
   scrollbar-width: thin;
 }
 .image-gallery-thumbnails {
   overflow-x: auto;
   scrollbar-color: #e56c25 #ffffff;
   scrollbar-width: thin;
+  
 }
+/* Track */
+.image-gallery-thumbnails::-webkit-scrollbar-track {
+  background: #ffffff; 
+}
+ 
+/* Handle */
+.image-gallery-thumbnails::-webkit-scrollbar-thumb {
+  background: #e56c25; 
+}
+
 .image-gallery-thumbnails::-webkit-scrollbar-track-piece  {
   background-color: #ffffff ;
 }
