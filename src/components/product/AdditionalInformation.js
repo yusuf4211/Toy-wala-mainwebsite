@@ -142,9 +142,22 @@ const AdditionalInformation = () => {
                     </div>
                   </li>
                   <li className="list-group-item d-flex p-0">
-                    <div className="bg-lighter-gray col-6 py-3">Manufacture Email</div>
+                    <div className="bg-lighter-gray col-6 py-3">Manufacturer Email</div>
                     <div className="col-6 py-3">
                       {PRODUCTBYSLUG!==null?(PRODUCTBYSLUG.manufacturerEmail):""}
+                      </div>
+
+                    <div className="col-6 py-3">
+                      <img src="assets/images/icons/green-dot.png" alt="" />
+                    </div>
+                  </li>
+                  <li className="list-group-item d-flex p-0">
+                    <div className="bg-lighter-gray col-6 py-3">Product Dimensions</div>
+                    <div className="col-6 py-3">
+                      Length: {PRODUCTBYSLUG!==null&&PRODUCTBYSLUG.dimensions?(PRODUCTBYSLUG.dimensions.length):""}<br/>
+                      Breadth: {PRODUCTBYSLUG!==null&&PRODUCTBYSLUG.dimensions?(PRODUCTBYSLUG.dimensions.breadth):""}<br/>
+                      Height: {PRODUCTBYSLUG!==null&&PRODUCTBYSLUG.dimensions?(PRODUCTBYSLUG.dimensions.height):""}
+
                       </div>
 
                     <div className="col-6 py-3">
