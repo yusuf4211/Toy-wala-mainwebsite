@@ -21,16 +21,16 @@ const ProductDetails = () => {
   const dispatch=useDispatch()
   // eslint-disable-next-line
   const { PRODUCTBYSLUG,PRODUCTSIMILAR,authenticated,AVAILABLEVARIANTS} = useSelector(state => state);
-  const slug=window.location.href.split("/")[4]
+  const slug=decodeURIComponent(window.location.href.split("/")[4])
   // eslint-disable-next-line
   const[show,setShow]=useState(true)
   useEffect(()=>{
     dispatch(productreviews([]))
-      dispatch(productslug((window.location.href.split("/"))[4]))
+      dispatch(productslug(slug))
       dispatch(variantavailable([]))
       dispatch(loadProductDetails())
-      dispatch(loadSimilarProducts((window.location.href.split("/"))[4]))        
-      dispatch(loadProductReviews((window.location.href.split("/"))[4],0))         
+      dispatch(loadSimilarProducts(slug) )       
+      dispatch(loadProductReviews(slug,0))         
       // setTimeout(function(){ setShow(true) }, 1000);
 
 
