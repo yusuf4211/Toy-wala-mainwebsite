@@ -53,6 +53,26 @@ const AdditionalInformation = () => {
         </div>
       </div>
       <div className="row section pb-0 pb-0 px-3 px-sm-0">
+        <div className="product-detail-card">
+        <h6>Specifications</h6>
+
+        <ul className="list-group list-group-flush border-0 w-100">
+
+           {PRODUCTBYSLUG!==null&&PRODUCTBYSLUG.productCatalogue&&PRODUCTBYSLUG.productCatalogue.specification&&
+           PRODUCTBYSLUG.productCatalogue.specification.length>0?
+          PRODUCTBYSLUG.productCatalogue.specification.map((value,index)=>{
+            return (
+              <li className="list-group-item d-flex p-0">
+              <div className="bg-lighter-gray col-6 py-3"><li> {value.name}</li></div>
+              <div className="col-6 py-3"> {value.value}</div>
+            </li>
+            )
+          }):null}
+                        </ul>
+
+          </div>
+          </div>
+      <div className="row section pb-0 pb-0 px-3 px-sm-0">
         <div className="product-detail-card col-12 px-0">
           <h6 className="mb-2">Product Information</h6>
         </div>
