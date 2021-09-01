@@ -7,7 +7,7 @@ stages:
 
 variables:
   AWS_DEFAULT_REGION: ap-south-1 # The region of our S3 bucket
-  BUCKET_NAME: toyvala-main        # Your bucket name
+  BUCKET_NAME: www.toyvala.com        # Your bucket name
 
 cache:
   paths:
