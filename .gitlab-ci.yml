@@ -7,11 +7,11 @@ stages:
 
 variables:
   AWS_DEFAULT_REGION: ap-south-1 # The region of our S3 bucket
-  BUCKET_NAME: toyvala-main-website         # Your bucket name
+  BUCKET_NAME: toyvala-main        # Your bucket name
 
 cache:
   paths:
-    - toyvala-main-website
+    - toyvala-main
 
 buildJekyll:  # A job to build the static website - replace it with your build methods
   only:
@@ -19,7 +19,7 @@ buildJekyll:  # A job to build the static website - replace it with your build m
   when: manual
   stage: build
   script:
-    - npm install --path=toyvala-main-website/
+    - npm install --path=toyvala-main/
     - npm run build
   before_script:
   artifacts:
