@@ -1,6 +1,6 @@
 
 // Base URL
-export const BASE_URL = 'http://139.59.13.212:1221'
+export const BASE_URL = 'https://backend.toyvala.com'
 
 //Register User
 export const REGISTER_NEW_USER = '/signup/register'
