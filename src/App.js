@@ -49,6 +49,8 @@ const Shop = lazy(() => import('./pages/Shop'));
 const Faq = lazy(() => import('./pages/Premium'));
 const TermandCondition = lazy(() => import('./pages/cms/TermandCondition'));
 const DeliveryInfo = lazy(() => import('./pages/cms/DeliveryInfo'));
+const ReturnAndCancellation = lazy(() => import('./pages/cms/ReturnAndCancellation'));
+
 const Privacy = lazy(() => import('./pages/cms/Privacy'));
 const AboutUs = lazy(() => import('./pages/cms/AboutUs'));
 const FAQuestion = lazy(() => import('./pages/cms/FAQuestion'));
@@ -272,6 +274,12 @@ function App() {
             exact
             path={process.env.PUBLIC_URL + '/delivery-info'}
             component={DeliveryInfo}
+          />
+
+<Route
+            exact
+            path={process.env.PUBLIC_URL + '/return-policy'}
+            component={ReturnAndCancellation}
           />
 
          <Route
