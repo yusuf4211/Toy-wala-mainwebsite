@@ -48,7 +48,7 @@ const DeliveryInfo = () => {
             <nav aria-label="breadcrumb">
               <ol class="breadcrumb pl-sm-0 main-heading custom-breadcrumb">
               <li class="breadcrumb-item"><Link to="/">Home</Link></li>
-                <li class="breadcrumb-item active" aria-current="page">Refund And Cancellation Policy</li>
+                <li class="breadcrumb-item active" aria-current="page">Return/Refund And Cancellation Policy</li>
               </ol>
             </nav>
           </div>
@@ -59,7 +59,7 @@ const DeliveryInfo = () => {
         <div class="container-fluid pb-4 px-md-0 pl-sm-3">
           <div class="row">
             <div class="col-auto">
-              <h5>Refund And Cancellation Policy</h5>
+              <h5>Return/Refund And Cancellation Policy</h5>
              
             </div>
             <div class="col-auto ml-auto">
