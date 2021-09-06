@@ -16,16 +16,18 @@ const Footer = (props) => {
               <div className="nav flex-column">
                 <h6 className="mb-3">Information</h6>
                 <Link to="/about" className="nav-link pl-0 py-1 footer-link">About Us</Link> 
-                <Link to="/delivery-info" className="nav-link pl-0 py-1 footer-link">Delivery Information</Link> 
+                <Link to="/return-policy" className="nav-link pl-0 py-1 footer-link">Refund and Cancellation Policy</Link> 
                 <Link to="/privacy" className="nav-link pl-0 py-1 footer-link">Privacy Policy</Link>
                 <Link to="/term-and-condition" className="nav-link pl-0 py-1 footer-link">Terms &amp; Conditions</Link> 
               </div>
             </div>{/*col*/}
             <div className="col-md-3 col-6 my-3 justify-content-md-center d-flex">
               <div className="nav flex-column">
-                <h6 className="mb-3">Usefull Link</h6>
+                <h6 className="mb-3">Useful Link</h6>
                 <Link to="/" className="nav-link pl-0 py-1 footer-link">Affiliate</Link> 
                 <Link to="/" className="nav-link pl-0 py-1 footer-link">Subscribe To Newsletter</Link> 
+                <Link to="/delivery-info" className="nav-link pl-0 py-1 footer-link">Delivery Information</Link> 
+
               </div>
             </div>{/*col*/}
             <div className="col-md-2 col-6 my-3 justify-content-md-center d-flex">

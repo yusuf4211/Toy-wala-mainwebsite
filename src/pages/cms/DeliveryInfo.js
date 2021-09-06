@@ -11,7 +11,7 @@ const DeliveryInfo = () => {
     const loadcms=()=>{
 
       let obj = {
-        "pageId":"1myEm2d7wDQYjz7M"
+        "pageId":"qiF8KOQq9xP0QmT4"
       }
       
         axios.post('/page/get-page-by-id', obj).then(response => {
