@@ -159,10 +159,7 @@ const Header = () => {
                   </span>
                 </div>
               </div>
-            </div>
-            <a className="btn btn-search rounded-0 nav-link d-md-none" data-toggle="collapse" href="#searchdrop"  aria-expanded="false" aria-controls="searchdrop">
-              <span className><i className="ti-search" /></span>
-            </a>
+            </div> 
             <a class="btn btns rounded-0 nav-link d-flex align-items-center login-signup-tab-open" data-toggle="modal" href="#login-signup-modal" aria-expanded="false" aria-controls="login-signup-modal-title" data-href="#signup">
             <span class="mr-1"><i class="fas fa-user "></i></span>
             <span style={{color:"#fff"}} class="name text-uppercase log-out-icon">Sign up</span>

@@ -115,7 +115,7 @@ const ProductSimilar = ({ product }) => {
                                     dispatch(similarproduct([]))}}
 
                                       className="card-body text-center text-capitalize"><span href="/" className="card product product-simple">
-                                    </span><span href="/" className="mb-3 product-name text-capitalize">{value.productCatalogue !== null ? value.productCatalogue.name : ""}</span>
+                                    </span><span href="/" className="mb-2 product-name text-capitalize">{value.productCatalogue !== null ? value.productCatalogue.name : ""}</span>
                                     <br/>
                                     <small>
                                        {value.selectedVariant.variant[0]?"("+value.selectedVariant.variant[0].parentVariant.variantName:""}
