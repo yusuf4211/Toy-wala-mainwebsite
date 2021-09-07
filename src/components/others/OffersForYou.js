@@ -97,7 +97,7 @@ const OfferForYou = () => {
 
                                       className="card-body text-center text-capitalize"><span href="/" className="card product product-simple">
                                     </span><span href="/" className="mb-2 product-name text-capitalize">{value.catalogueName}</span>
-                                    <br/>
+                                    {/* <br/> */}
                                     <small>
                                        {value.selectedVariant.variant[0]?"("+value.selectedVariant.variant[0].parentVariant.variantName:""}
                                           {value.selectedVariant.variant[0]?"-":""}
