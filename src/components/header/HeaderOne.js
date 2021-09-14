@@ -19,7 +19,7 @@ import {ActiveAccount} from '../../actions/address'
 import { fetchcart } from '../../actions/cart';
 const Header = () => {
   const { CARTITEMS,GLOBALTITLE} = useSelector(state => state);
-
+// eslint-disable-next-line
   const[fullname,setfullname]=useState("")
   const [redirect, setRedirect] = useState(false);
 

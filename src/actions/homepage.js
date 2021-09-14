@@ -237,7 +237,7 @@ export function loadNavBarData() {
         .then((response) => {
           const res = JSON.parse(response.data);
           if (res.success === true) {
-            dispatch(navData(res.data.categories))   
+            dispatch(navData(res.data.categories.reverse()))   
             // setMessage(catMsg)
 
            
