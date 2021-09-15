@@ -183,8 +183,16 @@ const ContactUs = () => {
 
             </div> 
 
-
+          
             </div> 
+            <div >
+                      <td className=" px-2 pt-5" colspan="2">
+                        <b style={{ fontSize: 20 }}>Contact us</b> <br />
+                        <p>011-45047237</p>
+                        <p><b>Address: <br /></b> Toyvala (Ganpati Traders) <br /> B-66, Peepal Wala Road, Mohan Garden, Uttam Nagar, New Delhi-110059 </p>
+                        <b>Email: <h4 style={{ color: '#062A5A' }}> <a href='https://mail.google.com/mail/u/0/?view=cm&fs=1&tf=1&source=mailto&to=toyvala@gmail.com' target='_blank' rel='noopener noreferrer'><u>toyvala@gmail.com</u></a></h4></b>
+                      </td>
+                    </div>
           </div>
       </section>
 
