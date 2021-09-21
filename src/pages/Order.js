@@ -211,9 +211,9 @@ const getData=(data)=>
       //   CHECKSUMHASH: checksum,
       // };
       let paytm=res.data
-      paytm.MID="Ganpat24704337507557"
+      paytm.MID="Ganpat08842142959326"
       var information={
-        action:"https://securegw-stage.paytm.in/order/process",
+        action:"https://securegw.paytm.in/order/process",
         params:  paytm
       }
     
