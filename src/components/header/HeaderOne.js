@@ -19,7 +19,7 @@ import {ActiveAccount} from '../../actions/address'
 import { fetchcart } from '../../actions/cart';
 const Header = () => {
   const { CARTITEMS,GLOBALTITLE} = useSelector(state => state);
-// eslint-disable-next-line
+
   const[fullname,setfullname]=useState("")
   const [redirect, setRedirect] = useState(false);
 
@@ -117,10 +117,10 @@ dispatch(fetchcart())
               </div>
             </div>
             <div className="btn  btn-group btn-drop px-0 py-0 ml-sm-3" data-toggle="collapse" href="#searchdrop" aria-expanded="false" aria-controls="searchdrop">
-              {/* <button type="button" className="btn btn-danger dropdown-toggle mb-0" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+              <button type="button" className="btn btn-danger dropdown-toggle mb-0" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                 <span className="mr-1"><i className="fas fa-user" /></span>
                 <span style={{color:"#fff"}} className="name user-name">{fullname}</span>
-              </button> */}
+              </button>
               {/* <div className="dropdown-menu my-0" id="my-account-dropdown">
                 <a className="dropdown-item" href="/premium">Arjoi Premium</a>
                 <Link to={process.env.PUBLIC_URL + `/my-account`}><a className="dropdown-item" id="my-account-drop-tab" data-toggle="pill" href="#my-account" role="tab" aria-controls="my-account" aria-selected="true">My Account</a></Link>
