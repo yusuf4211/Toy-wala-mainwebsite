@@ -638,10 +638,10 @@ export function searchpricefilter(lower,higher) {
         if (getState().PAGEACTIVESEARCH === 1) {
           count1 = 0;
         } else {
-          count1 = (getState().PAGEACTIVESEARCH - 1) * 16;
+          count1 = (getState().PAGEACTIVESEARCH - 1) * 12;
         }
         let obj={"count":count1,
-      "limit":16,
+      "limit":12,
       "field":"max",
       "filters":{
         "catalogueName":getState().GLOBALTITLE,
@@ -692,10 +692,10 @@ export function allagefilter(age) {
         if (getState().PAGEACTIVEALL === 1) {
           count1 = 0;
         } else {
-          count1 = (getState().PAGEACTIVEALL - 1) * 16;
+          count1 = (getState().PAGEACTIVEALL - 1) * 12;
         }
         let obj={"count":count1,
-      "limit":16,
+      "limit":12,
       "field":"max",
       "filters":{
     
@@ -746,10 +746,10 @@ export function allpricefilter(lower,higher) {
         if (getState().PAGEACTIVEALL === 1) {
           count1 = 0;
         } else {
-          count1 = (getState().PAGEACTIVEALL - 1) * 16;
+          count1 = (getState().PAGEACTIVEALL - 1) * 12;
         }
         let obj={"count":count1,
-      "limit":16,
+      "limit":12,
       "field":"max",
       "filters":{
     
@@ -800,10 +800,10 @@ export function agefilter(age) {
         if (getState().PAGEACTIVE === 1) {
           count1 = 0;
         } else {
-          count1 = (getState().PAGEACTIVE - 1) * 16;
+          count1 = (getState().PAGEACTIVE - 1) * 12;
         }
         let obj={"count":count1,
-      "limit":16,
+      "limit":12,
       "field":"max",
       "filters":{
           "category.category.slug":getState().CATSLUG,
@@ -849,10 +849,10 @@ export function agefiltersearch(age) {
       if (getState().PAGEACTIVESEARCH === 1) {
         count1 = 0;
       } else {
-        count1 = (getState().PAGEACTIVESEARCH - 1) * 16;
+        count1 = (getState().PAGEACTIVESEARCH - 1) * 12;
       }
       let obj={"count":count1,
-      "limit":16,
+      "limit":12,
       "field":"max",
       "filters":{
         "catalogueName":getState().GLOBALTITLE,
@@ -900,10 +900,10 @@ export function pricefilter(lower,higher) {
         if (getState().PAGEACTIVE === 1) {
           count1 = 0;
         } else {
-          count1 = (getState().PAGEACTIVE - 1) * 16;
+          count1 = (getState().PAGEACTIVE - 1) * 12;
         }
         let obj={"count":count1,
-      "limit":16,
+      "limit":12,
       "field":"max",
       "filters":{
           "category.category.slug":getState().CATSLUG,
@@ -1056,10 +1056,10 @@ export function sortproduct(lower,higher,sorttype,order) {
       if (getState().PAGEACTIVE === 1) {
         count1 = 0;
       } else {
-        count1 = (getState().PAGEACTIVE - 1) * 16;
+        count1 = (getState().PAGEACTIVE - 1) * 12;
       }
       let obj={"count":count1,
-      "limit":16,
+      "limit":12,
       "field":"max",
       "filters":{
           "category.category.slug":getState().CATSLUG,
@@ -1111,10 +1111,10 @@ export function sortpagination(lower,higher,sorttype,order) {
       if (getState().PAGEACTIVE === 1) {
         count1 = 0;
       } else {
-        count1 = (getState().PAGEACTIVE - 1) * 16;
+        count1 = (getState().PAGEACTIVE - 1) * 12;
       }
       let obj={"count":count1,
-      "limit":16,
+      "limit":12,
       "field":"max",
       "filters":{
           "category.category.slug":getState().CATSLUG,
@@ -1165,10 +1165,10 @@ export function sortsearchproductpagination(lower,higher,sorttype,order) {
       if (getState().PAGEACTIVESEARCH === 1) {
         count1 = 0;
       } else {
-        count1 = (getState().PAGEACTIVESEARCH - 1) * 16;
+        count1 = (getState().PAGEACTIVESEARCH - 1) * 12;
       }
       let obj={"count":count1,
-      "limit":16,
+      "limit":12,
       "field":"max",
       "filters":{
         "catalogueName":getState().GLOBALTITLE,
@@ -1224,10 +1224,10 @@ export function sortsearchproduct(lower,higher,sorttype,order) {
       if (getState().PAGEACTIVESEARCH === 1) {
         count1 = 0;
       } else {
-        count1 = (getState().PAGEACTIVESEARCH - 1) * 16;
+        count1 = (getState().PAGEACTIVESEARCH - 1) * 12;
       }
       let obj={"count":count1,
-      "limit":16,
+      "limit":12,
       "field":"max",
       "filters":{
         "catalogueName":getState().GLOBALTITLE,
@@ -1285,10 +1285,10 @@ export function sortallproductpagination(lower,higher,sorttype,order) {
       if (getState().PAGEACTIVEALL === 1) {
         count1 = 0;
       } else {
-        count1 = (getState().PAGEACTIVEALL - 1) * 16;
+        count1 = (getState().PAGEACTIVEALL - 1) * 12;
       }
       let obj={"count":count1,
-      "limit":16,
+      "limit":12,
       "field":"max",
       "filters":{
         "ageGroup":getState().AGEALL.length>0?getState().AGEALL:null,
@@ -1344,10 +1344,10 @@ export function sortallproduct(lower,higher,sorttype,order) {
       if (getState().PAGEACTIVEALL === 1) {
         count1 = 0;
       } else {
-        count1 = (getState().PAGEACTIVEALL - 1) * 16;
+        count1 = (getState().PAGEACTIVEALL - 1) * 12;
       }
       let obj={"count":count1,
-      "limit":16,
+      "limit":12,
       "field":"max",
       "filters":{
     
@@ -1405,10 +1405,10 @@ export function loadProductbycategory(cslug,sslug) {
       if (getState().PAGEACTIVE === 1) {
         count1 = 0;
       } else {
-        count1 = (getState().PAGEACTIVE - 1) * 16;
+        count1 = (getState().PAGEACTIVE - 1) * 12;
       }
       let obj={"count":count1,
-      "limit":16,
+      "limit":12,
       "field":"max",
       "filters":{
           "category.category.slug":getState().CATSLUG,
@@ -1454,10 +1454,10 @@ export function searchproduct(lower,higher) {
       if (getState().PAGEACTIVESEARCH === 1) {
         count1 = 0;
       } else {
-        count1 = (getState().PAGEACTIVESEARCH - 1) * 16;
+        count1 = (getState().PAGEACTIVESEARCH - 1) * 12;
       }
       let obj={"count":count1,
-      "limit":16,
+      "limit":12,
       "field":"max",
       "filters":{
           "catalogueName":getState().GLOBALTITLE,
@@ -1508,10 +1508,10 @@ export function allproduct(lower,higher) {
       if (getState().PAGEACTIVEALL === 1) {
         count1 = 0;
       } else {
-        count1 = (getState().PAGEACTIVEALL - 1) * 16;
+        count1 = (getState().PAGEACTIVEALL - 1) * 12;
       }
       let obj={"count":count1,
-      "limit":16,
+      "limit":12,
       "field":"max",
       "filters":{
         "ageGroup":getState().AGEALL.length>0?getState().AGEALL:null,
