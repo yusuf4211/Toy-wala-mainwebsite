@@ -13,8 +13,8 @@ $(document).ready(function() {
             variableWidth: true,
             autoplay: false,
             autoplaySpeed: 2000,
-            slidesToScroll: 7,
-            slidesToShow: 7,
+            slidesToScroll: 5,
+            slidesToShow: 5,
             responsive: [
             {
                 breakpoint: 1024,

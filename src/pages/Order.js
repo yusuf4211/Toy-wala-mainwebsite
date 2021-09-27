@@ -24,7 +24,7 @@ const Order = () => {
   const { addToast } = useToasts();
   const [discount, setDiscount] = useState('');
   const [message, setmessage] = useState('');
-  const[paymentmode,setpaymentmode]=useState('cod')
+  const[paymentmode,setpaymentmode]=useState('paytm')
   const[modalShow,setModalShow]=useState("")
   const [redirect, setRedirect] = useState(false);
   const[orderId,setOrderId]=useState("")
@@ -233,7 +233,16 @@ const getData=(data)=>
 }
   const orderNow=(event)=>{
     event.preventDefault();
-
+     if(address.firstName.length===0)
+     {
+       addToast("Please Select/Add Address Before Placing Order", { appearance: "error", autoDismiss: true })
+       return 0
+     }
+     if(address1.firstName.length===0)
+     {
+      addToast("Please Select/Add Billing Address Before Placing Order", { appearance: "error", autoDismiss: true })
+      return 0
+     }
     let obj = {address:[address,address1],walletCash:false,voucherCode:discount,paymentType:"cod"}
       
     if(paymentmode==="paytm")
@@ -745,19 +754,20 @@ const getData=(data)=>
 
                     <form action>
                       <div className="row mx-0 mb-3">
+                      <div  onClick={()=>setpaymentmode("paytm")} className="custom-radio col-auto mt-2">
+                          <input className="custom-radio-input" type="radio" name="paymentmode" id="paymentmode2" defaultValue="option2" defaultChecked hidden />
+                          <label className="custom-radio-label" htmlFor="paymentmode2">
+                            Online Payment
+                          </label>
+                        </div>
                         <div onClick={()=>setpaymentmode("cod")} className="custom-radio col-auto mt-2">
-                          <input className="custom-radio-input" type="radio" name="paymentmode" id="paymentmode1" defaultValue="option1" defaultChecked hidden />
+                          <input className="custom-radio-input" type="radio" name="paymentmode" id="paymentmode1" defaultValue="option1"  hidden />
                           <label className="custom-radio-label" htmlFor="paymentmode1">
                             Cash on Delivery
 
                           </label>
                         </div>
-                        <div  onClick={()=>setpaymentmode("paytm")} className="custom-radio col-auto mt-2">
-                          <input className="custom-radio-input" type="radio" name="paymentmode" id="paymentmode2" defaultValue="option2" hidden />
-                          <label className="custom-radio-label" htmlFor="paymentmode2">
-                            Paytm
-                          </label>
-                        </div>
+                      
                       </div>
                       <button onClick={orderNow} className="btn btn-primary px-sm-5 mb-3">Make Payment</button>
                     </form>

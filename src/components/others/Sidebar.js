@@ -226,14 +226,25 @@ const Sidebar = () => {
               type='number'
               className='price_filter'
               placeholder='Max'
-              min='1'
+              min={'1'}
               max='10000'
               value={higherprices}
 
-              onChange={(e) =>{ setHigherPrice(e.target.value)
+              onChange={(e) =>{ 
                 if(e.target.value===''||lowerprices===""||lowerprices===null)
                 {
                   addToast('Please Enter Price Range', {
+                    appearance: 'warning',
+                    autoDismiss: true,
+                  });
+                  return 0
+                }
+                setHigherPrice(e.target.value)
+
+                console.log("rjha",e.target.value,lowerprices)
+                if(parseInt(e.target.value)<=parseInt(lowerprices))
+                {
+                  addToast('Please Enter Valid Price Range', {
                     appearance: 'warning',
                     autoDismiss: true,
                   });
@@ -276,6 +287,14 @@ const Sidebar = () => {
                   if(higherprices===''||lowerprices===''||lowerprices===null||higherprices===null)
                   {
                     addToast('Please Enter Price Range', {
+                      appearance: 'warning',
+                      autoDismiss: true,
+                    });
+                    return 0
+                  }
+                  if(parseInt(higherprices)<=parseInt(lowerprices))
+                  {
+                    addToast('Please Enter Valid Price Range', {
                       appearance: 'warning',
                       autoDismiss: true,
                     });
