@@ -94,10 +94,6 @@ const _renderImage=(item)=> {
               { original: product[0].url,
              
                thumbnail: product[0].url,  renderItem:_renderImage },
-               { original: product[1].url,
-             
-                thumbnail: product[1].url ,
-                renderItem:_renderImage },
                {
                 thumbnail: "http://img.youtube.com/vi/"+youtube.split("https://www.youtube.com/embed/")[1]+"/hqdefault.jpg",
                 original: "http://img.youtube.com/vi/"+youtube.split("https://www.youtube.com/embed/")[1]+"/hqdefault.jpg",
@@ -105,6 +101,11 @@ const _renderImage=(item)=> {
                 description: '',
                 renderItem: _renderVideo
               },
+               { original: product[1].url,
+             
+                thumbnail: product[1].url ,
+                renderItem:_renderImage },
+            
           ]) 
           }
           else{
@@ -128,19 +129,20 @@ const _renderImage=(item)=> {
              
                 thumbnail: product[0].url,
                 renderItem:_renderImage },
+                {
+                  thumbnail: "http://img.youtube.com/vi/"+youtube.split("https://www.youtube.com/embed/")[1]+"/hqdefault.jpg",
+                  original: "http://img.youtube.com/vi/"+youtube.split("https://www.youtube.com/embed/")[1]+"/hqdefault.jpg",
+                  embedUrl: youtube,
+                  description: '',
+                  renderItem: _renderVideo
+                },
                 { original: product[1].url,
               
                  thumbnail: product[1].url,  renderItem:_renderImage  },
                  { original: product[2].url,
               
                   thumbnail: product[2].url,  renderItem:_renderImage  },
-                {
-                 thumbnail: "http://img.youtube.com/vi/"+youtube.split("https://www.youtube.com/embed/")[1]+"/hqdefault.jpg",
-                 original: "http://img.youtube.com/vi/"+youtube.split("https://www.youtube.com/embed/")[1]+"/hqdefault.jpg",
-                 embedUrl: youtube,
-                 description: '',
-                 renderItem: _renderVideo
-               },
+              
           ])
           }
           else{
@@ -166,6 +168,13 @@ const _renderImage=(item)=> {
               { original: product[0].url,
              
                 thumbnail: product[0].url,  renderItem:_renderImage  },
+                {
+                  thumbnail: "http://img.youtube.com/vi/"+youtube.split("https://www.youtube.com/embed/")[1]+"/hqdefault.jpg",
+                  original: "http://img.youtube.com/vi/"+youtube.split("https://www.youtube.com/embed/")[1]+"/hqdefault.jpg",
+                  embedUrl: youtube,
+                  description: '',
+                  renderItem: _renderVideo
+                },
                 { original: product[1].url,
               
                  thumbnail: product[1].url,  renderItem:_renderImage  },
@@ -176,13 +185,7 @@ const _renderImage=(item)=> {
               
                     thumbnail: product[3].url,  renderItem:_renderImage  },
                   
-                {
-                 thumbnail: "http://img.youtube.com/vi/"+youtube.split("https://www.youtube.com/embed/")[1]+"/hqdefault.jpg",
-                 original: "http://img.youtube.com/vi/"+youtube.split("https://www.youtube.com/embed/")[1]+"/hqdefault.jpg",
-                 embedUrl: youtube,
-                 description: '',
-                 renderItem: _renderVideo
-               },
+             
           ])
           }
           else{
@@ -212,6 +215,13 @@ const _renderImage=(item)=> {
               { original: product[0].url,
              
                 thumbnail: product[0].url,  renderItem:_renderImage  },
+                {
+                  thumbnail: "http://img.youtube.com/vi/"+youtube.split("https://www.youtube.com/embed/")[1]+"/hqdefault.jpg",
+                  original: "http://img.youtube.com/vi/"+youtube.split("https://www.youtube.com/embed/")[1]+"/hqdefault.jpg",
+                  embedUrl: youtube,
+                  description: '',
+                  renderItem: _renderVideo
+                },
                 { original: product[1].url,
               
                  thumbnail: product[1].url,  renderItem:_renderImage  },
@@ -225,13 +235,7 @@ const _renderImage=(item)=> {
               
                       thumbnail: product[4].url,  renderItem:_renderImage  },
                   
-                {
-                 thumbnail: "http://img.youtube.com/vi/"+youtube.split("https://www.youtube.com/embed/")[1]+"/hqdefault.jpg",
-                 original: "http://img.youtube.com/vi/"+youtube.split("https://www.youtube.com/embed/")[1]+"/hqdefault.jpg",
-                 embedUrl: youtube,
-                 description: '',
-                 renderItem: _renderVideo
-               },
+               
           ])
           }
           else{
