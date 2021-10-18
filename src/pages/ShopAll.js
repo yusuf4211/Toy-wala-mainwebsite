@@ -11,10 +11,11 @@ import{allproduct,activepageall,ageGroupAll, sortallproductpagination,allcategor
 import SidebarAll from '../components/others/SidebarAll'
 import SidebarSorting from '../components/others/SidebarSorting1'
 import {title,latitude,longitude,value} from '../actions/product'
-import {loadSubData} from '../actions/homepage'
+// import {loadSubData} from '../actions/homepage'
 import {useHistory, Link } from 'react-router-dom';
 
 import Pagination from "react-js-pagination";
+import { SUBDATA } from '../actions/homepage';
 const ShopAll = () => {
   const {CATSLUG,GLOBALTITLE, ALLPRODUCTTOTAL
 ,PAGINATIONALL} = useSelector(state => state);
@@ -49,7 +50,7 @@ const ShopAll = () => {
 
   useEffect(() => {
     window.scrollTo(0,0)
-    dispatch(loadSubData())
+    // dispatch(loadSubData())
     return () => {
       dispatch(allcategoryslug(null))
                       dispatch(allsubcategoryslug(null))
@@ -58,6 +59,7 @@ const ShopAll = () => {
                       dispatch(alllowerprice(0))
                       dispatch(casepaginationall(1))
                       dispatch(ageGroupAll([]))
+                      dispatch(SUBDATA([]))
                       dispatch(allsorttype(null))
                       dispatch(allsortorder(1))
       dispatch(title(null))

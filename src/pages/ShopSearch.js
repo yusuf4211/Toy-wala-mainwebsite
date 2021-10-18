@@ -11,7 +11,7 @@ import{searchproduct,activepagesearch,ageGroupSearch, sortsearchproductpaginatio
 import Sidebar from '../components/others/SidebarSearch'
 import Sorting from '../components/others/SidebarSortingAll'
 import {latitude,longitude,value} from '../actions/product'
-import {loadSubData} from '../actions/homepage'
+import { SUBDATA} from '../actions/homepage'
 import {useHistory, Link } from 'react-router-dom';
 
 import Pagination from "react-js-pagination";
@@ -45,11 +45,12 @@ const ShopSearch = () => {
   }, [dispatch,pageCount,PAGINATIONSEARCH]);
 
   useEffect(() => {
-    dispatch(loadSubData())
+    // dispatch(loadSubData())
     return () => {
       dispatch(searchcategory(null))
       dispatch(searchsubcategory(null))
       dispatch(searchbrand(null))
+      dispatch(SUBDATA([]))
       dispatch(casepaginationsearch(1))
       dispatch(ageGroupSearch([]))
       dispatch(searchsortingtype(null))
