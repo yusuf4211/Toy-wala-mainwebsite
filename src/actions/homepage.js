@@ -10,7 +10,7 @@ import {
 } from '../constants/types';
 
 import { HOME_PAGE_DATA } from '../Api/constants';
-import { CATEGORY_URL } from '../Api/constants';
+import { CATEGORY_URL,SUB_CATEGORY_URL } from '../Api/constants';
 import axiosauth from '../Api/axios-auth';
 
 //   import { isLoading, isError, errorMessage } from './utils';
@@ -171,27 +171,18 @@ export function loadHomePageData() {
   };
 }
 export function loadSubData() {
-  return async(dispatch) => {
+  return async(dispatch,getState) => {
 
     try {
-    
       let obj = {
-        "count":0,
-        "limit":100,
-        filters: {
-          type: "sub",
-        },
-        "sortBy":{
-             type:"createdOn",
-             order:-1
-        }
-      };
+        "slug":getState().CATEGORYALLSLUG
+      }
       axiosauth
-        .post(CATEGORY_URL, obj)
+        .post(SUB_CATEGORY_URL, obj)
         .then((response) => {
           const res = JSON.parse(response.data);
           if (res.success === true) {
-            dispatch(SUBDATA(res.data.categories))   
+            dispatch(SUBDATA(res.data.category.childCategories))   
             // setMessage(catMsg)
 
            
@@ -199,20 +190,14 @@ export function loadSubData() {
           } else {
             console.log(res.message);
           }
+    }).catch((error) => {
+        console.log(error);
+    }).then(() => {
+        console.log("-----always executes");
+    })
      
-      }).catch((error) => {
-          console.log(error);
-      }).then(() => {
-          console.log("-----always executes");
-      })
-      // var category = await GETDATA(CATEGORY_URL)
-
-
-      // dispatch(navData(category));
-      // dispatch()
-   
     } catch(e) {
-     
+    
     }
   };
 }

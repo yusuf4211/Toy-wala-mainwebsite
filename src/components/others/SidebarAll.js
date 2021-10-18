@@ -11,6 +11,7 @@ import ShopColor from './ShopColorAll'
 import { useToasts } from 'react-toast-notifications';
 import { useHistory } from 'react-router-dom';
 import './sidebar.scss'
+import {loadSubData} from '../../actions/homepage'
 
 const SidebarAll = () => {
   const {
@@ -105,6 +106,7 @@ const SidebarAll = () => {
                                   }}  style={{cursor:"pointer",textTransform: "capitalize"}} className="list-group-item active ">{value.name}</li>):( <li  onClick={()=>{
                                     setActive(value.name)
                                     dispatch(allcategoryslug(value.slug))
+                                    dispatch(loadSubData())
                                     let searchParams = new URLSearchParams(window.location.search);
                                     searchParams.set('page',1)
                                             let newurl = window.location.protocol + "//" + window.location.host + window.location.pathname + '?' + searchParams.toString();
@@ -128,7 +130,8 @@ const SidebarAll = () => {
               </div>
               </div>
             </div>
-            <div className="pt-3">
+            {SUBCATEGORYDATAS && SUBCATEGORYDATAS.length > 0?(      <div className="pt-3">
+              
               <p className="text-dark font-weight-medium mb-0 py-2 text-uppercase pb-3 mt-2">SUBCATEGORY</p>
               <div className="customscroll">
               <div  className="card overflowscroll">
@@ -180,7 +183,8 @@ const SidebarAll = () => {
                 </ul>
               </div>
               </div>
-            </div>
+            </div>):null}
+      
             <div className='sidebar-widget mt-4'>
             <p className="text-dark font-weight-medium mb-0 py-2 text-uppercase">Price range</p>
 
