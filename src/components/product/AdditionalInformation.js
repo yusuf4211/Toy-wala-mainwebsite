@@ -33,6 +33,16 @@ const AdditionalInformation = () => {
   };
     return (
       <div className="container">
+         <div className="row section pb-0 px-3 px-sm-0">
+        <div className="product-detail-card">
+          <h6>Brand Details</h6>
+       <h5  > {PRODUCTBYSLUG!==null?(PRODUCTBYSLUG.brand?.name):null} </h5> 
+       <p>{PRODUCTBYSLUG!==null?(PRODUCTBYSLUG.brand?.description):null}</p>
+          {/* <p>Known for their numerous health benefits, Millets have been a part of the Indian food culture for thousands of years. Millets can be used to prepare a range of mouth-watering dishes.</p>
+          <p>
+            At Aashirvaad, we value the goodness that comes from tradition. Aashirvaad brings to you Superfoods to make your family Super Fit. Aashirvaad Nature's Superfoods have been expertly sourced, carefully processed and hygienically packed to ensure you the best of nutrition and taste. All these Superfoods come loaded with nutritional benefits - Rich in Dietary Fibre, Source of Protein, Naturally Gluten Free. Further, each Superfood offers additional nutritional benefits specific to the flour!</p> */}
+        </div>
+      </div>
       <div className="row section pb-0 px-3 px-sm-0">
         <div className="product-detail-card">
           <h6>Short Description</h6>
