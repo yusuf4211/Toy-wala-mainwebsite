@@ -102,7 +102,7 @@ const ShopAll = () => {
                   {" "}
                   <Pagination
                     activePage={activePage}
-                    itemsCountPerPage={16}
+                    itemsCountPerPage={12}
                     totalItemsCount={  ALLPRODUCTTOTAL
 }
                     pageRangeDisplayed={5}
