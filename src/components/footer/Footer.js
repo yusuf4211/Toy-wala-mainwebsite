@@ -38,9 +38,9 @@ const Footer = (props) => {
                 <Link to="/" className="nav-link pl-0 py-1 footer-link">Site Map</Link> 
               </div>
             </div>{/*col*/}
-            <div className="col-md-4 col-6 my-3 justify-content-md-center d-flex">
-              <div className="nav flex-column col-max-xs-12">
-                <h6 className="mb-3">Follow Us</h6>
+            <div className="col-md-3 col-4 my-3 justify-content-md-center d-flex">
+              <div className="nav flex-column col-max-xs-6">
+                <h6 className="mb-2">Follow Us</h6>
                 <div className="social-icons bg-socials d-sm-flex d-block">
                   <div className="d-inline-block d-sm-flex">
                     <Link to="/" className="d-flex justicy-content-center align-items-center custom-social-icon twitter">
@@ -59,8 +59,23 @@ const Footer = (props) => {
                     </Link>
                   </div>
                 </div>
+                <div className="row align-items-center mt-3">
+                  <div className="col-auto col-lg-7">
+                    <div>
+                    <a href="https://play.google.com/store/apps/details?id=com.toyvala" className="btn px-0" target="_blank" rel="noopener noreferrer" >
+<img src="/assets/images/play.png" className="img-fluid" alt=""/></a>
+                    </div>
+                    <div>
+                    <a href="https://apps.apple.com/in/app/toyvala/id1586684497" className="btn px-0" target="_blank" rel="noopener noreferrer" ><img src="/assets/images/app.png" className="img-fluid" alt=""/></a>
+                    </div>
+                  </div>
+                  <div className="col-auto col-lg-5">
+                    {/* eslint-disable-next-line */} 
+                    <a href="" className="btn px-0"><img src="/assets/images/bar.png" className="img-fluid" alt=""/></a>
+                  </div>
+                </div>
               </div>
-            </div>{/*col*/} 
+            </div>{/*col*/}  
           </div>{/*row*/}
         </div>
         <div className="copyright">

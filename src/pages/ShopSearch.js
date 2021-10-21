@@ -98,7 +98,7 @@ const ShopSearch = () => {
                   {" "}
                   <Pagination
                     activePage={activePage}
-                    itemsCountPerPage={16}
+                    itemsCountPerPage={12}
                     totalItemsCount={SEARCHPRODUCTTOTAL}
                     pageRangeDisplayed={5}
                     disabledClass={true}
