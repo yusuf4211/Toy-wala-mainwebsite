@@ -216,7 +216,7 @@ const MyAccount = () => {
            <SideTab/>
             <div className="col-xl-10 col-lg-9 py-3 pl-lg-5">
               <div className="tab-content h-100" id="v-pills-tabContent">
-              <Account  order={orders[0]!==undefined?orders[0]:undefined} load1={load1}/>
+              <Account  order={orders&&orders.length>0?orders[0]:undefined} load1={load1}/>
               <Address />
                {/* <Wallet /> */}
                <OrderHistory orders={orders1} load={load} />
