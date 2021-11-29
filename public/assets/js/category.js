@@ -9,7 +9,7 @@ $(document).ready(function() {
             arrows: true,
             prevArrow:"<span class='sprite-icon icon-arrow-left w-40p'></span>",
             nextArrow:"<span class='sprite-icon icon-arrow-right w-40p'></span>",
-            infinite:true, 
+            infinite:false, 
             variableWidth: true,
             autoplay: false,
             autoplaySpeed: 2000,

@@ -721,16 +721,16 @@ product:productarray}
                       >
                         <div >
                           <p className="text-dark h6 mt-2">Coupon</p>
-                          <div className="input-group input-group-lg  inputs mt-3 mb-1 ">
+                          <div className="input-group input-group-lg  inputs">
                           <form onSubmit={handleSubmit}>
                             <div className="row">
 
-                              <div className="col-md-8">
+                              <div className="col-md-8 py-2">
                               <input  onChange={handleChange('discount')} type="text" className="form-control bg-none" placeholder="Type Coupon Code" aria-describedby="basic-addon1" />
 
                               </div>
                               <div className="col">
-                              <div className="input-group-append">
+                              <div className="input-group-append py-2">
                               <button type='submit' className="input-group-text font-weight-medium bg-none text-warning save-details">Apply</button>
                             </div>
                             </div>
@@ -824,7 +824,7 @@ product:productarray}
                                       </div>
                                     <div className="product-card-content p-xl-2 px-3 d-flex align-items-center text-capitalize">
                                       <div>
-                                        <div className="mb-2">{value.productCatalogue.name}<span className="text-gray d-block text-uppercase">  
+                                        <div className="mb-2"><div className="text-truncate2">{value.productCatalogue.name}</div><span className="text-gray d-block text-uppercase">  
                                         <small> {value.selectedVariant.variant[0]?value.selectedVariant.variant[0].parentVariant.variantName:""}
                     {value.selectedVariant.variant[0]?"-":""}
                 {value.selectedVariant.variant[0]?value.selectedVariant.variant[0].value:""}</small><br></br>

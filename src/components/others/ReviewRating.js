@@ -10,7 +10,7 @@ const ReviewRating = ({review,product}) => {
 
         return (
         <>
-            <div style={{display:REVIEWCOUNT===0?"none":""}} className="row section pb-0 pb-0 px-3 px-sm-0">
+        <div style={{display:REVIEWCOUNT===0?"none":""}} className="row section pb-0 pb-0 px-3 px-sm-0">
         <div className="product-detail-card col-12 px-0">
           <h6 className>Ratings &amp; Reviews</h6>
         </div>
@@ -26,8 +26,8 @@ const ReviewRating = ({review,product}) => {
                 </div>
                 <div className="card-body">
                   <div className="d-flex progress-bars align-items-center">
-                    <div className="col-auto px-0">
-                      <span className="d-flex align-items-center">
+                    <div className="col-auto px-0" style={{width: "42px"}}>
+                      <span className="d-flex align-items-center justify-content-between">
                         <span className="font-weight-medium text-dark">5</span>
                         <i className="fas fa-star mx-2 text-success" />
                       </span>
@@ -37,13 +37,13 @@ const ReviewRating = ({review,product}) => {
                         <div className="progress-bar bg-success" role="progressbar" style={{width: ((product.reviewStat.five/product.ratingSum)*100).toFixed(2)+"%"}} aria-valuenow={100} aria-valuemin={0} aria-valuemax={100} />
                       </div>
                     </div>
-                    <div className="col-auto px-0">
+                    <div className="col-auto px-0" style={{width: "30px"}}>
                       <p className="small text-gray pl-2 m-0">{product.reviewStat.five}</p>
                     </div>
                   </div>
                   <div className="d-flex progress-bars align-items-center">
-                    <div className="col-auto px-0">
-                      <span className="d-flex align-items-center">
+                    <div className="col-auto px-0" style={{width: "42px"}}>
+                      <span className="d-flex align-items-center justify-content-between">
                         <span className="font-weight-medium text-dark">4</span>
                         <i className="fas fa-star mx-2 text-success" />
                       </span>
@@ -54,13 +54,13 @@ const ReviewRating = ({review,product}) => {
                         aria-valuenow={100} aria-valuemin={0} aria-valuemax={100} />
                       </div>
                     </div>
-                    <div className="col-auto px-0">
+                    <div className="col-auto px-0" style={{width: "30px"}}>
                       <p className="small text-gray pl-2 m-0">{product.reviewStat.four}</p>
                     </div>
                   </div>
                   <div className="d-flex progress-bars align-items-center">
-                    <div className="col-auto px-0">
-                      <span className="d-flex align-items-center">
+                    <div className="col-auto px-0" style={{width: "42px"}}>
+                      <span className="d-flex align-items-center justify-content-between">
                         <span className="font-weight-medium text-dark">3</span>
                         <i className="fas fa-star mx-2 text-success" />
                       </span>
@@ -72,13 +72,13 @@ const ReviewRating = ({review,product}) => {
                          aria-valuenow={100} aria-valuemin={0} aria-valuemax={100} />
                       </div>
                     </div>
-                    <div className="col-auto px-0">
+                    <div className="col-auto px-0" style={{width: "30px"}}>
                       <p className="small text-gray pl-2 m-0">{product.reviewStat.three}</p>
                     </div>
                   </div>
                   <div className="d-flex progress-bars align-items-center">
-                    <div className="col-auto px-0">
-                      <span className="d-flex align-items-center">
+                    <div className="col-auto px-0" style={{width: "42px"}}>
+                      <span className="d-flex align-items-center justify-content-between">
                         <span className="font-weight-medium text-dark">2</span>
                         <i className="fas fa-star mx-2 text-success" />
                       </span>
@@ -89,13 +89,13 @@ const ReviewRating = ({review,product}) => {
 style={{width: ((product.reviewStat.two/product.ratingSum)*100).toFixed(2)+"%"}}                         aria-valuenow={100} aria-valuemin={0} aria-valuemax={100} />
                       </div>
                     </div>
-                    <div className="col-auto px-0">
+                    <div className="col-auto px-0" style={{width: "30px"}}>
                       <p className="small text-gray pl-2 m-0">{product.reviewStat.two}</p>
                     </div>
                   </div>
                   <div className="d-flex progress-bars align-items-center">
-                    <div className="col-auto px-0">
-                      <span className="d-flex align-items-center">
+                    <div className="col-auto px-0" style={{width: "42px"}}>
+                      <span className="d-flex align-items-center justify-content-between">
                         <span className="font-weight-medium text-dark">1</span>
                         <i className="fas fa-star mx-2 text-success" />
                       </span>
@@ -107,7 +107,7 @@ style={{width: ((product.reviewStat.two/product.ratingSum)*100).toFixed(2)+"%"}}
                         style={{width: ((product.reviewStat.one/product.ratingSum)*100).toFixed(2)+"%"}}                          aria-valuenow={100} aria-valuemin={0} aria-valuemax={100} />
                       </div>
                     </div>
-                    <div className="col-auto px-0">
+                    <div className="col-auto px-0" style={{width: "30px"}}>
                       <p className="small text-gray pl-2 m-0">{product.reviewStat.one}</p>
                     </div>
                   </div>

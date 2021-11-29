@@ -53,7 +53,7 @@ const ProductCard = () => {
 
                               
                                 <div className="col-xxl-3 col-lg-4 col-md-6 col-sm-6 py-3">
-                                  <div className="product product-item" style={{cursor:'pointer'}}>
+                                  <div className="product product-item h-100 d-flex flex-column justify-content-between" style={{cursor:'pointer'}}>
                                     {/* <Link to="/product-details" className="product-img"> */}
 
 
@@ -78,7 +78,7 @@ const ProductCard = () => {
 
                                     }
 
-                                    <div className="d-flex justify-content-between py-2 mb-3">
+                                    <div className="d-flex justify-content-between py-2">
                                     <Link to={{ pathname: process.env.PUBLIC_URL + "/product-details/" + value.slug }}>
 
                                       <p onClick={()=>{
@@ -118,7 +118,7 @@ const ProductCard = () => {
 
 </Link>
 
-                                    <div className="d-flex justify-content-between align-items-end pb-2">
+                                    <div className="d-flex justify-content-between align-items-center pt-2">
                                     <Link to={{ pathname: process.env.PUBLIC_URL + "/product-details/" + value.slug }}>
 
                                       <div onClick={()=>{
@@ -129,10 +129,10 @@ const ProductCard = () => {
                                         <span className="mx-2 cross pl-2"><span>₹</span>{value.mrp}</span>
                                       </div>
                                       </Link>
-                                      {value.stock===0?( <div className="col px-0">
+                                      {value.stock===0?( <div className="col px-0 py-1">
                                  <span className="btn btn-outline-primary btn-sm d-block px-0 rounded-pill on-cart-button" >Out Of Stock</span>
                                         {/* <button onClick={()=>addToCart(value._id,addToast)} className="btn btn-outline-primary rounded-pill btn-block">Add to Cart</button> */}
-                                      </div>):( <div className="col px-0">
+                                      </div>):( <div className="col px-0 py-1">
 
 <span onClick={()=>addToCart(value._id,addToast)} className="btn btn-outline-primary btn-sm d-block px-0 rounded-pill on-cart-button">Add to Cart</span>
 {/* <span onClick={()=>addToCart(value._id,addToast)} className="btn btn-outline-primary btn-sm d-block px-0 rounded-pill add-to-cart-btn">Add to Cart</span> */}

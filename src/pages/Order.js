@@ -729,17 +729,17 @@ const getData=(data)=>
                         style={{ display: 'flex' }}
                       >
                         <div >
-                          <p className="text-dark h6 mt-2">Coupon</p>
-                          <div className="input-group input-group-lg  inputs mt-3 mb-1 ">
+                          <p className="text-dark mt-2">Coupon</p>
+                          <div className="input-group input-group-lg  inputs">
                           <form onSubmit={handleSubmit}>
                             <div className="row">
 
-                              <div className="col-md-8">
+                              <div className="col-md-8 py-2">
                               <input  onChange={handleChange('discount')} type="text" className="form-control bg-none" placeholder="Type Coupon Code" aria-describedby="basic-addon1" />
 
                               </div>
                               <div className="col">
-                              <div className="input-group-append">
+                              <div className="input-group-append py-2">
                               <button type='submit' className="input-group-text font-weight-medium bg-none text-warning save-details">Apply</button>
                             </div>
                             </div>
