@@ -822,7 +822,7 @@ product:productarray}
 )}
                                       {/* <img src="assets/images/product/organic-green-tea.png" alt="" className="img-fluid w-100" /> */}
                                       </div>
-                                    <div className="product-card-content p-xl-2 px-3 d-flex align-items-center text-capitalize">
+                                    <div className="product-card-content px-2 d-flex align-items-center text-capitalize">
                                       <div>
                                         <div className="mb-2"><div className="text-truncate2">{value.productCatalogue.name}</div><span className="text-gray d-block text-uppercase">  
                                         <small> {value.selectedVariant.variant[0]?value.selectedVariant.variant[0].parentVariant.variantName:""}

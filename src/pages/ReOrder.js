@@ -815,9 +815,9 @@ product:productarray}
 )}
                                       {/* <img src="assets/images/product/organic-green-tea.png" alt="" className="img-fluid w-100" /> */}
                                       </div>
-                                    <div className="product-card-content p-xl-2 px-3 d-flex align-items-center text-capitalize">
+                                    <div className="product-card-content px-2 d-flex align-items-center text-capitalize">
                                       <div>
-                                        <div className="mb-2">{value.productId.productCatalogue.name}<span className="text-gray d-block text-uppercase">  <small> {value.productId.selectedVariant.variant[0]?value.productId.selectedVariant.variant[0].parentVariant.variantName:""}
+                                        <div className="mb-2"><span className="text-truncate2">{value.productId.productCatalogue.name}</span><span className="text-gray d-block text-uppercase">  <small> {value.productId.selectedVariant.variant[0]?value.productId.selectedVariant.variant[0].parentVariant.variantName:""}
                     {value.productId.selectedVariant.variant[0]?"-":""}
                 {value.productId.selectedVariant.variant[0]?value.productId.selectedVariant.variant[0].value:""}</small><br></br>
                 <small>{value.productId.selectedVariant.variant[1]?" "+value.productId.selectedVariant.variant[1].parentVariant.variantName:""}

@@ -130,7 +130,8 @@ if (redirect === true) {
                                      dispatch(loadProductDetails())
                                      
                                     dispatch(loadSimilarProducts(value.slug))
-                                   }} className="text-dark small font-weight-medium text-capitalize">{value.productCatalogue.name} <span className="text-gray d-block text-uppercase"> 
+                                   }} className="text-dark small font-weight-medium text-capitalize">
+                                     <span className="text-truncate2">{value.productCatalogue.name}</span> <span className="text-gray d-block text-uppercase"> 
                                       <small> {value.selectedVariant.variant[0]?value.selectedVariant.variant[0].parentVariant.variantName:""}
                     {value.selectedVariant.variant[0]?"-":""}
                 {value.selectedVariant.variant[0]?value.selectedVariant.variant[0].value:""}</small><br></br>
