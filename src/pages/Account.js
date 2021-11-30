@@ -211,8 +211,28 @@ const handleChangeStatus=()=>{
 
                   <button onClick={()=>{
                     if(profile.firstName==="")
+                    {
                     addToast("Please Enter Your Name", { appearance: "warning", autoDismiss: true });
+                    setprofile({
+                      firstName:LOADPROFILE.firstName+" "+LOADPROFILE.lastName,
+                      lastName:LOADPROFILE.lastName,
+                      bio:LOADPROFILE.bio,
+                      username:LOADPROFILE.username
+                    })
+                    return
+                    }
+                    if(/^[A-Za-z ]*$/.test(profile.firstName)===false)
+                    {
+                      addToast("Please Enter Valid Name", { appearance: "warning", autoDismiss: true });
+                      setprofile({
+                        firstName:LOADPROFILE.firstName+" "+LOADPROFILE.lastName,
+                        lastName:LOADPROFILE.lastName,
+                        bio:LOADPROFILE.bio,
+                        username:LOADPROFILE.username
+                      })
+                      return
 
+                    }
                     let obj={firstName:profile.firstName,
                       lastName:"",
                   bio:LOADPROFILE.bio}

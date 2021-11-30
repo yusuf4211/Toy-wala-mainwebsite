@@ -19,16 +19,17 @@ import {ActiveAccount} from '../../actions/address'
 import { fetchcart } from '../../actions/cart';
 const Header = () => {
   const { CARTITEMS,GLOBALTITLE} = useSelector(state => state);
+  const {LOADPROFILE} = useSelector(state => state);
 
   const[fullname,setfullname]=useState("")
   const [redirect, setRedirect] = useState(false);
 
   const dispatch = useDispatch();
     useEffect(()=>{
-      var userData=JSON.parse(localStorage.getItem("userData"))
-      if(userData!==null)
-      setfullname(userData.firstName+" "+userData.lastName)
-    },[])
+      // var userData=JSON.parse(localStorage.getItem("userData"))
+      if(LOADPROFILE)
+      setfullname(LOADPROFILE.firstName+" "+LOADPROFILE.lastName)
+    },[LOADPROFILE])
   const search1 = () => {
     if (GLOBALTITLE.length < 3) {
       alert('Title Length should be greater than or equal to 3')
