@@ -210,9 +210,11 @@ confirmAlert({
                                             </button>
                                           </div>
                                         </div>
-                                        { value.products.findIndex(
+                                        { ((value.products.findIndex(
                 (x) => x.productId.delete === true
-              )===-1 ?(   <div  className="col text-primary ml-2">
+              )===-1)&&(value.isDelivered===true))||((value.products.findIndex(
+                (x) => x.productId.delete === true
+              )===-1)&&(value.isCancelled===true)) ?(   <div  className="col text-primary ml-2">
                                           <button onClick={()=>{dispatch(reorder(value.orderId))
                                         // dispatch(reordercart())
                                         let obj = {
@@ -244,6 +246,12 @@ confirmAlert({
                                           
                                         </div>):(<div  className="col text-primary">
                                           <button onClick={()=>{
+                                            if(value.isDelivered===false||value.isCancelled===false)
+                                            {
+                                              addToast("You can reorder once your order is delivered or cancelled", { appearance: "error", autoDismiss: true });
+                                              return 
+
+                                            }
                                           let count =0
                                           for(var i=0;i<value.products.length;i++)
                                           {

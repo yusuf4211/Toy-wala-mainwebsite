@@ -225,13 +225,9 @@ const DeliveryAddressModal = () => {
                       <div className="input-group mb-4">
                         <input
                         
-                        maxLength="100"
-                        onInput={maxLengthCheck}
-                        onKeyDown={(e) =>
-                          /[0-9!@#$%^&*()+=-]$/.test(e.key) && e.preventDefault()
-                        }
+                        title="Please Enter Valid First Name. " pattern="^[A-Za-z-]+$" oninvalid="setCustomValidity('Please Enter Valid First Name. ')"  type="text"
                         
-                        value={address.firstName}   onChange={handleChange4("firstName")}   required={true} type="text" className="form-control" placeholder="First Name" />
+                        value={address.firstName}   onChange={handleChange4("firstName")}   required={true}  className="form-control" placeholder="First Name" />
                       </div>
                     </div>
                   </div>
@@ -240,27 +236,28 @@ const DeliveryAddressModal = () => {
                       <div className="input-group mb-4">
                         <input
 
-                        maxLength="100"
-                        onInput={maxLengthCheck}
-                        onKeyDown={(e) =>
-                          /[0-9!@#$%^&*()+=-]$/.test(e.key) && e.preventDefault()
-                        }
+title="Please Enter Valid Last Name. " pattern="^[A-Za-z-]+$" oninvalid="setCustomValidity('Please Enter Valid Last Name. ')"  type="text"
 
-                        value={address.lastName} onChange={handleChange4("lastName")} required={true} type="text" className="form-control" placeholder="Last Name" />
+
+                        value={address.lastName} onChange={handleChange4("lastName")} required={true}  className="form-control" placeholder="Last Name" />
                       </div>
                     </div>
                   </div>
                   <div className="col-12">
                     <div className="form-group pt-3 mx-auto">
                       <div className="input-group mb-4">
-                        <input value={address.area} onChange={handleChange4("area")} required={true} type="text" className="form-control" placeholder="Flat / House No. / Office No." />
+                        <input 
+                    title="Please Enter Valid Area. " pattern="^[a-zA-Z0-9\s,'-]*$" oninvalid="setCustomValidity('Please Enter Valid Area. ')"  type="text"   
+                        value={address.area} onChange={handleChange4("area")} required={true}  className="form-control" placeholder="Flat / House No. / Office No." />
                       </div>
                     </div>
                   </div>
                   <div className="col-12">
                     <div className="form-group pt-3 mx-auto">
                       <div className="input-group mb-4">
-                        <input value={address.landmark}  onChange={handleChange4("landmark")} required={true} type="text" className="form-control" placeholder="Landmark" />
+                        <input
+                            title="Please Enter Valid Landmark. " pattern="^[a-zA-Z0-9\s,'-]*$" oninvalid="setCustomValidity('Please Enter Valid Landmark. ')"  type="text" 
+                        value={address.landmark}  onChange={handleChange4("landmark")} required={true}  className="form-control" placeholder="Landmark" />
                       </div>
                     </div>
                   </div>

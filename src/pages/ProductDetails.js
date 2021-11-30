@@ -46,8 +46,20 @@ const ProductDetails = () => {
                   <nav aria-label="breadcrumb">
                     <ol class="breadcrumb pl-sm-0 main-heading custom-breadcrumb">
                       <li class="breadcrumb-item"><Link to="/">Home</Link></li>
-                    {PRODUCTBYSLUG&&PRODUCTBYSLUG.category&&PRODUCTBYSLUG.category.category?( <li class="breadcrumb-item text-capitalize">{PRODUCTBYSLUG.category.category.slug.replaceAll("-"," ").replace(/\d/g,'')}</li>):null } 
-                    {PRODUCTBYSLUG&&PRODUCTBYSLUG.category&&PRODUCTBYSLUG.category.sub1?( <li class="breadcrumb-item text-capitalize">{PRODUCTBYSLUG.category.sub1.slug.replaceAll("-"," ").replace(/\d/g,'')}</li>):null } 
+                      {PRODUCTBYSLUG&&PRODUCTBYSLUG.category&&PRODUCTBYSLUG.category.category?( <li class="breadcrumb-item text-capitalize"><Link 
+ to={{ 
+   
+  pathname:authenticated? process.env.PUBLIC_URL + "/toyvala-shop/" + PRODUCTBYSLUG.category.category.slug+"?page=1":process.env.PUBLIC_URL + "/shop/" + PRODUCTBYSLUG.category.category.slug+"?page=1", 
+  }}                    >{PRODUCTBYSLUG.category.category.slug.replaceAll("-"," ").replace(/\d/g,'')}</Link></li>):null } 
+                    {/* {PRODUCTBYSLUG&&PRODUCTBYSLUG.category&&PRODUCTBYSLUG.category.category?(
+                       <li class="breadcrumb-item text-capitalize">{PRODUCTBYSLUG.category.category.slug.replaceAll("-"," ").replace(/\d/g,'')}</li>):null
+                        }  */}
+                                             {PRODUCTBYSLUG&&PRODUCTBYSLUG.category&&PRODUCTBYSLUG.category.sub1?( <li class="breadcrumb-item text-capitalize"><Link 
+ to={{ 
+   
+  pathname:authenticated? process.env.PUBLIC_URL + "/toyvala-shop/" +PRODUCTBYSLUG.category.category.slug+"/"+ PRODUCTBYSLUG.category.sub1.slug+"?page=1":process.env.PUBLIC_URL + "/shop/" +PRODUCTBYSLUG.category.category.slug+"/"+ PRODUCTBYSLUG.category.sub1.slug+"?page=1", 
+  }}                    >{PRODUCTBYSLUG.category.sub1.slug.replaceAll("-"," ").replace(/\d/g,'')}</Link></li>):null } 
+                    {/* {PRODUCTBYSLUG&&PRODUCTBYSLUG.category&&PRODUCTBYSLUG.category.sub1?( <li class="breadcrumb-item text-capitalize">{PRODUCTBYSLUG.category.sub1.slug.replaceAll("-"," ").replace(/\d/g,'')}</li>):null }  */}
 
                       {/* {window.location.href.includes("product-details")?( <li style={{textTransform:"capitalize"}} className="breadcrumb-item active" aria-current="page">{PRODUCTBYSLUG.catalogueName}</li>):null} */}
                     </ol>
