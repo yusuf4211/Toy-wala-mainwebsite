@@ -228,6 +228,15 @@ const BillingAddressModal = () => {
     handleClick()
     
   }
+    
+  const maxLengthCheck = (object) => {
+    if (object.target.value.length > 6) {
+      object.target.value = object.target.value.slice(
+        0,
+        6
+      );
+    }
+  };
   
     return (
         <div className="modal fade custom-modal" id="add-billing-address-modal"  data-keyboard="false" data-backdrop="static" tabIndex={-1} role="dialog" aria-labelledby="add-billing-address-modal-title" aria-hidden="true">
@@ -252,6 +261,8 @@ const BillingAddressModal = () => {
                       <div className="form-group pt-3 mx-auto">
                         <div className="input-group mb-4">
                         <input
+                                                minlength="3"
+
                                                 title="Please Enter Valid First Name. " pattern="^[A-Za-z-]+$" oninvalid="setCustomValidity('Please Enter Valid First Name. ')"  type="text"
 
                         value={address.firstName}  onChange={handleChange4("firstName")}   required={true}  className="form-control" placeholder="First Name" />
@@ -262,6 +273,8 @@ const BillingAddressModal = () => {
                       <div className="form-group pt-3 mx-auto">
                         <div className="input-group mb-4">
                         <input
+                                                minlength="3"
+
                         title="Please Enter Valid Last Name. " pattern="^[A-Za-z-]+$" oninvalid="setCustomValidity('Please Enter Valid Last Name. ')"  type="text"
 
                          value={address.lastName}  onChange={handleChange4("lastName")} required={true}  className="form-control" placeholder="Last Name" />
@@ -319,11 +332,20 @@ const BillingAddressModal = () => {
                     <div className="col-md-6">
                       <div className="form-group pt-3 mx-auto">
                         <div className="input-group mb-4">
-                        <input  onChange={handleChange4("pincode")}
-                         required={true} 
+                        <input  onChange={handleChange4("pincode")}  required={true} 
                          value={address.pincode}
-                         name="phoneNumber" id="phoneNumber" title="Please use a 6 digit ZipCode" pattern="[0-9]{6}"  maxLength={6} minLength={6} 
-                         type="text" className="form-control" placeholder="Postal Code" />
+                       
+                         title="Please use a 6 digit PinCode"
+                         pattern="[0-9]{6}" 
+                        //  maxLength={6}
+                        minlength="6" 
+                                                type="text"
+                         className="form-control"
+                         placeholder="Postal Code"
+                        onInput={maxLengthCheck}
+                        onKeyDown={(e) =>
+                          /[!@#$%^&*()+=-]$/.test(e.key) && e.preventDefault()
+                        } />
                         </div>
                       </div>
                     </div>

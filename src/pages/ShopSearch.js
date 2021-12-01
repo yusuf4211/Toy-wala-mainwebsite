@@ -47,6 +47,8 @@ const ShopSearch = () => {
   useEffect(() => {
     // dispatch(loadSubData())
     return () => {
+      dispatch(title(null))
+
       dispatch(searchcategory(null))
       dispatch(searchsubcategory(null))
       dispatch(searchbrand(null))
@@ -57,7 +59,6 @@ const ShopSearch = () => {
       dispatch(searchsortingorder(1))
       dispatch(searchhigherprice(1000000))
       dispatch(searchlowerprice(0))
-      dispatch(title(null))
       dispatch(latitude(null))
       dispatch(longitude(null))
       dispatch(value(null))
@@ -73,7 +74,8 @@ const ShopSearch = () => {
                 <div class="row">
                   <nav aria-label="breadcrumb">
                     <ol class="breadcrumb pl-sm-0 main-heading custom-breadcrumb">
-                      <li class="breadcrumb-item"><Link to="/">Home</Link></li>
+                      
+                      <li onClick={()=>dispatch(title(null))} class="breadcrumb-item"><Link to="/">Home</Link></li>
                       {window.location.href.includes("shopall")?( <li style={{textTransform:"capitalize"}} className="breadcrumb-item active" aria-current="page">Search</li>):( <li style={{textTransform:"capitalize"}} className="breadcrumb-item active" aria-current="page">{GLOBALTITLE!==null?"STORE":CATSLUG}</li>)}
                     </ol>
                   </nav>
