@@ -20,7 +20,7 @@ import {useHistory, Link } from 'react-router-dom';
 
 import Pagination from "react-js-pagination";
 const Shop = () => {
-  const {SUBCATSLUG, CATSLUG,GLOBALTITLE,PRODUCTTOTAL,PAGINATION} = useSelector(state => state);
+  const {SUBCATSLUG, CATSLUG,GLOBALTITLE,PRODUCTTOTAL,PAGINATION,authenticated} = useSelector(state => state);
   const history = useHistory();
   const pageCount = new URLSearchParams(window.location.search).get('page');
   const dispatch=useDispatch()
@@ -74,13 +74,23 @@ const Shop = () => {
                   <nav aria-label="breadcrumb">
                     <ol class="breadcrumb pl-sm-0 main-heading custom-breadcrumb">
                       <li class="breadcrumb-item"><Link to="/">Home</Link></li>
-                   {CATSLUG&&SUBCATSLUG?( <li class="breadcrumb-item active text-capitalize" aria-current="page">
-                       
-                       {CATSLUG.replaceAll("-"," ").replace(/\d/g,'')+" / "+SUBCATSLUG.replaceAll("-"," ").replace(/\d/g,'')}
-                       </li>):null}  
-                       {CATSLUG&&SUBCATSLUG===null?( <li class="breadcrumb-item active text-capitalize" aria-current="page">
-                       
+                   {CATSLUG?( <li class="breadcrumb-item  text-capitalize" aria-current="page">
+                   <Link 
+ to={{ 
+   
+  pathname:authenticated? process.env.PUBLIC_URL + "/toyvala-shop/" + CATSLUG+"?page=1":process.env.PUBLIC_URL + "/shop/" + CATSLUG+"?page=1", 
+  }}                    >
                        {CATSLUG.replaceAll("-"," ").replace(/\d/g,'')}
+                       </Link>
+                       </li>):null}  
+                       {SUBCATSLUG?( <li class="breadcrumb-item  text-capitalize" aria-current="page">
+                       <Link 
+ to={{ 
+   
+  pathname:authenticated? process.env.PUBLIC_URL + "/toyvala-shop/" + CATSLUG+"/"+SUBCATSLUG+"?page=1":process.env.PUBLIC_URL + "/shop/" + CATSLUG+"/"+SUBCATSLUG+"?page=1", 
+  }}                    >
+                       {SUBCATSLUG.replaceAll("-"," ").replace(/\d/g,'')}
+                       </Link>
                        </li>):null}
 
                        {GLOBALTITLE!==null&&CATSLUG===null&&SUBCATSLUG===null?(<li class="breadcrumb-item active text-capitalize" aria-current="page">
