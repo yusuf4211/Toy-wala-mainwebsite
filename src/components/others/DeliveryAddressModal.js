@@ -176,10 +176,10 @@ const DeliveryAddressModal = () => {
  
   
   const maxLengthCheck = (object) => {
-    if (object.target.value.length > object.target.maxLength) {
+    if (object.target.value.length > 6) {
       object.target.value = object.target.value.slice(
         0,
-        object.target.maxLength
+        6
       );
     }
   };
@@ -224,7 +224,7 @@ const DeliveryAddressModal = () => {
                     <div className="form-group pt-3 mx-auto">
                       <div className="input-group mb-4">
                         <input
-                        
+                        minlength="3"
                         title="Please Enter Valid First Name. " pattern="^[A-Za-z-]+$" oninvalid="setCustomValidity('Please Enter Valid First Name. ')"  type="text"
                         
                         value={address.firstName}   onChange={handleChange4("firstName")}   required={true}  className="form-control" placeholder="First Name" />
@@ -235,6 +235,7 @@ const DeliveryAddressModal = () => {
                     <div className="form-group pt-3 mx-auto">
                       <div className="input-group mb-4">
                         <input
+                        minlength="3"
 
 title="Please Enter Valid Last Name. " pattern="^[A-Za-z-]+$" oninvalid="setCustomValidity('Please Enter Valid Last Name. ')"  type="text"
 
@@ -296,13 +297,12 @@ title="Please Enter Valid Last Name. " pattern="^[A-Za-z-]+$" oninvalid="setCust
                         <input  onChange={handleChange4("pincode")}
                          required={true} 
                          value={address.pincode}
-                         name="phoneNumber"
-                         id="phoneNumber"
-                         title="Please use a 6 digit ZipCode"
+                       
+                         title="Please use a 6 digit PinCode"
                          pattern="[0-9]{6}" 
-                         maxLength={6}
-                         minLength={6} 
-                         type="number"
+                        //  maxLength={6}
+                        minlength="6" 
+                                                type="text"
                          className="form-control"
                          placeholder="Postal Code"
                         onInput={maxLengthCheck}

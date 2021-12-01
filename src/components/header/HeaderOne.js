@@ -14,7 +14,7 @@ import loadjs from 'loadjs';
 
 // import { useToasts } from 'react-toast-notifications';
 import {searchproduct,title} from '../../actions/product'
-import {ActiveAccount} from '../../actions/address'
+import {ActiveAccount, loadprofile} from '../../actions/address'
 
 import { fetchcart } from '../../actions/cart';
 const Header = () => {
@@ -25,7 +25,11 @@ const Header = () => {
   const [redirect, setRedirect] = useState(false);
 
   const dispatch = useDispatch();
+  useEffect(()=>{
+   dispatch(loadprofile())
+  },[dispatch])
     useEffect(()=>{
+    
       // var userData=JSON.parse(localStorage.getItem("userData"))
       if(LOADPROFILE)
       setfullname(LOADPROFILE.firstName+" "+LOADPROFILE.lastName)
