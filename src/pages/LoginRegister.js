@@ -329,6 +329,11 @@ const LoginRegister = () => {
          
         
         } else {
+          if(res.message==="User Does Not Exist")
+          {
+            setError2("User Does Not Exist")
+            return 0
+          }
           setError2("Invalid Credentials")
 
         }
