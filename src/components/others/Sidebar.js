@@ -230,7 +230,9 @@ const Sidebar = () => {
               max='10000'
               value={higherprices}
 
-              onChange={(e) =>{ 
+              onChange={(e) =>{
+                setHigherPrice(e.target.value)
+ 
                 if(e.target.value===''||lowerprices===""||lowerprices===null)
                 {
                   addToast('Please Enter Price Range', {
@@ -239,7 +241,6 @@ const Sidebar = () => {
                   });
                   return 0
                 }
-                setHigherPrice(e.target.value)
 
                 console.log("rjha",e.target.value,lowerprices)
                 if(parseInt(e.target.value)<=parseInt(lowerprices))
