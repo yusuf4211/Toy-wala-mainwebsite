@@ -107,7 +107,7 @@ const Sidebar = () => {
   }, [dispatch,CATSLUG]);
 
     return (
-      <div className="col-xxxl-2 col-xl-2">
+      <div className="col-xxxl-2 col-xl-2 pl-md-0">
       <aside className="collapse sidebar-filter" id="sidebar-filter">
         <div className="sidebar-filter-content">
           <div className="d-flex alig-tems-center justify-content-between sidebar-filter-header">
@@ -192,14 +192,14 @@ const Sidebar = () => {
 
 
             <div className='sidebar-widget mt-4'>
-            <p className="text-dark font-weight-medium mb-0 py-2 text-uppercase">Price range</p>       
+            <p className="text-dark font-weight-medium mb-0 py-2 text-uppercase mb-2">Price range</p>       
 
             <div style={{ width: '100%', position: 'relative', margin: '0' }} className='row mt-10 '>
                <div className='col-md-4' style={{ padding: '0'}}>
             <input
          
               type='number'
-              className='price_filter'
+              className='price_filter px-2 py-1'
               placeholder='Min'
               min='1'
               max='10000'
@@ -224,7 +224,7 @@ const Sidebar = () => {
           <div className='col-md-4 ' style={{ padding: '0'}}>
             <input
               type='number'
-              className='price_filter'
+              className='price_filter px-2 py-1'
               placeholder='Max'
               min={'1'}
               max='10000'
@@ -326,7 +326,7 @@ const Sidebar = () => {
               required
             />
           </div>
-          <div style={{marginLeft:"15px"}} className="col-md-2">
+          <div style={{marginLeft:"12px"}} className="col-md-2 align-self-center">
 <img onClick={()=>{
     setHigherPrice("")
     setLowerPrice("")

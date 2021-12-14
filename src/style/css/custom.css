@@ -3636,3 +3636,11 @@ footer .copyright .container {
     margin-left: 1.5rem;
   }
 }
+
+.text-truncate2 {
+    -webkit-box-orient: vertical;
+    display: -webkit-box;
+    overflow: hidden !important;
+    text-overflow: ellipsis;
+    -webkit-line-clamp: 2;
+}

@@ -38,11 +38,11 @@ const TermandCondition = () => {
 
     return (
         <Layout>
-        <div className="container">
+        <div className="container-fluid px-md-5">
  
     <main class="page-wrapper">
       <div class="py-3 bg-white">
-        <div class="container">
+        <div class="container-fluid px-md-3">
           <div class="row">
             <nav aria-label="breadcrumb">
               <ol class="breadcrumb pl-sm-0 main-heading custom-breadcrumb">
@@ -61,11 +61,11 @@ const TermandCondition = () => {
               <h5>Terms & Conditions</h5>
               <p class="font-weight-bold my-2 text-uppercase">TERMS OF SERVICE</p>
             </div>
-            <div class="col-auto ml-auto">
+            {/* <div class="col-auto ml-auto">
               <div class="img-holder">
                 <img src="assets/images/cms/terms-and-conditions.png" alt="iamge"/>
               </div>
-            </div>
+            </div> */}
           </div>
         </div>  
         <div class="container-fluid pb-4 px-md-0 pl-sm-3 text-justify">
@@ -231,12 +231,12 @@ const TermandCondition = () => {
       </section>
 
       <section class="important-detail">
-        <div class="container">
-          <div class="row">
-            <div class="col-xl-3 col-lg-3 col-md-4">
+        <div class="container-f10uid px-0">
+          <div class="row no-gutters">
+            <div class="col-xl-2 col-lg-2 col-md-4 px-0">
               <p class="big font-weight-medium text-primary text-uppercase">popular categories:</p>
             </div>
-            <div class="col-xl-9 col-lg-8 col-md-7 mb-1">
+            <div class="col-xl-10 col-lg-8 col-md-7 mb-1">
               <p class="text-gray">
                 <a href="/">Vegetable Oils,</a>
                 <a href="/">Wheat,</a>
@@ -254,10 +254,10 @@ const TermandCondition = () => {
                 <a href="/">Organic Food.</a>
               </p>
             </div>
-            <div class="col-xl-3 col-lg-3 col-md-4">
+            <div class="col-xl-2 col-lg-2 col-md-4">
               <p class="big font-weight-medium text-primary text-uppercase">popular Brands:</p>
             </div>
-            <div class="col-xl-9 col-lg-8 col-md-7 mb-1">
+            <div class="col-xl-10 col-lg-8 col-md-7 mb-1">
               <p class="text-gray">
                 <a href="/">Sunflower,</a>
                 <a href="/">Nestle,</a>
@@ -277,15 +277,15 @@ const TermandCondition = () => {
                 <a href="/">Kellogs. </a>
               </p>
             </div>
-            <div class="col-xl-3 col-lg-3 col-md-4">
+            <div class="col-xl-2 col-lg-2 col-md-4">
               <p class="big font-weight-medium text-primary text-uppercase">cities we serve:</p>
             </div>
-            <div class="col-xl-9 col-lg-8 col-md-7 mb-1">
+            <div class="col-xl-10 col-lg-8 col-md-7 mb-1">
               <p class="text-gray">
                 <a href="/">Delhi-NCR</a>
               </p>
             </div>
-            <div class="col-xl-3 col-lg-3 col-md-4">
+            <div class="col-xl-2 col-lg-2 col-md-4">
               <p class="big font-weight-medium text-primary text-uppercase">PAYMENT OPTONS:</p>
             </div>
             <div class="col-xl-9 col-lg-8 col-md-7 mb-1">

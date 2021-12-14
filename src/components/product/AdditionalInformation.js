@@ -32,11 +32,11 @@ const AdditionalInformation = () => {
     return dateStr;
   };
     return (
-      <div className="container">
+      <div className="container-fluid px-md-3 px-4">
          <div className="row section pb-0 px-3 px-sm-0">
         <div className="product-detail-card">
           <h6>Brand Details</h6>
-       <h5  > {PRODUCTBYSLUG!==null?(PRODUCTBYSLUG.brand?.name):null} </h5> 
+       <h5  className="mb-2"> {PRODUCTBYSLUG!==null?(PRODUCTBYSLUG.brand?.name):null} </h5> 
        <p>{PRODUCTBYSLUG!==null?(PRODUCTBYSLUG.brand?.description):null}</p>
           {/* <p>Known for their numerous health benefits, Millets have been a part of the Indian food culture for thousands of years. Millets can be used to prepare a range of mouth-watering dishes.</p>
           <p>

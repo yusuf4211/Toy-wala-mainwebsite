@@ -52,7 +52,7 @@ const OfferForYou = () => {
 
     return (
         <section style={{display:BLOCKBUSTER.length>0?"":"none"}} className="offers">
-        <div className="container">
+        <div className="container-fluid px-md-5">
           <div className="row section-heading text-center justify-content-center">
             <h2 className="main-heading">Blockbuster Offers</h2>
           </div>

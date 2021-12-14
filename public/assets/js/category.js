@@ -10,11 +10,11 @@ $(document).ready(function() {
             prevArrow:"<span class='sprite-icon icon-arrow-left w-40p'></span>",
             nextArrow:"<span class='sprite-icon icon-arrow-right w-40p'></span>",
             infinite:false, 
-            variableWidth: true,
+            // variableWidth: true,
             autoplay: false,
             autoplaySpeed: 2000,
             slidesToScroll: 5,
-            slidesToShow: 5,
+            slidesToShow: 8,
             responsive: [
             {
                 breakpoint: 1024,
@@ -40,8 +40,8 @@ $(document).ready(function() {
             {
                 breakpoint: 576,
                 settings: {
-                    slidesToScroll: 3,
-                    slidesToShow: 3
+                    slidesToScroll: 2,
+                    slidesToShow: 2
                 }
             },
             {

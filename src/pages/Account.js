@@ -803,7 +803,7 @@ const handleChangeStatus=()=>{
                   </div>
                 </div>
                 <div className="col-sm-10 mx-auto pt-4">
-                  <button type="submit" className="btn btn-primary btn-block mb-4 py-3 px-4">Reset Password</button>
+                  <button type="submit" className="btn btn-primary btn-block mb-4 px-4">Reset Password</button>
                 </div>
               </form>
             </div>

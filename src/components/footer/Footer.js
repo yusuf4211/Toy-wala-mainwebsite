@@ -1,95 +1,194 @@
-import React from 'react';
-import '../../style/css/custom.css';
-import {Link} from 'react-router-dom';
+import React from "react";
+import "../../style/css/custom.css";
+import { Link } from "react-router-dom";
 
 const Footer = (props) => {
-
-
-
-    return (
-       
-      <footer className="pt-0">
+  return (
+    <footer className="pt-0">
       <section className="pb-0">
-        <div className="container pb-lg-5 pb-4">
-          <div className="row"> 
-            <div className="col-md-3 col-6 my-3 justify-content-md-center d-flex">
+        <div className="container-fluid px-5 pb-lg-5 pb-4">
+          <div className="row">
+             <div className="col-lg-9">
+                <div className="row">
+                <div className="col-md-5 col-6 my-3 justify-content-md-cente d-flex">
               <div className="nav flex-column">
                 <h6 className="mb-3">Information</h6>
-                <Link to="/about" className="nav-link pl-0 py-1 footer-link">About Us</Link> 
-                <Link to="/return-policy" className="nav-link pl-0 py-1 footer-link">Refund and Cancellation Policy</Link> 
-                <Link to="/privacy" className="nav-link pl-0 py-1 footer-link">Privacy Policy</Link>
-                <Link to="/term-and-condition" className="nav-link pl-0 py-1 footer-link">Terms &amp; Conditions</Link> 
+                <Link to="/about" className="nav-link pl-0 py-1 footer-link">
+                  About Us
+                </Link>
+                <Link
+                  to="/return-policy"
+                  className="nav-link pl-0 py-1 footer-link"
+                >
+                  Refund and Cancellation Policy
+                </Link>
+                <Link to="/privacy" className="nav-link pl-0 py-1 footer-link">
+                  Privacy Policy
+                </Link>
+                <Link
+                  to="/term-and-condition"
+                  className="nav-link pl-0 py-1 footer-link"
+                >
+                  Terms &amp; Conditions
+                </Link>
               </div>
-            </div>{/*col*/}
-            <div className="col-md-3 col-6 my-3 justify-content-md-center d-flex">
+            </div>
+            {/*col*/}
+            <div className="col-md-4 col-6 my-3  ">
               <div className="nav flex-column">
                 <h6 className="mb-3">Useful Link</h6>
-                <Link to="/" className="nav-link pl-0 py-1 footer-link">Affiliate</Link> 
-                <Link to="/" className="nav-link pl-0 py-1 footer-link">Subscribe To Newsletter</Link> 
-                <Link to="/delivery-info" className="nav-link pl-0 py-1 footer-link">Delivery Information</Link> 
-
+                <Link to="/" className="nav-link pl-0 py-1 footer-link">
+                  Affiliate
+                </Link>
+                <Link to="/" className="nav-link pl-0 py-1 footer-link">
+                  Subscribe To Newsletter
+                </Link>
+                <Link
+                  to="/delivery-info"
+                  className="nav-link pl-0 py-1 footer-link"
+                >
+                  Delivery Information
+                </Link>
               </div>
-            </div>{/*col*/}
-            <div className="col-md-2 col-6 my-3 justify-content-md-center d-flex">
+            </div>
+            <div className="col-md-3 col-6 my-3 d-md-block d-none">
               <div className="nav flex-column">
                 <h6 className="mb-3">Need Help?</h6>
-                <Link to="/faq" className="nav-link pl-0 py-1 footer-link">FAQs</Link>
-                <Link to="/contact-us" className="nav-link pl-0 py-1 footer-link">Contact Us</Link> 
-                <Link to="/" className="nav-link pl-0 py-1 footer-link">Site Map</Link> 
+                <Link to="/faq" className="nav-link pl-0 py-1 footer-link">
+                  FAQs
+                </Link>
+                <Link
+                  to="/contact-us"
+                  className="nav-link pl-0 py-1 footer-link"
+                >
+                  Contact Us
+                </Link>
+                <Link to="/" className="nav-link pl-0 py-1 footer-link">
+                  Site Map
+                </Link>
               </div>
-            </div>{/*col*/}
-            <div className="col-md-3 col-4 my-3 justify-content-md-center d-flex">
+            </div>
+            {/*col*/}
+           
+                </div>
+             </div>
+            {/*col*/}
+            <div className="col-md-3 col-6 my-3 d-md-none d-block">
+              <div className="nav flex-column">
+                <h6 className="mb-3">Need Help?</h6>
+                <Link to="/faq" className="nav-link pl-0 py-1 footer-link">
+                  FAQs
+                </Link>
+                <Link
+                  to="/contact-us"
+                  className="nav-link pl-0 py-1 footer-link"
+                >
+                  Contact Us
+                </Link>
+                <Link to="/" className="nav-link pl-0 py-1 footer-link">
+                  Site Map
+                </Link>
+              </div>
+            </div>
+            <div className="col-md-3  col-6 my-3 d-flex justify-content-md-end">
               <div className="nav flex-column col-max-xs-6">
                 <h6 className="mb-2">Follow Us</h6>
-                <div className="social-icons bg-socials d-sm-flex d-block">
+                {/* <div className="social-icons bg-socials d-sm-flex d-block">
                   <div className="d-inline-block d-sm-flex">
-                    <Link to="/" className="d-flex justicy-content-center align-items-center custom-social-icon twitter">
+                    <Link
+                      to="/"
+                      className="d-flex justicy-content-center align-items-center custom-social-icon twitter"
+                    >
                       <i className="fab fa-twitter" />
                     </Link>
-                    <Link to="/" className="d-flex justicy-content-center align-items-center custom-social-icon facebook">
+                    <Link
+                      to="/"
+                      className="d-flex justicy-content-center align-items-center custom-social-icon facebook"
+                    >
                       <i className="fab fa-facebook-f" />
                     </Link>
                   </div>
                   <div className="d-inline-block d-sm-flex">
-                    <Link to="/" className="d-flex justicy-content-center align-items-center custom-social-icon instagram">
+                    <Link
+                      to="/"
+                      className="d-flex justicy-content-center align-items-center custom-social-icon instagram"
+                    >
                       <i className="fab fa-instagram" />
                     </Link>
-                    <Link to="/" className="d-flex justicy-content-center align-items-center custom-social-icon youtube">
+                    <Link
+                      to="/"
+                      className="d-flex justicy-content-center align-items-center custom-social-icon youtube"
+                    >
                       <i className="fab fa-youtube" />
                     </Link>
                   </div>
-                </div>
+                </div> */}
                 <div className="row align-items-center mt-3">
                   <div className="col-auto col-lg-7">
                     <div>
-                    <a href="https://play.google.com/store/apps/details?id=com.toyvala" className="btn px-0" target="_blank" rel="noopener noreferrer" >
-<img src="/assets/images/play.png" className="img-fluid" alt=""/></a>
+                      <a
+                        href="https://play.google.com/store/apps/details?id=com.toyvala"
+                        className="btn px-0"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        <img
+                          src="/assets/images/play.png"
+                          className="img-fluid"
+                          alt=""
+                        />
+                      </a>
                     </div>
                     <div>
-                    <a href="https://apps.apple.com/in/app/toyvala/id1586684497" className="btn px-0" target="_blank" rel="noopener noreferrer" ><img src="/assets/images/app.png" className="img-fluid" alt=""/></a>
+                      <a
+                        href="https://apps.apple.com/in/app/toyvala/id1586684497"
+                        className="btn px-0"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        <img
+                          src="/assets/images/app.png"
+                          className="img-fluid"
+                          alt=""
+                        />
+                      </a>
                     </div>
                   </div>
                   <div className="col-auto col-lg-5">
-                    {/* eslint-disable-next-line */} 
-                    <a href="" className="btn px-0"><img src="/assets/images/bar.png" className="img-fluid" alt=""/></a>
+                    {/* eslint-disable-next-line */}
+                    <a href="" className="btn px-0">
+                      <img
+                        src="/assets/images/bar.png"
+                        className="img-fluid"
+                        alt=""
+                      />
+                    </a>
                   </div>
                 </div>
               </div>
-            </div>{/*col*/}  
-          </div>{/*row*/}
+            </div>
+            
+            {/*col*/}
+          </div>
+          {/*row*/}
         </div>
         <div className="copyright">
-          <div className="container">
-            <div className="row py-md-4 py-3 align-items-center d-">
-              <div className="px-3 py-1 col-sm-auto col-12 text-sm-left text-center">© 2020 All rights reserved </div>
-              <span className="d-none d-sm-block">|</span>  
-              <div className="px-3 py-1 col-sm-auto col-12 text-sm-left text-center">Developed & maintained by Escale Solutions </div>
-            </div>{/*row*/}
+          <div className="container-fluid px-md-5 border-top">
+            <div className="row py-md-4 py-3 align-items-center ">
+              <div className="px-3 py-1 col-sm-auto col-12 text-sm-left text-center">
+                © 2020 All rights reserved{" "}
+              </div>
+              <span className="d-none d-sm-block">|</span>
+              <div className="px-3 py-1 col-sm-auto col-12 text-sm-left text-center">
+                Developed & maintained by Escale Solutions{" "}
+              </div>
+            </div>
+            {/*row*/}
           </div>
         </div>
       </section>
     </footer>
-    )
-}
+  );
+};
 
 export default Footer;
