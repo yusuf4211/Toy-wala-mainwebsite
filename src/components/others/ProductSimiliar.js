@@ -58,7 +58,7 @@ const ProductSimilar = ({ product }) => {
   return (
     <>
       <section className="sold-product pt-0">
-        <div key='uniqueKey' className="container">
+        <div key='uniqueKey' className="container-fluid px-md-5">
           <div className="row section-heading text-center justify-content-center">
             <h2 className="main-heading">Similar Toys</h2>
           </div>
@@ -68,7 +68,7 @@ const ProductSimilar = ({ product }) => {
               <span></span>
             </div>
           </div>):(null)} */}
-          <div style={{ display: show ? "" : "none" }} className="product-items-carousel">
+          <div style={{ display: show ? "" : "none" }} className="product-items-carousel mx-md-5">
             {product && product.length > 0
               ? product.map((value, index) => {
                 return (

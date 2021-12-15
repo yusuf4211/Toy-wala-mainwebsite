@@ -42,11 +42,11 @@ const ContactUs = () => {
 
     return (
         <Layout>
-        <div className="container">
+        <div className="container-fluid px-md-5">
  
     <main class="page-wrapper">
       <div class="py-3 bg-white">
-        <div class="container">
+        <div class="container-fluid px-md-3">
           <div class="row">
             <nav aria-label="breadcrumb">
               <ol class="breadcrumb pl-sm-0 main-heading custom-breadcrumb">
@@ -58,18 +58,18 @@ const ContactUs = () => {
         </div>
       </div>
 
-      <section class="pt-4 px-lg-5 px-md-4 px-3">
+      <section class="pt-4">
         <div class="container-fluid pb-4 px-md-0 pl-sm-3">
           <div class="row">
             <div class="col-auto">
               <h5>Help Center</h5>
               <p class="font-weight-bold my-2">Please get in touch and we will be happy to help you</p>
             </div>
-            <div class="col-auto ml-auto">
+            {/* <div class="col-auto ml-auto">
               <div class="img-holder">
                 <img src="assets/images/cms/undraw_contact_us_15o2 1.png" alt="iamge"/>
               </div>
-            </div>
+            </div> */}
           </div>
         </div>  
 <hr/>

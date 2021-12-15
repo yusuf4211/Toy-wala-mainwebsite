@@ -4,7 +4,7 @@ import '../../style/css/custom.css';
 const StaticContent = () => {
     return (
         <section className="offers">
-        <div className="container">
+        <div className="container-fluid">
           <div className="row section-heading text-center justify-content-center">
             <h2 className="main-heading">Blockbuster Offers</h2>
           </div>

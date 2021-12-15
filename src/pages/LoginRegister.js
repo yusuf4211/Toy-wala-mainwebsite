@@ -399,7 +399,7 @@ const loginSuccessMessage = () =>{
         <button onClick={()=>setModalShow1(false)} >OK</button>
       </div>
     </div>):null} 
-          <div className="modal-header border-bottom-0">
+          <div className="border-bottom-0 d-flex justify-content-end modal-header py-0 pt-2">
         <NavLink  to="/home"
                   
                   className="nav-link"
@@ -437,7 +437,7 @@ const loginSuccessMessage = () =>{
             </NavLink>
           </div>
           <div className="modal-body custom-modal-body pt-0">
-            <ul className="nav nav-pills mb-3 justify-content-center" id="pills-tab" role="tablist">
+            <ul className="nav nav-pills justify-content-center" id="pills-tab" role="tablist">
               <li className="nav-item">
                 <a onClick={()=>{
                 setError1("")
@@ -482,11 +482,12 @@ const loginSuccessMessage = () =>{
                   <button className="btn d-flex align-items-center justify-content-center custom-social-icon google">
                     <img src="/assets/images/icons/google-icon.png" alt="" />
                   </button>
-                </div>{/*Social Login */}
-                <div className="or text-center py-4">OR </div>
+                </div>
+                {/*Social Login */}
+                <div className="or text-center">OR </div>
                 <form onSubmit={handleSubmit}>
-                  <div className="form-group col-11 mx-auto pt-3">
-                    <div className="input-group mb-4">
+                  <div className="form-group col-11 mx-auto pt-4">
+                    <div className="input-group ">
                       <div className="input-group-prepend">
                         <div className="input-group-text">
                           <i className="fas fa-user" />
@@ -495,8 +496,8 @@ const loginSuccessMessage = () =>{
                       <input value={signin.loginId}  type="text"   onChange={handleChange('loginId')} required={true} className="form-control" placeholder="Email ID/Username" />
                     </div>
                   </div>
-                  <div className="form-group col-11 mx-auto pt-3 input-group-password">
-                    <div className="input-group mb-4">
+                  <div className="form-group col-11 mx-auto pt-2 input-group-password pt-4">
+                    <div className="input-group">
                       <div className="input-group-prepend">
                         <div className="input-group-text">
                           <i className="fas fa-lock" />
@@ -508,10 +509,10 @@ const loginSuccessMessage = () =>{
                       </div>
                      
                     </div>
-                    <button style={{display:"none"}} type="submit" className="btn btn-primary btn-block mb-4 py-3">Login</button>
+                    <button style={{display:"none"}} type="submit" className="btn btn-primary btn-block mb-4">Login</button>
 
-                    <div >
-                        <button className="btn input-group-text text-warning" data-target="#forget-password-modal" data-toggle="modal" data-dismiss="modal" aria-expanded="false" aria-controls="forget-password-modal-title">
+                    <div className="d-flex justify-content-end pt-3 px-0">
+                        <button className="btn input-group-text text-warning pr-0" data-target="#forget-password-modal" data-toggle="modal" data-dismiss="modal" aria-expanded="false" aria-controls="forget-password-modal-title">
                           {/* <span className="d-sm-none"><i className="fas fa-question-circle" /></span> */}
                           <span className=" d-sm-block">Forgot Password?</span>
                         </button>
@@ -519,7 +520,7 @@ const loginSuccessMessage = () =>{
                   </div>
                   {<p style={{color:"red",justifyContent:"center",marginLeft:"120px",alignItems:"center"}}>{error2}</p>}
                   <div className="col-sm-8 mx-auto pt-3">
-                    <button type="submit" className="btn btn-primary btn-block mb-4 py-3">Login</button>
+                    <button type="submit" className="btn btn-primary btn-block mb-4">Login</button>
                     <button  onClick={()=>{
                 setError1("")
                 setError2("")
@@ -534,7 +535,7 @@ const loginSuccessMessage = () =>{
                 lastName: ''})
                 setSignin({  loginId: '',
                 loginPassword: ''})
-              }} className="btn btn-outline-primary btn-block mb-4 remove-active py-3" data-toggle="pill" data-target="#login-with-otp">Login with OTP</button>
+              }} className="btn btn-outline-primary btn-block mb-4 remove-active" data-toggle="pill" data-target="#login-with-otp">Login with OTP</button>
                   </div>
                 </form>
               </div>
@@ -546,11 +547,12 @@ const loginSuccessMessage = () =>{
                   <button className="btn d-flex align-items-center justify-content-center custom-social-icon google">
                     <img src="/assets/images/icons/google-icon.png" alt="" />
                   </button>
-                </div>{/*Social Login */}
-                <div className="or text-center py-4">OR </div>
+                </div>
+                {/*Social Login */}
+                <div className="or text-center">OR </div>
                 <form onSubmit={handleSubmit1}>
-                  <div className="form-group col-11 mx-auto pt-3">
-                    <div className="input-group mb-4">
+                  <div className="form-group col-11 mx-auto pt-2">
+                    <div className="input-group">
                       <div className="input-group-prepend">
                         <div className="input-group-text">
                           <i className="fas fa-user" />
@@ -559,8 +561,8 @@ const loginSuccessMessage = () =>{
                       <input value={firstName} required={true} onChange={handleChange1('firstName')} type="text" className="form-control" placeholder="First Name" />
                     </div>
                   </div>
-                  <div className="form-group col-11 mx-auto pt-3">
-                    <div className="input-group mb-4">
+                  <div className="form-group col-11 mx-auto pt-2">
+                    <div className="input-group">
                       <div className="input-group-prepend">
                         <div className="input-group-text">
                           <i className="fas fa-user" />
@@ -569,8 +571,8 @@ const loginSuccessMessage = () =>{
                       <input value={lastName} required={true} onChange={handleChange1('lastName')} type="text" className="form-control" placeholder="Last Name" />
                     </div>
                   </div>
-                  <div className="form-group col-11 mx-auto pt-3">
-                    <div className="input-group mb-4">
+                  <div className="form-group col-11 mx-auto pt-2">
+                    <div className="input-group">
                       <div className="input-group-prepend">
                         <div className="input-group-text">
                           <i className="fas fa-mobile" />
@@ -579,8 +581,8 @@ const loginSuccessMessage = () =>{
                       <input  name="phoneNumber" id="phoneNumber" title="Please use a 10 digit telephone number with no dashes or dots" pattern="[0-9]{10}"  maxLength={10} minLength={10} value={mobile} required={true} onChange={handleChange1('mobile')} type="tel" className="form-control" placeholder="Mobile Number" />
                     </div>
                   </div>
-                  <div className="form-group col-11 mx-auto pt-3">
-                    <div className="input-group mb-4">
+                  <div className="form-group col-11 mx-auto pt-2">
+                    <div className="input-group">
                       <div className="input-group-prepend">
                         <div className="input-group-text">
                           <i className="fas fa-envelope" />
@@ -590,8 +592,8 @@ const loginSuccessMessage = () =>{
 pattern="^([a-zA-Z0-9_\-\.]+)@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.)|(([a-zA-Z0-9\-]+\.)+))([a-zA-Z]{2,4}|[0-9]{1,3})(\]?)$" title="Please Enter Valid Email" onChange={handleChange1('userEmail')}  className="form-control" placeholder="Email ID" />
                     </div>
                   </div>
-                  <div className="form-group col-11 mx-auto pt-3">
-                    <div className="input-group mb-4">
+                  <div className="form-group col-11 mx-auto pt-2">
+                    <div className="input-group">
                       <div className="input-group-prepend">
                         <div className="input-group-text">
                           <i className="fas fa-user" />
@@ -600,8 +602,8 @@ pattern="^([a-zA-Z0-9_\-\.]+)@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.)|(([a-zA-
                       <input value={userName} required={true} onChange={handleChange1('userName')} type="text" className="form-control" placeholder="Username" />
                     </div>
                   </div>
-                  <div className="form-group col-11 mx-auto pt-3 input-group-password">
-                    <div className="input-group mb-4">
+                  <div className="form-group col-11 mx-auto pt-2 input-group-password">
+                    <div className="input-group">
                       <div className="input-group-prepend">
                         <div className="input-group-text">
                           <i className="fas fa-lock" />
@@ -613,8 +615,8 @@ pattern="^([a-zA-Z0-9_\-\.]+)@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.)|(([a-zA-
                       </div>
                     </div>
                   </div>
-                  <div className="form-group col-11 mx-auto pt-3 input-group-password">
-                    <div className="input-group mb-4">
+                  <div className="form-group col-11 mx-auto pt-2 input-group-password">
+                    <div className="input-group">
                       <div className="input-group-prepend">
                         <div className="input-group-text">
                           <i className="fas fa-lock" />
@@ -627,7 +629,7 @@ pattern="^([a-zA-Z0-9_\-\.]+)@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.)|(([a-zA-
                     </div>
                   </div>
                   <div className="col-sm-8 mx-auto pt-3">
-                    <button type="submit" className="btn btn-primary btn-block mb-4 py-3"  >Signup</button>
+                    <button type="submit" className="btn btn-primary btn-block mb-4"  >Signup</button>
                     <button style={{display:"none"}} ref={myRefname1} type="submit" className="btn btn-primary btn-block mb-4" data-target="#change-mobile-number-modal" data-toggle="modal" aria-expanded="false" aria-controls="change-mobile-number-modal-title" data-dismiss="modal" aria-label="Close">Receive OTP</button>
 
                     {<p style={{color:"red",justifyContent:"center",alignItems:"center"}}>{error1}</p>}
@@ -642,10 +644,11 @@ pattern="^([a-zA-Z0-9_\-\.]+)@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.)|(([a-zA-
                   <button className="btn d-flex align-items-center justify-content-center custom-social-icon google">
                     <img src="/assets/images/icons/google-icon.png" alt="" />
                   </button>
-                </div>{/*Social Login */}
-                <div className="text-light-gray text-center py-4">OR </div>
+                </div>
+                {/*Social Login */}
+                <div className="text-light-gray text-center">OR </div>
                 <form onSubmit={resendotp}>
-                  <div className="form-group col-11 mx-auto pt-3">
+                  <div className="form-group col-11 mx-auto pt-4">
                     <div className="input-group mb-4">
                       <div className="input-group-prepend">
                         <div className="input-group-text">
@@ -662,7 +665,7 @@ pattern="^([a-zA-Z0-9_\-\.]+)@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.)|(([a-zA-
                     <button style={{display:"none"}} ref={myRefname2} type="submit" className="btn btn-primary btn-block mb-4" data-target="#change-mobile-number-modal" data-toggle="modal" aria-expanded="false" aria-controls="change-mobile-number-modal-title" data-dismiss="modal" aria-label="Close">Login Using OTP</button>
                     <p style={{color:"red"}}>{error}</p>
                     <button onClick={()=>{setloginMobile("")
-                  seterror("")}} className="btn btn-outline-primary btn-block remove-active" data-toggle="pill" data-target="#login">Back</button>
+                  seterror("")}} className="btn btn-outline-primary  remove-active btn-block mb-4" data-toggle="pill" data-target="#login">Back</button>
                   </div>
                 </form>
               </div>

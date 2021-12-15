@@ -2540,6 +2540,8 @@ html {
 }
 
 .image-gallery-slide.center{
+  display: flex;
+  justify-content: center;
   z-index: 1000;
 } 
 /* .image-gallery-thumbnails::-webkit-scrollbar-thumb:vertical {
@@ -2678,8 +2680,12 @@ html {
 
 .my-account #my-account .details .user-name input[disabled],
 .my-account #my-account .details .user-phone input[disabled],
-.my-account #my-account .details .user-email input[disabled] {
+.my-account #my-account .details .user-email input[disabled]{
   border: 0;
+  color:black;
+}
+textarea{
+  color:black!important;
 }
 
 .my-account #my-account .details .user-name .input-group-text,
@@ -3372,10 +3378,10 @@ html {
 /*--------------------------------------------------------------
 #  custom-modal
 --------------------------------------------------------------*/
-.custom-modal {
+/* .custom-modal {
   overflow-x: hidden;
   overflow-y: scroll;
-}
+} */
 
 .custom-modal .close {
   opacity: 1;
@@ -3416,8 +3422,8 @@ html {
 
 .custom-modal-body .social-icons .btn {
   padding: 0;
-  width: 55px;
-  height: 55px;
+  width: 40px;
+  height: 40px;
   border: 1px solid #b9b9b9;
   border-radius: 50%;
   -ms-border-radius: 50%;
@@ -3635,4 +3641,12 @@ footer .copyright .container {
   .custom-faq .card-body {
     margin-left: 1.5rem;
   }
+}
+
+.text-truncate2 {
+    -webkit-box-orient: vertical;
+    display: -webkit-box;
+    overflow: hidden !important;
+    text-overflow: ellipsis;
+    -webkit-line-clamp: 2;
 }

@@ -37,11 +37,11 @@ const AboutUs = () => {
   }, []);
     return (
         <Layout>
-        <div className="container">
+        <div className="container-fluid px-md-5">
  
     <main class="page-wrapper">
       <div class="py-3 bg-white">
-        <div class="container">
+        <div class="container-fluid px-md-4">
           <div class="row">
             <nav aria-label="breadcrumb">
               <ol class="breadcrumb pl-sm-0 main-heading custom-breadcrumb">
@@ -56,15 +56,15 @@ const AboutUs = () => {
       <section class="pt-4 px-lg-0 px-md-0 px-3 cms-page">
         <div class="container-fluid pb-4 px-md-0 pl-sm-3">
           <div class="row">
-            <div class="col-auto">
+            <div class="col-auto align-self-center">
               <h5>About Us</h5>
               {/* <p class="font-weight-bold my-2 text-uppercase">V1.1..0</p> */}
             </div>
-            <div class="col-auto ml-auto">
+            {/* <div class="col-auto ml-auto">
               <div class="img-holder">
                 <img src="assets/images/cms/undraw_Goals_re_lu76 1.png" alt="iamge"/>
               </div>
-            </div>
+            </div> */}
           </div>
         </div>  
         <div class="container-fluid pb-4 px-md-0 pl-sm-3  text-justify cms-page">

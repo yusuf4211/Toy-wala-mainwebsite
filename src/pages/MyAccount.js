@@ -186,8 +186,8 @@ const MyAccount = () => {
     return (
         <Layout>
             <div className="py-3 bg-white">
-        <div className="container">
-          <div className="row">
+        <div className="container-fluid px-md-5">
+          <div className="row px-md-3">
             <nav aria-label="breadcrumb">
               <ol className="breadcrumb pl-sm-0 h5 main-heading custom-breadcrumb">
                

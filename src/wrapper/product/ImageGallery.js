@@ -1,299 +1,371 @@
-import React,{useEffect,useState} from 'react';
-import '../../style/css/custom.css';
-import '../../style/css/plugins.css'
-import ImageGallery from 'react-image-gallery';
+import React, { useEffect, useState } from "react";
+import "../../style/css/custom.css";
+import "../../style/css/plugins.css";
+import ImageGallery from "react-image-gallery";
 // import ReactImageVideoLightbox from './index.js';
-import Zoom from 'react-img-zoom';
+import Zoom from "react-img-zoom";
 
-const Image = ({product,youtube}) => {
-  const [show, setShow] = React.useState(true)
-  const[data,setdata]=useState([])
-console.log("Dd",product)
-const _renderVideo=(item)=> {
-  return (
-    <div >
-     
-          <div className='video-wrapper'>
-             
-              <iframe
-                width='430'
-                height='430'
-                title={Math.random(10)}
-                src={item.embedUrl}
-                frameBorder='0'
-                allowFullScreen
-              >
-              </iframe>
-          </div>
-       
-    </div>
-  );
-}
-const _renderImage=(item)=> {
-  return (
-    <div >
-     
-          <div className='video-wrapper'>
-             
-              <Zoom
-                    img={item.original}
-                        width='430'
-                height='430'
-                    zoomScale={1.7}
-              // <img
-              // alt=""
-              //   width='450'
-              //   height='500'
-              //   title={Math.random(10)}
-              //   src={item.original}
-              
-              // >
-              // </img>
-              />
-              </div>
-       
-    </div>
-  );
-}
-  useEffect(()=>{
-      if(product!==undefined)
-      {
-        if(product.length===1)
-        {
-          console.log("yoruru",youtube)
-          if(youtube!==""&&youtube!==null)
-          {
-            setdata([
-              { original: product[0].url,
-             
-               thumbnail: product[0].url,
-              renderItem:_renderImage },
-               {
-                thumbnail: "http://img.youtube.com/vi/"+youtube.split("https://www.youtube.com/embed/")[1]+"/hqdefault.jpg",
-                original: "http://img.youtube.com/vi/"+youtube.split("https://www.youtube.com/embed/")[1]+"/hqdefault.jpg",
-                embedUrl: youtube,
-                description: '',
-                renderItem: _renderVideo
-              },
-          ]) 
-          }
-          else{
-            setdata([
-              { original: product[0].url,
-             
-               thumbnail: product[0].url ,
-               renderItem:_renderImage }     ]) 
-          }
-        
+const Image = ({ product, youtube }) => {
+  const [show, setShow] = React.useState(true);
+  const [data, setdata] = useState([]);
+  console.log("Dd", product);
+  const _renderVideo = (item) => {
+    return (
+      <div>
+        <div className="video-wrapper">
+          <iframe
+            width="430"
+            height="430"
+            title={Math.random(10)}
+            src={item.embedUrl}
+            frameBorder="0"
+            allowFullScreen
+          ></iframe>
+        </div>
+      </div>
+    );
+  };
+  const _renderImage = (item) => {
+    return (
+      <div>
+        <div className="video-wrapper">
+          <Zoom
+            img={item.original}
+            width="430"
+            height="430"
+            zoomScale={1.7}
+            // <img
+            // alt=""
+            //   width='450'
+            //   height='500'
+            //   title={Math.random(10)}
+            //   src={item.original}
+
+            // >
+            // </img>
+          />
+        </div>
+      </div>
+    );
+  };
+  useEffect(() => {
+    if (product !== undefined) {
+      if (product.length === 1) {
+        console.log("yoruru", youtube);
+        if (youtube !== "" && youtube !== null) {
+          setdata([
+            {
+              original: product[0].url,
+
+              thumbnail: product[0].url,
+              renderItem: _renderImage,
+            },
+            {
+              thumbnail:
+                "http://img.youtube.com/vi/" +
+                youtube.split("https://www.youtube.com/embed/")[1] +
+                "/hqdefault.jpg",
+              original:
+                "http://img.youtube.com/vi/" +
+                youtube.split("https://www.youtube.com/embed/")[1] +
+                "/hqdefault.jpg",
+              embedUrl: youtube,
+              description: "",
+              renderItem: _renderVideo,
+            },
+          ]);
+        } else {
+          setdata([
+            {
+              original: product[0].url,
+
+              thumbnail: product[0].url,
+              renderItem: _renderImage,
+            },
+          ]);
         }
-        if(product.length===2)
-        {
-          if(youtube!==""&&youtube!==null)
-          {
-            setdata([
-              { original: product[0].url,
-             
-               thumbnail: product[0].url,  renderItem:_renderImage },
-               {
-                thumbnail: "http://img.youtube.com/vi/"+youtube.split("https://www.youtube.com/embed/")[1]+"/hqdefault.jpg",
-                original: "http://img.youtube.com/vi/"+youtube.split("https://www.youtube.com/embed/")[1]+"/hqdefault.jpg",
-                embedUrl: youtube,
-                description: '',
-                renderItem: _renderVideo
-              },
-               { original: product[1].url,
-             
-                thumbnail: product[1].url ,
-                renderItem:_renderImage },
-            
-          ]) 
-          }
-          else{
-            setdata([
-              { original: product[0].url,
-             
-                thumbnail: product[0].url,
-                renderItem:_renderImage  },
-                { original: product[1].url,
-              
-                 thumbnail: product[1].url ,  renderItem:_renderImage },
-                 
-          ])
-          }
+      }
+      if (product.length === 2) {
+        if (youtube !== "" && youtube !== null) {
+          setdata([
+            {
+              original: product[0].url,
+
+              thumbnail: product[0].url,
+              renderItem: _renderImage,
+            },
+            {
+              thumbnail:
+                "http://img.youtube.com/vi/" +
+                youtube.split("https://www.youtube.com/embed/")[1] +
+                "/hqdefault.jpg",
+              original:
+                "http://img.youtube.com/vi/" +
+                youtube.split("https://www.youtube.com/embed/")[1] +
+                "/hqdefault.jpg",
+              embedUrl: youtube,
+              description: "",
+              renderItem: _renderVideo,
+            },
+            {
+              original: product[1].url,
+
+              thumbnail: product[1].url,
+              renderItem: _renderImage,
+            },
+          ]);
+        } else {
+          setdata([
+            {
+              original: product[0].url,
+
+              thumbnail: product[0].url,
+              renderItem: _renderImage,
+            },
+            {
+              original: product[1].url,
+
+              thumbnail: product[1].url,
+              renderItem: _renderImage,
+            },
+          ]);
         }
-        if(product.length===3){
-          if(youtube!==""&&youtube!==null)
-          {
-            setdata([
-              { original: product[0].url,
-             
-                thumbnail: product[0].url,
-                renderItem:_renderImage },
-                {
-                  thumbnail: "http://img.youtube.com/vi/"+youtube.split("https://www.youtube.com/embed/")[1]+"/hqdefault.jpg",
-                  original: "http://img.youtube.com/vi/"+youtube.split("https://www.youtube.com/embed/")[1]+"/hqdefault.jpg",
-                  embedUrl: youtube,
-                  description: '',
-                  renderItem: _renderVideo
-                },
-                { original: product[1].url,
-              
-                 thumbnail: product[1].url,  renderItem:_renderImage  },
-                 { original: product[2].url,
-              
-                  thumbnail: product[2].url,  renderItem:_renderImage  },
-              
-          ])
-          }
-          else{
-            setdata([
-              { original: product[0].url,
-             
-                thumbnail: product[0].url,  renderItem:_renderImage },
-                { original: product[1].url,
-              
-                 thumbnail: product[1].url,  renderItem:_renderImage  },
-                 { original: product[2].url,
-              
-                  thumbnail: product[2].url,  renderItem:_renderImage  },
-          ])
-          }
-       
+      }
+      if (product.length === 3) {
+        if (youtube !== "" && youtube !== null) {
+          setdata([
+            {
+              original: product[0].url,
+
+              thumbnail: product[0].url,
+              renderItem: _renderImage,
+            },
+            {
+              thumbnail:
+                "http://img.youtube.com/vi/" +
+                youtube.split("https://www.youtube.com/embed/")[1] +
+                "/hqdefault.jpg",
+              original:
+                "http://img.youtube.com/vi/" +
+                youtube.split("https://www.youtube.com/embed/")[1] +
+                "/hqdefault.jpg",
+              embedUrl: youtube,
+              description: "",
+              renderItem: _renderVideo,
+            },
+            {
+              original: product[1].url,
+
+              thumbnail: product[1].url,
+              renderItem: _renderImage,
+            },
+            {
+              original: product[2].url,
+
+              thumbnail: product[2].url,
+              renderItem: _renderImage,
+            },
+          ]);
+        } else {
+          setdata([
+            {
+              original: product[0].url,
+
+              thumbnail: product[0].url,
+              renderItem: _renderImage,
+            },
+            {
+              original: product[1].url,
+
+              thumbnail: product[1].url,
+              renderItem: _renderImage,
+            },
+            {
+              original: product[2].url,
+
+              thumbnail: product[2].url,
+              renderItem: _renderImage,
+            },
+          ]);
         }
-        if(product.length===4)
-        {
-          if(youtube!==""&&youtube!==null)
-          {
-            setdata([
-              { original: product[0].url,
-             
-                thumbnail: product[0].url,  renderItem:_renderImage  },
-                {
-                  thumbnail: "http://img.youtube.com/vi/"+youtube.split("https://www.youtube.com/embed/")[1]+"/hqdefault.jpg",
-                  original: "http://img.youtube.com/vi/"+youtube.split("https://www.youtube.com/embed/")[1]+"/hqdefault.jpg",
-                  embedUrl: youtube,
-                  description: '',
-                  renderItem: _renderVideo
-                },
-                { original: product[1].url,
-              
-                 thumbnail: product[1].url,  renderItem:_renderImage  },
-                 { original: product[2].url,
-              
-                  thumbnail: product[2].url,  renderItem:_renderImage  },
-                  { original: product[3].url,
-              
-                    thumbnail: product[3].url,  renderItem:_renderImage  },
-                  
-             
-          ])
-          }
-          else{
-            setdata([
-              { original: product[0].url,
-             
-                thumbnail: product[0].url,  renderItem:_renderImage  },
-                { original: product[1].url,
-              
-                 thumbnail: product[1].url,  renderItem:_renderImage  },
-                 { original: product[2].url,
-              
-                  thumbnail: product[2].url,  renderItem:_renderImage  },
-                  { original: product[3].url,
-              
-                    thumbnail: product[3].url,  renderItem:_renderImage  },
-  
-          ])
-          }
-        
+      }
+      if (product.length === 4) {
+        if (youtube !== "" && youtube !== null) {
+          setdata([
+            {
+              original: product[0].url,
+
+              thumbnail: product[0].url,
+              renderItem: _renderImage,
+            },
+            {
+              thumbnail:
+                "http://img.youtube.com/vi/" +
+                youtube.split("https://www.youtube.com/embed/")[1] +
+                "/hqdefault.jpg",
+              original:
+                "http://img.youtube.com/vi/" +
+                youtube.split("https://www.youtube.com/embed/")[1] +
+                "/hqdefault.jpg",
+              embedUrl: youtube,
+              description: "",
+              renderItem: _renderVideo,
+            },
+            {
+              original: product[1].url,
+
+              thumbnail: product[1].url,
+              renderItem: _renderImage,
+            },
+            {
+              original: product[2].url,
+
+              thumbnail: product[2].url,
+              renderItem: _renderImage,
+            },
+            {
+              original: product[3].url,
+
+              thumbnail: product[3].url,
+              renderItem: _renderImage,
+            },
+          ]);
+        } else {
+          setdata([
+            {
+              original: product[0].url,
+
+              thumbnail: product[0].url,
+              renderItem: _renderImage,
+            },
+            {
+              original: product[1].url,
+
+              thumbnail: product[1].url,
+              renderItem: _renderImage,
+            },
+            {
+              original: product[2].url,
+
+              thumbnail: product[2].url,
+              renderItem: _renderImage,
+            },
+            {
+              original: product[3].url,
+
+              thumbnail: product[3].url,
+              renderItem: _renderImage,
+            },
+          ]);
         }
-        if(product.length===5)
-        {
-          if(youtube!==""&&youtube!==null)
-          {
-            setdata([
-              { original: product[0].url,
-             
-                thumbnail: product[0].url,  renderItem:_renderImage  },
-                {
-                  thumbnail: "http://img.youtube.com/vi/"+youtube.split("https://www.youtube.com/embed/")[1]+"/hqdefault.jpg",
-                  original: "http://img.youtube.com/vi/"+youtube.split("https://www.youtube.com/embed/")[1]+"/hqdefault.jpg",
-                  embedUrl: youtube,
-                  description: '',
-                  renderItem: _renderVideo
-                },
-                { original: product[1].url,
-              
-                 thumbnail: product[1].url,  renderItem:_renderImage  },
-                 { original: product[2].url,
-              
-                  thumbnail: product[2].url,  renderItem:_renderImage  },
-                  { original: product[3].url,
-              
-                    thumbnail: product[3].url,  renderItem:_renderImage  },
-                    { original: product[4].url,
-              
-                      thumbnail: product[4].url,  renderItem:_renderImage  },
-                  
-               
-          ])
-          }
-          else{
-            setdata([
-              { original: product[0].url,
-             
-                thumbnail: product[0].url,  renderItem:_renderImage  },
-                { original: product[1].url,
-              
-                 thumbnail: product[1].url,  renderItem:_renderImage  },
-                 { original: product[2].url,
-              
-                  thumbnail: product[2].url,  renderItem:_renderImage  },
-                  { original: product[3].url,
-              
-                    thumbnail: product[3].url,  renderItem:_renderImage  },
-                    { original: product[4].url,
-              
-                      thumbnail: product[4].url,  renderItem:_renderImage  },
-                  
-               
-          ])
-          }
-         
+      }
+      if (product.length === 5) {
+        if (youtube !== "" && youtube !== null) {
+          setdata([
+            {
+              original: product[0].url,
+
+              thumbnail: product[0].url,
+              renderItem: _renderImage,
+            },
+            {
+              thumbnail:
+                "http://img.youtube.com/vi/" +
+                youtube.split("https://www.youtube.com/embed/")[1] +
+                "/hqdefault.jpg",
+              original:
+                "http://img.youtube.com/vi/" +
+                youtube.split("https://www.youtube.com/embed/")[1] +
+                "/hqdefault.jpg",
+              embedUrl: youtube,
+              description: "",
+              renderItem: _renderVideo,
+            },
+            {
+              original: product[1].url,
+
+              thumbnail: product[1].url,
+              renderItem: _renderImage,
+            },
+            {
+              original: product[2].url,
+
+              thumbnail: product[2].url,
+              renderItem: _renderImage,
+            },
+            {
+              original: product[3].url,
+
+              thumbnail: product[3].url,
+              renderItem: _renderImage,
+            },
+            {
+              original: product[4].url,
+
+              thumbnail: product[4].url,
+              renderItem: _renderImage,
+            },
+          ]);
+        } else {
+          setdata([
+            {
+              original: product[0].url,
+
+              thumbnail: product[0].url,
+              renderItem: _renderImage,
+            },
+            {
+              original: product[1].url,
+
+              thumbnail: product[1].url,
+              renderItem: _renderImage,
+            },
+            {
+              original: product[2].url,
+
+              thumbnail: product[2].url,
+              renderItem: _renderImage,
+            },
+            {
+              original: product[3].url,
+
+              thumbnail: product[3].url,
+              renderItem: _renderImage,
+            },
+            {
+              original: product[4].url,
+
+              thumbnail: product[4].url,
+              renderItem: _renderImage,
+            },
+          ]);
         }
-     
-      setShow(true)
       }
 
-              // setShow(true)
-            
-            
+      setShow(true);
+    }
 
+    // setShow(true)
+  }, [product, youtube]);
 
- 
-  },[product,youtube])
-   
-    return (
-       
-     <>
-      {show===true?(<div 
-        
-       className="col-lg-5 pt-3 product-simple-top">
-      <div >
-      <ImageGallery showFullscreenButton={false} showNav={false} showPlayButton={false} disableThumbnailScroll={true} autoPlay={false} items={data} />
-        
+  return (
+    <>
+      {show === true ? (
+        <div className="col-lg-5 mb-3 product-simple-top mx-3 mx-sm-0 col-11">
+          <div>
+            <ImageGallery
+              showFullscreenButton={false}
+              showNav={false}
+              showPlayButton={false}
+              disableThumbnailScroll={true}
+              autoPlay={false}
+              items={data}
+            />
+          </div>
+        </div>
+      ) : null}
+    </>
+  );
+};
 
-
-
-                 </div>
-
-
-
-
-      </div>)
-      :null}
-      </>
-    )
-}
-
-export default Image
+export default Image;

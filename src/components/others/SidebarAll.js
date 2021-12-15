@@ -64,7 +64,7 @@ const SidebarAll = () => {
 
   
     return (
-        <div className="col-xxxl-2 col-xl-2">
+        <div className="col-xxxl-2 col-xl-2 pl-md-0">
         <aside className="collapse sidebar-filter" id="sidebar-filter">
         <div className="sidebar-filter-content">
           <div className="d-flex alig-tems-center justify-content-between sidebar-filter-header">
@@ -186,14 +186,14 @@ const SidebarAll = () => {
             </div>):null}
       
             <div className='sidebar-widget mt-4'>
-            <p className="text-dark font-weight-medium mb-0 py-2 text-uppercase">Price range</p>
+            <p className="text-dark font-weight-medium mb-0 py-2 text-uppercase">Price range1</p>
 
             <div style={{ width: '100%', position: 'relative', margin: '0' }} className='row mt-10 pt-4'>
           {/* <h5 style={{ display: 'block', width: '100%', marginBottom: '14px', fontSize: '16px', fontWeight: '500', color: '#333', marginTop: "20px" }}>Price Filter</h5> */}
           <div className='col-md-3' style={{ padding: '0', marginRight: '10px' }}>
             <input
               type='number'
-              className='price_filter'
+              className='price_filter px-2 py-1'
               placeholder='Min'
               min='1'
               max='10000'
@@ -213,7 +213,7 @@ const SidebarAll = () => {
           <div className='col-md-3' style={{ padding: '0', marginRight: '10px' }}>
             <input
               type='number'
-              className='price_filter'
+              className='price_filter px-2 py-1'
               placeholder='Max'
               min='1'
               max='10000'
@@ -316,7 +316,7 @@ const SidebarAll = () => {
               required
             />
           </div>
-          <div style={{marginLeft:"18px"}} className="col-md-2">
+          <div style={{marginLeft:"12px"}} className="col-md-2 align-self-center">
 <img onClick={()=>{
               const queryParams = new URLSearchParams(window.location.search)
                queryParams.set('page',1)

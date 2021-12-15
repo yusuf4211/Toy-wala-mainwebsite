@@ -3290,10 +3290,10 @@ html {
 /*--------------------------------------------------------------
 #  custom-modal
 --------------------------------------------------------------*/
-.custom-modal {
+/* .custom-modal {
   overflow-x: hidden;
   overflow-y: scroll;
-}
+} */
 
 .custom-modal .close {
   opacity: 1;

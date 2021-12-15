@@ -71,8 +71,8 @@ dispatch(fetchcart())
     }
     return (
 
-      <header style={{backgroundColor:"#2874f0 "}} id="top-header" className="site-header custom-shadow"> 
-        <nav className="navbar container navbar-expand-xl px-md-0 py-0 navbar-dark">
+      <header style={{backgroundColor:"#2874f0 "}} id="top-header" className="site-header custom-shadow px-md-4"> 
+        <nav className="navbar container-fluid navbar-expand-xl px-md-0 py-0 navbar-dark">
         <Link to="/" className="navbar-brand">
             <img  src="/assets/images/logo_toyvala 2.png" alt="logo" className="logo toyvala-logo img-fluid"/>
             </Link>

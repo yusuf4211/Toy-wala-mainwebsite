@@ -68,8 +68,8 @@ const Shop = () => {
              <section className="pt-4">
 {/* {console.log("rihan",SUBCATSLUG.replaceAll("-"," ").replace(/\d/g,''))} */}
 
-             <div class="py-3 bg-white">
-              <div class="container">
+             <div class=" bg-white">
+              <div class="container-fluid px-md-5"> 
                 <div class="row">
                   <nav aria-label="breadcrumb">
                     <ol class="breadcrumb pl-sm-0 main-heading custom-breadcrumb">
@@ -104,10 +104,10 @@ const Shop = () => {
             </div>
 
 
-        <div className="container">
+        <div className="container-fluid px-md-5">
           <div className="row">
            <Sidebar/>
-            <div className="col-xxxl-10 col-xl-10 pr-sm-0">
+            <div className="col-xxxl-10 col-xl-10 ">
             <Sorting/>
               <div className="row">
                <ProductCard/>
