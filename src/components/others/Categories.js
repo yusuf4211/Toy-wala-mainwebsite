@@ -61,7 +61,7 @@ const Categories = () => {
                         }
                         className="card text-center col-auto pt-4 pb-2"
                       >
-                        <div className="card-body px-3 ">
+                        <div className="card-body px-0">
                           <span
                             onClick={() => {
                               dispatch(categoryslug(value.slug));
@@ -76,7 +76,7 @@ const Categories = () => {
                       :
                       <img src={value.image} className="img-fluid" alt="" style={{ height: "81px", width: "81px",margin: "0px auto", borderRadius: "50%", border: "1px solid #e56c25",padding:" 5px"}}  />
                   }
-                            <div className="card-body ">
+                            <div className="card-body px-0">
                               <p
                                 className={
                                   CATSLUG === value.slug

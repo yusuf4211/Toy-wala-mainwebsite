@@ -442,6 +442,15 @@ const OrderItems = ({ items, load, orderId, createdOn }) => {
                               <span className="isReturn">
                                 {value.returnStatus}
                               </span>
+                              <br/>
+                              <div
+onClick={() => {
+  window.location.href = value.invoiceLink;
+}}
+className="cancel-button btn-primary mt-4"
+>
+Download Invoice
+</div>
                             </>
                           )}
                         </>

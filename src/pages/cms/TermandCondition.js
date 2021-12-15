@@ -230,17 +230,17 @@ const TermandCondition = () => {
         {/* </div>  */}
       </section>
 
-      <section class="important-detail">
-        <div class="container-f10uid px-0">
+      <section class="important-detail d-none">
+        <div class="container px-0">
           <div class="row no-gutters">
             <div class="col-xl-2 col-lg-2 col-md-4 px-0">
               <p class="big font-weight-medium text-primary text-uppercase">popular categories:</p>
             </div>
             <div class="col-xl-10 col-lg-8 col-md-7 mb-1">
               <p class="text-gray">
-                <a href="/">Vegetable Oils,</a>
-                <a href="/">Wheat,</a>
-                <a href="/">Ghee,</a>
+                <a href="/">Baby Care & </a> 
+                <a href="/">Toys</a>
+                {/* <a href="/">Ghee,</a>
                 <a href="/">Dairy Products,</a>
                 <a href="/">Health Drinks,</a>
                 <a href="/">Cereals,</a>
@@ -251,48 +251,92 @@ const TermandCondition = () => {
                 <a href="/">Dry Fruits,</a>
                 <a href="/">Frozen Food</a>
                 <a href="/">Baby Essentials,</a>
-                <a href="/">Organic Food.</a>
+                <a href="/">Organic Food.</a> */}
               </p>
             </div>
+            
             <div class="col-xl-2 col-lg-2 col-md-4">
-              <p class="big font-weight-medium text-primary text-uppercase">popular Brands:</p>
+              <p class="big font-weight-medium text-primary text-uppercase">Popular Brands :</p>
             </div>
             <div class="col-xl-10 col-lg-8 col-md-7 mb-1">
               <p class="text-gray">
-                <a href="/">Sunflower,</a>
-                <a href="/">Nestle,</a>
-                <a href="/">Amul,</a>
-                <a href="/">Verka,</a>
-                <a href="/">Aashirwaad, </a>
-                <a href="/">Dabur, </a>
-                <a href="/">Cadbury, </a>
-                <a href="/">Lays, </a>
-                <a href="/">Horlicks, </a> 
-                <a href="/">Himalaya,</a> 
-                <a href="/">Sunpure, </a>
-                <a href="/">Fortune, </a> 
-                <a href="/">Saffola, </a> 
-                <a href="/">Nandini, </a> 
-                <a href="/">Milkfood, </a> 
-                <a href="/">Kellogs. </a>
+                <a href="/">TOYVALA</a>
               </p>
             </div>
             <div class="col-xl-2 col-lg-2 col-md-4">
-              <p class="big font-weight-medium text-primary text-uppercase">cities we serve:</p>
+              <p class="big font-weight-medium text-primary text-uppercase">Cities We serve :</p>
             </div>
             <div class="col-xl-10 col-lg-8 col-md-7 mb-1">
               <p class="text-gray">
-                <a href="/">Delhi-NCR</a>
+                <a href="/"> PAN INDIA</a>
               </p>
             </div>
             <div class="col-xl-2 col-lg-2 col-md-4">
-              <p class="big font-weight-medium text-primary text-uppercase">PAYMENT OPTONS:</p>
+              <p class="big font-weight-medium text-primary text-uppercase">Payment Options:</p>
             </div>
             <div class="col-xl-9 col-lg-8 col-md-7 mb-1">
               <p class="text-gray">
-               <img src="assets/images/cms/payment.png" alt="payment"/>
+               <img height="30px" src="assets/images/paytm.png" alt="payment"/>
               </p>
             </div>
+          </div>
+        </div>
+      </section>
+      <section class="important-detail">
+        <div class="container-fluid pl-md-5">
+          <div class="row no-gutters pl-md-4">
+         <div className="col-lg-6 py-2">
+         <div className="row">
+               <div className="col-lg-6">
+                 <p class="big font-weight-medium text-primary text-uppercase">popular categories:</p>
+               </div>
+               <div className="col-lg-6">
+                  <p class="text-gray pl-3">
+                    <a href="/">Baby Care & </a> 
+                    <a href="/">Toys</a>              
+                  </p>
+               </div>
+            </div>
+         </div>
+         <div className="col-lg-6 py-2">
+           <div className="row">
+              <div className="col-lg-6">
+                 <p class="big font-weight-medium text-primary text-uppercase">Popular Brands :</p>
+              </div>
+               <div className="col-lg-6">
+                 <p class="text-gray pl-3">
+                  <a href="/">TOYVALA</a>
+                 </p>
+               </div>
+            </div>
+         </div>
+         <div className="col-lg-6 py-2">
+           <div className="row">
+              <div className="col-lg-6">
+              <p class="big font-weight-medium text-primary text-uppercase">Cities We serve :</p>
+              </div>
+               <div className="col-lg-6">
+                 <p class="text-gray pl-3">
+                 <a href="/"> PAN INDIA</a>
+                 </p>
+               </div>
+            </div>
+         </div>
+ 
+         <div className="col-lg-6 py-2">
+           <div className="row">
+              <div className="col-lg-6">
+              <p class="big font-weight-medium text-primary text-uppercase">Payment Options:</p>
+              </div>
+               <div className="col-lg-6">
+                 <p class="text-gray pl-3">
+                 <img height="30px" src="assets/images/paytm.png" alt="payment"/>
+                 </p>
+               </div>
+            </div>
+         </div>
+  
+         
           </div>
         </div>
       </section>

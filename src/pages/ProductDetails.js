@@ -48,8 +48,8 @@ const ProductDetails = () => {
       {PRODUCTBYSLUG !== null && AVAILABLEVARIANTS.length > 0 ? (
         <Layout>
           <div>
-            <div class="py-3 bg-white">
-              <div class="container-fluid px-md-5 mx-md-5">
+            <div class="pt-3 bg-white">
+              <div class="container-fluid px-md-5 mx-md-5 ">
                 <div class="row">
                   <nav aria-label="breadcrumb">
                     <ol class="breadcrumb pl-sm-0 main-heading custom-breadcrumb">

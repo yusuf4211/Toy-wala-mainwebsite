@@ -437,7 +437,7 @@ const loginSuccessMessage = () =>{
             </NavLink>
           </div>
           <div className="modal-body custom-modal-body pt-0">
-            <ul className="nav nav-pills mb-3 justify-content-center" id="pills-tab" role="tablist">
+            <ul className="nav nav-pills justify-content-center" id="pills-tab" role="tablist">
               <li className="nav-item">
                 <a onClick={()=>{
                 setError1("")
@@ -475,16 +475,16 @@ const loginSuccessMessage = () =>{
             </ul>
             <div className="tab-content" id="pills-tabContent">
               <div className="tab-pane fade show active text-gray" id="login" role="tabpanel" aria-labelledby="login-tab">
-                {/* <div className="social-icons text-socials d-flex justify-content-center align-items-center">
+                <div className="social-icons text-socials d-flex justify-content-center align-items-center">
                   <button className="btn d-flex align-items-center justify-content-center custom-social-icon facebook">
                     <img src="/assets/images/icons/facebook-icon.png" alt="" />
                   </button>
                   <button className="btn d-flex align-items-center justify-content-center custom-social-icon google">
                     <img src="/assets/images/icons/google-icon.png" alt="" />
                   </button>
-                </div> */}
+                </div>
                 {/*Social Login */}
-                {/* <div className="or text-center py-4">OR </div> */}
+                <div className="or text-center">OR </div>
                 <form onSubmit={handleSubmit}>
                   <div className="form-group col-11 mx-auto pt-4">
                     <div className="input-group ">
@@ -540,16 +540,16 @@ const loginSuccessMessage = () =>{
                 </form>
               </div>
               <div className="tab-pane fade" id="signup" role="tabpanel" aria-labelledby="signup-tab">
-                {/* <div className="social-icons text-socials d-flex justify-content-center align-items-center">
+                <div className="social-icons text-socials d-flex justify-content-center align-items-center">
                   <button className="btn d-flex align-items-center justify-content-center custom-social-icon facebook">
                     <img src="/assets/images/icons/facebook-icon.png" alt="" />
                   </button>
                   <button className="btn d-flex align-items-center justify-content-center custom-social-icon google">
                     <img src="/assets/images/icons/google-icon.png" alt="" />
                   </button>
-                </div> */}
+                </div>
                 {/*Social Login */}
-                {/* <div className="or text-center py-4">OR </div> */}
+                <div className="or text-center">OR </div>
                 <form onSubmit={handleSubmit1}>
                   <div className="form-group col-11 mx-auto pt-2">
                     <div className="input-group">
@@ -637,16 +637,16 @@ pattern="^([a-zA-Z0-9_\-\.]+)@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.)|(([a-zA-
                 </form>
               </div>
               <div className="tab-pane fade" id="login-with-otp" role="tabpanel" aria-labelledby="login-with-otp-tab">
-                {/* <div className="social-icons text-socials d-flex justify-content-center align-items-center">
+                <div className="social-icons text-socials d-flex justify-content-center align-items-center">
                   <button className="btn d-flex align-items-center justify-content-center custom-social-icon facebook">
                     <img src="/assets/images/icons/facebook-icon.png" alt="" />
                   </button>
                   <button className="btn d-flex align-items-center justify-content-center custom-social-icon google">
                     <img src="/assets/images/icons/google-icon.png" alt="" />
                   </button>
-                </div> */}
+                </div>
                 {/*Social Login */}
-                {/* <div className="text-light-gray text-center py-4">OR </div> */}
+                <div className="text-light-gray text-center">OR </div>
                 <form onSubmit={resendotp}>
                   <div className="form-group col-11 mx-auto pt-4">
                     <div className="input-group mb-4">

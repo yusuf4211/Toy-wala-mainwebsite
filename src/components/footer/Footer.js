@@ -5,9 +5,9 @@ import { Link } from "react-router-dom";
 const Footer = (props) => {
   return (
     <footer className="pt-0">
-      <section className="pb-0">
-        <div className="container-fluid px-5 pb-lg-5 pb-4">
-          <div className="row">
+      <section className="pb-0 px-md-3">
+        <div className="container-fluid px-5">
+          <div className="row px-md-5">
              <div className="col-lg-9">
                 <div className="row">
                 <div className="col-md-5 col-6 my-3 justify-content-md-cente d-flex">
@@ -91,7 +91,7 @@ const Footer = (props) => {
               </div>
             </div>
             <div className="col-md-3  col-6 my-3 d-flex justify-content-md-end">
-              <div className="nav flex-column col-max-xs-6">
+              <div className="nav flex-column">
                 <h6 className="mb-2">Follow Us</h6>
                 {/* <div className="social-icons bg-socials d-sm-flex d-block">
                   <div className="d-inline-block d-sm-flex">
@@ -173,8 +173,8 @@ const Footer = (props) => {
           {/*row*/}
         </div>
         <div className="copyright">
-          <div className="container-fluid px-md-5 border-top">
-            <div className="row py-md-4 py-3 align-items-center ">
+          <div className="border-top container-fluid d-flex justify-content-end px-md-5">
+            <div className="row py-md-4 py-3 align-items-center pr-md-5">
               <div className="px-3 py-1 col-sm-auto col-12 text-sm-left text-center">
                 © 2020 All rights reserved{" "}
               </div>

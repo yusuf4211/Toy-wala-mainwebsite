@@ -3290,10 +3290,10 @@ html {
 /*--------------------------------------------------------------
 #  custom-modal
 --------------------------------------------------------------*/
-.custom-modal {
+/* .custom-modal {
   overflow-x: hidden;
   overflow-y: scroll;
-}
+} */
 
 .custom-modal .close {
   opacity: 1;
@@ -3333,8 +3333,8 @@ html {
 
 .custom-modal-body .social-icons .btn {
   padding: 0;
-  width: 55px;
-  height: 55px;
+  width: 40px;
+  height: 40px;
   border: 1px solid #b9b9b9;
   border-radius: 50%;
   -ms-border-radius: 50%;

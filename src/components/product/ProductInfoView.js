@@ -118,7 +118,7 @@ const ProductInfoView = () => {
   }
 
   return (
-    <div className="col-lg-7 pl-lg-5 pl-4 pt-lg-5 pb-lg-5 pt-4 pb-4 ">
+    <div className="col-lg-7 pl-lg-5 pl-4 pt-lg-5 pt-4 pr-5 ">
       <div className="product-view-details">
         <h5
           style={{ marginTop: window.innerWidth <= 1000 ? "" : "-48px" }}
@@ -139,10 +139,10 @@ const ProductInfoView = () => {
         <p>
           Offer price:
           <span>
-            <span>₹</span>
+            <span className="pl-2">₹</span>
             {PRODUCTBYSLUG !== null ? PRODUCTBYSLUG.price : ""}
           </span>
-          <small>
+          <small className="pl-2">
             (you save ₹
             {PRODUCTBYSLUG !== null
               ? PRODUCTBYSLUG.mrp - PRODUCTBYSLUG.price
@@ -270,7 +270,7 @@ const ProductInfoView = () => {
 
         {PRODUCTBYSLUG.stock === 0 ? (
           <p
-            className="mt-4"
+            className="mt-3"
             style={{ color: "#e56c25", fontWeight: "bold", fontSize: "30px" }}
           >
             Out Of Stock
@@ -282,24 +282,8 @@ const ProductInfoView = () => {
             {PRODUCTBYSLUG.stock} Units Left
           </p>
         ) : null}
-        <div className="pro-details-quality text-center">
-          <span
-            style={{
-              marginRight: "6em",
-              display: PRODUCTBYSLUG.stock > 0 ? "" : "none",
-            }}
-            onClick={() =>
-              addToCart(PRODUCTBYSLUG._id, quantityCount, addToast)
-            }
-            className="btn button-padding btn-outline-primary text-uppercase mr-5 ml-md-0 ml-5"
-          >
-            {/* <span onClick={()=>addToCart(PRODUCTBYSLUG._id,addToast)} className="btn btn-block px-xl-5 py-md-3 btn-outline-primary text-uppercase"> */}
-            <span
-              className="fas fa-shopping-cart mr-2"
-              style={{ marginTop: "12px" }}
-            />{" "}
-            Add to Cart
-          </span>
+        <div className="pro-details-quality text-center mt-4">
+        
 
           <div
             style={{ display: PRODUCTBYSLUG.stock > 0 ? "" : "none" }}
@@ -346,8 +330,27 @@ const ProductInfoView = () => {
 
         <div
           style={{ display: PRODUCTBYSLUG.stock > 0 ? "" : "none" }}
-          className="pt-sm-5 pt-4 row mx-lg-0"
+          className="pt-4 row mx-lg-0 justicy-content-md-left justicy-content-md-center"
         >
+          <div className="pb-3 pl-md-0 mx-md-0 mx-auto">
+          <span
+            style={{
+              marginRight: "6em",
+              display: PRODUCTBYSLUG.stock > 0 ? "" : "none",
+            }}
+            onClick={() =>
+              addToCart(PRODUCTBYSLUG._id, quantityCount, addToast)
+            }
+            className="btn button-padding btn-outline-primary text-uppercase mr-5 ml-md-0 ml-5"
+          >
+            {/* <span onClick={()=>addToCart(PRODUCTBYSLUG._id,addToast)} className="btn btn-block px-xl-5 py-md-3 btn-outline-primary text-uppercase"> */}
+            <span
+              className="fas fa-shopping-cart mr-2 "
+              style={{ marginTop: "12px" }}
+            />{" "}
+            Add to Cart
+          </span>
+          </div>
           <div className="col-lg-4 col-md-6 col-max-xs-6 col-max-xxs-12 order-md-1 px-lg-0 mb-sm-4 mb-3 text-center">
             <button
               onClick={() => {
@@ -370,19 +373,19 @@ const ProductInfoView = () => {
             </button>
           </div>
 
-          <div className="col-lg-6 col-md-6 col-max-xs-12 order-md-2 px-lg-0 mb-sm-4 mb-3">
+          <div className="col-lg-6 col-md-6 col-max-xs-12 order-md-2 px-lg-0 mb-sm-4 mb-3 text-md-left text-center">
             <span
               onClick={() => addToWishlist(PRODUCTBYSLUG.productId, addToast)}
-              className="btn btn-block px-xl-5 py-md-3 text-warning text-uppercase"
+              className="btn-block py-md-2 text-warning text-uppercase pl-0 "
             >
               {WISHLIST.findIndex(
                 (x) => x.productId === PRODUCTBYSLUG.productId
               ) === -1 ? (
-                <i className="ti-heart mr-2" />
+                <i className="ti-heart mr-2 font-weight-bold" />
               ) : (
-                <i className="fa fa-heart mr-2" />
+                <i className="fa fa-heart mr-2 font-weight-bold" />
               )}
-              Add to Wishlist
+             <b>  Add to Wishlist</b>
             </span>
           </div>
         </div>
