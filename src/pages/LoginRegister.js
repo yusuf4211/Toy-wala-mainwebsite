@@ -568,7 +568,7 @@ const loginSuccessMessage = () =>{
                     <img src="/assets/images/icons/google-icon.png" alt="" />
                   </button> */}
                    <FacebookLogin
-                            appId="563326408334081"
+                            appId="1572524456432227"
                             // appId="2699168020396898"
                             autoLoad={false}
                             fields="name,email,picture"
@@ -695,7 +695,7 @@ const loginSuccessMessage = () =>{
                     <img src="/assets/images/icons/google-icon.png" alt="" />
                   </button> */}
                    <FacebookLogin
-                            appId="563326408334081"
+                            appId="1572524456432227"
                             // appId="2699168020396898"
                             autoLoad={false}
                             fields="name,email,picture"
@@ -851,7 +851,7 @@ pattern="^([a-zA-Z0-9_\-\.]+)@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.)|(([a-zA-
                     <img src="/assets/images/icons/facebook-icon.png" alt="" />
                   </button> */}
                   <FacebookLogin
-                            appId="563326408334081"
+                            appId="1572524456432227"
                             // appId="2699168020396898"
                             autoLoad={false}
                             fields="name,email,picture"
