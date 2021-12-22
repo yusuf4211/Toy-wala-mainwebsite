@@ -58,7 +58,7 @@ const Footer = (props) => {
                   FAQs
                 </Link>
                 <Link
-                  to="/contact-us"
+                  to="/contact-form"
                   className="nav-link pl-0 py-1 footer-link"
                 >
                   Contact Us
