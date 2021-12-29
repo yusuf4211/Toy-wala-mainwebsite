@@ -447,10 +447,10 @@ const ChangeMobileNumber = () => {
                     {/* <span className="text-warning ti-close" /> */}
                   </button>
                 </NavLink>
-                {/* <button className="border-0 bg-none h5 text-warning" data-target="#login-signup-modal" data-toggle="modal" aria-expanded="false" aria-controls="login-signup-modal-title" data-dismiss="modal" aria-label="Close">
+                <button className="border-0 bg-none h5 text-warning" data-target="#login-signup-modal" data-toggle="modal" aria-expanded="false" aria-controls="login-signup-modal-title" data-dismiss="modal" aria-label="Close">
                     <span className="text-warning ti-close" />
 
-                    </button> */}
+                    </button>
               </div>
               <div className="text-center col">
                 <p className="font-weigt-normal">Verify OTP</p>

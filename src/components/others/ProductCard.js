@@ -41,7 +41,7 @@ const ProductCard = () => {
       {PRODUCTLIST && PRODUCTLIST.length > 0 ? (
         PRODUCTLIST.map((value, index) => {
           return (
-            <div className="col-xxl-3 col-lg-4 col-md-6 col-sm-6 py-3">
+            <div className="col-xxl-3 col-lg-3 col-md-6 col-sm-6 py-3">
               <div
                 className="product product-item h-100 d-flex flex-column justify-content-between"
                 style={{ cursor: "pointer" }}
