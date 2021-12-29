@@ -27,7 +27,6 @@ const ContactForm = () => {
     <h3 style=>Name: ${name}</h3><br/>
     <h3 style=>Email: ${email}</h3><br/>
     <h3 style=>Mobile Number: ${mobile}</h3><br/>
-    <h3 style=>Reason: ${localStorage.getItem("contactTitle")}</h3><br/>
     <h3 style=>Enquiry For: ${enquiry}</h3><br/>
 
     <h4 style=>Cheers!</h4>
@@ -67,7 +66,7 @@ const ContactForm = () => {
           <div class="row">
             <nav aria-label="breadcrumb">
               <ol class="breadcrumb pl-sm-0 main-heading custom-breadcrumb">
-                <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+                <li class="breadcrumb-item"><a href="/">Home</a></li>
                 <li class="breadcrumb-item active" aria-current="page">Contact Us</li>
               </ol>
             </nav>
@@ -113,7 +112,7 @@ const ContactForm = () => {
           <div class="row">
             <div class="col-auto">
            
-              <h5>{localStorage.getItem("contactTitle")}</h5>
+              {/* <h5>{localStorage.getItem("contactTitle")}</h5> */}
               <p class="font-weight-bold my-2">Please fill these field to submit your request.</p>
             </div>
             <div class="col-auto ml-auto">

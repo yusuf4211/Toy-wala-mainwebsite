@@ -3,6 +3,8 @@ import { useDispatch } from 'react-redux';
 import '../style/css/plugins.css'
 import { NavLink } from "react-router-dom";
 import { useToasts } from 'react-toast-notifications';
+import FacebookLogin from "react-facebook-login/dist/facebook-login-render-props";
+import GoogleLogin from "react-google-login";
 
 import '../style/css/custom.css'
 import '../style/css/modal.scss'
@@ -39,6 +41,47 @@ const LoginRegister = () => {
   const passwordShow1 = () => {
     setPasswordHide1(false);
   }
+  const responseFacebook = (facebook_response) => {
+    console.log("facebook res", facebook_response);
+    if (!facebook_response.error) {
+      async function fetchdata() {
+        let request_body = {
+          // "provider": "facebook",
+          access_token: facebook_response.accessToken,
+        };
+        axios
+          .post("/social/auth/facebook", request_body)
+          .then(async (response) => {
+            let res = JSON.parse(response.data);
+            console.log("RES--facebook auth", res);
+            if (res.success === true) {
+              // localStorage.setItem("user", JSON.stringify(res));
+              localStorage.setItem("accesstoken", res.sessionId)
+
+              localStorage.setItem("userData", JSON.stringify(res.data.profile))
+              // setLoginPopup(true);
+              handleClick()
+    
+              dispatch(loginSuccess(true));
+              dispatch(authenticated(true));
+              addToast("Login Successful", { appearance: "success", autoDismiss: true });
+            }
+          })
+          .then(() => {
+            // document
+            //   .getElementById("submitBtn")
+            //   .setAttribute("data-bs-dismiss", "offcanvas");
+            // console.log("yahacodepohocha", cartList, cartListObj);
+          })
+
+          .catch((error) => {
+            console.log(error);
+          });
+      }
+      fetchdata();
+    }
+  };
+
   const passwordShowHide1 = () => {
     setPasswordHide1(true);
   }
@@ -52,6 +95,48 @@ const LoginRegister = () => {
     loginId: '',
     loginPassword: ''
   });
+  const responseGoogle = (google_response) => {
+    console.log("GOOGLE sign in RESPONSE", google_response);
+    if (!google_response.error) {
+      async function fetchdata() {
+        let request_body = {
+          // provider: "google-oauth2",
+          access_token: google_response.accessToken,
+        };
+        // dispatch(loginUser(request_body))
+        // dispatch(login(request_body));
+        // axiosInstance.post("https://backend.kaiindiaonline.com/social/auth/google",request_body)
+        axios
+          .post("/social/auth/google", request_body)
+          .then(async (response) => {
+            let res = JSON.parse(response.data);
+            console.log("RES--google auth", res);
+            if (res.success === true) {
+              localStorage.setItem("accesstoken", res.sessionId)
+          localStorage.setItem("userData", JSON.stringify(res.data.profile))
+          // setLoginPopup(true);
+          handleClick()
+
+          dispatch(loginSuccess(true));
+          dispatch(authenticated(true));
+          addToast("Login Successful", { appearance: "success", autoDismiss: true });
+
+            }
+          })
+          .then(() => {
+            // document
+            //   .getElementById("submitBtn")
+            //   .setAttribute("data-bs-dismiss", "offcanvas");
+            // console.log("yahacodepohocha", cartList, cartListObj);
+          })
+
+          .catch((error) => {
+            console.log(error);
+          });
+      }
+      fetchdata();
+    }
+  };
   const handleChange = (name) => (event) => {
     setSignin({ ...signin, error: false, [name]: event.target.value });
   };
@@ -476,12 +561,74 @@ const loginSuccessMessage = () =>{
             <div className="tab-content" id="pills-tabContent">
               <div className="tab-pane fade show active text-gray" id="login" role="tabpanel" aria-labelledby="login-tab">
                 <div className="social-icons text-socials d-flex justify-content-center align-items-center">
-                  <button className="btn d-flex align-items-center justify-content-center custom-social-icon facebook">
+                  {/* <button className="btn d-flex align-items-center justify-content-center custom-social-icon facebook">
                     <img src="/assets/images/icons/facebook-icon.png" alt="" />
                   </button>
                   <button className="btn d-flex align-items-center justify-content-center custom-social-icon google">
                     <img src="/assets/images/icons/google-icon.png" alt="" />
-                  </button>
+                  </button> */}
+                   <FacebookLogin
+                            appId="1572524456432227"
+                            // appId="2699168020396898"
+                            autoLoad={false}
+                            fields="name,email,picture"
+                            // onClick={componentClicked}
+                            callback={responseFacebook}
+                            render={(renderProps) => (
+                              // <button onClick={renderProps.onClick}>This is my custom FB button</button>
+                              // <button
+                              //   data-bs-dismiss="offcanvas"
+                              //   data-bs-target="#account"
+                              //   onClick={renderProps.onClick}
+                              //   className="btn btn-primary d-flex justify-content-center align-items-center text-white"
+                              // >
+                              //   <span className="d-flex text-lowercase justify-content-center align-items-center">
+                              //     f
+                              //   </span>
+                              //   <img src="/assets/images/icons/facebook-icon.png" alt="" />
+                              //   {" "}
+                              //   Sign up with Facebook
+                              // </button>
+                             <button
+                                data-bs-dismiss="offcanvas"
+                               data-bs-target="#account"
+                               onClick={renderProps.onClick} 
+                             className="btn d-flex align-items-center justify-content-center custom-social-icon facebook">
+                    <img src="/assets/images/icons/facebook-icon.png" alt="" />
+                  </button> 
+                            )}
+                          />
+                           <GoogleLogin
+                            clientId="1066239017597-gipag2kii7e0fvtm7r5hssr79bvm600o.apps.googleusercontent.com"
+                            onSuccess={responseGoogle}
+                            onFailure={responseGoogle}
+                            cookiePolicy={"single_host_origin"}
+                            // buttonText="Login"
+                            render={(renderProps) => (
+                              // <button
+                              //   data-bs-dismiss="offcanvas"
+                              //   data-bs-target="#account"
+                              //   id="googleButton1"
+                              //   onClick={renderProps.onClick}
+                              //   disabled={renderProps.disabled}
+                              //   className="btn btn-info d-flex justify-content-center align-items-center text-white"
+                              // >
+                              //   <span className="d-flex justify-content-center align-items-center">
+                              //     <i className="bi bi-google"></i>
+                              //   </span>{" "}
+                              //   Sign up with Google
+                              // </button>
+                              <button 
+                                 data-bs-dismiss="offcanvas"
+                                data-bs-target="#account"
+                                id="googleButton1"
+                                onClick={renderProps.onClick}
+                                disabled={renderProps.disabled}
+                              className="btn d-flex align-items-center justify-content-center custom-social-icon google">
+                              <img src="/assets/images/icons/google-icon.png" alt="" />
+                            </button>
+                            )}
+                          />
                 </div>
                 {/*Social Login */}
                 <div className="or text-center">OR </div>
@@ -541,12 +688,74 @@ const loginSuccessMessage = () =>{
               </div>
               <div className="tab-pane fade" id="signup" role="tabpanel" aria-labelledby="signup-tab">
                 <div className="social-icons text-socials d-flex justify-content-center align-items-center">
-                  <button className="btn d-flex align-items-center justify-content-center custom-social-icon facebook">
+                  {/* <button className="btn d-flex align-items-center justify-content-center custom-social-icon facebook">
                     <img src="/assets/images/icons/facebook-icon.png" alt="" />
                   </button>
                   <button className="btn d-flex align-items-center justify-content-center custom-social-icon google">
                     <img src="/assets/images/icons/google-icon.png" alt="" />
-                  </button>
+                  </button> */}
+                   <FacebookLogin
+                            appId="1572524456432227"
+                            // appId="2699168020396898"
+                            autoLoad={false}
+                            fields="name,email,picture"
+                            // onClick={componentClicked}
+                            callback={responseFacebook}
+                            render={(renderProps) => (
+                              // <button onClick={renderProps.onClick}>This is my custom FB button</button>
+                              // <button
+                              //   data-bs-dismiss="offcanvas"
+                              //   data-bs-target="#account"
+                              //   onClick={renderProps.onClick}
+                              //   className="btn btn-primary d-flex justify-content-center align-items-center text-white"
+                              // >
+                              //   <span className="d-flex text-lowercase justify-content-center align-items-center">
+                              //     f
+                              //   </span>
+                              //   <img src="/assets/images/icons/facebook-icon.png" alt="" />
+                              //   {" "}
+                              //   Sign up with Facebook
+                              // </button>
+                             <button
+                                data-bs-dismiss="offcanvas"
+                               data-bs-target="#account"
+                               onClick={renderProps.onClick} 
+                             className="btn d-flex align-items-center justify-content-center custom-social-icon facebook">
+                    <img src="/assets/images/icons/facebook-icon.png" alt="" />
+                  </button> 
+                            )}
+                          />
+                           <GoogleLogin
+                            clientId="1066239017597-gipag2kii7e0fvtm7r5hssr79bvm600o.apps.googleusercontent.com"
+                            onSuccess={responseGoogle}
+                            onFailure={responseGoogle}
+                            cookiePolicy={"single_host_origin"}
+                            // buttonText="Login"
+                            render={(renderProps) => (
+                              // <button
+                              //   data-bs-dismiss="offcanvas"
+                              //   data-bs-target="#account"
+                              //   id="googleButton1"
+                              //   onClick={renderProps.onClick}
+                              //   disabled={renderProps.disabled}
+                              //   className="btn btn-info d-flex justify-content-center align-items-center text-white"
+                              // >
+                              //   <span className="d-flex justify-content-center align-items-center">
+                              //     <i className="bi bi-google"></i>
+                              //   </span>{" "}
+                              //   Sign up with Google
+                              // </button>
+                              <button 
+                                 data-bs-dismiss="offcanvas"
+                                data-bs-target="#account"
+                                id="googleButton1"
+                                onClick={renderProps.onClick}
+                                disabled={renderProps.disabled}
+                              className="btn d-flex align-items-center justify-content-center custom-social-icon google">
+                              <img src="/assets/images/icons/google-icon.png" alt="" />
+                            </button>
+                            )}
+                          />
                 </div>
                 {/*Social Login */}
                 <div className="or text-center">OR </div>
@@ -643,12 +852,72 @@ pattern="^([a-zA-Z0-9_\-\.]+)@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.)|(([a-zA-
               </div>
               <div className="tab-pane fade" id="login-with-otp" role="tabpanel" aria-labelledby="login-with-otp-tab">
                 <div className="social-icons text-socials d-flex justify-content-center align-items-center">
-                  <button className="btn d-flex align-items-center justify-content-center custom-social-icon facebook">
+                  {/* <button className="btn d-flex align-items-center justify-content-center custom-social-icon facebook">
                     <img src="/assets/images/icons/facebook-icon.png" alt="" />
-                  </button>
-                  <button className="btn d-flex align-items-center justify-content-center custom-social-icon google">
-                    <img src="/assets/images/icons/google-icon.png" alt="" />
-                  </button>
+                  </button> */}
+                  <FacebookLogin
+                            appId="1572524456432227"
+                            // appId="2699168020396898"
+                            autoLoad={false}
+                            fields="name,email,picture"
+                            // onClick={componentClicked}
+                            callback={responseFacebook}
+                            render={(renderProps) => (
+                              // <button onClick={renderProps.onClick}>This is my custom FB button</button>
+                              // <button
+                              //   data-bs-dismiss="offcanvas"
+                              //   data-bs-target="#account"
+                              //   onClick={renderProps.onClick}
+                              //   className="btn btn-primary d-flex justify-content-center align-items-center text-white"
+                              // >
+                              //   <span className="d-flex text-lowercase justify-content-center align-items-center">
+                              //     f
+                              //   </span>
+                              //   <img src="/assets/images/icons/facebook-icon.png" alt="" />
+                              //   {" "}
+                              //   Sign up with Facebook
+                              // </button>
+                             <button
+                                data-bs-dismiss="offcanvas"
+                               data-bs-target="#account"
+                               onClick={renderProps.onClick} 
+                             className="btn d-flex align-items-center justify-content-center custom-social-icon facebook">
+                    <img src="/assets/images/icons/facebook-icon.png" alt="" />
+                  </button> 
+                            )}
+                          />
+                           <GoogleLogin
+                            clientId="1066239017597-gipag2kii7e0fvtm7r5hssr79bvm600o.apps.googleusercontent.com"
+                            onSuccess={responseGoogle}
+                            onFailure={responseGoogle}
+                            cookiePolicy={"single_host_origin"}
+                            // buttonText="Login"
+                            render={(renderProps) => (
+                              // <button
+                              //   data-bs-dismiss="offcanvas"
+                              //   data-bs-target="#account"
+                              //   id="googleButton1"
+                              //   onClick={renderProps.onClick}
+                              //   disabled={renderProps.disabled}
+                              //   className="btn btn-info d-flex justify-content-center align-items-center text-white"
+                              // >
+                              //   <span className="d-flex justify-content-center align-items-center">
+                              //     <i className="bi bi-google"></i>
+                              //   </span>{" "}
+                              //   Sign up with Google
+                              // </button>
+                              <button 
+                                 data-bs-dismiss="offcanvas"
+                                data-bs-target="#account"
+                                id="googleButton1"
+                                onClick={renderProps.onClick}
+                                disabled={renderProps.disabled}
+                              className="btn d-flex align-items-center justify-content-center custom-social-icon google">
+                              <img src="/assets/images/icons/google-icon.png" alt="" />
+                            </button>
+                            )}
+                          />
+                 
                 </div>
                 {/*Social Login */}
                 <div className="text-light-gray text-center">OR </div>
