@@ -760,7 +760,8 @@ const loginSuccessMessage = () =>{
                 {/*Social Login */}
                 <div className="or text-center">OR </div>
                 <form onSubmit={handleSubmit1}>
-                  <div className="form-group col-11 mx-auto pt-2">
+                  <div className="row px-3">
+                  <div className="form-group col-6 mx-auto pt-2">
                     <div className="input-group">
                       <div className="input-group-prepend">
                         <div className="input-group-text">
@@ -770,7 +771,7 @@ const loginSuccessMessage = () =>{
                       <input value={firstName} required={true} onChange={handleChange1('firstName')} type="text" className="form-control" placeholder="First Name" />
                     </div>
                   </div>
-                  <div className="form-group col-11 mx-auto pt-2">
+                  <div className="form-group col-6 mx-auto pt-2">
                     <div className="input-group">
                       <div className="input-group-prepend">
                         <div className="input-group-text">
@@ -780,7 +781,9 @@ const loginSuccessMessage = () =>{
                       <input value={lastName} required={true} onChange={handleChange1('lastName')} type="text" className="form-control" placeholder="Last Name" />
                     </div>
                   </div>
-                  <div className="form-group col-11 mx-auto pt-2">
+                  </div>
+                 <div className="row px-3">
+                 <div className="form-group col-6 mx-auto pt-2">
                     <div className="input-group">
                       <div className="input-group-prepend">
                         <div className="input-group-text">
@@ -790,7 +793,18 @@ const loginSuccessMessage = () =>{
                       <input  name="phoneNumber" id="phoneNumber" title="Please use a 10 digit telephone number with no dashes or dots" pattern="[0-9]{10}"  maxLength={10} minLength={10} value={mobile} required={true} onChange={handleChange1('mobile')} type="tel" className="form-control" placeholder="Mobile Number" />
                     </div>
                   </div>
-                  <div className="form-group col-11 mx-auto pt-2">
+                  <div className="form-group col-6 mx-auto pt-2">
+                    <div className="input-group">
+                      <div className="input-group-prepend">
+                        <div className="input-group-text">
+                          <i className="fas fa-user" />
+                        </div>
+                      </div>
+                      <input value={userName} required={true} onChange={handleChange1('userName')} type="text" className="form-control" placeholder="Username" />
+                    </div>
+                  </div>
+                 </div>
+                  <div className="form-group col-12 mx-auto pt-2">
                     <div className="input-group">
                       <div className="input-group-prepend">
                         <div className="input-group-text">
@@ -801,17 +815,8 @@ const loginSuccessMessage = () =>{
 pattern="^([a-zA-Z0-9_\-\.]+)@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.)|(([a-zA-Z0-9\-]+\.)+))([a-zA-Z]{2,4}|[0-9]{1,3})(\]?)$" title="Please Enter Valid Email" onChange={handleChange1('userEmail')}  className="form-control" placeholder="Email ID" />
                     </div>
                   </div>
-                  <div className="form-group col-11 mx-auto pt-2">
-                    <div className="input-group">
-                      <div className="input-group-prepend">
-                        <div className="input-group-text">
-                          <i className="fas fa-user" />
-                        </div>
-                      </div>
-                      <input value={userName} required={true} onChange={handleChange1('userName')} type="text" className="form-control" placeholder="Username" />
-                    </div>
-                  </div>
-                  <div className="form-group col-11 mx-auto pt-2 input-group-password">
+           
+                  <div className="form-group col-12 mx-auto pt-2 input-group-password">
                     <div className="input-group">
                       <div className="input-group-prepend">
                         <div className="input-group-text">
@@ -824,7 +829,7 @@ pattern="^([a-zA-Z0-9_\-\.]+)@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.)|(([a-zA-
                       </div>
                     </div>
                   </div>
-                  <div className="form-group col-11 mx-auto pt-2 input-group-password">
+                  <div className="form-group col-12 mx-auto pt-2 input-group-password">
                     <div className="input-group">
                       <div className="input-group-prepend">
                         <div className="input-group-text">

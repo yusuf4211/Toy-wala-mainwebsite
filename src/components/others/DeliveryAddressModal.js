@@ -191,7 +191,7 @@ const DeliveryAddressModal = () => {
       <div className="modal fade custom-modal" id="add-delivery-address-modal"  data-keyboard="false" data-backdrop="static" tabIndex={-1} role="dialog" aria-labelledby="add-delivery-address-modal-title" aria-hidden="true">
       <div className="modal-dialog modal-dialog-centered" role="document">
         <div className="modal-content custom-modal-content">
-          <div className="modal-header border-bottom-0">
+          <div className="modal-header border-bottom-0 mb-0 pb-0">
             <button onClick={()=>{
               setstateerror("")
               setcityerror("")
@@ -214,7 +214,7 @@ const DeliveryAddressModal = () => {
             </button>
           </div>
           <div className="modal-body custom-modal-body pt-0">
-            <div className="text-center pb-4 pt-2">
+            <div className="text-center pb-2">
               <h5>Add Address</h5>
             </div>
             <form onSubmit={handleSubmit} className>
@@ -222,7 +222,7 @@ const DeliveryAddressModal = () => {
                 <div className="row px-3">
                   <div className="col-md-6">
                     <div className="form-group pt-3 mx-auto">
-                      <div className="input-group mb-4">
+                      <div className="input-group">
                         <input
                         minlength="3"
                         title="Please Enter Valid First Name. " pattern="^[A-Za-z-]+$" oninvalid="setCustomValidity('Please Enter Valid First Name. ')"  type="text"
@@ -233,7 +233,7 @@ const DeliveryAddressModal = () => {
                   </div>
                   <div className="col-md-6">
                     <div className="form-group pt-3 mx-auto">
-                      <div className="input-group mb-4">
+                      <div className="input-group">
                         <input
                         minlength="3"
 
@@ -246,7 +246,7 @@ title="Please Enter Valid Last Name. " pattern="^[A-Za-z-]+$" oninvalid="setCust
                   </div>
                   <div className="col-12">
                     <div className="form-group pt-3 mx-auto">
-                      <div className="input-group mb-4">
+                      <div className="input-group">
                         <input 
                     title="Please Enter Valid Area. " pattern="^[a-zA-Z0-9\s,'-]*$" oninvalid="setCustomValidity('Please Enter Valid Area. ')"  type="text"   
                         value={address.area} onChange={handleChange4("area")} required={true}  className="form-control" placeholder="Flat / House No. / Office No." />
@@ -255,7 +255,7 @@ title="Please Enter Valid Last Name. " pattern="^[A-Za-z-]+$" oninvalid="setCust
                   </div>
                   <div className="col-12">
                     <div className="form-group pt-3 mx-auto">
-                      <div className="input-group mb-4">
+                      <div className="input-group">
                         <input
                             title="Please Enter Valid Landmark. " pattern="^[a-zA-Z0-9\s,'-]*$" oninvalid="setCustomValidity('Please Enter Valid Landmark. ')"  type="text" 
                         value={address.landmark}  onChange={handleChange4("landmark")} required={true}  className="form-control" placeholder="Landmark" />
@@ -293,7 +293,7 @@ title="Please Enter Valid Last Name. " pattern="^[A-Za-z-]+$" oninvalid="setCust
                   </div>
                   <div className="col-md-6">
                     <div className="form-group pt-3 mx-auto">
-                      <div className="input-group mb-4">
+                      <div className="input-group">
                         <input  onChange={handleChange4("pincode")}
                          required={true} 
                          value={address.pincode}

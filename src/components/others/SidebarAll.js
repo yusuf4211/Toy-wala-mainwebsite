@@ -190,7 +190,7 @@ const SidebarAll = () => {
 
             <div style={{ width: '100%', position: 'relative', margin: '0' }} className='row mt-10 pt-4'>
           {/* <h5 style={{ display: 'block', width: '100%', marginBottom: '14px', fontSize: '16px', fontWeight: '500', color: '#333', marginTop: "20px" }}>Price Filter</h5> */}
-          <div className='col-md-3' style={{ padding: '0', marginRight: '10px' }}>
+          <div className=' px-0'>
             <input
               type='number'
               className='price_filter px-2 py-1'
@@ -210,7 +210,7 @@ const SidebarAll = () => {
               required
             />
           </div>
-          <div className='col-md-3' style={{ padding: '0', marginRight: '10px' }}>
+          <div className='px-0'>
             <input
               type='number'
               className='price_filter px-2 py-1'
@@ -316,7 +316,7 @@ const SidebarAll = () => {
               required
             />
           </div>
-          <div style={{marginLeft:"12px"}} className="col-md-2 align-self-center">
+          <div className="col align-self-center">
 <img onClick={()=>{
               const queryParams = new URLSearchParams(window.location.search)
                queryParams.set('page',1)

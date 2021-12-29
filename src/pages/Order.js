@@ -525,7 +525,7 @@ const Order = () => {
                             <i className="ti-plus" />
                           </span>
                           <span className="ml-3 text-warning">
-                            Add New Address
+                            Add New Address 
                           </span>
                         </button>
                       ) : null}
