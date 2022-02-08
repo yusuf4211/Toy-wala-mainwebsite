@@ -98,24 +98,32 @@ const Order = () => {
     addressId: "",
     firstName: "",
     lastName: "",
+    mobile: "",
     area: "",
     landmark: "",
     city: " ",
     state: "",
+    stateCode: "",
+    stateName: "",
+    stateWithCode: "",
     pincode: "",
     country: "",
     type: "",
     orderAddressType: "shipping",
   });
+  // console.log("====>",address)
   const [address1, setAddress1] = useState({
     addressId: "",
-
     firstName: "",
     lastName: "",
+    mobile: "",
     area: "",
     landmark: "",
     city: " ",
     state: "",
+    stateCode: "",
+    stateName: "",
+    stateWithCode: "",
     pincode: "",
     country: "",
     type: "",
@@ -127,11 +135,15 @@ const Order = () => {
 
       firstName: p.firstName,
       lastName: p.lastName,
+      mobile: p.mobile,
       landmark: p.landmark,
       type: p.type,
       country: p.country,
       pincode: p.pincode,
       state: p.state,
+      stateCode: p.stateCode,
+      stateName: p.stateName,
+      stateWithCode: p.stateWithCode,
       city: p.city,
       area: p.area,
       orderAddressType: "billing",
@@ -140,13 +152,18 @@ const Order = () => {
   const handleToggle = (p) => {
     setAddress({
       addressId: p.addressId,
+
       firstName: p.firstName,
       lastName: p.lastName,
+      mobile: p.mobile,
       landmark: p.landmark,
       type: p.type,
       country: p.country,
       pincode: p.pincode,
       state: p.state,
+      stateCode: p.stateCode,
+      stateName: p.stateName,
+      stateWithCode: p.stateWithCode,
       city: p.city,
       area: p.area,
       orderAddressType: "shipping",
@@ -230,6 +247,8 @@ const Order = () => {
         console.log("-----always executes");
       });
   };
+
+  
   const orderNow = (event) => {
     event.preventDefault();
     if (address.firstName.length === 0) {
@@ -252,6 +271,8 @@ const Order = () => {
       voucherCode: discount,
       paymentType: "cod",
     };
+
+    console.log("===>obj",obj)
 
     if (paymentmode === "paytm") {
       makePayment();
@@ -292,11 +313,15 @@ const Order = () => {
         addressId: LOADADDRESS[LOADADDRESS.length - 1].addressId,
         firstName: LOADADDRESS[LOADADDRESS.length - 1].firstName,
         lastName: LOADADDRESS[LOADADDRESS.length - 1].lastName,
+        mobile: LOADADDRESS[LOADADDRESS.length - 1].mobile,
         landmark: LOADADDRESS[LOADADDRESS.length - 1].landmark,
         type: LOADADDRESS[LOADADDRESS.length - 1].type,
         country: LOADADDRESS[LOADADDRESS.length - 1].country,
         pincode: LOADADDRESS[LOADADDRESS.length - 1].pincode,
         state: LOADADDRESS[LOADADDRESS.length - 1].state,
+        stateCode: LOADADDRESS[LOADADDRESS.length - 1].stateCode,
+        stateName: LOADADDRESS[LOADADDRESS.length - 1].stateName,
+        stateWithCode: LOADADDRESS[LOADADDRESS.length - 1].stateWithCode,
         city: LOADADDRESS[LOADADDRESS.length - 1].city,
         area: LOADADDRESS[LOADADDRESS.length - 1].area,
         orderAddressType: "shipping",
@@ -306,17 +331,22 @@ const Order = () => {
 
         firstName: LOADADDRESS[LOADADDRESS.length - 1].firstName,
         lastName: LOADADDRESS[LOADADDRESS.length - 1].lastName,
+        mobile: LOADADDRESS[LOADADDRESS.length - 1].mobile,
         landmark: LOADADDRESS[LOADADDRESS.length - 1].landmark,
         type: LOADADDRESS[LOADADDRESS.length - 1].type,
         country: LOADADDRESS[LOADADDRESS.length - 1].country,
         pincode: LOADADDRESS[LOADADDRESS.length - 1].pincode,
         state: LOADADDRESS[LOADADDRESS.length - 1].state,
+        stateCode: LOADADDRESS[LOADADDRESS.length - 1].stateCode,
+        stateName: LOADADDRESS[LOADADDRESS.length - 1].stateName,
+        stateWithCode: LOADADDRESS[LOADADDRESS.length - 1].stateWithCode,
         city: LOADADDRESS[LOADADDRESS.length - 1].city,
         area: LOADADDRESS[LOADADDRESS.length - 1].area,
         orderAddressType: "billing",
       });
     }
   }, [dispatch, LOADADDRESS]);
+  console.log("==============>")
   if (redirect === true) {
     return <Redirect to={process.env.PUBLIC_URL + `/arjoishopall?page=1`} />;
   }
@@ -485,26 +515,22 @@ const Order = () => {
                       </div>
                     </div>
 
-                    <div>
-                      
-                    </div>
+                    <div></div>
                   </div>
                   <div className="px-3 pt-3">
-                  <button
-                          className="btn btn-block bg-none px-0 pb-3 pt-0 d-flex"
-                          data-target="#add-delivery-address-modal"
-                          data-toggle="modal"
-                          data-dismiss="modal"
-                          aria-expanded="false"
-                          aria-controls="add-delivery-address-modal-title"
-                        >
-                          <span className="add-icon-btn d-flex align-items-center justify-content-center rounded-circle border border-warning">
-                            <i className="ti-plus" />
-                          </span>
-                          <span className="ml-3 text-warning">
-                            Add New Address
-                          </span>
-                        </button>
+                    <button
+                      className="btn btn-block bg-none px-0 pb-3 pt-0 d-flex"
+                      data-target="#add-delivery-address-modal"
+                      data-toggle="modal"
+                      data-dismiss="modal"
+                      aria-expanded="false"
+                      aria-controls="add-delivery-address-modal-title"
+                    >
+                      <span className="add-icon-btn d-flex align-items-center justify-content-center rounded-circle border border-warning">
+                        <i className="ti-plus" />
+                      </span>
+                      <span className="ml-3 text-warning">Add New Address</span>
+                    </button>
                   </div>
 
                   <div
@@ -525,7 +551,7 @@ const Order = () => {
                             <i className="ti-plus" />
                           </span>
                           <span className="ml-3 text-warning">
-                            Add New Address 
+                            Add New Address
                           </span>
                         </button>
                       ) : null}
@@ -541,7 +567,10 @@ const Order = () => {
                                         <input
                                           onChange={() => handleToggle(value)}
                                           // value={value}
-                                          style={{ marginTop: "0.3em", marginRight:"1em" }}
+                                          style={{
+                                            marginTop: "0.3em",
+                                            marginRight: "1em",
+                                          }}
                                           className="custom-radio-input"
                                           id={`redioId${index}`}
                                           checked={
@@ -557,7 +586,10 @@ const Order = () => {
                                           <i className="fas fa-home" />
                                         </div>
                                         {/* <label >alsdjk</label> */}
-                                        <label className="col-sm px-sm-3 px-0 font-weight-normal" for={`redioId${index}`}>
+                                        <label
+                                          className="col-sm px-sm-3 px-0 font-weight-normal"
+                                          for={`redioId${index}`}
+                                        >
                                           <span className="font-weight-medium">
                                             ({value.type})
                                           </span>
