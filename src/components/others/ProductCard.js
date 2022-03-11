@@ -48,20 +48,18 @@ const ProductCard = () => {
               >
                 <div className="d-flex justify-content-end">
                   <span
-                        onClick={() => {
-                          dispatch(productdetail(null));
-                          dispatch(similarproduct([]));
-                        }}
-                        className="badge badge-info"
-                      >
-                        -
-                        {Math.abs(
-                          parseInt(
-                            ((value.mrp - value.price) / value.mrp) * 100
-                          )
-                        )}
-                        %
-                      </span>
+                    onClick={() => {
+                      dispatch(productdetail(null));
+                      dispatch(similarproduct([]));
+                    }}
+                    className="badge badge-info"
+                  >
+                    -
+                    {Math.abs(
+                      parseInt(((value.mrp - value.price) / value.mrp) * 100)
+                    )}
+                    %
+                  </span>
                 </div>
                 {/* <Link to="/product-details" className="product-img"> */}
 
@@ -88,7 +86,11 @@ const ProductCard = () => {
                           : value.productCatalogue.imageUrls[0].url
                       }
                       alt=""
-                      style={{ height: "250px", width: "100%", objectFit: "contain", }}
+                      style={{
+                        height: "250px",
+                        width: "100%",
+                        objectFit: "contain",
+                      }}
                     />
                   </Link>
                 ) : (
@@ -127,9 +129,7 @@ const ProductCard = () => {
                           "/product-details/" +
                           value.slug,
                       }}
-                    >
-                      
-                    </Link>
+                    ></Link>
                   </div>
                 </div>
 
@@ -201,18 +201,26 @@ const ProductCard = () => {
                       }}
                       className="product-price"
                     >
-                      <span>
+                      <span
+                        className="font-weight-bold"
+                        style={{ fontSize: " 18px" }}
+                      >
                         <i className="fas fa-rupee-sign" /> {value.price}
                       </span>
-                      <span className="mx-2 cross pl-2">
-                        <span>₹</span>
+                      <span
+                        className="mx-2 cross pl-2"
+                        style={{ fontWeight: "light", color: "#aba9a9" }}
+                      >
+                        <span>M.R.P ₹</span>
                         {value.mrp}
                       </span>
                     </div>
                   </Link>
+                </div>
+                <div className="text-center pt-3">
                   {value.stock === 0 ? (
                     <div className="col px-0 py-1">
-                      <span className="btn btn-outline-primary btn-sm d-block px-0 rounded-pill on-cart-button">
+                      <span className="btn btn-outline-primary btn-sm d-block px-0 rounded-pill on-cart-button mx-auto">
                         Out Of Stock
                       </span>
                       {/* <button onClick={()=>addToCart(value._id,addToast)} className="btn btn-outline-primary rounded-pill btn-block">Add to Cart</button> */}
@@ -221,7 +229,7 @@ const ProductCard = () => {
                     <div className="col px-0 py-1">
                       <span
                         onClick={() => addToCart(value._id, addToast)}
-                        className="btn btn-outline-primary btn-sm d-block px-0 rounded-pill on-cart-button"
+                        className="btn btn-outline-primary btn-sm d-block px-0 rounded-pill on-cart-button mx-auto"
                       >
                         Add to Cart
                       </span>
