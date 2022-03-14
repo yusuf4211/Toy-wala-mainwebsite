@@ -5,73 +5,78 @@ import { Link } from "react-router-dom";
 const Footer = (props) => {
   return (
     <footer className="pt-0">
-      <section className="pb-0 px-md-3">
-        <div className="container-fluid px-5">
+      <section className="pb-0 ">
+        <div className="container-fluid ">
           <div className="row px-md-5">
-             <div className="col-lg-9">
-                <div className="row">
-                <div className="col-md-5 col-6 my-3 justify-content-md-cente d-flex">
-              <div className="nav flex-column">
-                <h6 className="mb-3">Information</h6>
-                <Link to="/about" className="nav-link pl-0 py-1 footer-link">
-                  About Us
-                </Link>
-                <Link
-                  to="/return-policy"
-                  className="nav-link pl-0 py-1 footer-link"
-                >
-                  Refund and Cancellation Policy
-                </Link>
-                <Link to="/privacy" className="nav-link pl-0 py-1 footer-link">
-                  Privacy Policy
-                </Link>
-                <Link
-                  to="/term-and-condition"
-                  className="nav-link pl-0 py-1 footer-link"
-                >
-                  Terms &amp; Conditions
-                </Link>
-              </div>
-            </div>
-            {/*col*/}
-            <div className="col-md-4 col-6 my-3  ">
-              <div className="nav flex-column">
-                <h6 className="mb-3">Useful Link</h6>
-                <Link to="/" className="nav-link pl-0 py-1 footer-link">
-                  Affiliate
-                </Link>
-                <Link to="/" className="nav-link pl-0 py-1 footer-link">
-                  Subscribe To Newsletter
-                </Link>
-                <Link
-                  to="/delivery-info"
-                  className="nav-link pl-0 py-1 footer-link"
-                >
-                  Delivery Information
-                </Link>
-              </div>
-            </div>
-            <div className="col-md-3 col-6 my-3 d-md-block d-none">
-              <div className="nav flex-column">
-                <h6 className="mb-3">Need Help?</h6>
-                <Link to="/faq" className="nav-link pl-0 py-1 footer-link">
-                  FAQs
-                </Link>
-                <Link
-                  to="/contact-form"
-                  className="nav-link pl-0 py-1 footer-link"
-                >
-                  Contact Us
-                </Link>
-                <Link to="/" className="nav-link pl-0 py-1 footer-link">
-                  Site Map
-                </Link>
-              </div>
-            </div>
-            {/*col*/}
-           
+            <div className="col-lg-9 px -0">
+              <div className="row">
+                <div className="col-md-4 col-6 my-3 justify-content-md-cente d-flex">
+                  <div className="nav flex-column">
+                    <h6 className="mb-3">Information</h6>
+                    <Link
+                      to="/about"
+                      className="nav-link pl-0 py-1 footer-link"
+                    >
+                      About Us
+                    </Link>
+                    <Link
+                      to="/return-policy"
+                      className="nav-link pl-0 py-1 footer-link"
+                    >
+                      Refund and Cancellation Policy
+                    </Link>
+                    <Link
+                      to="/privacy"
+                      className="nav-link pl-0 py-1 footer-link"
+                    >
+                      Privacy Policy
+                    </Link>
+                    <Link
+                      to="/term-and-condition"
+                      className="nav-link pl-0 py-1 footer-link"
+                    >
+                      Terms &amp; Conditions
+                    </Link>
+                  </div>
                 </div>
-             </div>
+                {/*col*/}
+                <div className="col-md-4 col-6 my-3 pl-md-5">
+                  <div className="nav flex-column pl-md-4">
+                    <h6 className="mb-3">Useful Link</h6>
+                    <Link to="/" className="nav-link pl-0 py-1 footer-link">
+                      Affiliate
+                    </Link>
+                    <Link to="/" className="nav-link pl-0 py-1 footer-link">
+                      Subscribe To Newsletter
+                    </Link>
+                    <Link
+                      to="/delivery-info"
+                      className="nav-link pl-0 py-1 footer-link"
+                    >
+                      Delivery Information
+                    </Link>
+                  </div>
+                </div>
+                <div className="col-md-4 pl-md-5 col-6 my-3 d-md-block d-none">
+                  <div className="nav flex-column pl-md-4">
+                    <h6 className="mb-3">Need Help?</h6>
+                    <Link to="/faq" className="nav-link pl-0 py-1 footer-link">
+                      FAQs
+                    </Link>
+                    <Link
+                      to="/contact-form"
+                      className="nav-link pl-0 py-1 footer-link"
+                    >
+                      Contact Us
+                    </Link>
+                    <Link to="/" className="nav-link pl-0 py-1 footer-link">
+                      Site Map
+                    </Link>
+                  </div>
+                </div>
+                {/*col*/}
+              </div>
+            </div>
             {/*col*/}
             <div className="col-md-3 col-6 my-3 d-md-none d-block">
               <div className="nav flex-column">
@@ -90,7 +95,7 @@ const Footer = (props) => {
                 </Link>
               </div>
             </div>
-            <div className="col-md-3  col-6 my-3 d-flex justify-content-md-end">
+            <div className="col-md-3  col-6 my-3 d-flex justify-content-md-end pr-0">
               <div className="nav flex-column">
                 <h6 className="mb-2">Follow Us</h6>
                 {/* <div className="social-icons bg-socials d-sm-flex d-block">
@@ -167,7 +172,7 @@ const Footer = (props) => {
                 </div>
               </div>
             </div>
-            
+
             {/*col*/}
           </div>
           {/*row*/}
