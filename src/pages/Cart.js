@@ -60,7 +60,7 @@ const Cart = () => {
         </div>
 
         <div className="sidebar-cart-body">
-          <div className="card">
+          {/*<div className="card">
             <div className="card-body p-0 position-relative">
               <div className="custom-control custom-checkbox">
                 <input
@@ -88,7 +88,7 @@ const Cart = () => {
                 ( Your previous order will be added to the cart )
               </div>
             </div>
-          </div>
+                </div> */}
           {CARTITEMS && CARTITEMS.length === 0 ? (
             <div className="sidebar-cart-body d-flex align-items-center justify-content-center full-height">
               <div className="card text-center">

@@ -567,7 +567,7 @@ const loginSuccessMessage = () =>{
                   <button className="btn d-flex align-items-center justify-content-center custom-social-icon google">
                     <img src="/assets/images/icons/google-icon.png" alt="" />
                   </button> */}
-                   <FacebookLogin
+                   {/* <FacebookLogin
                             appId="1572524456432227"
                             // appId="2699168020396898"
                             autoLoad={false}
@@ -597,8 +597,8 @@ const loginSuccessMessage = () =>{
                     <img src="/assets/images/icons/facebook-icon.png" alt="" />
                   </button> 
                             )}
-                          />
-                           <GoogleLogin
+                            /> */}
+                           {/* <GoogleLogin
                             clientId="1066239017597-gipag2kii7e0fvtm7r5hssr79bvm600o.apps.googleusercontent.com"
                             onSuccess={responseGoogle}
                             onFailure={responseGoogle}
@@ -628,10 +628,10 @@ const loginSuccessMessage = () =>{
                               <img src="/assets/images/icons/google-icon.png" alt="" />
                             </button>
                             )}
-                          />
+                          /> */}
                 </div>
                 {/*Social Login */}
-                <div className="or text-center">OR </div>
+                {/* <div className="or text-center">OR </div> */}
                 <form onSubmit={handleSubmit}>
                   <div className="form-group col-11 mx-auto pt-4">
                     <div className="input-group ">
@@ -694,7 +694,7 @@ const loginSuccessMessage = () =>{
                   <button className="btn d-flex align-items-center justify-content-center custom-social-icon google">
                     <img src="/assets/images/icons/google-icon.png" alt="" />
                   </button> */}
-                   <FacebookLogin
+                   {/*<FacebookLogin
                             appId="1572524456432227"
                             // appId="2699168020396898"
                             autoLoad={false}
@@ -721,11 +721,12 @@ const loginSuccessMessage = () =>{
                                data-bs-target="#account"
                                onClick={renderProps.onClick} 
                              className="btn d-flex align-items-center justify-content-center custom-social-icon facebook">
-                    <img src="/assets/images/icons/facebook-icon.png" alt="" />
+                    <img src="/assets/images/icons/facebook-icon.png" alt="" />                   
                   </button> 
                             )}
-                          />
-                           <GoogleLogin
+                            />*/}
+                          {}
+                           {/* <GoogleLogin
                             clientId="1066239017597-gipag2kii7e0fvtm7r5hssr79bvm600o.apps.googleusercontent.com"
                             onSuccess={responseGoogle}
                             onFailure={responseGoogle}
@@ -755,10 +756,10 @@ const loginSuccessMessage = () =>{
                               <img src="/assets/images/icons/google-icon.png" alt="" />
                             </button>
                             )}
-                          />
+                          /> */}
                 </div>
                 {/*Social Login */}
-                <div className="or text-center">OR </div>
+                {/* <div className="or text-center">OR </div> */}
                 <form onSubmit={handleSubmit1}>
                   <div className="row px-3">
                   <div className="form-group col-6 mx-auto pt-2">
@@ -855,7 +856,7 @@ pattern="^([a-zA-Z0-9_\-\.]+)@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.)|(([a-zA-
                   {/* <button className="btn d-flex align-items-center justify-content-center custom-social-icon facebook">
                     <img src="/assets/images/icons/facebook-icon.png" alt="" />
                   </button> */}
-                  <FacebookLogin
+                  {/*<FacebookLogin
                             appId="1572524456432227"
                             // appId="2699168020396898"
                             autoLoad={false}
@@ -885,8 +886,8 @@ pattern="^([a-zA-Z0-9_\-\.]+)@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.)|(([a-zA-
                     <img src="/assets/images/icons/facebook-icon.png" alt="" />
                   </button> 
                             )}
-                          />
-                           <GoogleLogin
+                            /> */}
+                          {/* <GoogleLogin
                             clientId="1066239017597-gipag2kii7e0fvtm7r5hssr79bvm600o.apps.googleusercontent.com"
                             onSuccess={responseGoogle}
                             onFailure={responseGoogle}
@@ -916,7 +917,7 @@ pattern="^([a-zA-Z0-9_\-\.]+)@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.)|(([a-zA-
                               <img src="/assets/images/icons/google-icon.png" alt="" />
                             </button>
                             )}
-                          />
+                            />*/}
                  
                 </div>
                 {/*Social Login */}

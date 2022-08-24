@@ -41,12 +41,14 @@ const ProductCard = () => {
       {PRODUCTLIST && PRODUCTLIST.length > 0 ? (
         PRODUCTLIST.map((value, index) => {
           return (
-            <div className="col-xxl-3 col-lg-3 col-md-6 col-sm-6 py-3">
+            <div className="col-xxl-3 col-lg-3 col-md-6 col-sm-6 py-3"
+                 >
               <div
                 className="product product-item h-100 d-flex flex-column justify-content-between"
                 style={{ cursor: "pointer" }}
               >
                 <div className="d-flex justify-content-end">
+                 {value.price !== value.mrp &&
                   <span
                     onClick={() => {
                       dispatch(productdetail(null));
@@ -59,8 +61,8 @@ const ProductCard = () => {
                       parseInt(((value.mrp - value.price) / value.mrp) * 100)
                     )}
                     %
-                  </span>
-                </div>
+                  </span>}
+                    </div>
                 {/* <Link to="/product-details" className="product-img"> */}
 
                 {value.productCatalogue !== null &&
@@ -185,7 +187,7 @@ const ProductCard = () => {
                   </span>
                 </Link>
 
-                <div className="d-flex justify-content-between align-items-center pt-2">
+                <div className=" justify-content-between pt-2 ">
                   <Link
                     to={{
                       pathname:
@@ -193,48 +195,55 @@ const ProductCard = () => {
                         "/product-details/" +
                         value.slug,
                     }}
+                  className="col-6 my-auto"
                   >
                     <div
                       onClick={() => {
                         dispatch(productdetail(null));
                         dispatch(similarproduct([]));
-                      }}
-                      className="product-price"
+                      }
+                    }
+                      className="product-price pull-left d-flex justify-content-between "
                     >
-                      <span
-                        className="font-weight-bold"
-                        style={{ fontSize: " 18px" }}
-                      >
-                        <i className="fas fa-rupee-sign" /> {value.price}
-                      </span>
-                      <span
-                        className="mx-2 cross pl-2"
+                      <div
+                        className="font-weight-bold p-0 "
+                        style={{ fontSize: " 14px" }}                      
+                      >                                       
+                        <span className="w-100"> <i className="fas fa-rupee-sign" /> {value.price}</span>
+                       
+                      </div>
+                      <div
+                        className="mx-0 cross p-0 "
                         style={{ fontWeight: "light", color: "#aba9a9" }}
                       >
-                        <span>M.R.P ₹</span>
-                        {value.mrp}
-                      </span>
+                         {/* change mrp display */}
+                         {/* <span>M.R.P ₹</span>     */}
+                        {     
+                        value.price !== value.mrp  &&
+                        <div>
+                       <span className="w-100"> <span>M.R.P ₹</span>  {value.mrp}</span>
+                        </div>
+                        }
+                      </div>
+                      
                     </div>
-                  </Link>
-                </div>
-                <div className="text-center pt-3">
+                  </Link> 
                   {value.stock === 0 ? (
-                    <div className="col px-0 py-1">
-                      <span className="btn btn-outline-primary btn-sm d-block px-0 rounded-pill on-cart-button mx-auto">
+                    <div className="col-12 px-0 py-1 pull-right p-2">
+                      <span className="btn btn-outline-primary btn-sm d-block px-0  rounded-pill  mx-auto"
+                      style={{fontSize:"10px",width:"80%"}}>
                         Out Of Stock
                       </span>
-                      {/* <button onClick={()=>addToCart(value._id,addToast)} className="btn btn-outline-primary rounded-pill btn-block">Add to Cart</button> */}
-                    </div>
+                     </div>
                   ) : (
-                    <div className="col px-0 py-1">
+                    <div className="col-12 px-0 py-1 p-2">
                       <span
                         onClick={() => addToCart(value._id, addToast)}
-                        className="btn btn-outline-primary btn-sm d-block px-0 rounded-pill on-cart-button mx-auto"
-                      >
+                        className="btn btn-outline-primary btn-sm d-block px-0 rounded-pill mx-auto"
+                        style ={{fontSize:"10px",width:"80%",display:"flex",justifyContent:"center",alignItems:"center"}}>
                         Add to Cart
                       </span>
-                      {/* <span onClick={()=>addToCart(value._id,addToast)} className="btn btn-outline-primary btn-sm d-block px-0 rounded-pill add-to-cart-btn">Add to Cart</span> */}
-                    </div>
+                     </div>
                   )}
                 </div>
               </div>

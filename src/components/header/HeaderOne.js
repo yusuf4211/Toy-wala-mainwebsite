@@ -240,7 +240,7 @@ const Header = () => {
             href="#sidebar-cart"
             aria-expanded="false"
             aria-controls="searchdrop"
-            className=""
+            // className=""
           >
             <div className="btn-cart rounded">
               <span className="sprite-icon icon-shopping-cart-alt w-20p" />
