@@ -134,10 +134,10 @@ const MostViewedProducts = () => {
                             {/* <button onClick={()=>addToCart(value._id,addToast)} className="btn btn-outline-primary rounded-pill btn-block">Add to Cart</button> */}
                           </div>
                         ) : (
-                          <div className="text-center px-sm-3 mt-4">
+                          <div className="text-center  mt-4">
                             <button
                               onClick={() => addToCart(value._id, addToast)}
-                              className="btn btn-outline-primary rounded-pill btn-block"
+                              className="btn btn-outline-primary rounded-pill text-nowrap btn-block"
                             >
                               Add to Cart
                             </button>

@@ -1,4 +1,5 @@
 // * {
+// * {
 //     font-family: 'Roboto', sans-serif;
 // }
 
@@ -425,4 +426,9 @@ main {
     font-size: 14px;
     cursor: pointer !important;
     text-transform: capitalize;
+}
+@media (max-width: 500px){
+    .text-capitalize{
+        margin-top: 0px;
+    }
 }

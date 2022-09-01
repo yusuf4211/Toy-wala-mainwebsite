@@ -120,6 +120,7 @@ const ProductDetails = () => {
             <section className="pt-4">
               <div className="container-fluid px-md-5 mx-md-5">
                 <div className="row">
+                  {console.log("priodyct detaioslssssdghsdfg======================",PRODUCTBYSLUG.productCatalogue.thumbnail)}
                   {show === true ? (
                     <ImageGallery
                       youtube={
@@ -133,6 +134,12 @@ const ProductDetails = () => {
                         PRODUCTBYSLUG.selectedVariant.imageUrls.length > 0
                           ? PRODUCTBYSLUG.selectedVariant.imageUrls
                           : PRODUCTBYSLUG.productCatalogue.imageUrls
+                      }
+                      thumbnail={
+                        // PRODUCTBYSLUG.productCatalogue&&
+                        // PRODUCTBYSLUG.productCatalogue.length>0?
+                        PRODUCTBYSLUG.productCatalogue.thumbnail
+                        // :""
                       }
                     />
                   ) : null}

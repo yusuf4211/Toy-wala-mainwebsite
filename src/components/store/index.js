@@ -6,6 +6,7 @@ import reducers from '../../reducers';
 import { save, load } from "redux-localstorage-simple";
 // import { composeWithDevTools } from "redux-devtools-extension";
 import { composeWithDevTools } from "redux-devtools-extension";
+// import {logger} from 'redux-logger'
 
 const config = {
   key: 'root',
@@ -13,6 +14,9 @@ const config = {
   // whitelist: ['loginSuccess'],
 };
 const reducer = persistReducer(config, reducers);
+
+
+// const reducer = persistReducer(config, reducers,logger);
 
 // const composeEnhancer = window.__REDUX_DEVTOOLS_EXTENSION_COMPOSE__ || compose;
 

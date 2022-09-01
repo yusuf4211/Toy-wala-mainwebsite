@@ -41,7 +41,7 @@ const ProductCard = () => {
       {PRODUCTLIST && PRODUCTLIST.length > 0 ? (
         PRODUCTLIST.map((value, index) => {
           return (
-            <div className="col-xxl-3 col-lg-3 col-md-6 col-sm-6 py-3"
+            <div className="col-xxl-3 col-lg-3 col-md-6 col-sm-6 py-3 col-6"
                  >
               <div
                 className="product product-item h-100 d-flex flex-column justify-content-between"
@@ -76,6 +76,7 @@ const ProductCard = () => {
                         value.slug,
                     }}
                   >
+                <div  style ={{width:"100"}} className = "edit-image"> 
                     <img
                       onClick={() => {
                         dispatch(productdetail(null));
@@ -89,18 +90,21 @@ const ProductCard = () => {
                       }
                       alt=""
                       style={{
-                        height: "250px",
+                        height: "150px",
                         width: "100%",
                         objectFit: "contain",
                       }}
                     />
+                    </div>
                   </Link>
                 ) : (
+                  <div>
                   <img
                     src="/assets/images/no-image.jpg"
                     alt=""
                     className="img-fluid"
                   />
+                  </div>
                 )}
 
                 <div className="d-flex justify-content-between py-2">

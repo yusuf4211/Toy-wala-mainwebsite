@@ -43,13 +43,13 @@ $(document).ready(function() {
               {
                   breakpoint: 450,
                   settings: {
-                      slidesToShow: 1
+                      slidesToShow: 2
                   }
               },
               {
                   breakpoint: 300,
                   settings: {
-                      slidesToShow: 1
+                      slidesToShow: 2
                   }
               }
               ]

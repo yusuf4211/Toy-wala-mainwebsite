@@ -76,15 +76,18 @@ const Categories = () => {
                       :
                       <img src={value.image} className="img-fluid" alt="" style={{ height: "81px", width: "81px",margin: "0px auto", borderRadius: "50%", border: "1px solid #e56c25",padding:" 5px"}}  />
                   }
-                            <div className="card-body px-0">
+                            <div className="card-body px-0" style = {{margin : "auto",padding:"15px"}}>
                               <p
                                 className={
                                   CATSLUG === value.slug
-                                    ? "brand-nav-color text-capitalize text-nowrap pt-2"
-                                    : "text-capitalize text-nowrap pt-2"
+                                    ? "brand-nav-color text-capitalize pt-2"
+                                    : "text-capitalize pt-2"
                                 }
                               >
+                              
                                 {value.name}
+                            
+                              
                               </p>
                             </div>
                           </span>
