@@ -1,3 +1,4 @@
+
 @charset "UTF-8";
 @import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@200;300;400;500;600;700;800;900&display=swap");
 @import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@200;300;400;500;600;700;800;900&family=Roboto+Condensed:wght@300;400;700&display=swap");
@@ -1304,6 +1305,11 @@ section .section-heading .main-heading:after,
     height: calc(2.25em + 1rem + 2px);
   }
 }
+
+@media (max-width: 488px){
+	.carousel-item img{
+	height: 154px !important;
+}}
 
 .list-arrow {
   list-style: none;
@@ -3486,3 +3492,8 @@ footer .copyright .container {
 /*# sourceMappingURL=custom.css.map */
 
 
+@media (max-width: 600px) {
+  .product-item {
+     width : 185px !important;
+  }
+}

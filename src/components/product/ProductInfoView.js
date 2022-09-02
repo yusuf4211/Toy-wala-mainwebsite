@@ -27,6 +27,7 @@ const ProductInfoView = () => {
   const [selectedOption, setselectedOption] = useState("");
   const handleChange = (selectedOption) => {
     setselectedOption(selectedOption);
+    console.log("log the selectedOP +========>",selectedOption)
     if (PRODUCTBYSLUG.slug !== selectedOption.value) {
       dispatch(productslug(selectedOption.value));
       setTimeout(function () {

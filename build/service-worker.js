@@ -14,11 +14,7 @@
 importScripts("https://storage.googleapis.com/workbox-cdn/releases/4.3.1/workbox-sw.js");
 
 importScripts(
-<<<<<<< HEAD
-  "/precache-manifest.759652fcd561171006192be4a5bd6d27.js"
-=======
-  "/precache-manifest.86e7675ab4e595e7f3555622b99788e0.js"
->>>>>>> 787fea7383393d6988dc054f0987a77d2c1efd5c
+  "/precache-manifest.9ee54f53f5a98f4fd8b05917bc767d53.js"
 );
 
 self.addEventListener('message', (event) => {
@@ -39,5 +35,5 @@ workbox.precaching.precacheAndRoute(self.__precacheManifest, {});
 
 workbox.routing.registerNavigationRoute(workbox.precaching.getCacheKeyForURL("/index.html"), {
   
-  blacklist: [/^\/_/,/\/[^/?]+\.[^/]+$/],
+  blacklist: [/^\/_/,/\/[^\/?]+\.[^\/]+$/],
 });
