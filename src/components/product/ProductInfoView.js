@@ -137,7 +137,7 @@ const ProductInfoView = () => {
           </span>
         </p>
         <p>
-          Offer price:
+          Offer price :
           <span>
             <span className="pl-2">₹</span>
             {PRODUCTBYSLUG !== null ? PRODUCTBYSLUG.price : ""}
