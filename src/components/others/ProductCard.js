@@ -210,22 +210,23 @@ const ProductCard = () => {
                       className="product-price pull-left d-flex justify-content-between "
                     >
                       <div
-                        className="font-weight-bold p-0 "
-                        style={{ fontSize: " 14px" }}                      
+                        className="font-weight-bold p-0  "
+                        style={{ fontSize: "" }}                      
                       >                                       
                         <span className="w-100"> <i className="fas fa-rupee-sign" /> {value.price}</span>
                        
                       </div>
                       <div
-                        className="mx-0 cross p-0 "
+                        className="mx-0 cross p-0  "
                         style={{ fontWeight: "light", color: "#aba9a9" }}
                       >
                          {/* change mrp display */}
                          {/* <span>M.R.P ₹</span>     */}
                         {     
                         value.price !== value.mrp  &&
-                        <div>
-                       <span className="w-100"> <span>M.R.P ₹</span>  {value.mrp}</span>
+                        <div  >
+                       <span className=" justify-content-between " style={{fontSize: "12px"}}> 
+                       <span className="mrpWidth ">M.R.P ₹</span>  {value.mrp}</span>
                         </div>
                         }
                       </div>

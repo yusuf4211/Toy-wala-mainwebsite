@@ -49,7 +49,7 @@ $(document).ready(function() {
               {
                   breakpoint: 300,
                   settings: {
-                      slidesToShow: 1
+                      slidesToShow: 2
                   }
               }
               ]
