@@ -3655,3 +3655,42 @@ footer .copyright .container {
   text-overflow: ellipsis;
   -webkit-line-clamp: 2;
 }
+
+/*the css*/
+
+@media (max-width: 460px) {
+  .product {
+     width : 187px !important;
+  }
+
+  .product .mrp span{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .product span{
+    font-size: 10px;
+  } 
+
+  .product-name {
+    font-size: 10px;
+}
+ 
+}
+
+@media (max-width: 460px){
+ .padding0{
+   padding : 0px;
+ }
+
+}
+
+@media (max-width: 400px) {
+  .product {
+     width : 178px !important;
+  }
+  .product-size {
+    width : 165px !important;
+ }
+}

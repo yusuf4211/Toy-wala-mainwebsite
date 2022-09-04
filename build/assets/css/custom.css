@@ -3492,8 +3492,8 @@ footer .copyright .container {
 /*# sourceMappingURL=custom.css.map */
 
 
-@media (max-width: 600px) {
-  .product-item {
+@media (max-width: 460px) {
+  .product {
      width : 185px !important;
   }
 }

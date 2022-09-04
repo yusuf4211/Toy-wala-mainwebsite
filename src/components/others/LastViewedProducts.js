@@ -66,7 +66,7 @@ const LastViewedProducts = () => {
         aria-controls="login-signup-modal-title"
         data-href="#login"
       ></button>
-      <div style={{ display: show ? "" : "none" }} className="container-fluid px-md-5">
+      <div style={{ display: show ? "" : "none" }} className="container-fluid px-md-5 padding0">
         <div className="row section-heading text-center justify-content-center">
           <h2 className="main-heading">Last Viewed Toys</h2>
         </div>
@@ -78,7 +78,7 @@ const LastViewedProducts = () => {
                     style={{ cursor: "pointer" }}
                     className="col-md-3 col-sm-6"
                   >
-                    <div href="/" className="card product product-simple">
+                    <div href="/" className="card product product-simple product-size">
                       <div className="product-simple-top pb-4">
                         <div className="d-flex justify-content-end">
                           <span className="badge badge-info">

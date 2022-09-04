@@ -107,7 +107,7 @@ const ProductCard = () => {
                   </div>
                 )}
 
-                <div className="d-flex justify-content-between py-2">
+                <div className="d-flex justify-content-between py-2 text">
                   <Link
                     to={{
                       pathname:
@@ -224,9 +224,9 @@ const ProductCard = () => {
                          {/* <span>M.R.P ₹</span>     */}
                         {     
                         value.price !== value.mrp  &&
-                        <div  >
-                       <span className=" justify-content-between " style={{fontSize: "12px"}}> 
-                       <span className="mrpWidth ">M.R.P ₹</span>  {value.mrp}</span>
+                        <div className="mrp" >
+                              <span className=" justify-content-between mrpWidth " style={{fontSize: "12px"}}> 
+                              <span className="">M.R.P ₹</span>  {value.mrp}</span>
                         </div>
                         }
                       </div>
@@ -245,7 +245,7 @@ const ProductCard = () => {
                       <span
                         onClick={() => addToCart(value._id, addToast)}
                         className="btn btn-outline-primary btn-sm d-block px-0 rounded-pill mx-auto"
-                        style ={{fontSize:"10px",width:"80%",display:"flex",justifyContent:"center",alignItems:"center"}}>
+                        style ={{fontSize:"11px",width:"80%",display:"flex",justifyContent:"center",alignItems:"center"}}>
                         Add to Cart
                       </span>
                      </div>
