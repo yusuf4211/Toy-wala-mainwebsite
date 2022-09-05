@@ -75,6 +75,7 @@ const ProductCard = () => {
                         "/product-details/" +
                         value.slug,
                     }}
+                    target = '_blank'   
                   >
                 <div  style ={{width:"100"}} className = "edit-image"> 
                     <img
@@ -115,6 +116,7 @@ const ProductCard = () => {
                         "/product-details/" +
                         value.slug,
                     }}
+
                   >
                     <p
                       onClick={() => {
@@ -244,7 +246,7 @@ const ProductCard = () => {
                     <div className="col-12 px-0 py-1 p-2">
                       <span
                         onClick={() => addToCart(value._id, addToast)}
-                        className="btn btn-outline-primary btn-sm d-block px-0 rounded-pill mx-auto"
+                        className="btn btn-outline-primary btn-sm d-block px-0 rounded-pill mx-auto cart1"
                         style ={{fontSize:"11px",width:"80%",display:"flex",justifyContent:"center",alignItems:"center"}}>
                         Add to Cart
                       </span>

@@ -31,7 +31,7 @@ const AdditionalInformation = () => {
     return dateStr;
   };
   return (
-    <div className="container-fluid">
+    <div className="container-fluid " style = {{marginRight : "-10px"}}>
       <div className="row  pb-0 ">
         <div className="product-detail-card pr-5">
           <h6>Brand Details</h6>

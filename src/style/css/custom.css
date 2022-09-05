@@ -3694,3 +3694,12 @@ footer .copyright .container {
     width : 165px !important;
  }
 }
+
+@media (max-width: 380px) {
+  .product {
+     width : 155px !important;
+  }
+  .product-size {
+    width : 165px !important;
+ }
+}

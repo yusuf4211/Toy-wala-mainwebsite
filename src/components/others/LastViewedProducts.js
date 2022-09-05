@@ -101,6 +101,7 @@ const LastViewedProducts = () => {
                                 "/product-details/" +
                                 value.slug,
                             }}
+                            target = '_blank'
                           >
                             <img
                               onClick={() => {

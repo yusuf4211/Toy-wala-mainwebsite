@@ -19,6 +19,13 @@ import { Redirect } from "react-router-dom";
 import { productdetail, productslug } from "../../actions/product";
 import Select from "react-select";
 
+import { FacebookShareButton , WhatsappShareButton , TelegramShareButton , TwitterShareButton} from "react-share";
+import {FacebookIcon ,  WhatsappIcon , TelegramIcon , TwitterIcon} from "react-share";
+
+import {Button ,Container, Header , Segment,Grid } from "semantic-ui-react"
+
+
+
 const ProductInfoView = () => {
   const { PRODUCTBYSLUG, authenticated, WISHLIST, AVAILABLEVARIANTS, SLUG } =
     useSelector((state) => state);
@@ -55,6 +62,9 @@ const ProductInfoView = () => {
   //     return { ...provided, opacity, transition };
   //   }
   // }
+
+  //for share link variable
+  const [shareLink , setShareLink] = useState(false)
   const [redirect, setRedirect] = useState(false);
   const myRefname = useRef(null);
   const handleClick = () => {
@@ -170,9 +180,12 @@ const ProductInfoView = () => {
               pathname: process.env.PUBLIC_URL + "/product-details/" + SLUG,
             }}
           >
+           
             <button ref={myRefname1}></button>
           </Link>
+          
         </div>
+        {console.log(" url Path =>>>>>>>>>>>>", process.env.PUBLIC_URL + "/product-details/" + SLUG)}
         <div style={{ width: "100%" }}>
           <div className="row">
             {AVAILABLEVARIANTS && AVAILABLEVARIANTS.length > 0
@@ -389,6 +402,53 @@ const ProductInfoView = () => {
              <b>  Add to Wishlist</b>
             </span>
           </div>
+          <div className="col-lg-6 col-md-6 col-max-xs-12 order-md-2 px-lg-0 mb-sm-4 mb-3 text-md-left text-center">
+            <div className="col-12">
+               <button  type = "button" onClick ={() => setShareLink(!shareLink)} className="btn btn-primary pr-3 mb-1" >Share Link</button>
+            </div>
+             
+           {  shareLink && <Container className="container share-icons" style = {{padding : "5px" , backgroundColor: "#D3D3D3" , borderRadius: "10px"}} >
+                 <Segment className="col-12 p-7 justify-content-center d-flex justify-content-center align-content-center">
+
+                   <FacebookShareButton className="p-1"
+                   url = {`https://www.toyvala.com/${process.env.PUBLIC_URL}product-details/${SLUG}`}
+                   quote = {"Product Detail"}
+                   >
+                      <FacebookIcon  logoFillColor ="white" size = {38} round= {true}></FacebookIcon>
+                   </FacebookShareButton>
+
+                   <WhatsappShareButton  className="p-1"
+                    title= "Product Detail"
+                    url = {`https://www.toyvala.com/${process.env.PUBLIC_URL}product-details/${SLUG}`}
+                    >
+                      <WhatsappIcon logoFillColor = "red" size = {38} round = {true}> </WhatsappIcon>
+                   </WhatsappShareButton>
+
+                   <TwitterShareButton className="p-1"
+                    title= "Product Detail"
+                    url = {`https://www.toyvala.com/${process.env.PUBLIC_URL}product-details/${SLUG}`}
+                    >
+                      <TwitterIcon logoFillColor = "red" size = {38} round = {true}> </TwitterIcon>
+                   </TwitterShareButton> 
+                   
+                   <TelegramShareButton  className="p-1"
+                   url = {`https://www.toyvala.com/${process.env.PUBLIC_URL}product-details/${SLUG}`}
+                   title = {"Product Detail"}
+                   >
+                      <TelegramIcon logoFillColor ="white" size = {38} round= {true}></TelegramIcon>
+                   </TelegramShareButton>
+ 
+
+                  {/* <WhatsappShareButton className="p-1"
+                    title= "Product Detail"
+                    url = "https://www.youtube.com/embed/PsvIGc0HsG4"
+                    >
+                      <WhatsappIcon logoFillColor = "red" size = {38} round = {true}> </WhatsappIcon>
+              </WhatsappShareButton> */}
+                 </Segment>
+             </Container>
+             }
+            </div>
         </div>
         {PRODUCTBYSLUG.stock === 0 ? (
           <div className="col-lg-6 col-md-6 col-max-xs-12 order-md-2 px-lg-0 mb-sm-4 mb-3">
@@ -418,6 +478,7 @@ const ProductInfoView = () => {
         aria-controls="login-signup-modal-title"
         data-href="#login"
       ></button>
+
     </div>
   );
 };
