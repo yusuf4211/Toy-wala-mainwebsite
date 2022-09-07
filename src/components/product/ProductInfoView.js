@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect } from "react";
+import React, { useState, useRef, useEffect,  } from "react";
 import "../../style/css/plugins.css";
 
 import { useToasts } from "react-toast-notifications";
@@ -185,7 +185,7 @@ const ProductInfoView = () => {
           </Link>
           
         </div>
-        {console.log(" url Path =>>>>>>>>>>>>", process.env.PUBLIC_URL + "/product-details/" + SLUG)}
+        {console.log(" url Path =>>>>>>>>>>>>cccccccccc", `${process.env.PUBLIC_URL}product-details/${SLUG}`)}
         <div style={{ width: "100%" }}>
           <div className="row">
             {AVAILABLEVARIANTS && AVAILABLEVARIANTS.length > 0
