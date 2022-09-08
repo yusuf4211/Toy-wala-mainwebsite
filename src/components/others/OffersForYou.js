@@ -67,7 +67,7 @@ const OfferForYou = () => {
                                       <span  className="badge badge-info">-{Math.abs(parseInt(((value.mrp - value.price) / value.mrp) * 100))}%</span></div>
                                    
                                     {value.productCatalogue!==null && (value.productCatalogue.imageUrls[0] || value.selectedVariant.imageUrls[0])?
-                                    (  <Link to={{ pathname: process.env.PUBLIC_URL + "/product-details/" + value.slug }}>                                    
+                                    (  <Link to={{ pathname: process.env.PUBLIC_URL + "/product-details/" + value.slug }} target = '_blank'>                                    
                                       <img onClick={()=>{
                                     dispatch(productdetail(null))
                                     dispatch(similarproduct([]))}} 
@@ -83,7 +83,7 @@ const OfferForYou = () => {
                                  <p style={{color:"red"}}>Out Of Stock</p>
                                         {/* <button onClick={()=>addToCart(value._id,addToast)} className="btn btn-outline-primary rounded-pill btn-block">Add to Cart</button> */}
                                       </div>):( <div className="text-center px-sm-3 mt-4">
-                                        <button onClick={()=>addToCart(value._id,addToast)} className="btn btn-outline-primary rounded-pill btn-block">Add to Cart</button>
+                                        <button onClick={()=>addToCart(value._id,addToast)} className="btn btn-outline-primary rounded-pill btn-block" style ={{fontSize : "12px"}}>Add to Cart </button>
                                       </div>)}    
                                      
                                     </div>

@@ -67,7 +67,7 @@ const MostSoldProducts = () => {
         aria-controls="login-signup-modal-title"
         data-href="#login"
       ></button>
-      <div style={{ display: show ? "" : "none" }} className="container-fluid px-md-5 ">
+      <div style={{ display: show ? "" : "none" }} className="container-fluid px-md-5 padding0">
         <div className="row section-heading text-center justify-content-center ">
           <h2 className="main-heading">Most Sold Toys</h2>
         </div>
@@ -79,7 +79,7 @@ const MostSoldProducts = () => {
                     style={{ cursor: "pointer" }}
                     className="col-md-3 col-sm-6"
                   >
-                    <div href="/" className="card product product-simple">
+                    <div href="/" className="card product product-simple product-size">
                       <div className="product-simple-top pb-4">
                         <div className="d-flex justify-content-end">
                           <span className="badge badge-info">
@@ -102,6 +102,7 @@ const MostSoldProducts = () => {
                                 "/product-details/" +
                                 value.slug,
                             }}
+                            target = '_blank'
                           >
                             <img
                               onClick={() => {
