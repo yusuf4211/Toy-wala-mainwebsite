@@ -70,6 +70,17 @@ export default (
             path={ '/product-details/:slug'}
          
           />
+          {/* <Route
+            exact
+            path={ '/product-details/:slug/short-description'}
+         
+          />
+           <Route
+            exact
+            path={ '/product-details/:slug/long-description'}
+         
+          /> */}
+
           <Route
             exact
             path={ '/shop/:slug'}

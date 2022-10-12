@@ -4,9 +4,18 @@ import "../../style/css/plugins.css";
 import "../../style/css/custom.css";
 import { useSelector } from "react-redux";
 import ReactHtmlParser from "react-html-parser";
+import  ShortDescription from "../../pages/ShortDescription"
+import { useEffect } from "react";
 
 const AdditionalInformation = () => {
-  const { PRODUCTBYSLUG } = useSelector((state) => state);
+  const { PRODUCTBYSLUG , SLUG} = useSelector((state) => state);
+  console.log("productBySlug ===> ",PRODUCTBYSLUG);
+  console.log("slugiiiiii is here",SLUG);
+  // useEffect(() =>
+  // {
+  //  ShortDescription(PRODUCTBYSLUG);
+  // },[])
+  //ShortDescription({PRODUCTBYSLUG});
   const showDate = (data) => {
     var d = new Date(data);
     var date = d.getDate();
@@ -31,7 +40,10 @@ const AdditionalInformation = () => {
     return dateStr;
   };
   return (
+
     <div className="container-fluid " style = {{marginRight : "-10px"}}>
+      <div>
+      </div>
       <div className="row  pb-0 ">
         <div className="product-detail-card pr-5">
           <h6>Brand Details</h6>

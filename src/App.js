@@ -67,6 +67,9 @@ const CancelOrder = lazy(() => import('./pages/CancelOrder'));
 
 const ReOrder = lazy(() => import('./pages/ReOrder'));
 
+const LongDescription = lazy(() => import('./pages/LongDescription'));
+const ShortDescription = lazy(() => import('./pages/ShortDescription'));
+
 
 
 
@@ -194,6 +197,16 @@ function App() {
             exact
             path={process.env.PUBLIC_URL + '/product-details/:slug'}
             component={ProductDetails}
+          />
+           <Route
+            exact
+            path={process.env.PUBLIC_URL + '/product-details/longDescription/:slug'}
+            component={LongDescription}
+          />
+           <Route
+            exact
+            path={process.env.PUBLIC_URL + '/product-details/shortDescription/:slug'}
+            component={ShortDescription}
           />
           <Route
             exact
