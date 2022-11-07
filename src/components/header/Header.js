@@ -117,7 +117,7 @@ const Header = () => {
                     // dispatch(searchproduct(0,1000000));
 
                   }
-                  if(GLOBALTITLE.length<3)
+                  if(GLOBALTITLE.length<9)
                   {
                     alert('Title Length should be greater than or equal to 3')
 

@@ -367,6 +367,7 @@ class ReactImageVideoLightbox extends React.Component {
                     this.state.loading &&
                     <CircularProgress
                         style={{
+                            background : "white",
                             position: 'absolute',
                             color: '#FFFFFF'
                         }} />
