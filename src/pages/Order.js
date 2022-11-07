@@ -880,10 +880,10 @@ const Order = () => {
                               </div>
                             </div>
                             <div className="d-flex justify-content-between py-2">
-                              <div>Delivery Charges</div>
+                              <div>Delivery Charges </div>
                               <div>
                                 <span>₹</span>
-                                <span>0</span>
+                                <span>{CARTDETAIL.shippingCost.toFixed(2)}</span>
                               </div>
                             </div>
                             {/* <div className="d-flex justify-content-between py-2">
@@ -1013,7 +1013,7 @@ const Order = () => {
               <div className="col-lg-3 py-3 d-none d-lg-block my-cart-box">
                 <div className="card">
                   <div className="card-header bg-none font-weight-medium">
-                    My Cart
+                    My Cart 
                   </div>
                   {CARTITEMS && CARTITEMS.length === 0 ? (
                     <div className="d-flex align-items-center justify-content-center ">

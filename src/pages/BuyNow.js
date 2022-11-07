@@ -867,7 +867,7 @@ const BuyNow = () => {
                               <div>Delivery Charges</div>
                               <div>
                                 <span>₹</span>
-                                <span>0</span>
+                                <span>{BUYNOWITEMS.shippingCost.toFixed(2)}</span>
                               </div>
                             </div>
                             {/* <div className="d-flex justify-content-between py-2">

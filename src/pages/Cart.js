@@ -362,14 +362,14 @@ const Cart = () => {
                   <div>Sub Total</div>
                   <div>
                     <span>₹</span>
-                    <span>{CARTDETAIL.total.toFixed(2)}</span>
+                    <span>{CARTDETAIL.sub_total.toFixed(2)}</span>
                   </div>
                 </div>
                 <div className="d-flex justify-content-between py-2 billing-detail-bill">
-                  <div>Delivery Charges</div>
+                  <div>Delivery Charges </div>
                   <div>
                     <span>₹</span>
-                    <span>0</span>
+                    <span>{CARTDETAIL.shippingCost.toFixed(2)}</span>
                   </div>
                 </div>
                 {/* <div className="d-flex justify-content-between py-2 billing-detail-bill">
