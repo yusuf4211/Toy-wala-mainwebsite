@@ -1,8 +1,6 @@
 import React from "react";
 import "../../style/css/custom.css";
 import { Link } from "react-router-dom";
-import { FacebookShareButton , WhatsappShareButton , TelegramShareButton , TwitterShareButton} from "react-share";
-import {FacebookIcon ,  WhatsappIcon , TwitterIcon} from "react-share";
 import { LaptopWindowsTwoTone } from "@material-ui/icons";
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faFacebook, faYoutube,faInstagram} from '@fortawesome/free-brands-svg-icons'
@@ -19,24 +17,24 @@ const Footer = (props) => {
             <div className="row  d-flex justify-content-evenly">
                <div className="col-auto py-1">
                  
-                 <a href="https://instagram.com/toyvala11?r=nametag">
+                 <a href="https://www.facebook.com/toyvala11" target="_blank" >
 
-                  <FontAwesomeIcon icon = {faFacebook} size = {38} style = {{fontSize: "25px"}}   target="_blank"/>
+                  <FontAwesomeIcon icon = {faFacebook} size = {38} style = {{fontSize: "25px"}}   />
                  
                  </a>
                 </div>
 
                 <div className="col-auto py-1">
-                 
-                 <a href="https://www.facebook.com/toyvala11">
-
-                  <FontAwesomeIcon icon = {faInstagram} style = {{fontSize: "25px"}}   target="_blank"/>
+                                 
+                 <a href="https://instagram.com/toyvala11?r=nametag" target="_blank" >
+                
+                  <FontAwesomeIcon icon = {faInstagram} style = {{fontSize: "25px"}}   />
                  </a>
                 </div>
 
                 <div className="col-auto py-1">
                  
-                 <a href="https://www.youtube.com/channel/UCmB7mq9quqn_aBo-J9CT-oA">
+                 <a href="https://www.youtube.com/channel/UCmB7mq9quqn_aBo-J9CT-oA" target="_blank">
 
                   <FontAwesomeIcon icon = {faYoutube} size = {38} style = {{fontSize: "25px"}}   target="_blank"/>
                  </a>
