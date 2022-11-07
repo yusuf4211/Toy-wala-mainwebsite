@@ -389,7 +389,7 @@ const Cart = () => {
               <div className="card mt-3">
                 <a href="/checkout" className="btn btn-primary btn-block py-3">
                   Proceed to Pay <span>₹</span>
-                  <span>{CARTDETAIL.sub_total.toFixed(2)}</span>
+                  <span>{CARTDETAIL.total.toFixed(2)}</span>
                 </a>
               </div>
             </>

@@ -282,13 +282,62 @@ const ProductInfoView = () => {
             }
           })
           : null} */}
-
+        
         {PRODUCTBYSLUG.stock === 0 ? (
           <p
             className="mt-3"
             style={{ color: "#e56c25", fontWeight: "bold", fontSize: "30px" }}
           >
-            Out Of Stock
+            Out Of Stock 
+
+            <div className="col-lg-6 col-md-6 col-max-xs-12 order-md-2 px-lg-0 mb-sm-4 mb-3 text-md-left text-center">
+            <div className="col-12">
+               <button  type = "button" onClick ={() => setShareLink(!shareLink)} className="btn btn-primary pr-3 mb-1" >Share Link</button>
+            </div>
+             
+           {  shareLink && <Container className="container share-icons" style = {{padding : "5px" , backgroundColor: "#D3D3D3" , borderRadius: "10px"}} >
+                 <Segment className="col-12 p-7 justify-content-center d-flex justify-content-center align-content-center">
+
+                   <FacebookShareButton className="p-1"
+                   url = {`https://www.toyvala.com/${process.env.PUBLIC_URL}product-details/${SLUG}`}
+                   quote = {"Product Detail"}
+                   >
+                      <FacebookIcon  logoFillColor ="white" size = {38} round= {true}></FacebookIcon>
+                   </FacebookShareButton>
+
+                   <WhatsappShareButton  className="p-1"
+                    title= "Product Detail"
+                    url = {`https://www.toyvala.com/${process.env.PUBLIC_URL}product-details/${SLUG}`}
+                    >
+                      <WhatsappIcon logoFillColor = "red" size = {38} round = {true}> </WhatsappIcon>
+                   </WhatsappShareButton>
+
+                   <TwitterShareButton className="p-1"
+                    title= "Product Detail"
+                    url = {`https://www.toyvala.com/${process.env.PUBLIC_URL}product-details/${SLUG}`}
+                    >
+                      <TwitterIcon logoFillColor = "red" size = {38} round = {true}> </TwitterIcon>
+                   </TwitterShareButton> 
+                   
+                   <TelegramShareButton  className="p-1"
+                   url = {`https://www.toyvala.com/${process.env.PUBLIC_URL}product-details/${SLUG}`}
+                   title = {"Product Detail"}
+                   >
+                      <TelegramIcon logoFillColor ="white" size = {38} round= {true}></TelegramIcon>
+                   </TelegramShareButton>
+ 
+
+                  {/* <WhatsappShareButton className="p-1"
+                    title= "Product Detail"
+                    url = "https://www.youtube.com/embed/PsvIGc0HsG4"
+                    >
+                      <WhatsappIcon logoFillColor = "red" size = {38} round = {true}> </WhatsappIcon>
+              </WhatsappShareButton> */}
+                 </Segment>
+             </Container>
+             }
+            </div>
+
           </p>
         ) : null}
 
@@ -384,7 +433,7 @@ const ProductInfoView = () => {
               }}
               className="btn btn-primary text-uppercase button-padding"
             >
-              Buy Now
+              Buy Now 
             </button>
           </div>
 
