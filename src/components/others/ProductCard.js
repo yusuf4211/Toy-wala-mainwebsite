@@ -239,7 +239,7 @@ const ProductCard = () => {
                     <div className="col-12 px-0 py-1 pull-right p-2">
                       <span className="btn btn-outline-primary btn-sm d-block px-0  rounded-pill  mx-auto"
                       style={{fontSize:"10px",width:"80%"}}>
-                        Out Of Stock
+                        Out Of Stock 
                       </span>
                      </div>
                   ) : (

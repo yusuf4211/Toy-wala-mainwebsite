@@ -1,6 +1,13 @@
 import React from "react";
 import "../../style/css/custom.css";
 import { Link } from "react-router-dom";
+import { FacebookShareButton , WhatsappShareButton , TelegramShareButton , TwitterShareButton} from "react-share";
+import {FacebookIcon ,  WhatsappIcon , TwitterIcon} from "react-share";
+import { LaptopWindowsTwoTone } from "@material-ui/icons";
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faFacebook, faYoutube,faInstagram} from '@fortawesome/free-brands-svg-icons'
+import {Container} from "react-bootstrap"  
+
 
 const Footer = (props) => {
   return (
@@ -9,6 +16,35 @@ const Footer = (props) => {
         <div className="container-fluid ">
           <div className="row px-md-5">
             <div className="col-lg-9 px -0">
+            <div className="row  d-flex justify-content-evenly">
+               <div className="col-auto py-1">
+                 
+                 <a href="https://instagram.com/toyvala11?r=nametag">
+
+                  <FontAwesomeIcon icon = {faFacebook} size = {38} style = {{fontSize: "25px"}}   target="_blank"/>
+                 
+                 </a>
+                </div>
+
+                <div className="col-auto py-1">
+                 
+                 <a href="https://www.facebook.com/toyvala11">
+
+                  <FontAwesomeIcon icon = {faInstagram} style = {{fontSize: "25px"}}   target="_blank"/>
+                 </a>
+                </div>
+
+                <div className="col-auto py-1">
+                 
+                 <a href="https://www.youtube.com/channel/UCmB7mq9quqn_aBo-J9CT-oA">
+
+                  <FontAwesomeIcon icon = {faYoutube} size = {38} style = {{fontSize: "25px"}}   target="_blank"/>
+                 </a>
+                </div>
+            
+              
+           
+              </div>
               <div className="row">
                 <div className="col-md-4 col-6 my-3 justify-content-md-cente d-flex">
                   <div className="nav flex-column">
@@ -23,7 +59,7 @@ const Footer = (props) => {
                       to="/return-policy"
                       className="nav-link pl-0 py-1 footer-link"
                     >
-                      Refund and Cancellation Policy
+                      Refund and Cancellation Policy 
                     </Link>
                     <Link
                       to="/privacy"
