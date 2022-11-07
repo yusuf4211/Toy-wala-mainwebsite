@@ -29,6 +29,7 @@ import {Button ,Container, Header , Segment,Grid } from "semantic-ui-react"
 const ProductInfoView = () => {
   const { PRODUCTBYSLUG, authenticated, WISHLIST, AVAILABLEVARIANTS, SLUG } =
     useSelector((state) => state);
+    console.log("slugiiiiii is here",SLUG);
   const [quantityCount, setQuantityCount] = useState(1);
   // eslint-disable-next-line
   const [selectedOption, setselectedOption] = useState("");
