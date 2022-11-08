@@ -2937,7 +2937,7 @@ html {
 }
 
 .banner .carousel-indicators li {
-  background-color: #ede4e2;
+  background-color: #F1C7BA;
   width: 8px;
   height: 8px;
   border-radius: 100px !important;
@@ -2946,7 +2946,7 @@ html {
   -webkit-border-radius: 100px !important;
   -moz-border-radius: 100px !important;
   display: inline-block;
-  border: 2px solid #0b0706;
+  border: 2px solid #F1C7BA;
   transition: all 0.25s ease-out;
   -moz-transition: all 0.25s ease-out;
   -ms-transition: all 0.25s ease-out;
