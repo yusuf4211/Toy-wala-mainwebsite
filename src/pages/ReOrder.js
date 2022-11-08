@@ -862,7 +862,7 @@ const ReOrder = () => {
                                 <span>₹</span>
                                 <span>
                                   {REORDERITEMS !== null
-                                    ? REORDERITEMS.sub_total.toFixed(2)
+                                    ? REORDERITEMS.sub_total?.toFixed(2)
                                     : null}
                                 </span>
                               </div>
@@ -871,7 +871,7 @@ const ReOrder = () => {
                               <div>Delivery Charges</div>
                               <div>
                                 <span>₹</span>
-                                <span>{REORDERITEMS.shippingCost.toFixed(2)}</span>
+                                <span>{REORDERITEMS.shippingCost?.toFixed(2)}</span>
                               </div>
                             </div>
                             {/* <div className="d-flex justify-content-between py-2">
@@ -884,7 +884,7 @@ const ReOrder = () => {
                                 <span>-₹</span>
                                 <span>
                                   {REORDERITEMS !== null
-                                    ? REORDERITEMS.voucherCash.toFixed(2)
+                                    ? REORDERITEMS.voucherCash?.toFixed(2)
                                     : null}
                                 </span>
                               </div>
@@ -901,7 +901,7 @@ const ReOrder = () => {
                                 <span>₹</span>
                                 <span>
                                   {REORDERITEMS !== null
-                                    ? REORDERITEMS.total.toFixed(2)
+                                    ? REORDERITEMS.total?.toFixed(2)
                                     : null}
                                 </span>
                               </div>

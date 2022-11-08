@@ -14,10 +14,10 @@ const Footer = (props) => {
         <div className="container-fluid ">
           <div className="row px-md-5">
             <div className="col-lg-9 px -0">
-            <div className="row  d-flex justify-content-evenly">
+            <div className="row  d-flex justify-content-evenly social-iocns">
                <div className="col-auto py-1">
                  
-                 <a href="https://www.facebook.com/toyvala11" target="_blank" >
+                 <a href="https://www.facebook.com/toyvala11" target="_blank" className="social-iocn" >
 
                   <FontAwesomeIcon icon = {faFacebook} size = {38} style = {{fontSize: "25px"}}   />
                  
@@ -26,7 +26,7 @@ const Footer = (props) => {
 
                 <div className="col-auto py-1">
                                  
-                 <a href="https://instagram.com/toyvala11?r=nametag" target="_blank" >
+                 <a href="https://instagram.com/toyvala11?r=nametag" target="_blank" className="social-iocn" >
                 
                   <FontAwesomeIcon icon = {faInstagram} style = {{fontSize: "25px"}}   />
                  </a>
@@ -34,7 +34,7 @@ const Footer = (props) => {
 
                 <div className="col-auto py-1">
                  
-                 <a href="https://www.youtube.com/channel/UCmB7mq9quqn_aBo-J9CT-oA" target="_blank">
+                 <a href="https://www.youtube.com/channel/UCmB7mq9quqn_aBo-J9CT-oA" target="_blank" className="social-iocn">
 
                   <FontAwesomeIcon icon = {faYoutube} size = {38} style = {{fontSize: "25px"}}   target="_blank"/>
                  </a>
@@ -103,9 +103,9 @@ const Footer = (props) => {
                     >
                       Contact Us
                     </Link>
-                    <Link to="/" className="nav-link pl-0 py-1 footer-link">
+                    <a href="https://www.google.com/maps/place/Toyvala/@28.6217433,77.0366753,17z/data=!3m1!4b1!4m5!3m4!1s0x390d05d787ed1a4b:0x4fe1bb00ba40854d!8m2!3d28.6217386!4d77.0392502" className="nav-link pl-0 py-1 footer-link" target="_blank">
                       Site Map
-                    </Link>
+                    </a>
                   </div>
                 </div>
                 {/*col*/}

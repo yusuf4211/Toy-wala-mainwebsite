@@ -3527,6 +3527,11 @@ footer {
   background-color: #f3ecec;
 }
 
+.social-icons .social-iocn:hover{
+  background-color: red;
+
+}
+
 /* @media (min-width: 992px) {
   footer {
     position: fixed;
