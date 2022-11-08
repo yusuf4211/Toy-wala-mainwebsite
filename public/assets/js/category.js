@@ -11,9 +11,9 @@ $(document).ready(function() {
             nextArrow:"<span class='sprite-icon icon-arrow-right w-40p'></span>",
             infinite:true, 
             // variableWidth: true,
-            autoplay: false,
-            autoplaySpeed: 2000,
-            slidesToScroll: 5,
+            autoplay: true,
+            autoplaySpeed: 4000,
+            slidesToScroll: 3,
             slidesToShow: 8,
             responsive: [
             {

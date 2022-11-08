@@ -858,7 +858,7 @@ const BuyNow = () => {
                                 <span>₹</span>
                                 <span>
                                   {BUYNOWITEMS !== null
-                                    ? BUYNOWITEMS.sub_total.toFixed(2)
+                                    ? BUYNOWITEMS.sub_total?.toFixed(2)
                                     : null}
                                 </span>
                               </div>
@@ -867,7 +867,7 @@ const BuyNow = () => {
                               <div>Delivery Charges</div>
                               <div>
                                 <span>₹</span>
-                                <span>{BUYNOWITEMS.shippingCost.toFixed(2)}</span>
+                                <span>{BUYNOWITEMS.shippingCost?.toFixed(2)}</span>
                               </div>
                             </div>
                             {/* <div className="d-flex justify-content-between py-2">
@@ -880,7 +880,7 @@ const BuyNow = () => {
                                 <span>-₹</span>
                                 <span>
                                   {BUYNOWITEMS !== null
-                                    ? BUYNOWITEMS.voucherCash.toFixed(2)
+                                    ? BUYNOWITEMS.voucherCash?.toFixed(2)
                                     : null}
                                 </span>
                               </div>
@@ -897,7 +897,7 @@ const BuyNow = () => {
                                 <span>₹</span>
                                 <span>
                                   {BUYNOWITEMS !== null
-                                    ? BUYNOWITEMS.total.toFixed(2)
+                                    ? BUYNOWITEMS.total?.toFixed(2)
                                     : null}
                                 </span>
                               </div>

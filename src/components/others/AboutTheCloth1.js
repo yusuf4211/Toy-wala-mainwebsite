@@ -35,6 +35,29 @@ const AboutTheCloth = () => {
           {HOMEDATA && HOMEDATA.length > 3 ? (
             <li data-target="#carouselExampleFade" data-slide-to={3} />
           ) : null}
+          {HOMEDATA && HOMEDATA.length > 4 ? (
+            <li
+              data-target="#carouselExampleFade"
+              data-slide-to={4}
+          
+            />
+          ) : null}
+
+          {HOMEDATA && HOMEDATA.length > 5 ? (
+            <li data-target="#carouselExampleFade" data-slide-to={5} />
+          ) : null}
+          {HOMEDATA && HOMEDATA.length > 6 ? (
+            <li data-target="#carouselExampleFade" data-slide-to={6} />
+          ) : null}
+          {HOMEDATA && HOMEDATA.length > 7 ? (
+            <li data-target="#carouselExampleFade" data-slide-to={7} />
+          ) : null}
+          {HOMEDATA && HOMEDATA.length > 8 ? (
+            <li data-target="#carouselExampleFade" data-slide-to={8} />
+          ) : null}
+          {HOMEDATA && HOMEDATA.length > 9 ? (
+            <li data-target="#carouselExampleFade" data-slide-to={9} />
+          ) : null}
         </ol>
         <div className="carousel-inner">
           {HOMEDATA && HOMEDATA.length > 0 ? (
@@ -92,6 +115,97 @@ const AboutTheCloth = () => {
               >
                 <img
                   src={`${HOMEDATA[3].image}`}
+                  alt=""
+                  className="img-fluid w-100"
+                />
+              </a>
+            </div>
+          ) : null}
+          {HOMEDATA && HOMEDATA.length > 4 ? (
+            <div className="carousel-item ">
+              <a
+                href={HOMEDATA[4].link}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <img
+                  src={`${HOMEDATA[4].image}`}
+                  // src="assets/images/home-organic-products.png"
+                  alt=""
+                  className="img-fluid w-100"
+                />
+              </a>
+            </div>
+          ) : null}
+          {HOMEDATA && HOMEDATA.length > 5 ? (
+            <div className="carousel-item">
+              <a
+                href={HOMEDATA[5].link}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <img
+                  src={`${HOMEDATA[5].image}`}
+                  alt=""
+                  className="img-fluid w-100"
+                />
+              </a>
+            </div>
+          ) : null}
+          {HOMEDATA && HOMEDATA.length > 6 ? (
+            <div className="carousel-item">
+              <a
+                href={HOMEDATA[6].link}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <img
+                  src={`${HOMEDATA[6].image}`}
+                  alt=""
+                  className="img-fluid w-100"
+                />
+              </a>
+            </div>
+          ) : null}
+          {HOMEDATA && HOMEDATA.length > 7 ? (
+            <div className="carousel-item">
+              <a
+                href={HOMEDATA[7].link}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <img
+                  src={`${HOMEDATA[7].image}`}
+                  alt=""
+                  className="img-fluid w-100"
+                />
+              </a>
+            </div>
+          ) : null}
+          {HOMEDATA && HOMEDATA.length > 8 ? (
+            <div className="carousel-item">
+              <a
+                href={HOMEDATA[8].link}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <img
+                  src={`${HOMEDATA[8].image}`}
+                  alt=""
+                  className="img-fluid w-100"
+                />
+              </a>
+            </div>
+          ) : null}
+          {HOMEDATA && HOMEDATA.length > 9 ? (
+            <div className="carousel-item">
+              <a
+                href={HOMEDATA[9].link}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <img
+                  src={`${HOMEDATA[9].image}`}
                   alt=""
                   className="img-fluid w-100"
                 />

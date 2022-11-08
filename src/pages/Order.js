@@ -874,7 +874,7 @@ const Order = () => {
                                 <span>₹</span>
                                 <span>
                                   {CARTDETAIL !== null
-                                    ? CARTDETAIL.sub_total.toFixed(2)
+                                    ? CARTDETAIL.sub_total?.toFixed(2)
                                     : null}
                                 </span>
                               </div>
@@ -883,7 +883,7 @@ const Order = () => {
                               <div>Delivery Charges </div>
                               <div>
                                 <span>₹</span>
-                                <span>{CARTDETAIL.shippingCost.toFixed(2)}</span>
+                                <span>{CARTDETAIL.shippingCost?.toFixed(2)}</span>
                               </div>
                             </div>
                             {/* <div className="d-flex justify-content-between py-2">
@@ -896,7 +896,7 @@ const Order = () => {
                                 <span>-₹</span>
                                 <span>
                                   {CARTDETAIL !== null
-                                    ? CARTDETAIL.voucherCash.toFixed(2)
+                                    ? CARTDETAIL.voucherCash?.toFixed(2)
                                     : null}
                                 </span>
                               </div>
@@ -913,7 +913,7 @@ const Order = () => {
                                 <span>₹</span>
                                 <span>
                                   {CARTDETAIL !== null
-                                    ? CARTDETAIL.total.toFixed(2)
+                                    ? CARTDETAIL.total?.toFixed(2)
                                     : null}
                                 </span>
                               </div>

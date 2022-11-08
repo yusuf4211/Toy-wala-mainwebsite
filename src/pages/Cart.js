@@ -362,14 +362,14 @@ const Cart = () => {
                   <div>Sub Total</div>
                   <div>
                     <span>₹</span>
-                    <span>{CARTDETAIL.sub_total.toFixed(2)}</span>
+                    <span>{CARTDETAIL.sub_total?.toFixed(2)}</span>
                   </div>
                 </div>
                 <div className="d-flex justify-content-between py-2 billing-detail-bill">
                   <div>Delivery Charges </div>
                   <div>
                     <span>₹</span>
-                    <span>{CARTDETAIL.shippingCost.toFixed(2)}</span>
+                    <span>{CARTDETAIL.shippingCost?.toFixed(2)}</span>
                   </div>
                 </div>
                 {/* <div className="d-flex justify-content-between py-2 billing-detail-bill">
@@ -381,7 +381,7 @@ const Cart = () => {
                   {console.log("CARTDETAIL--->", CARTDETAIL)}
                   <div>
                     <span>₹</span>
-                    <span>{CARTDETAIL.total.toFixed(2)}</span>
+                    <span>{CARTDETAIL.total?.toFixed(2)}</span>
                   </div>
                   {/* <div><span>₹</span><span>{CARTDETAIL.total.toFixed(2)}</span></div> */}
                 </div>
@@ -389,7 +389,7 @@ const Cart = () => {
               <div className="card mt-3">
                 <a href="/checkout" className="btn btn-primary btn-block py-3">
                   Proceed to Pay <span>₹</span>
-                  <span>{CARTDETAIL.total.toFixed(2)}</span>
+                  <span>{CARTDETAIL.total?.toFixed(2)}</span>
                 </a>
               </div>
             </>

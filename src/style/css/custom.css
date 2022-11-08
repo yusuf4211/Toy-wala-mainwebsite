@@ -3023,9 +3023,19 @@ textarea {
   position: relative;
   position: relative;
 }
+.banner .carousel-indicators{
+  background: rgb(0 0 0 / 30%);
+  padding: 10px 0px;
+  margin: 0 auto;
+  width: 30%;
+  /* border-radius: 15px 0 15px 0; */
+  border-radius: 12px;
+
+}
 
 .banner .carousel-indicators li {
-  background-color: #f1c7ba;
+  /* background-color: #e3b4b4; */
+  background-color: transparent;
   width: 8px;
   height: 8px;
   border-radius: 100px !important;
@@ -3034,7 +3044,7 @@ textarea {
   -webkit-border-radius: 100px !important;
   -moz-border-radius: 100px !important;
   display: inline-block;
-  border: 2px solid #f1c7ba;
+  border: 2px solid #fbfbfb;
   transition: all 0.25s ease-out;
   -moz-transition: all 0.25s ease-out;
   -ms-transition: all 0.25s ease-out;
@@ -3044,7 +3054,8 @@ textarea {
 
 .banner .carousel-indicators li.active {
   background-color: transparent;
-  border-color: #e56c25;
+  border-color: #e8ebee;
+  /* border-color: linear-gradient(90deg, rgba(34,16,29,1) 0%, rgba(77,3,41,1) 40%, rgba(136,29,81,1) 100%); */
 }
 
 .banner .carousel-item {
@@ -3514,6 +3525,11 @@ textarea {
 --------------------------------------------------------------*/
 footer {
   background-color: #f3ecec;
+}
+
+.social-icons .social-iocn:hover{
+  background-color: red;
+
 }
 
 /* @media (min-width: 992px) {
