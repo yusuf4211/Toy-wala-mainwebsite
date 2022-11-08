@@ -14,12 +14,12 @@ const Footer = (props) => {
         <div className="container-fluid ">
           <div className="row px-md-5">
             <div className="col-lg-9 px -0">
-            <div className="row  d-flex justify-content-evenly social-iocns">
+            {/* <div className="row  d-flex justify-content-evenly social-iocns">
                <div className="col-auto py-1">
                  
                  <a href="https://www.facebook.com/toyvala11" target="_blank" className="social-iocn" >
 
-                  <FontAwesomeIcon icon = {faFacebook} size = {38} style = {{fontSize: "25px"}}   />
+                  <FontAwesomeIcon icon = {faFacebook} size = {38} style = {{fontSize: "35px",background : "",color:"#4267B2"}}   />
                  
                  </a>
                 </div>
@@ -28,7 +28,7 @@ const Footer = (props) => {
                                  
                  <a href="https://instagram.com/toyvala11?r=nametag" target="_blank" className="social-iocn" >
                 
-                  <FontAwesomeIcon icon = {faInstagram} style = {{fontSize: "25px"}}   />
+                  <FontAwesomeIcon icon = {faInstagram} style = {{fontSize: "35px",color:"#C13584"}}   />
                  </a>
                 </div>
 
@@ -36,13 +36,13 @@ const Footer = (props) => {
                  
                  <a href="https://www.youtube.com/channel/UCmB7mq9quqn_aBo-J9CT-oA" target="_blank" className="social-iocn">
 
-                  <FontAwesomeIcon icon = {faYoutube} size = {38} style = {{fontSize: "25px"}}   target="_blank"/>
+                  <FontAwesomeIcon icon = {faYoutube} size = {38} style = {{fontSize: "35px",color:"red"}}   target="_blank"/>
                  </a>
                 </div>
             
               
            
-              </div>
+              </div> */}
               <div className="row">
                 <div className="col-md-4 col-6 my-3 justify-content-md-cente d-flex">
                   <div className="nav flex-column">
@@ -129,39 +129,72 @@ const Footer = (props) => {
                 </Link>
               </div>
             </div>
+          
+            {/* <div className="col-md-3  col-6 my-3 d-flex justify-content-md-end pr-0">
+               <div className="col-auto py-1">
+                 
+                 <a href="https://www.facebook.com/toyvala11" target="_blank" className="social-iocn" >
+
+                  <FontAwesomeIcon icon = {faFacebook} size = {38} style = {{fontSize: "35px",background : "",color:"#4267B2"}}   />
+                 
+                 </a>
+                </div>
+
+                <div className="col-auto py-1">
+                                 
+                 <a href="https://instagram.com/toyvala11?r=nametag" target="_blank" className="social-iocn" >
+                
+                  <FontAwesomeIcon icon = {faInstagram} style = {{fontSize: "35px",color:"#C13584"}}   />
+                 </a>
+                </div>
+
+                <div className="col-auto py-1">
+                 
+                 <a href="https://www.youtube.com/channel/UCmB7mq9quqn_aBo-J9CT-oA" target="_blank" className="social-iocn">
+
+                  <FontAwesomeIcon icon = {faYoutube} size = {38} style = {{fontSize: "35px",color:"red"}}   target="_blank"/>
+                 </a>
+                </div>
+            
+              
+           
+              </div> */}
             <div className="col-md-3  col-6 my-3 d-flex justify-content-md-end pr-0">
               <div className="nav flex-column">
                 <h6 className="mb-2">Follow Us</h6>
-                {/* <div className="social-icons bg-socials d-sm-flex d-block">
-                  <div className="d-inline-block d-sm-flex">
-                    <Link
+                <div className="social-icons bg-socials d-sm-flex d-block">
+                  <div className="d-inline-block d-sm-flex mx-2">
+                    {/* <Link
                       to="/"
                       className="d-flex justicy-content-center align-items-center custom-social-icon twitter"
                     >
                       <i className="fab fa-twitter" />
-                    </Link>
-                    <Link
-                      to="/"
+                    </Link> */}
+                    <a href="https://www.facebook.com/toyvala11" target="_blank"
+            
                       className="d-flex justicy-content-center align-items-center custom-social-icon facebook"
                     >
                       <i className="fab fa-facebook-f" />
-                    </Link>
+                    </a>
                   </div>
-                  <div className="d-inline-block d-sm-flex">
-                    <Link
-                      to="/"
+                  <div className="d-inline-block d-sm-flex mx-2">
+                    < a href="https://instagram.com/toyvala11?r=nametag" target="_blank"
+                      
                       className="d-flex justicy-content-center align-items-center custom-social-icon instagram"
                     >
                       <i className="fab fa-instagram" />
-                    </Link>
-                    <Link
-                      to="/"
+                    </a>
+                    </div>
+
+                    <div className="d-inline-block d-sm-flex mx-2">
+                    <a href="https://www.youtube.com/channel/UCmB7mq9quqn_aBo-J9CT-oA" target="_blank"
+                      
                       className="d-flex justicy-content-center align-items-center custom-social-icon youtube"
                     >
                       <i className="fab fa-youtube" />
-                    </Link>
+                    </a>
                   </div>
-                </div> */}
+                </div>
                 <div className="row align-items-center mt-3">
                   <div className="col-auto col-lg-7">
                     <div>
