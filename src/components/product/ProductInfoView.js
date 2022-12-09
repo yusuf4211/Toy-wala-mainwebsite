@@ -438,7 +438,9 @@ const ProductInfoView = () => {
           </div>
 
           <div className="col-lg-6 col-md-6 col-max-xs-12 order-md-2 px-lg-0 mb-sm-4 mb-3 text-md-left text-center">
-            <span
+            <span style={{
+              cursor:"pointer"
+            }}
               onClick={() => addToWishlist(PRODUCTBYSLUG.productId, addToast)}
               className="btn-block py-md-2 text-warning text-uppercase pl-0 "
             >

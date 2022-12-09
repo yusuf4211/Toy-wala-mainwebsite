@@ -47,65 +47,79 @@ const Footer = (props) => {
                 <div className="col-md-4 col-6 my-3 justify-content-md-cente d-flex">
                   <div className="nav flex-column">
                     <h6 className="mb-3">Information</h6>
+                    <li>
                     <Link
                       to="/about"
-                      className="nav-link pl-0 py-1 footer-link"
+                      className="nav-link pl-0 py-1 footer-link d-inline"
                     >
                       About Us
                     </Link>
+                    </li>
                     <Link
                       to="/return-policy"
-                      className="nav-link pl-0 py-1 footer-link"
+                      className="nav-link pl-0 py-1 footer-link d-inline"
                     >
                       Refund and Cancellation Policy 
                     </Link>
                     <Link
                       to="/privacy"
-                      className="nav-link pl-0 py-1 footer-link"
+                      className="nav-link pl-0 py-1 footer-link d-inline"
                     >
                       Privacy Policy
                     </Link>
+                    <li>
                     <Link
                       to="/term-and-condition"
-                      className="nav-link pl-0 py-1 footer-link"
+                      className="nav-link pl-0 py-1 footer-link d-inline"
                     >
                       Terms &amp; Conditions
                     </Link>
+                    </li>
                   </div>
                 </div>
                 {/*col*/}
                 <div className="col-md-4 col-6 my-3 pl-md-5">
                   <div className="nav flex-column pl-md-4">
                     <h6 className="mb-3">Useful Link</h6>
-                    <Link to="/" className="nav-link pl-0 py-1 footer-link">
+                    <li>
+                    <Link to="/" className="nav-link pl-0 py-1 footer-link d-inline">
                       Affiliate
                     </Link>
-                    <Link to="/" className="nav-link pl-0 py-1 footer-link">
+                    </li>
+                    {/* <Link to="/" className="nav-link pl-0 py-1 footer-link">
                       Subscribe To Newsletter
-                    </Link>
-                    <Link
+                    </Link> */}
+                   <li>
+                   <Link
                       to="/delivery-info"
-                      className="nav-link pl-0 py-1 footer-link"
+                      className="nav-link pl-0 py-1 footer-link d-inline"
                     >
                       Delivery Information
                     </Link>
+                   </li>
                   </div>
                 </div>
                 <div className="col-md-4 pl-md-5 col-6 my-3 d-md-block d-none">
                   <div className="nav flex-column pl-md-4">
                     <h6 className="mb-3">Need Help?</h6>
-                    <Link to="/faq" className="nav-link pl-0 py-1 footer-link">
+                    <li>
+                    <Link to="/faq" className="nav-link pl-0 py-1 footer-link d-inline">
                       FAQs
                     </Link>
+                    </li>
+                    <li>
                     <Link
                       to="/contact-form"
-                      className="nav-link pl-0 py-1 footer-link"
+                      className="nav-link pl-0 py-1 footer-link d-inline"
                     >
                       Contact Us
                     </Link>
-                    <a href="https://www.google.com/maps/place/Toyvala/@28.6217433,77.0366753,17z/data=!3m1!4b1!4m5!3m4!1s0x390d05d787ed1a4b:0x4fe1bb00ba40854d!8m2!3d28.6217386!4d77.0392502" className="nav-link pl-0 py-1 footer-link" target="_blank">
+                    </li>
+                    <li>
+                    <a href="https://www.google.com/maps/place/Toyvala/@28.6217433,77.0366753,17z/data=!3m1!4b1!4m5!3m4!1s0x390d05d787ed1a4b:0x4fe1bb00ba40854d!8m2!3d28.6217386!4d77.0392502" className="nav-link pl-0 py-1 footer-link d-inline" target="_blank">
                       Site Map
                     </a>
+                    </li>
                   </div>
                 </div>
                 {/*col*/}
@@ -115,18 +129,24 @@ const Footer = (props) => {
             <div className="col-md-3 col-6 my-3 d-md-none d-block">
               <div className="nav flex-column">
                 <h6 className="mb-3">Need Help?</h6>
-                <Link to="/faq" className="nav-link pl-0 py-1 footer-link">
+                <li>
+                <Link to="/faq" className="nav-link pl-0 py-1 footer-link d-inline">
                   FAQs
                 </Link>
+                </li>
+                <li>
                 <Link
                   to="/contact-us"
-                  className="nav-link pl-0 py-1 footer-link"
+                  className="nav-link pl-0 py-1 footer-link d-inline" 
                 >
                   Contact Us
                 </Link>
-                <Link to="/" className="nav-link pl-0 py-1 footer-link">
+                </li>
+                <li>
+                <Link to="/" className="nav-link pl-0 py-1 footer-link d-inline">
                   Site Map
                 </Link>
+                </li>
               </div>
             </div>
           

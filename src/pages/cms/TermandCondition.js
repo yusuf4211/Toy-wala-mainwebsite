@@ -68,7 +68,7 @@ const TermandCondition = () => {
             </div> */}
           </div>
         </div>  
-        <div class="container-fluid pb-4 px-md-0 pl-sm-3 text-justify">
+        <div class="container-fluid pb-4 px-md-0 pl-sm-3 text-justify term-and-condition">
           {cms===null?(      <div class="row">
             <div class="col-12 pb-2">
               <p class="font-weight-bold my-3 text-uppercase">Overview</p>

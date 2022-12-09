@@ -1,8 +1,9 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import "../../style/css/custom.css";
 import { Link } from "react-router-dom";
 import { useSelector, useDispatch } from "react-redux";
 import loadjs from "loadjs";
+import Slider from "react-slick/lib/slider";
 
 import { categoryslug } from "../../actions/homepage";
 import {
@@ -16,7 +17,13 @@ const Categories = () => {
   const [show, setShow] = React.useState(false);
   const { NAVDATA, CATSLUG, authenticated } = useSelector((state) => state);
   console.log("rjjjjj======>>>>", CATSLUG);
+  const [isLoading, setIsLoading] = useState(true);
 
+  useEffect(() => {
+    setTimeout(() => {
+      setIsLoading(false);
+    }, 3000);
+  }, []);
   useEffect(() => {
     loadjs("/assets/js/jquery.min.js", function () {
       loadjs("/assets/plugins/slick/slick.min.js", function () {
@@ -26,9 +33,76 @@ const Categories = () => {
       });
     });
   });
+  function SamplePrevArrow(props) {
+    const { className, style, onClick } = props;
+    return (
+      <div
+        className={className}
+        // style={{ ...style, display: "block", background: "green" }}
+        onClick={onClick}
+      >
+        <button className="btn px-2 me-3 sprite-icon icon-arrow-left w-40p slick-arrow">
+          {/* <i class="bi bi-arrow-left-short h3 text-white"></i> */}
+        </button>
+      </div>
+    );
+  }
+
+  // forward button of an Carousel
+
+  function SampleNextArrow(props) {
+    const { className, style, onClick } = props;
+    return (
+      <div
+        className={className}
+        // style={{ ...style, display: "block", background: "red" }}
+        onClick={onClick}
+      >
+        <button className="btn  px-2 sprite-icon icon-arrow-right w-40p slick-arrow">
+          {/* <i class="bi bi-arrow-right-short h3 text-white"></i> */}
+        </button>
+      </div>
+    );
+  }
+
+  var settings = {
+    dots: false,
+    infinite: true,
+    speed: 500,
+    slidesToShow: 8,
+    slidesToScroll: 2,
+    initialSlide: 0,
+    // centerMode: true,
+    // variableWidth: true,
+    prevArrow: <SamplePrevArrow />,
+    nextArrow: <SampleNextArrow />,
+    responsive: [
+      {
+        breakpoint: 1300,
+        settings: {
+          slidesToShow: 8,
+          slidesToScroll: 1,
+        },
+      },
+      {
+        breakpoint: 992,
+        settings: {
+          slidesToShow: 7,
+          slidesToScroll: 2,
+        },
+      },
+      {
+        breakpoint: 576,
+        settings: {
+          slidesToShow: 4,
+          slidesToScroll: 1,
+        },
+      },
+    ],
+  };
 
   return (
-    <section className="categories-product pt-0 pb-2 px-sm-3">
+    <section className="categories-product pt-0 pb-2 px-sm-3 categories-slider-custom">
       <div className="container-fluid">
         <div className="row">
           {/* 
@@ -39,12 +113,9 @@ const Categories = () => {
             </div>
           </div>):(null)} */}
 
-          <div
-            style={{ display: show ? "" : "none" }}
-            className="col-12 categories-product-slider"
-          >
-            <div className="categories-product-carousel border-bottom pb-0">
-              {NAVDATA && NAVDATA.length > 0
+          <div style={{ display: show ? "" : "none" }} className="col-12 ">
+            <div className="border-bottom">
+              {/* {NAVDATA && NAVDATA.length > 0
                 ? NAVDATA.map((value, index) => {
                     return (
                       <Link
@@ -95,8 +166,91 @@ const Categories = () => {
                       </Link>
                     );
                   })
-                : null}
+                : null} */}
+              {isLoading ? (
+                  <div className="col-12 text-center py-2">
+                     <div class="spinner-border"></div>
+                  </div>
+              ) : (
+                <Slider {...settings}>
+                  {NAVDATA.length > 0
+                    ? NAVDATA.map((value, index) => {
+                        return (
+                          <Link
+                            to={
+                              authenticated
+                                ? process.env.PUBLIC_URL +
+                                  "/toyvala-shop/" +
+                                  value.slug +
+                                  "?page=1"
+                                : process.env.PUBLIC_URL +
+                                  "/shop/" +
+                                  value.slug +
+                                  "?page=1"
+                            }
+                            className=" text-center w-100"
+                          >
+                            <div className="card-body px-0 pb-0">
+                              <span
+                                onClick={() => {
+                                  dispatch(categoryslug(value.slug));
+                                  dispatch(loadSubcategorybycategory());
+                                  dispatch(loadProductbycategory());
 
+                                  dispatch(loadbrand());
+                                }}
+                              >
+                                {value.image === "" ? (
+                                  <img
+                                    src="/assets/images/no-image.jpg"
+                                    className="img-fluid"
+                                    alt=""
+                                    style={{
+                                      height: "81px",
+                                      width: "81px",
+                                      margin: "0px auto",
+                                      borderRadius: "50%",
+                                      border: "1px solid #e56c25",
+                                      padding: " 5px",
+                                    }}
+                                  />
+                                ) : (
+                                  <img
+                                    src={value.image}
+                                    className="img-fluid"
+                                    alt=""
+                                    style={{
+                                      height: "81px",
+                                      width: "81px",
+                                      margin: "0px auto",
+                                      borderRadius: "50%",
+                                      border: "1px solid #e56c25",
+                                      padding: " 5px",
+                                    }}
+                                  />
+                                )}
+                                <div
+                                  className="card-body px-0 pb-0"
+                                  style={{ margin: "auto", padding: "15px" }}
+                                >
+                                  <p
+                                    className={
+                                      CATSLUG === value.slug
+                                        ? "brand-nav-color text-capitalize pt-2"
+                                        : "text-capitalize pt-2"
+                                    }
+                                  >
+                                    {value.name}
+                                  </p>
+                                </div>
+                              </span>
+                            </div>
+                          </Link>
+                        );
+                      })
+                    : null}
+                </Slider>
+              )}
               {/* <Link to="/toyvala-shop" className="card text-center col-auto py-4">
                 <div className="card-body px-3">
                   All

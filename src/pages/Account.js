@@ -512,7 +512,7 @@ const Account = ({ order, load1 }) => {
                               ) : order.isShipped === true ? (
                                 <span className="isShipped">Shipped</span>
                               ) : (
-                                <span className="isProgress">In Progress</span>
+                                <span className="isProgress">In Progress check 1</span>
                               )}
 
                               <br />
@@ -1134,7 +1134,7 @@ const Account = ({ order, load1 }) => {
                                                     </span>
                                                   ) : (
                                                     <span className="isProgress">
-                                                      In Progress
+                                                      In Progress 
                                                     </span>
                                                   )}
                                                 </>
