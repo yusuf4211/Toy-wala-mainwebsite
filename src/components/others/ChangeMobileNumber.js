@@ -100,7 +100,8 @@ const ChangeMobileNumber = () => {
 
         if (res.success === true) {
           setMessage("OTP Sent Successfully");
-          if (verifystate === true) setModalShow2(true);
+          if (verifystate === true) 
+          setModalShow2(true);
           else setModalShow(true);
           // alert("OTP Sent Successfully")
           // addToast("OTP Sent", { appearance: "success", autoDismiss: true });
@@ -126,15 +127,15 @@ const ChangeMobileNumber = () => {
       body: JSON.stringify({}),
     })
       .then((response) => response.json())
-      .then((res) => {
-        if (res.message === "Link sent") {
-          setMessage(
-            "Email Activation Link Has Been Sent.Please Click On the Link Recieved On Your Email To Verify It"
-          );
-          setModalShow1(true);
-        } else {
-        }
-      })
+      // .then((res) => {
+      //   if (res.message === "Link sent") {
+      //     setMessage(
+      //       "Email Activation Link Has Been Sent.Please Click On the Link Recieved On Your Email To Verify It"
+      //     );
+      //     setModalShow1(false);
+      //   } else {
+      //   }
+      // })
       .catch((err) => console.log(err));
   };
 
@@ -172,6 +173,7 @@ const ChangeMobileNumber = () => {
             setMessage("Otp Verified successfully");
             dispatch(loadprofile());
             setModalShow4(true);
+            handleClick3();
             // addToast("Otp Verified successfully", { appearance: "success", autoDismiss: true });
           } else {
             seterror(res.message);
@@ -223,13 +225,18 @@ const ChangeMobileNumber = () => {
           let res = JSON.parse(response.data);
 
           if (res.success === true) {
-            // addToast("Otp Verified successfully", { appearance: "success", autoDismiss: true });
+            addToast("Otp Verified successfully", { appearance: "success", autoDismiss: true });
+            setModalShow1(false);
+            setModalShow4(false);
+            
             if (loginstate === false) {
-              setMessage(
-                "Email Activation Link Has Been Sent.Please Click On the Link Recieved On Your Email To Verify It"
-              );
-              setModalShow1(true);
-              dispatch(loginState(false));
+              setModalShow4(false);
+              // setMessage(
+              //   "Email Activation Link Has Been Sent.Please Click On the Link Recieved On Your Email To Verify It"
+              // );
+              window.reload()
+              // setModalShow1(false);
+              // dispatch(loginState(false));
               // handleClick()
             } else {
               if (
@@ -257,6 +264,8 @@ const ChangeMobileNumber = () => {
                 appearance: "success",
                 autoDismiss: true,
               });
+              setModalShow1(false);
+              window.reload()
             }
           } else {
             seterror(res.message);
