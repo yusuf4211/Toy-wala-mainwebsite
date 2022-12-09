@@ -3775,6 +3775,11 @@ footer .copyright .container {
   font-family: "Montserrat", sans-serif!important;
   /* color:red!important;    */
 }
+.pt-4.px-lg-0.px-md-0.px-3.cms-page p span{
+  font-size: 0.8rem!important;
+  font-family: "Montserrat", sans-serif!important;
+  /* color:red!important;    */
+}
 .container-fluid.pb-4.px-md-0.pl-sm-3 p{
   font-size: 0.8rem!important;
   font-family: "Montserrat", sans-serif!important;
