@@ -7,13 +7,17 @@ import {
   ADDRESS_ID,
   LOAD_PROFILE,
   LOAD_WALLET,
-  ACTIVE_ACCOUNT
-} from '../constants/types';
-import { ADD_ADDRESS_URL,LOAD_ADDRESS_URL,UPDATE_ADDRESS_URL,REMOVE_ADDRESS_URL,LOAD_ADDRESS_BY_ID_URL } from '../Api/constants';
+  ACTIVE_ACCOUNT,
+} from "../constants/types";
+import {
+  ADD_ADDRESS_URL,
+  LOAD_ADDRESS_URL,
+  UPDATE_ADDRESS_URL,
+  REMOVE_ADDRESS_URL,
+  LOAD_ADDRESS_BY_ID_URL,
+} from "../Api/constants";
 
-
-import axiosauth from '../Api/axios-auth';
-
+import axiosauth from "../Api/axios-auth";
 
 export function fetchAddressApi(data) {
   return {
@@ -69,290 +73,237 @@ export function addressloadbyid(data) {
     loadaddressbyid: data,
   };
 }
-export const loadprofile= (addToast) => (async dispatch => { 
+export const loadprofile = (addToast) => async (dispatch) => {
   try {
     axiosauth
-    .get('/profile/load-profile')
-    .then((Response) => {
-      let res = JSON.parse(Response.data);
-      console.log("rohanjha", res);
-      if (res.success === true) {
-        dispatch(fetchProfileApi(res.data.user))
-      
-      
-      } else {
-        console.log("No data");
-      }
-    })
-    .catch((error) => {
-      console.log(error);
-    });
-    } catch(e) {
-    
-    } 
- 
-
-}) 
-export const loadwallet= (addToast) => (async dispatch => { 
-  try {
-    axiosauth
-    .post('/wallet/load-wallet-txn')
-    .then((Response) => {
-      let res = JSON.parse(Response.data);
-      console.log("rohanjha", res);
-      if (res.success === true) {
-        dispatch(fetchWalletApi(res.vouchers.result))
-      
-      
-      } else {
-        console.log("No data");
-        dispatch(fetchWalletApi([]))
-
-      }
-    })
-    .catch((error) => {
-      console.log(error);
-    });
-    } catch(e) {
-    
-    } 
- 
-
-}) 
-export const datefilterwallet= (obj) => (async dispatch => { 
-  try {
-    axiosauth
-    .post('/wallet/load-wallet-txn',obj)
-    .then((Response) => {
-      let res = JSON.parse(Response.data);
-      console.log("rohanjha", res);
-      if (res.success === true) {
-        dispatch(fetchWalletApi(res.vouchers.result))
-      
-      
-      } else {
-        console.log("No data");
-        dispatch(fetchWalletApi([]))
-
-      }
-    })
-    .catch((error) => {
-      console.log(error);
-    });
-    } catch(e) {
-    
-    } 
- 
-
-}) 
-export const loadaddress= (addToast) => (async dispatch => { 
-  try {
-      let obj = {
-          
-       }; 
-      axiosauth
-        .post(LOAD_ADDRESS_URL, obj)
-        .then((response) => {
-          const res = JSON.parse(response.data);
-          if (res.success === true) {
-              dispatch(fetchAddressApi(res.message.addresses1));
-                   
-           
-          } else {
-            console.log(res.message);
-          }
-    }).catch((error) => {
+      .get("/profile/load-profile")
+      .then((Response) => {
+        let res = JSON.parse(Response.data);
+        console.log("rohanjha", res);
+        if (res.success === true) {
+          dispatch(fetchProfileApi(res.data.user));
+        } else {
+          console.log("No data");
+        }
+      })
+      .catch((error) => {
         console.log(error);
-    }).then(() => {
-        console.log("-----always executes");
-    })
-     
-    } catch(e) {
-    
-    } 
- 
-
-}) 
-export const updateprofile= (obj,addToast) => (async dispatch => {
-
-
+      });
+  } catch (e) {}
+};
+export const loadwallet = (addToast) => async (dispatch) => {
   try {
- 
     axiosauth
-      .post('/profile/update-profile-data', obj)
+      .post("/wallet/load-wallet-txn")
+      .then((Response) => {
+        let res = JSON.parse(Response.data);
+        console.log("rohanjha", res);
+        if (res.success === true) {
+          dispatch(fetchWalletApi(res.vouchers.result));
+        } else {
+          console.log("No data");
+          dispatch(fetchWalletApi([]));
+        }
+      })
+      .catch((error) => {
+        console.log(error);
+      });
+  } catch (e) {}
+};
+export const datefilterwallet = (obj) => async (dispatch) => {
+  try {
+    axiosauth
+      .post("/wallet/load-wallet-txn", obj)
+      .then((Response) => {
+        let res = JSON.parse(Response.data);
+        console.log("rohanjha", res);
+        if (res.success === true) {
+          dispatch(fetchWalletApi(res.vouchers.result));
+        } else {
+          console.log("No data");
+          dispatch(fetchWalletApi([]));
+        }
+      })
+      .catch((error) => {
+        console.log(error);
+      });
+  } catch (e) {}
+};
+export const loadaddress = (addToast) => async (dispatch) => {
+  try {
+    let obj = {};
+    axiosauth
+      .post(LOAD_ADDRESS_URL, obj)
       .then((response) => {
         const res = JSON.parse(response.data);
         if (res.success === true) {
-              dispatch(loadprofile())
-                addToast("Successfully Updated", { appearance: "success", autoDismiss: true });
-            
-                 
-         
+          dispatch(fetchAddressApi(res.message.addresses1));
         } else {
-          dispatch(loadprofile())
+          console.log(res.message);
+        }
+      })
+      .catch((error) => {
+        console.log(error);
+      })
+      .then(() => {
+        console.log("-----always executes");
+      });
+  } catch (e) {}
+};
+export const updateprofile = (obj, addToast) => async (dispatch) => {
+ console.log(obj, "test data profile")
+
+  try {
+    axiosauth
+      .post("/profile/update-profile-data", obj)
+      .then((response) => {
+        const res = JSON.parse(response.data);
+        if (res.success === true) {
+          dispatch(loadprofile());
+          addToast("Successfully Updated", {
+            appearance: "success",
+            autoDismiss: true,
+          });
+        } else {
+          dispatch(loadprofile());
           addToast(res.message, { appearance: "error", autoDismiss: true });
 
           console.log(res.message);
         }
-  }).catch((error) => {
-      console.log(error);
-  }).then(() => {
-      console.log("-----always executes");
-  })
-   
-  } catch(e) {
-  
-  } 
-    })
-    export const updateusername= (obj,addToast) => (async dispatch => {
-
-
-      try {
-     
-        axiosauth
-          .post('/profile/change-username', obj)
-          .then((response) => {
-            const res = JSON.parse(response.data);
-            if (res.success === true) {
-                  dispatch(loadprofile())
-                    addToast("Successfully Updated", { appearance: "success", autoDismiss: true });
-                
-                     
-             
-            } else {
-              dispatch(loadprofile())
-              addToast(res.message, { appearance: "error", autoDismiss: true });
-
-              console.log(res.message);
-            }
-      }).catch((error) => {
-          console.log(error);
-      }).then(() => {
-          console.log("-----always executes");
       })
-       
-      } catch(e) {
-      
-      } 
-        })
-export const removeaddress= (addressId,addToast) => (async dispatch => {
-
-
+      .catch((error) => {
+        console.log(error);
+      })
+      .then(() => {
+        console.log("-----always executes");
+      });
+  } catch (e) {}
+};
+export const updateusername = (obj, addToast) => async (dispatch) => {
   try {
-  let obj={
-      addressId:addressId
-  }
+    axiosauth
+      .post("/profile/change-username", obj)
+      .then((response) => {
+        const res = JSON.parse(response.data);
+        if (res.success === true) {
+          dispatch(loadprofile());
+          addToast("Successfully Updated test", {
+            appearance: "success",
+            autoDismiss: true,
+          });
+        } else {
+          dispatch(loadprofile());
+          addToast(res.message, { appearance: "error", autoDismiss: true });
+
+          console.log(res.message);
+        }
+      })
+      .catch((error) => {
+        console.log(error);
+      })
+      .then(() => {
+        console.log("-----always executes");
+      });
+  } catch (e) {}
+};
+export const removeaddress = (addressId, addToast) => async (dispatch) => {
+  try {
+    let obj = {
+      addressId: addressId,
+    };
     axiosauth
       .post(REMOVE_ADDRESS_URL, obj)
       .then((response) => {
         const res = JSON.parse(response.data);
         if (res.success === true) {
-              dispatch(loadaddress())
-                addToast("Address Successfully Removed", { appearance: "success", autoDismiss: true });
-            
-                 
-         
+          dispatch(loadaddress());
+          addToast("Address Successfully Removed", {
+            appearance: "success",
+            autoDismiss: true,
+          });
         } else {
           console.log(res.message);
         }
-  }).catch((error) => {
-      console.log(error);
-  }).then(() => {
-      console.log("-----always executes");
-  })
-   
-  } catch(e) {
-  
-  } 
-    })
-  
-    export const loadaddressbyid= (addressId,addToast) => (async dispatch => {
-
-
-      try {
-      let obj={
-          addressId:addressId
-      }
-        axiosauth
-          .post(LOAD_ADDRESS_BY_ID_URL, obj)
-          .then((response) => {
-            const res = JSON.parse(response.data);
-            if (res.success === true) {
-               
-            dispatch(addressloadbyid(res.data))                  
-                     
-             
-            } else {
-              console.log(res.message);
-            }
-      }).catch((error) => {
-          console.log(error);
-      }).then(() => {
-          console.log("-----always executes");
       })
-       
-      } catch(e) {
-      
-      } 
-        })
-      
-    export const updateaddress= (obj,addToast) => (async dispatch => {
-
-
-      try {
-   
-        axiosauth
-          .post(UPDATE_ADDRESS_URL, obj)
-          .then((response) => {
-            const res = JSON.parse(response.data);
-            if (res.success === true) {
-              dispatch(loadaddress())
-                    addToast("Address Successfully Updated", { appearance: "success", autoDismiss: true });
-                
-                     
-             
-            } else {
-              console.log(res.message);
-            }
-      }).catch((error) => {
-          console.log(error);
-      }).then(() => {
-          console.log("-----always executes");
+      .catch((error) => {
+        console.log(error);
       })
-       
-      } catch(e) {
-      
-      } 
-        })
-export const addaddress= (obj,addToast) => (async dispatch => {
+      .then(() => {
+        console.log("-----always executes");
+      });
+  } catch (e) {}
+};
 
+export const loadaddressbyid = (addressId, addToast) => async (dispatch) => {
+  try {
+    let obj = {
+      addressId: addressId,
+    };
+    axiosauth
+      .post(LOAD_ADDRESS_BY_ID_URL, obj)
+      .then((response) => {
+        const res = JSON.parse(response.data);
+        if (res.success === true) {
+          dispatch(addressloadbyid(res.data));
+        } else {
+          console.log(res.message);
+        }
+      })
+      .catch((error) => {
+        console.log(error);
+      })
+      .then(() => {
+        console.log("-----always executes");
+      });
+  } catch (e) {}
+};
 
-try {
+export const updateaddress = (obj, addToast) => async (dispatch) => {
+  try {
+    axiosauth
+      .post(UPDATE_ADDRESS_URL, obj)
+      .then((response) => {
+        const res = JSON.parse(response.data);
+        if (res.success === true) {
+          dispatch(loadaddress());
+          addToast("Address Successfully Updated", {
+            appearance: "success",
+            autoDismiss: true,
+          });
+        } else {
+          console.log(res.message);
+        }
+      })
+      .catch((error) => {
+        console.log(error);
+      })
+      .then(() => {
+        console.log("-----always executes");
+      });
+  } catch (e) {}
+};
+export const addaddress = (obj, addToast) => async (dispatch) => {
+  try {
+    axiosauth
+      .post(ADD_ADDRESS_URL, obj)
+      .then((response) => {
+        const res = JSON.parse(response.data);
+        if (res.success === true) {
+          dispatch(loadaddress());
 
-  axiosauth
-    .post(ADD_ADDRESS_URL, obj)
-    .then((response) => {
-      const res = JSON.parse(response.data);
-      if (res.success === true) {
-          dispatch(loadaddress())
-
-              addToast("Address Successfully Added", { appearance: "success", autoDismiss: true });
-          
-               
-       
-      } else {
-        console.log(res.message);
-      }
-}).catch((error) => {
-    console.log(error);
-}).then(() => {
-    console.log("-----always executes");
-})
- 
-} catch(e) {
-
-} 
-  })
-
-
-
+          addToast("Address Successfully Added", {
+            appearance: "success",
+            autoDismiss: true,
+          });
+        } else {
+          console.log(res.message);
+        }
+      })
+      .catch((error) => {
+        console.log(error);
+      })
+      .then(() => {
+        console.log("-----always executes");
+      });
+  } catch (e) {}
+};
