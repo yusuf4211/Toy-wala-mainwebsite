@@ -61,6 +61,7 @@ const Footer = (props) => {
                     >
                       Refund and Cancellation Policy 
                     </Link>
+                    <li>
                     <Link
                       to="/privacy"
                       className="nav-link pl-0 py-1 footer-link d-inline"
@@ -68,6 +69,7 @@ const Footer = (props) => {
                       Privacy Policy
                     </Link>
                     <li>
+                    </li>
                     <Link
                       to="/term-and-condition"
                       className="nav-link pl-0 py-1 footer-link d-inline"
