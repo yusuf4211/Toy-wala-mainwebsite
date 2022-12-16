@@ -73,8 +73,8 @@ const ProductSimilar = ({ product }) => {
               ? product.map((value, index) => {
                 return (
                   <div className="col-md-3 col-sm-6" key={index}>
-                    <span href="/" className="card product product-simple">
-                      <div className="product-simple-top pb-4">
+                    <span href="/" className="card product ">
+                      <div className="-top pb-4">
                         <div className="d-flex justify-content-end">
                         <Link to={{ pathname: process.env.PUBLIC_URL + "/product-details/" + value.slug }}>
                           <span onClick={()=>{
@@ -114,7 +114,7 @@ const ProductSimilar = ({ product }) => {
                                     dispatch(productdetail(null))
                                     dispatch(similarproduct([]))}}
 
-                                      className="card-body text-center text-capitalize"><span href="/" className="card product product-simple">
+                                      className="card-body text-center text-capitalize"><span href="/" className="card product ">
                                     </span><span href="/" className="mb-2 product-name text-capitalize">{value.productCatalogue !== null ? value.productCatalogue.name : ""}</span>
                                     <br/>
                                     <small>

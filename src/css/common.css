@@ -15,3 +15,35 @@ body::before {
   border-bottom: 2px solid black;
   content: 'Error: expected "{".\a     \2577 \a 431 \2502      .le\a     \2502         ^\a     \2575 \a   common.scss 431:8  root stylesheet';
 }
+.pb-2, .py-2 {
+  padding-bottom: 0.5rem!important;
+  padding-top: 7em!important;
+}
+@media screen and (max-width:767px)
+{
+  .row {
+    display: -ms-flexbox;
+    display: flex;
+    -ms-flex-wrap: wrap;
+    flex-wrap: wrap;
+    margin-right: -4px;
+    margin-left: -10px;
+}
+}
+@media screen and (device-width:280px)
+{
+
+.pb-2, .py-2 {
+  padding-bottom: 0.5rem!important;
+  padding-top: 7em!important;
+}
+.product {
+  width: 252px!important;
+}
+.col-max-xs-6 {
+  flex: 0 0 50%;
+  max-width: 100%;
+}
+}
+
+

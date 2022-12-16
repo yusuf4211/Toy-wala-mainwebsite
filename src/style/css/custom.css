@@ -1387,20 +1387,20 @@ section .section-heading .main-heading:after,
   .slick-slider .slick-arrow {
     top: 40%;
   }
-  .categories-slider-custom .slick-slider .slick-arrow.slick-prev{
+  .slick-slider .slick-arrow.slick-prev{
     left: -11px;
   }
-  .categories-slider-custom .slick-slider .slick-arrow.slick-next{
+  .slick-slider .slick-arrow.slick-next{
     right: 9px;
   }
 }
-.categories-slider-custom .slick-prev:before, .categories-slider-custom .slick-next:before{
+.slick-prev:before, .slick-next:before{
   display: none;
 }
 .viewed-product .slick-prev:before, .viewed-product .slick-next:before{
   display: none;
 }
-.categories-slider-custom .slick-next {
+.slick-next {
   right: -2px;
 }
 
@@ -2485,6 +2485,10 @@ html {
 .viewed-product .slick-arrow.slick-next, .viewed-product .slick-arrow.slick-prev{
   background-color: transparent!important;
 }
+
+ .slick-arrow.slick-next, .slick-arrow.slick-prev{
+  background-color: transparent!important;
+}
 .viewed-product .slick-arrow.slick-next{
   /* background-color: white!important; */
   right: 0;
@@ -2591,7 +2595,7 @@ html {
   height: 30px;
   background-color: #e56c25 ;
 } */
-.product-simple-top {
+.-top {
   background: #ffffff;
   border: 1px solid #f1c7ba;
   border-radius: 2px;
@@ -2704,6 +2708,7 @@ html {
   background-color: #e56c25;
   border-color: #e56c25;
 }
+
 
 .my-account .nav-pills .nav-link.active .sprite-icon {
   background-position-y: -99px;
@@ -3796,4 +3801,9 @@ footer .copyright .container {
   font-family: "Montserrat", sans-serif!important;
   background-color: transparent!important;
   /* color:red!important;   */
+}
+
+button.btn.px-2.sprite-icon.icon-arrow-right.w-40p.slick-arrow{
+  position:absolute;
+  left:-2.5em;
 }
