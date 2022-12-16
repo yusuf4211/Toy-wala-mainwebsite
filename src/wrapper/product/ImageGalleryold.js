@@ -452,7 +452,7 @@ const Image = ({ product, youtube }) => {
   return (
     <>
       {show === true ? (
-        <div className="col-lg-5 mb-3 product-simple-top mx-3 mx-sm-0 col-11">
+        <div className="col-lg-5 mb-3 -top mx-3 mx-sm-0 col-11">
           <div>
             <ImageGallery
               showFullscreenButton={false}

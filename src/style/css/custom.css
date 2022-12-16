@@ -1381,7 +1381,30 @@ section .section-heading .main-heading:after,
   -moz-transform: translateY(-50%);
   -webkit-transform: translateY(-50%);
   transform: translateY(-50%);
+  z-index: 999;
 }
+@media (max-width: 767.98px) {
+  .slick-slider .slick-arrow {
+    top: 40%;
+  }
+  .slick-slider .slick-arrow.slick-prev{
+    left: -11px;
+  }
+  .slick-slider .slick-arrow.slick-next{
+    right: 9px;
+  }
+}
+.slick-prev:before, .slick-next:before{
+  display: none;
+}
+.viewed-product .slick-prev:before, .viewed-product .slick-next:before{
+  display: none;
+}
+.slick-next {
+  right: -2px;
+}
+
+
 
 .badge {
   background-color: #e56c25;
@@ -2459,6 +2482,21 @@ html {
 .product-items-carousel .slick-arrow.icon-arrow-right {
   right: -50px;
 }
+.viewed-product .slick-arrow.slick-next, .viewed-product .slick-arrow.slick-prev{
+  background-color: transparent!important;
+}
+
+ .slick-arrow.slick-next, .slick-arrow.slick-prev{
+  background-color: transparent!important;
+}
+.viewed-product .slick-arrow.slick-next{
+  /* background-color: white!important; */
+  right: 0;
+}
+.viewed-product .slick-arrow.slick-prev{
+  /* background-color: white!important; */
+  left: 0;
+}
 
 @media (max-width: 575.98px) {
   .product-items-carousel .slick-arrow {
@@ -2557,7 +2595,7 @@ html {
   height: 30px;
   background-color: #e56c25 ;
 } */
-.product-simple-top {
+.-top {
   background: #ffffff;
   border: 1px solid #f1c7ba;
   border-radius: 2px;
@@ -2670,6 +2708,7 @@ html {
   background-color: #e56c25;
   border-color: #e56c25;
 }
+
 
 .my-account .nav-pills .nav-link.active .sprite-icon {
   background-position-y: -99px;
@@ -3718,4 +3757,53 @@ footer .copyright .container {
   .product-size {
     width : 165px !important;
  }
+}
+
+.product-detail-card p p span, .product-detail-card p span, .product-detail-card p p, .product-detail-card p span, .product-detail-card p  ul li{
+  font-size: 0.8rem!important;
+  font-family: "Montserrat", sans-serif!important;
+  /* color:red!important; */
+}
+ 
+.list-group.list-group-flush.border-0.w-100 li{
+  font-size: 0.8rem!important;
+  font-family: "Montserrat", sans-serif!important;
+  /* color:red!important; */
+}
+.product-detail-card.pr-5 p{
+  font-size: 0.8rem!important;
+  font-family: "Montserrat", sans-serif!important;
+  /* color:red!important; */
+}
+.container-fluid.pb-4.px-md-0.pl-sm-3.text-justify.cms-page p{
+  font-size: 0.8rem!important;
+  font-family: "Montserrat", sans-serif!important;
+  /* color:red!important;    */
+}
+.pt-4.px-lg-0.px-md-0.px-3.cms-page p span{
+  font-size: 0.8rem!important;
+  font-family: "Montserrat", sans-serif!important;
+  /* color:red!important;    */
+}
+.container-fluid.pb-4.px-md-0.pl-sm-3 p{
+  font-size: 0.8rem!important;
+  font-family: "Montserrat", sans-serif!important;
+  /* color:red!important;   */
+}
+.return-policy p span{
+  font-size: 0.8rem!important;
+  font-family: "Montserrat", sans-serif!important;
+  background-color: transparent!important;
+  /* color:red!important;   */
+}
+.term-and-condition p span{
+  font-size: 0.8rem!important;
+  font-family: "Montserrat", sans-serif!important;
+  background-color: transparent!important;
+  /* color:red!important;   */
+}
+
+button.btn.px-2.sprite-icon.icon-arrow-right.w-40p.slick-arrow{
+  position:absolute;
+  left:-2.5em;
 }

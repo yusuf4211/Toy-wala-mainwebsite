@@ -173,10 +173,10 @@ const OrderHistory = ({ orders, load }) => {
                           ) : value.isShipped === true ? (
                             <span className="isShipped">Shipped</span>
                           ) : (
-                            <span className="isProgress">In Progress</span>
+                            <span className="isProgress d-block mb-2">In Progress</span>
                           )}
 
-                          <br />
+                          {/* <br className="mb-2"/> */}
 
                           {value.isDelivered === false &&
                           value.isCancelled === false &&
@@ -185,7 +185,7 @@ const OrderHistory = ({ orders, load }) => {
                           ) === -1 ? (
                             <span
                               onClick={handleChange}
-                              className="cancel-button btn-primary"
+                              className="cancel-button btn-primary mt-4"
                             >
                               Cancel
                             </span>

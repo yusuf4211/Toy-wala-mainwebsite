@@ -55,7 +55,13 @@ const Account = ({ order, load1 }) => {
     });
   };
   const handleChange1 = (name) => (event) => {
-    setprofile({ ...profile, error: false, [name]: event.target.value });
+    if (event.target.value.trim() !== "") {
+      setprofile({ ...profile, error: false, [name]: event.target.value});
+    }else{
+      setprofile({
+        firstName: ""
+      });
+    }
   };
   const showDate = (data) => {
     var d = new Date(data);
@@ -350,12 +356,13 @@ const Account = ({ order, load1 }) => {
 
                 <button
                   onClick={() => {
-                    if (profile.username === "") {
+                    // if (variantForm.variantName.trim() !== ""){
+                    if (profile.username.trim() !== "") {
                       addToast("Please Enter username", {
                         appearance: "warning",
                         autoDismiss: true,
                       });
-                      return 0;
+                      return;
                     }
 
                     let obj = { username: profile.username };
@@ -435,7 +442,9 @@ const Account = ({ order, load1 }) => {
                 <div className="card-body">
                   <p className="text-gray">
                     You have not placed any order yet.{" "}
-                    <span
+                    <span style={{
+                      cursor:"pointer"
+                    }}
                       onClick={() => {
                         dispatch(allcategoryslug(null));
                         dispatch(allsubcategoryslug(null));
@@ -512,7 +521,9 @@ const Account = ({ order, load1 }) => {
                               ) : order.isShipped === true ? (
                                 <span className="isShipped">Shipped</span>
                               ) : (
-                                <span className="isProgress">In Progress</span>
+                                <span className="isProgress">
+                                  In Progress check 1
+                                </span>
                               )}
 
                               <br />
@@ -854,7 +865,8 @@ const Account = ({ order, load1 }) => {
                                             <>
                                               {value.productId !== null ? (
                                                 <div className="col-md-20 col-9 py-md-3 py-1 d-md-flex justify-content-center align-items-center">
-                                                  <Link className=""
+                                                  <Link
+                                                    className=""
                                                     to={{
                                                       pathname:
                                                         process.env.PUBLIC_URL +
@@ -862,7 +874,7 @@ const Account = ({ order, load1 }) => {
                                                         value.productId.slug,
                                                     }}
                                                   >
-                                                    <div                                                    
+                                                    <div
                                                       style={{
                                                         cursor: "pointer",
                                                       }}

@@ -69,7 +69,7 @@ const DeliveryInfo = () => {
             </div> */}
           </div>
         </div>  
-        <div class="container-fluid pb-4 px-md-0 pl-sm-3  text-justify">
+        <div class="container-fluid pb-4 px-md-0 pl-sm-3  text-justify return-policy">
        {cms===null?(   <div class="row">
             <div class="col-12 pb-2">
 

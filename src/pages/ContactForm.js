@@ -183,7 +183,7 @@ pattern="^([a-zA-Z0-9_\-\.]+)@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.)|(([a-zA-
 
         </div>
 
-        <div className="bg-primary newsletter">
+        <div className="bg-primary newsletter d-none">
         <div className="container">
 
         <div className="row">
