@@ -3805,5 +3805,22 @@ footer .copyright .container {
 
 button.btn.px-2.sprite-icon.icon-arrow-right.w-40p.slick-arrow{
   position:absolute;
-  left:-2.5em;
+  left:-1.3em;
 }
+button.btn.px-2.me-3.sprite-icon.icon-arrow-left.w-40p.slick-arrow:hover {
+  
+  box-shadow: 0px 15px 20px rgba(229,108,37);
+  color: #fff;
+/* transform: translateY(-7px); */
+  }
+button.btn.px-2.sprite-icon.icon-arrow-right.w-40p.slick-arrow:hover{
+
+  box-shadow: 0px 15px 20px rgba(229,108,37);
+  color: #fff;
+  /* transform: translateY(-7px); */
+
+}
+ .navbar span.name.text-uppercase.log-out-icon:hover{
+  color: rgb(229,108,37)!important;
+}
+

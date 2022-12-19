@@ -24,7 +24,7 @@ const Header = () => {
  
 
   const search1 = () => {
-    if (GLOBALTITLE.length < 3) {
+    if (GLOBALTITLE.length >= 3) {
       alert('Title Length should be greater than or equal to 3')
       // addToast('Title Length should be greater than or equal to 3', {
       //   appearance: 'warning',
@@ -88,7 +88,7 @@ const Header = () => {
     }
     return (
 
-        <header style={{backgroundColor:"#2874f0 "}}  className="site-header px-md-4"> 
+        <header style={{backgroundColor:"#2874f0 "}}  className="sticky-top px-md-4"> 
         <nav className="navbar container-fluid navbar-expand-xl py-0 navbar-dark">
         <Link className="navbar-brand"  to={process.env.PUBLIC_URL + '/'}>
         <img src="/assets/images/logo_toyvala 2.png" alt="logo" class="logo toyvala-logo img-fluid"/>
@@ -117,9 +117,9 @@ const Header = () => {
                     // dispatch(searchproduct(0,1000000));
 
                   }
-                  if(GLOBALTITLE.length<9)
+                  if(GLOBALTITLE.length < 3)
                   {
-                    alert('Title Length should be greater than or equal to 3')
+                    alert('Title Length should be greater than or equal to 3 testing')
 
                   }
                   else

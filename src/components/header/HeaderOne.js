@@ -35,7 +35,7 @@ const Header = () => {
       setfullname(LOADPROFILE.firstName + " " + LOADPROFILE.lastName);
   }, [LOADPROFILE]);
   const search1 = () => {
-    if (GLOBALTITLE.length < 3) {
+    if (GLOBALTITLE.length >= 3) {
       alert("Title Length should be greater than or equal to 3");
       // addToast('Title Length should be greater than or equal to 3', {
       //   appearance: 'warning',
@@ -98,7 +98,7 @@ const Header = () => {
                 value={GLOBALTITLE}
                 onKeyPress={(event) => {
                   if (event.key === "Enter") {
-                    if (GLOBALTITLE.length < 3) {
+                    if (GLOBALTITLE.length >= 3) {
                       alert(
                         "Title Length should be greater than or equal to 3"
                       );
