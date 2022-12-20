@@ -1147,9 +1147,9 @@ const LoginRegister = () => {
                   aria-labelledby="login-with-otp-tab"
                 >
                   <div className="social-icons text-socials d-flex justify-content-center align-items-center">
-                    {/* <button className="btn d-flex align-items-center justify-content-center custom-social-icon facebook">
+                    { <button className="btn d-flex align-items-center justify-content-center custom-social-icon facebook">
                     <img src="/assets/images/icons/facebook-icon.png" alt="" />
-                  </button> */}
+                  </button> }
                     {/*<FacebookLogin
                             appId="1572524456432227"
                             // appId="2699168020396898"

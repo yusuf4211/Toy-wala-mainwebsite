@@ -558,7 +558,7 @@ const ChangeMobileNumber = () => {
                   Verify OTP
                 </button>
                 <p style={{ color: "red" }}>{error}</p>
-                {/* <button type="submit" className="btn btn-primary btn-block mb-4">Verify OTP</button> */}
+                {/* <button type="submit" className="btn btn-primary btn-block mb-4"></button> */}
               </div>
             </form>
             <div className="text-center mb-3">

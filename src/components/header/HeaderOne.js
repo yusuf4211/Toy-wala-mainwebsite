@@ -34,9 +34,11 @@ const Header = () => {
     if (LOADPROFILE)
       setfullname(LOADPROFILE.firstName + " " + LOADPROFILE.lastName);
   }, [LOADPROFILE]);
-  const search1 = () => {
+
+  const search1 = (GLOBALTITLE) => {
     if (GLOBALTITLE.length >= 4) {
-      alert("Title Length should be greater than or equal to 3");
+      // console.log(GLOBALTITLE.length, 'valuelkjalskdjflaskj')
+      // alert("Title Length should be greater than or equal to 3");
       // addToast('Title Length should be greater than or equal to 3', {
       //   appearance: 'warning',
       //   autoDismiss: true,
@@ -98,7 +100,8 @@ const Header = () => {
                 value={GLOBALTITLE}
                 onKeyPress={(event) => {
                   if (event.key === "Enter") {
-                    if (GLOBALTITLE.length >= 3) {
+                   
+                    if (GLOBALTITLE.length < 3) {
                       alert(
                         "Title Length should be greater than or equal to 3"
                       );
@@ -116,7 +119,7 @@ const Header = () => {
                 className="form-control required border-0 bg-light-gray"
                 placeholder="Search Products..."
               />
-              <div className="input-group-append">
+              { <div className="input-group-append">
                 <span
                   style={{ cursor: "pointer" }}
                   onClick={() => search1()}
@@ -124,7 +127,7 @@ const Header = () => {
                 >
                   <i className="ti-search" />
                 </span>
-              </div>
+              </div> }
             </div>
           </div>
           <div

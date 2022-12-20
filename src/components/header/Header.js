@@ -88,7 +88,7 @@ const Header = () => {
     }
     return (
 
-        <header style={{backgroundColor:"#2874f0 "}}  className="sticky-top px-md-4"> 
+        <header style={{backgroundColor:"#2874f0 "}}  className="site-header px-md-4"> 
         <nav className="navbar container-fluid navbar-expand-xl py-0 navbar-dark">
         <Link className="navbar-brand"  to={process.env.PUBLIC_URL + '/'}>
         <img src="/assets/images/logo_toyvala 2.png" alt="logo" class="logo toyvala-logo img-fluid"/>
@@ -153,11 +153,11 @@ const Header = () => {
                 }
                 dispatch(title(e.target.value))}}
  className="form-control required border-0 bg-light-gray" placeholder="Search Products..." />
-                <div className="input-group-append">
+                {<div className="input-group-append">
                   <span style={{cursor:"pointer"}}  onClick={() => search1()} className="input-group-text border-0 bg-white">
                     <i className="ti-search" />
                   </span>
-                </div>
+                </div> }
               </div>
             </div>
             <a className="btn btn-search rounded-0 nav-link d-md-none" data-toggle="collapse" href="#searchdrop"  aria-expanded="false" aria-controls="searchdrop">
