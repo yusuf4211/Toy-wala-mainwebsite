@@ -470,11 +470,12 @@ const Image = ({ product, youtube,thumbnail }) => {
               showNav={false}
               showPlayButton={false}
               disableThumbnailScroll={true}
-              autoPlay={false}
+              autoPlay={true}
               items={data}
             />
           </div>
-          <a class="carousel-control-prev" href="#carouselExampleFade" role="button" data-slide="prev">
+          
+           <a class="carousel-control-prev " href="#carouselExampleFade" role="button" data-slide="prev">
          <a href="#" class="previous round">&#8249;</a>
          <span class="sr-only">Previous</span>
           </a>

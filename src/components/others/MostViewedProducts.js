@@ -79,7 +79,7 @@ const MostViewedProducts = () => {
         // style={{ ...style, display: "block", background: "red" }}
         onClick={onClick}
       >
-        <button className="btn  px-2 sprite-icon icon-arrow-right w-40p slick-arrow">
+        <button className="btn  px-2 sprite-icon icon-arrow-right w-40p slick-arrow most_viewed">
           {/* <i class="bi bi-arrow-right-short h3 text-white"></i> */}
         </button>
       </div>

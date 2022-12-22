@@ -3803,23 +3803,28 @@ footer .copyright .container {
   /* color:red!important;   */
 }
 
+
+
 button.btn.px-2.sprite-icon.icon-arrow-right.w-40p.slick-arrow{
   position:absolute;
   left:-1.3em;
+}
+button.btn.px-2.sprite-icon.icon-arrow-right.w-40p.slick-arrow.most_viewed{
+  position:absolute;
+  left:1.7em;
 }
 button.btn.px-2.me-3.sprite-icon.icon-arrow-left.w-40p.slick-arrow:hover {
   
   box-shadow: 0px 10px 15px rgba(229,108,37);
   color: #fff;
-/* transform: translateY(-7px); */
+
   }
 button.btn.px-2.sprite-icon.icon-arrow-right.w-40p.slick-arrow:hover{
 
   box-shadow: 0px 10px 15px rgba(229,108,37);
   color: #fff;
-  /* transform: translateY(-7px); */
-
 }
+
  .navbar span.name.text-uppercase.log-out-icon:hover{
   color: rgb(229,108,37)!important;
 }
@@ -3849,27 +3854,45 @@ button.btn.px-2.sprite-icon.icon-arrow-right.w-40p.slick-arrow:hover{
   height: 40px;
   border-radius: 50%;
   position: absolute;
-  top: 18em;
+  top: 16em;
 }
 a.previous.round{
   color:#e56c25;
   font-size:35px!important;
   position:relative;
-  top:-0.5px;
+  top:-1.5px;
 }
 a.next.round{
   color:#e56c25;
   font-size: 35px!important;
   position:relative;
-  top:-0.5px;
+  top:-1.5px;
 }
 @media  screen and (max-width:767px)
 {
   button.btn.px-2.sprite-icon.icon-arrow-right.w-40p.slick-arrow {
     position: absolute;
-    left: -0.3em;
+    left: -0.1em;
 }
-a.btn.btn-search.rounded-0.nav-link.d-md-none {
+ a.btn.btn-search.rounded-0.nav-link.d-md-none {
+  /* display: none; */
+  color:#ffffff;
+}  
+ span.sprite-icon.icon-sigin-alt.w-20p.log-out-icon {
   display: none;
+} 
 }
+/* login with otp facebook icon*/
+button.btn.d-flex.align-items-center.justify-content-center.custom-social-icon.facebook {
+  display: none!important;
+}
+.text-light-gray.text-center {
+  visibility: hidden;
+}
+
+img.cancel_price {
+  cursor: pointer;
+}
+a.t\&c {
+  cursor: default;
 }

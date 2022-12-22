@@ -353,7 +353,8 @@ const Sidebar = () => {
   }   
   else                              
   dispatch(loadProductbycategory())  
-}} src={"/assets/images/price.png"} alt="rohan">
+}} src={"/assets/images/price.png"} alt="rohan" className='cancel_price'>
+  
 
 </img>
 </div>

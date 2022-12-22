@@ -621,7 +621,7 @@ const BillingAddressModal = () => {
                           onChange={handleChange4("city")}
                           required={true}
                           className="form-control"
-                          placeholder="Last Name"
+                          placeholder="City"
                         />
                       </div>
                     </div>

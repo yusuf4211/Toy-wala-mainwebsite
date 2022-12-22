@@ -14,7 +14,7 @@ const Sorting = () => {
       <div className="row justify-content-end align-items-center pt-1 mx-0">
       <div className="d-flex p-2 align-items-center pr-xl-0">
         <span className="sprite-icon icon-sort-alt-dark w-20p" />
-        <div><h6 className="text-uppercase mb-0 ml-1"> Sort By</h6></div>
+        <div><h6 className="text-uppercase mb-0 ml-1"> Sort B 765y</h6></div>
         <div className="col pr-xl-0">
         <select onChange={(e)=>{
                let searchParams = new URLSearchParams(window.location.search);

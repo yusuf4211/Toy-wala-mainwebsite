@@ -136,7 +136,7 @@ const Shop = () => {
                       class="breadcrumb-item active text-capitalize"
                       aria-current="page"
                     >
-                      STORE
+                      STORE  
                     </li>
                   ) : null}
                 </ol>

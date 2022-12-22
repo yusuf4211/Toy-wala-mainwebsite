@@ -22,6 +22,12 @@ const ContactForm = () => {
   const [modalIsOpen, setModalIsOpen] = useState(false)
 
   const handleSubmit1 = (event) => {
+
+    // if ({name}.replace(/\s/g,"").length<=0){
+    //      alert("please fill name first")
+    // }
+
+      
     event.preventDefault();
     let obj= {html:`
     <h3 style=>Name: ${name}</h3><br/>

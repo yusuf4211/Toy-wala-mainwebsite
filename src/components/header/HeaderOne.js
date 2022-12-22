@@ -70,7 +70,6 @@ const Header = () => {
   return (
     <header
       style={{ backgroundColor: "#2874f0 " }}
-      id="top-header"
       className="site-header custom-shadow px-md-4"
     >
       <nav className="navbar container-fluid navbar-expand-xl px-md-0 py-0 navbar-dark">

@@ -463,7 +463,7 @@ const Image = ({ product, youtube }) => {
               items={data}
             />
           </div>
-          
+           
         </div>
         
       ) : null}
