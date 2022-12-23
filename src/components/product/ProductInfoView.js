@@ -200,39 +200,39 @@ const ProductInfoView = () => {
           <div className="row">
             {AVAILABLEVARIANTS && AVAILABLEVARIANTS.length > 0
               ? AVAILABLEVARIANTS.map((value, index) => {
-                  console.log("array Array 1----->", value);
-                  if (index === 10000) {
-                    return <p>Select Value</p>;
-                  } else {
-                    return (
-                      <div className="col-md-3">
-                        {/* {alert(PRODUCTBYSLUG.selectedVariant.variant[0].value)} */}
-                        <p className="text-capitalize">{value.name}</p>
-                        <Select
-                          // styles={customStyles}
-                          theme={(theme) => ({
-                            ...theme,
-                            borderRadius: 0,
-                            marginRight: 15,
-                            colors: {
-                              ...theme.colors,
-                              // primary25: '#e56c25',
-                              primary: "#e56c25",
-                            },
-                          })}
-                          defaultValue={{
-                            label:
-                              PRODUCTBYSLUG.selectedVariant.variant[index]
-                                .value,
-                            value: PRODUCTBYSLUG.slug,
-                          }}
-                          onChange={handleChange}
-                          options={value.value}
-                        />
-                      </div>
-                    );
-                  }
-                })
+                console.log("array Array 1----->", value);
+                if (index === 10000) {
+                  return <p>Select Value</p>;
+                } else {
+                  return (
+                    <div className="col-md-3">
+                      {/* {alert(PRODUCTBYSLUG.selectedVariant.variant[0].value)} */}
+                      <p className="text-capitalize">{value.name}</p>
+                      <Select
+                        // styles={customStyles}
+                        theme={(theme) => ({
+                          ...theme,
+                          borderRadius: 0,
+                          marginRight: 15,
+                          colors: {
+                            ...theme.colors,
+                            // primary25: '#e56c25',
+                            primary: "#e56c25",
+                          },
+                        })}
+                        defaultValue={{
+                          label:
+                            PRODUCTBYSLUG.selectedVariant.variant[index]
+                              .value,
+                          value: PRODUCTBYSLUG.slug,
+                        }}
+                        onChange={handleChange}
+                        options={value.value}
+                      />
+                    </div>
+                  );
+                }
+              })
               : null}
           </div>
         </div>
@@ -293,16 +293,16 @@ const ProductInfoView = () => {
           : null} */}
 
         {PRODUCTBYSLUG.stock === 0 ? (
-         <>
-          <p
-            className="mt-3"
-            style={{ color: "#e56c25", fontWeight: "bold", fontSize: "30px" }}
-          >
-            Out Of Stock
+          <>
+            <p
+              className="mt-3"
+              style={{ color: "#e56c25", fontWeight: "bold", fontSize: "30px" }}
+            >
+              Out Of Stock
             </p>
-           
-         </>
-        
+
+          </>
+
         ) : null}
 
         {PRODUCTBYSLUG.stock > 0 && PRODUCTBYSLUG.stock < 10 ? (
@@ -494,103 +494,117 @@ const ProductInfoView = () => {
           </div>
         </div>
         <div>
-        {PRODUCTBYSLUG.stock === 0 ? (
-          <div className="row align-items-center">
-          <div className="col-lg-6 col-md-6 col-max-xs-12 order-md-2 px-lg-0 mb-sm-4 mb-3">
-            <span
-              onClick={() => addToWishlist(PRODUCTBYSLUG.productId, addToast)}
-              className="btn btn-block text-left py-md-3 text-warning text-uppercase d-inline"
-            >
-              {WISHLIST.findIndex(
-                (x) => x.productId === PRODUCTBYSLUG.productId
-              ) === -1 ? (
-                <i className="ti-heart mr-2" />
-              ) : (
-                <i className="fa fa-heart mr-2" />
-              )}
-              Add to Wishlist
-            </span>
-          </div>
-           <div className="col-lg-6 col-md-6 col-max-xs-12 order-md-2 px-lg-0 mb-sm-4 mb-3 text-md-left text-center ">
-           <div className="col-12">
-             <button
-               type="button"
-               onClick={() => setShareLink(!shareLink)}
-               className="btn btn-primary pr-3 mb-1"
-             >
-               Share Link
-             </button>
-           </div>
-           
-           {shareLink && (
-             <Container
-               className="container share-icons"
-               style={{
-                 padding: "5px",
-                 backgroundColor: "#D3D3D3",
-                 borderRadius: "10px",
-               }}
-             >
-               <Segment className="col-12 p-7 justify-content-center d-flex justify-content-center align-content-center">
-                 <FacebookShareButton
-                   className="p-1"
-                   url={`https://www.toyvala.com/${process.env.PUBLIC_URL}product-details/${SLUG}`}
-                   quote={"Product Detail"}
-                 >
-                   <FacebookIcon
-                     logoFillColor="white"
-                     size={38}
-                     round={true}
-                   ></FacebookIcon>
-                 </FacebookShareButton>
-           
-                 <WhatsappShareButton
-                   className="p-1"
-                   title="Product Detail"
-                   url={`https://www.toyvala.com/${process.env.PUBLIC_URL}product-details/${SLUG}`}
-                 >
-                   <WhatsappIcon logoFillColor="red" size={38} round={true}>
-                     {" "}
-                   </WhatsappIcon>
-                 </WhatsappShareButton>
-           
-                 <TwitterShareButton
-                   className="p-1"
-                   title="Product Detail"
-                   url={`https://www.toyvala.com/${process.env.PUBLIC_URL}product-details/${SLUG}`}
-                 >
-                   <TwitterIcon logoFillColor="red" size={38} round={true}>
-                     {" "}
-                   </TwitterIcon>
-                 </TwitterShareButton>
-           
-                 <TelegramShareButton
-                   className="p-1"
-                   url={`https://www.toyvala.com/${process.env.PUBLIC_URL}product-details/${SLUG}`}
-                   title={"Product Detail"}
-                 >
-                   <TelegramIcon
-                     logoFillColor="white"
-                     size={38}
-                     round={true}
-                   ></TelegramIcon>
-                 </TelegramShareButton>
-           
-                 {/* <WhatsappShareButton className="p-1"
+          {PRODUCTBYSLUG.stock === 0 ? (
+            <div className="row align-items-center">
+              <div className="col-lg-6 col-md-6 col-max-xs-12 order-md-2 px-lg-0 mb-sm-4 mb-3">
+                <span
+                  onClick={() => addToWishlist(PRODUCTBYSLUG.productId, addToast)}
+                  className="btn btn-block text-left py-md-3 text-warning text-uppercase d-inline"
+                >
+                  {WISHLIST.findIndex(
+                    (x) => x.productId === PRODUCTBYSLUG.productId
+                  ) === -1 ? (
+                    <i className="ti-heart mr-2" />
+                  ) : (
+                    <i className="fa fa-heart mr-2" />
+                  )}
+                  Add to Wishlist
+                </span>
+              </div>
+              <div className="col-lg-6 col-md-6 col-max-xs-12 order-md-2 px-lg-0 mb-sm-4 mb-3 text-md-left text-center ">
+                <div className="col-12">
+                  <button
+                    type="button"
+                    onClick={() => setShareLink(!shareLink)}
+                    className="btn btn-primary pr-3 mb-1"
+                  >
+                    Share Link
+                  </button>
+                </div>
+
+                {shareLink && (
+                  <Container
+                    className="container share-icons"
+                    style={{
+                      padding: "5px",
+                      backgroundColor: "#D3D3D3",
+                      borderRadius: "10px",
+                    }}
+                  >
+                    <Segment className="col-12 p-7 justify-content-center d-flex justify-content-center align-content-center">
+                      <FacebookShareButton
+                        className="p-1"
+                        url={`https://www.toyvala.com/${process.env.PUBLIC_URL}product-details/${SLUG}`}
+                        quote={"Product Detail"}
+                      >
+                        <FacebookIcon
+                          logoFillColor="white"
+                          size={38}
+                          round={true}
+                        ></FacebookIcon>
+                      </FacebookShareButton>
+
+                      <WhatsappShareButton
+                        className="p-1"
+                        title="Product Detail"
+                        url={`https://www.toyvala.com/${process.env.PUBLIC_URL}product-details/${SLUG}`}
+                      >
+                        <WhatsappIcon logoFillColor="red" size={38} round={true}>
+                          {" "}
+                        </WhatsappIcon>
+                      </WhatsappShareButton>
+
+                      <TwitterShareButton
+                        className="p-1"
+                        title="Product Detail"
+                        url={`https://www.toyvala.com/${process.env.PUBLIC_URL}product-details/${SLUG}`}
+                      >
+                        <TwitterIcon logoFillColor="red" size={38} round={true}>
+                          {" "}
+                        </TwitterIcon>
+                      </TwitterShareButton>
+
+                      <TelegramShareButton
+                        className="p-1"
+                        url={`https://www.toyvala.com/${process.env.PUBLIC_URL}product-details/${SLUG}`}
+                        title={"Product Detail"}
+                      >
+                        <TelegramIcon
+                          logoFillColor="white"
+                          size={38}
+                          round={true}
+                        ></TelegramIcon>
+                      </TelegramShareButton>
+
+                      {/* <WhatsappShareButton className="p-1"
                  title= "Product Detail"
                  url = "https://www.youtube.com/embed/PsvIGc0HsG4"
                  >
                    <WhatsappIcon logoFillColor = "red" size = {38} round = {true}> </WhatsappIcon>
            </WhatsappShareButton> */}
-               </Segment>
-             </Container>
-           )}
-           </div>
-           </div>
-        ) : null}
-          
-         </div>
+                    </Segment>
+                  </Container>
+                )}
+              </div>
+            </div>
+          ) : null}
+
+        </div>
       </div>
+      <span class="btn btn-block text-left " >
+         {/* <i class="ti-arrow-circle-down mr-2">
+          </i>COD Available */}
+          <i class="fa fa-check-circle mr-2 text-success pb-0" aria-hidden="true" style={{fontSize:"15px",
+    paddingTop: "19px"}}></i> In stock
+          </span>
+
+      <span class="btn text-left  ">
+         {/* <i class="ti-arrow-circle-down mr-2">
+          </i>COD Available */}
+          <i class="fa fa-check-circle mr-2 text-success pt-0" aria-hidden="true" style={{
+          fontSize: "15px"}}></i> COD Available
+          </span>
+          
       <button
         style={{ display: "none" }}
         ref={myRefname}

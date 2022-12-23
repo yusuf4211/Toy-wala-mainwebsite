@@ -461,6 +461,10 @@ const ChangeMobileNumber = () => {
 
                     </button>
               </div>
+              <button class="border-0 bg-none h5 text-warning" data-target="#login-signup-modal" data-toggle="modal" aria-expanded="false" aria-controls="login-signup-modal-title" data-dismiss="modal" aria-label="Close">
+                <i class="fas fa-chevron-left">
+                  </i>
+              </button>
               <div className="text-center col">
                 <p className="font-weigt-normal">Verify OTP</p>
               </div>
