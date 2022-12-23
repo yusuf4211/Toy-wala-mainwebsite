@@ -33,7 +33,7 @@ export function loginSuccess(state = {}, action) {
     default:
       return state;
   }
-}
+} 
 export function sessionExpiry(state = false, action) {
   switch (action.type) {
     case SESSIONEXPIRED:
