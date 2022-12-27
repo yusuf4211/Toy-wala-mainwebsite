@@ -781,15 +781,15 @@ canvas[resize] {
   color: #a2ce3b !important;
 }
 
-.text-warning {
+/* .text-warning {
   color: #e56c25 !important;
-}
+} */
 
-.text-warning.btn:hover,
+/* .text-warning.btn:hover,
 .text-warning.btn:active,
 .text-warning.btn:focus {
   color: #e56c25 !important;
-}
+} */
 
 .text-deep-primary {
   color: #e56c25 !important;
@@ -3807,7 +3807,7 @@ footer .copyright .container {
 
 button.btn.px-2.sprite-icon.icon-arrow-right.w-40p.slick-arrow{
   position:absolute;
-  left:-1.3em;
+  left:-1.1em;
 }
 button.btn.px-2.sprite-icon.icon-arrow-right.w-40p.slick-arrow.most_viewed{
   position:absolute;
@@ -3868,6 +3868,29 @@ a.next.round{
   position:relative;
   top:-1.5px;
 }
+@media  screen and (device-width:280px){
+  a.navbar-brand.toywala_brand {
+    width: 45%;
+}
+a.navbar-brand.toyvala_brand {
+  position: relative;
+  top: -1em;
+}
+i.ti-search {
+  position: relative;
+  left: 2em;
+}
+i.fas.fa-user {
+  position: relative;
+  left:2em;
+}
+button.btn.btn-outline-primary.rounded-pill.btn-block {
+  font-size: 10px!important;
+}
+
+
+}
+
 @media  screen and (max-width:767px)
 {
   button.btn.px-2.sprite-icon.icon-arrow-right.w-40p.slick-arrow {
@@ -3881,6 +3904,17 @@ a.next.round{
  span.sprite-icon.icon-sigin-alt.w-20p.log-out-icon {
   display: none;
 } 
+.carousel-control-next, .carousel-control-prev{
+  position: absolute;
+  top: 5em!important;
+
+}
+button.btn.btn-outline-primary.rounded-pill.btn-block {
+  font-size: 10px;
+}
+.card.product {
+  width: 100%!important;
+}
 }
 /* login with otp facebook icon*/
 button.btn.d-flex.align-items-center.justify-content-center.custom-social-icon.facebook {
@@ -3924,3 +3958,14 @@ button.text-primary{
   color:rgb(229,108,37)!important;
   background-color: #ffffff!important;
 }
+span.fas.fa-times {
+  color: #ffffff;
+  background-color: #e56c25;
+  padding: 5px;
+}
+span.fas.fa-times:hover {
+  color:#e56c25;
+  background-color:#ffffff ;
+  padding: 5px;
+}
+
