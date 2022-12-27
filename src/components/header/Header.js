@@ -90,7 +90,7 @@ const Header = () => {
 
         <header style={{backgroundColor:"#2874f0 "}}  className="site-header px-md-4"> 
         <nav className="navbar container-fluid navbar-expand-xl py-0 navbar-dark">
-        <Link className="navbar-brand"  to={process.env.PUBLIC_URL + '/'}>
+        <Link className="navbar-brand toywala_brand"  to={process.env.PUBLIC_URL + '/'}>
         <img src="/assets/images/logo_toyvala 2.png" alt="logo" class="logo toyvala-logo img-fluid"/>
 
           </Link>

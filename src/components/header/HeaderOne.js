@@ -73,7 +73,7 @@ const Header = () => {
       className="site-header custom-shadow px-md-4"
     >
       <nav className="navbar container-fluid navbar-expand-xl px-md-0 py-0 navbar-dark">
-        <Link to="/" className="navbar-brand">
+        <Link to="/" className="navbar-brand toyvala_brand">
           <img
             src="/assets/images/logo_toyvala 2.png"
             alt="logo"
