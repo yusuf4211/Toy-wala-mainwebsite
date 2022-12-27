@@ -358,7 +358,7 @@ const Account = ({ order, load1 }) => {
                   onClick={() => {
                     // if (variantForm.variantName.trim() !== ""){
                     if (profile.username.trim() !== "") {
-                      addToast("Please Enter username", {
+                      addToast(" Username is Updated", {
                         appearance: "warning",
                         autoDismiss: true,
                       });

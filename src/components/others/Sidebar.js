@@ -226,7 +226,7 @@ const Sidebar = () => {
               type='number'
               className='price_filter px-2 py-1'
               placeholder='Max'
-              min={'1'}
+              min='1'
               max='10000'
               value={higherprices}
 

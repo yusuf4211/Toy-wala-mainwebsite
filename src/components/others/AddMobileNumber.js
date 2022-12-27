@@ -83,7 +83,8 @@ const AddMobileNumber = () => {
                         <i className="fas fa-mobile-alt" />
                       </div>
                     </div>
-                    <input 
+                    
+                 <input 
                     name="phoneNumber" id="phoneNumber" title="Please use a 10 digit telephone number with no dashes or dots"
                      pattern="[0-9]{10}" 
                      onInput={maxLengthCheck}

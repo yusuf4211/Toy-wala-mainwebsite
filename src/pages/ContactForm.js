@@ -23,9 +23,9 @@ const ContactForm = () => {
 
   const handleSubmit1 = (event) => {
 
-    // if ({name}.replace(/\s/g,"").length<=0){
+    //  if ({name}.length<=0){
     //      alert("please fill name first")
-    // }
+    //  }
 
       
     event.preventDefault();

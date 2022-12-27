@@ -1084,17 +1084,17 @@ p {
   color: #ffffff;
 }
 
-.btn-primary.btn-primary:not(:disabled):not(.disabled).active,
+/* .btn-primary.btn-primary:not(:disabled):not(.disabled).active,
 .btn-primary.btn-primary:not(:disabled):not(.disabled):active,
 .btn-primary.show>.btn-primary.dropdown-toggle,
-/* .btn-primary:visited, */
+.btn-primary:visited, 
 .btn-primary:active,
 .btn-primary:focus,
 .btn-primary:hover {
   color: #ffffff;
   background-color: #e56c25 !important;
   border-color: #e56c25 !important;
-}
+} */
 
 .bg-primary {
   background-color: #ffcd1c !important;
@@ -2637,7 +2637,7 @@ html {
 .product-name {
   color: #333333;
   font-weight: 600;
-  font-size: 1rem;
+  font-size: 14px!important;
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
@@ -3893,6 +3893,34 @@ button.btn.d-flex.align-items-center.justify-content-center.custom-social-icon.f
 img.cancel_price {
   cursor: pointer;
 }
+.col.align-self-center {
+  cursor: pointer;
+}
 a.t\&c {
   cursor: default;
+}
+button.text-primary{
+  
+  color:#e56c25!important;
+  font-weight:700;
+}
+.name.wish-list:hover{
+  color: rgb(229,108,37)!important;
+}
+.fas.fa-heart:hover{
+  color: rgb(229,108,37)!important;
+}
+.fas.fa-user:hover
+{
+  color: rgb(229,108,37)!important;
+}
+.btn.btn-primary.btn-block.py-3.proceed_to_pay
+{
+  color: #ffffff;
+  background-color: rgb(229,108,37)!important ;
+}
+.btn.btn-primary.btn-block.py-3.proceed_to_pay:hover
+{
+  color:rgb(229,108,37)!important;
+  background-color: #ffffff!important;
 }
