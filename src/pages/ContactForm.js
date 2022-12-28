@@ -22,11 +22,11 @@ const ContactForm = () => {
   const [modalIsOpen, setModalIsOpen] = useState(false)
 
   const handleSubmit1 = (event) => {
-
-    //  if ({name}.length<=0){
-    //      alert("please fill name first")
-    //  }
-
+    let username = '  John Doe ';
+    let trimmed = username.trim();
+    
+    console.log(trimmed);
+    
       
     event.preventDefault();
     let obj= {html:`

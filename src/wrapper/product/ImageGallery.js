@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import "../../style/css/custom.css";
 import "../../style/css/plugins.css";
 import ImageGallery from "react-image-gallery";
-// import ReactImageVideoLightbox from './index.js';
+//  import ReactImageVideoLightbox from './index.js';
 import Zoom from "react-img-zoom";
 import { AVAILABLEVARIANTS } from "../../reducers/product";
 
@@ -458,7 +458,7 @@ const Image = ({ product, youtube,thumbnail }) => {
     // setShow(true)
   }, [product, youtube]);
 
-  console.log("Dataaaaaaa==============================", data);
+  // console.log("Dataaaaaaa==============================", data);
 
   return (
     <>
@@ -475,7 +475,8 @@ const Image = ({ product, youtube,thumbnail }) => {
             />
           </div>
           
-            {/* <a class="carousel-control-prev " href="#carouselExampleFade" role="button" data-slide="prev">
+          
+             <a class="carousel-control-prev " href="#carouselExampleFade" role="button" data-slide="prev">
          <a href="#" class="previous round">&#8249;</a>
          <span class="sr-only">Previous</span>
           </a>
@@ -484,8 +485,8 @@ const Image = ({ product, youtube,thumbnail }) => {
           <a class="carousel-control-next" href="#carouselExampleFade" role="button" data-slide="next">
           <a href="#" class="next round">&#8250;</a>
             <span class="sr-only">Next</span>
-          </a>   */}
-          
+          </a>   
+           
 
         </div>
         
