@@ -424,7 +424,7 @@ const ProductInfoView = () => {
                 onClick={() => setShareLink(!shareLink)}
                 className="btn btn-primary pr-3 mb-1"
               >
-                Share Link
+                Share 
               </button>
             </div>
 
@@ -518,7 +518,7 @@ const ProductInfoView = () => {
                     onClick={() => setShareLink(!shareLink)}
                     className="btn btn-primary pr-3 mb-1"
                   >
-                    Share Link
+                    Share 
                   </button>
                 </div>
 
@@ -591,14 +591,14 @@ const ProductInfoView = () => {
 
         </div>
       </div>
-      <span class="btn btn-block text-left " >
+      <span class="btn btn-block text-left circle " >
          {/* <i class="ti-arrow-circle-down mr-2">
           </i>COD Available */}
           <i class="fa fa-check-circle mr-2 text-success pb-0" aria-hidden="true" style={{fontSize:"15px",
     paddingTop: "19px"}}></i> In stock
           </span>
 
-      <span class="btn text-left  ">
+      <span class="btn text-left circle  ">
          {/* <i class="ti-arrow-circle-down mr-2">
           </i>COD Available */}
           <i class="fa fa-check-circle mr-2 text-success pt-0" aria-hidden="true" style={{

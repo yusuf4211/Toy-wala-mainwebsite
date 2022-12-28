@@ -194,7 +194,7 @@ const Sidebar = () => {
             <div className='sidebar-widget mt-4'>
             <p className="text-dark font-weight-medium mb-0 py-2 text-uppercase mb-2">Price range</p>       
 
-            <div style={{ width: '100%', position: 'relative', margin: '0' }} className='row mt-10 '>
+            <div style={{ width: '100%', position: 'relative', margin: '0' }} className='row mt-10 price_range '>
                <div className='col-md-4' style={{ padding: '0'}}>
             <input
          
@@ -221,7 +221,7 @@ const Sidebar = () => {
               required
             />
           </div>
-          <div className='col-md-4 ' style={{ padding: '0'}}>
+          <div className='col-md-4' style={{ padding: '0'}}>
             <input
               type='number'
               className='price_filter px-2 py-1'
