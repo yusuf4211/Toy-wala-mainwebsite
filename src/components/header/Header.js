@@ -23,7 +23,8 @@ const Header = () => {
   const [redirect, setRedirect] = useState(false);
  
 
-  const search1 = () => {
+  const search1 = (event) => {
+    
     if (GLOBALTITLE.length >= 3) {
       alert('Title Length should be greater than or equal to 3')
       // addToast('Title Length should be greater than or equal to 3', {
@@ -153,11 +154,11 @@ const Header = () => {
                 }
                 dispatch(title(e.target.value))}}
  className="form-control required border-0 bg-light-gray" placeholder="Search Products..." />
-                {<div className="input-group-append">
+                <div className="input-group-append">
                   <span style={{cursor:"pointer"}}  onClick={() => search1()} className="input-group-text border-0 bg-white">
                     <i className="ti-search" />
                   </span>
-                </div> }
+                </div> 
               </div>
             </div>
             <a className="btn btn-search rounded-0 nav-link d-md-none" data-toggle="collapse" href="#searchdrop"  aria-expanded="false" aria-controls="searchdrop">
