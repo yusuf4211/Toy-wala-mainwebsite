@@ -216,7 +216,7 @@ const MostViewedProducts = () => {
                           )}
                           {/* <img src="assets/images/product/ferrero-rocher.png" alt="" className="img-fluid w-100" /> */}
                           {value.stock === 0 ? (
-                            <div className="text-center px-sm-3 mt-4">
+                            <div className="text-center px-sm-3 mt-4 mb-3">
                               <p style={{ color: "red" }}>Out Of Stock</p>
                               {/* <button onClick={()=>addToCart(value._id,addToast)} className="btn btn-outline-primary rounded-pill btn-block">Add to Cart</button> */}
                             </div>

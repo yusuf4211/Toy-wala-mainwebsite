@@ -3924,6 +3924,14 @@ button.btn.btn-outline-primary.rounded-pill.btn-block {
   display: flex;
   flex-wrap: nowrap;
 }
+input.price_filter.px-2.py-1.max {
+  position: relative;
+  right: 12px;
+}
+img.cancel_price.cancel {
+  position: relative;
+  right: 30px;
+}
 }
 /* login with otp facebook icon*/
 button.btn.d-flex.align-items-center.justify-content-center.custom-social-icon.facebook {
@@ -3974,5 +3982,12 @@ span.fas.fa-times {
 .circle
 {
   cursor: default!important;
+}
+ol.carousel-indicators {
+  display: none;
+}
+.css-1unveof-ToastContainer
+{
+  display: none!important;
 }
 

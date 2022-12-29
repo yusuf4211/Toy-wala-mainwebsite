@@ -224,7 +224,7 @@ const Sidebar = () => {
           <div className='col-md-4' style={{ padding: '0'}}>
             <input
               type='number'
-              className='price_filter px-2 py-1'
+              className='price_filter px-2 py-1 max'
               placeholder='Max'
               min='1'
               max='10000'
@@ -245,10 +245,10 @@ const Sidebar = () => {
                 console.log("rjha",e.target.value,lowerprices)
                 if(parseInt(e.target.value)<=parseInt(lowerprices))
                 {
-                  addToast('Please Enter Valid Price Range', {
-                    appearance: 'warning',
-                    autoDismiss: true,
-                  });
+                  // addToast('Please Enter Valid Price Range', {
+                  //   appearance: 'warning',
+                  //   autoDismiss: true,
+                  // });
                   return 0
                 }
                 dispatch(higherprice(e.target.value))
@@ -353,7 +353,7 @@ const Sidebar = () => {
   }   
   else                              
   dispatch(loadProductbycategory())  
-}} src={"/assets/images/price.png"} alt="rohan" className='cancel_price'>
+}} src={"/assets/images/price.png"} alt="rohan" className='cancel_price cancel'>
   
 
 </img>
