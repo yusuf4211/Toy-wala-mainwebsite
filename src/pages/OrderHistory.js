@@ -85,22 +85,20 @@ const OrderHistory = ({ orders, load }) => {
             <div className="history-card col-12 px-0">
               <div className="card border-bottom border-top-0 border-left-0 border-right-0 g-none mx-auto">
                 <div className="card-body ">
-                  <div className="row justify-content-sm-between text-center">
-                    <div className="col font-weight-medium">Order Id</div>
-                    <div className="col font-weight-medium">Date</div>
-                    <div className="col font-weight-medium">Order Total</div>
-
-                    <div className="col font-weight-medium">Discount</div>
-                    <div className="col font-weight-medium">Status</div>
-                    <div className="col font-weight-medium">Action</div>
-                    <div className="col font-weight-medium  ml-2">REORDER</div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          ) : null}
-
-          {orders && orders.length > 0 ? (
+                  <div className="row justify-content-sm-between text-center table-responsive">
+                    <table class="table">
+                      <thead>
+                        <tr>
+                    <th className=" font-weight-medium">Order Id</th>
+                    <th className=" font-weight-medium">Date</th>
+                    <th className=" font-weight-medium">Order Total</th>
+                    <th className=" font-weight-medium">Discount</th>
+                    <th className=" font-weight-medium">Status</th>
+                    <th className=" font-weight-medium">Action</th>
+                    <th className=" font-weight-medium  ml-2">REORDER</th>
+                    </tr>
+                    </thead>
+                    {orders && orders.length > 0 ? (
             orders.map((value, index) => {
               const handleChange = () => {
                 confirmAlert({
@@ -144,18 +142,17 @@ const OrderHistory = ({ orders, load }) => {
               };
 
               return (
-                <div className="history-card col-12 px-0">
-                  <div className="card border-0 bg-none mx-auto">
-                    <div className="card-body">
-                      <div className="row justify-content-sm-between text-center">
-                        <div className="col">{value.orderId}</div>
-                        <div className="col">{showDate(value.createdOn)}</div>
-                        <div className="col">Rs.{value.total.toFixed(2)}</div>
+                <>
+                        <tbody>
+                          <tr>
+                        <td className="">{value.orderId}</td>
+                        <td className="text-nowrap">{showDate(value.createdOn)}</td>
+                        <td className="col">Rs.{value.total.toFixed(2)}</td>
 
                         <div className="col">
                           Rs.{value.voucherCash.toFixed(2)}
                         </div>
-                        <div className="col">
+                        <td className="col">
                           {value.isCancelled === true ? (
                             <span className="isCancelled">Cancelled</span>
                           ) : value.isDelivered === true ? (
@@ -190,8 +187,8 @@ const OrderHistory = ({ orders, load }) => {
                               Cancel
                             </span>
                           ) : null}
-                        </div>
-                        <div className="col">
+                        </td>
+                        <td className="col">
                           <div className="btn btn-group btn-drop p-0 ml-sm-3">
                             {/* eslint-disable-next-line */}
                             <button
@@ -213,7 +210,7 @@ const OrderHistory = ({ orders, load }) => {
                               <span className="name">VIEW ITEMS</span>
                             </button>
                           </div>
-                        </div>
+                        </td>
                         {(value.products.findIndex(
                           (x) => x.productId.delete === true
                         ) === -1 &&
@@ -222,7 +219,7 @@ const OrderHistory = ({ orders, load }) => {
                           (x) => x.productId.delete === true
                         ) === -1 &&
                           value.isCancelled === true) ? (
-                          <div className="col text-primary ml-2">
+                          <td className="col text-primary ml-2">
                             <button
                               onClick={() => {
                                 dispatch(reorder(value.orderId));
@@ -265,9 +262,9 @@ const OrderHistory = ({ orders, load }) => {
                             >
                               REORDER
                             </button>
-                          </div>
+                          </td>
                         ) : (
-                          <div className="col text-primary">
+                          <td className="col text-primary">
                             <button
                               onClick={() => {
                                 if (
@@ -319,8 +316,10 @@ const OrderHistory = ({ orders, load }) => {
                             >
                               REORDER
                             </button>
-                          </div>
+                          </td>
                         )}
+                        </tr>
+                        </tbody>
                         {i === index ? (
                           <OrderItems
                             load={load}
@@ -332,10 +331,7 @@ const OrderHistory = ({ orders, load }) => {
                         {
                           //orderitems}
                         }
-                      </div>
-                    </div>
-                  </div>
-                </div>
+                  </>
               );
             })
           ) : (
@@ -366,6 +362,15 @@ const OrderHistory = ({ orders, load }) => {
               </div>
             </div>
           )}
+                   
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+          ) : null}
+
+         
         </div>
       </div>
     </div>

@@ -17,7 +17,7 @@ const AboutTheCloth = () => {
         className="carousel slide"
         data-ride="carousel"
       >
-        <ol className="carousel-indicators">
+         <ol className="carousel-indicators">
           {HOMEDATA && HOMEDATA.length > 0 ? (
             <li
               data-target="#carouselExampleFade"
@@ -58,7 +58,7 @@ const AboutTheCloth = () => {
           {HOMEDATA && HOMEDATA.length > 9 ? (
             <li data-target="#carouselExampleFade" data-slide-to={9} />
           ) : null}
-        </ol>
+        </ol> 
         <div className="carousel-inner">
           {HOMEDATA && HOMEDATA.length > 0 ? (
             <div className="carousel-item active">

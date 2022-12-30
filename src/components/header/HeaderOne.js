@@ -36,7 +36,7 @@ const Header = () => {
   }, [LOADPROFILE]);
 
   const search1 = (GLOBALTITLE) => {
-    if (GLOBALTITLE.length >= 4) {
+    if (GLOBALTITLE.length >= 3) {
       // console.log(GLOBALTITLE.length, 'valuelkjalskdjflaskj')
       // alert("Title Length should be greater than or equal to 3");
       // addToast('Title Length should be greater than or equal to 3', {
@@ -73,7 +73,7 @@ const Header = () => {
       className="site-header custom-shadow px-md-4"
     >
       <nav className="navbar container-fluid navbar-expand-xl px-md-0 py-0 navbar-dark">
-        <Link to="/" className="navbar-brand">
+        <Link to="/" className="navbar-brand toyvala_brand">
           <img
             src="/assets/images/logo_toyvala 2.png"
             alt="logo"
@@ -136,6 +136,7 @@ const Header = () => {
             aria-expanded="false"
             aria-controls="searchdrop"
           >
+             
             <button
               type="button"
               className="btn btn-danger dropdown-toggle mb-0"
@@ -143,12 +144,15 @@ const Header = () => {
               aria-haspopup="true"
               aria-expanded="false"
             >
+             
+            
               <span className="mr-1">
                 <i className="fas fa-user" />
               </span>
               <span style={{ color: "#fff" }} className="name user-name">
                 {fullname}
               </span>
+          
             </button>
             {/* <div className="dropdown-menu my-0" id="my-account-dropdown">
                 <a className="dropdown-item" href="/premium">Arjoi Premium</a>

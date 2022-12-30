@@ -781,15 +781,15 @@ canvas[resize] {
   color: #a2ce3b !important;
 }
 
-.text-warning {
+/* .text-warning {
   color: #e56c25 !important;
-}
+} */
 
-.text-warning.btn:hover,
+/* .text-warning.btn:hover,
 .text-warning.btn:active,
 .text-warning.btn:focus {
   color: #e56c25 !important;
-}
+} */
 
 .text-deep-primary {
   color: #e56c25 !important;
@@ -2168,6 +2168,9 @@ html {
   position: fixed;
   top: 0;
   right: 0;
+}
+.close.text-warning{
+  opacity: 1!important;
 }
 
 .site-header .navbar .nav-btns #searchdrop .card {
@@ -3807,7 +3810,7 @@ footer .copyright .container {
 
 button.btn.px-2.sprite-icon.icon-arrow-right.w-40p.slick-arrow{
   position:absolute;
-  left:-1.3em;
+  left:-1.1em;
 }
 button.btn.px-2.sprite-icon.icon-arrow-right.w-40p.slick-arrow.most_viewed{
   position:absolute;
@@ -3824,7 +3827,21 @@ button.btn.px-2.sprite-icon.icon-arrow-right.w-40p.slick-arrow:hover{
   box-shadow: 0px 10px 15px rgba(229,108,37);
   color: #fff;
 }
-
+.image-gallery-slide-wrapper.bottom button{
+  z-index: 99999
+}
+.image-gallery-left-nav .image-gallery-svg, .image-gallery-right-nav .image-gallery-svg {
+  height: 120px;
+  width: 22px;
+  background: rgb(229,108,37);
+  height: 30px;
+  width: 30px;
+  border-radius: 50%;
+  z-index: 99999
+}
+.image-gallery-left-nav .image-gallery-svg, .image-gallery-right-nav:hover .image-gallery-svg{
+  color: white;
+}
 
  .navbar span.name.text-uppercase.log-out-icon:hover{
   color: rgb(229,108,37)!important;
@@ -3848,7 +3865,7 @@ button.btn.px-2.sprite-icon.icon-arrow-right.w-40p.slick-arrow:hover{
   justify-content: center;
   width: 15%;
   text-align: center;
-  opacity: .5;
+  opacity: 1.5;
   transition: opacity .15s ease;
   background-color:#fcefeb;
   width: 40px;
@@ -3856,6 +3873,8 @@ button.btn.px-2.sprite-icon.icon-arrow-right.w-40p.slick-arrow:hover{
   border-radius: 50%;
   position: absolute;
   top: 16em;
+  margin-left: 1em;
+  margin-right:1em;
 }
 a.previous.round{
   color:#e56c25;
@@ -3869,6 +3888,29 @@ a.next.round{
   position:relative;
   top:-1.5px;
 }
+@media  screen and (device-width:280px){
+  a.navbar-brand.toywala_brand {
+    width: 45%;
+}
+a.navbar-brand.toyvala_brand {
+  position: relative;
+  top: -1em;
+}
+i.ti-search {
+  position: relative;
+  left: 2em;
+}
+i.fas.fa-user {
+  position: relative;
+  left:2em;
+}
+button.btn.btn-outline-primary.rounded-pill.btn-block {
+  font-size: 10px!important;
+}
+
+
+}
+
 @media  screen and (max-width:767px)
 {
   button.btn.px-2.sprite-icon.icon-arrow-right.w-40p.slick-arrow {
@@ -3882,6 +3924,29 @@ a.next.round{
  span.sprite-icon.icon-sigin-alt.w-20p.log-out-icon {
   display: none;
 } 
+.carousel-control-next, .carousel-control-prev{
+  position: absolute;
+  top: 4.5em!important;
+
+}
+button.btn.btn-outline-primary.rounded-pill.btn-block {
+  font-size: 10px;
+}
+.card.product {
+  width: 100%!important;
+}
+.row.mt-10.price_range {
+  display: flex;
+  flex-wrap: nowrap;
+}
+input.price_filter.px-2.py-1.max {
+  position: relative;
+  right: 12px;
+}
+img.cancel_price.cancel {
+  position: relative;
+  right: 30px;
+}
 }
 /* login with otp facebook icon*/
 button.btn.d-flex.align-items-center.justify-content-center.custom-social-icon.facebook {
@@ -3925,3 +3990,19 @@ button.text-primary{
   color:rgb(229,108,37)!important;
   background-color: #ffffff!important;
 }
+span.fas.fa-times {
+  color:  #e56c25;
+  padding: 5px;
+}
+.circle
+{
+  cursor: default!important;
+}
+ol.carousel-indicators {
+  display: none;
+}
+.css-1unveof-ToastContainer
+{
+  display: none!important;
+}
+
