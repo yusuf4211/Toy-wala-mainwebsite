@@ -410,7 +410,7 @@ const ChangeMobileNumber = () => {
                     data-dismiss="modal"
                     aria-label="Close"
                   >
-                    <i className="fas fa-chevron-left" />
+                     <i className="fas fa-chevron-left" /> 
                   </button>
                 </div>
               ) : null}
@@ -437,7 +437,7 @@ const ChangeMobileNumber = () => {
                     data-dismiss="modal"
                     aria-label="Close"
                   >
-                    <i className="fas fa-chevron-left" />
+                    {/* <i className="fas fa-chevron-left" /> */}
                   </button>
                 </div>
               ) : null}
@@ -461,6 +461,10 @@ const ChangeMobileNumber = () => {
 
                     </button>
               </div>
+              <button class="border-0 bg-none h5 text-warning" data-target="#login-signup-modal" data-toggle="modal" aria-expanded="false" aria-controls="login-signup-modal-title" data-dismiss="modal" aria-label="Close">
+                {/* <i class="fas fa-chevron-left">
+                  </i> */}
+              </button>
               <div className="text-center col">
                 <p className="font-weigt-normal">Verify OTP</p>
               </div>
@@ -558,7 +562,7 @@ const ChangeMobileNumber = () => {
                   Verify OTP
                 </button>
                 <p style={{ color: "red" }}>{error}</p>
-                {/* <button type="submit" className="btn btn-primary btn-block mb-4">Verify OTP</button> */}
+                {/* <button type="submit" className="btn btn-primary btn-block mb-4"></button> */}
               </div>
             </form>
             <div className="text-center mb-3">

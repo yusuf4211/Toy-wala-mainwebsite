@@ -17,7 +17,7 @@ const AboutTheCloth = () => {
         className="carousel slide"
         data-ride="carousel"
       >
-        <ol className="carousel-indicators">
+         <ol className="carousel-indicators">
           {HOMEDATA && HOMEDATA.length > 0 ? (
             <li
               data-target="#carouselExampleFade"
@@ -58,7 +58,7 @@ const AboutTheCloth = () => {
           {HOMEDATA && HOMEDATA.length > 9 ? (
             <li data-target="#carouselExampleFade" data-slide-to={9} />
           ) : null}
-        </ol>
+        </ol> 
         <div className="carousel-inner">
           {HOMEDATA && HOMEDATA.length > 0 ? (
             <div className="carousel-item active">
@@ -213,14 +213,21 @@ const AboutTheCloth = () => {
             </div>
           ) : null}
         </div>
-        {/* <a class="carousel-control-prev" href="#carouselExampleFade" role="button" data-slide="prev">
-            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-            <span class="sr-only">Previous</span>
+         <a class="carousel-control-prev" href="#carouselExampleFade" role="button" data-slide="prev">
+         <a href="#" class="previous round">&#8249;</a>
+         <span class="sr-only">Previous</span>
           </a>
+          
+
           <a class="carousel-control-next" href="#carouselExampleFade" role="button" data-slide="next">
-            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+          <a href="#" class="next round">&#8250;</a>
             <span class="sr-only">Next</span>
-          </a> */}
+          </a> 
+
+
+          
+          
+
       </div>
     </section>
   );

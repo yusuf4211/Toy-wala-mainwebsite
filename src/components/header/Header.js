@@ -23,8 +23,9 @@ const Header = () => {
   const [redirect, setRedirect] = useState(false);
  
 
-  const search1 = () => {
-    if (GLOBALTITLE.length < 3) {
+  const search1 = (event) => {
+    
+    if (GLOBALTITLE.length >= 3) {
       alert('Title Length should be greater than or equal to 3')
       // addToast('Title Length should be greater than or equal to 3', {
       //   appearance: 'warning',
@@ -90,7 +91,7 @@ const Header = () => {
 
         <header style={{backgroundColor:"#2874f0 "}}  className="site-header px-md-4"> 
         <nav className="navbar container-fluid navbar-expand-xl py-0 navbar-dark">
-        <Link className="navbar-brand"  to={process.env.PUBLIC_URL + '/'}>
+        <Link className="navbar-brand toywala_brand"  to={process.env.PUBLIC_URL + '/'}>
         <img src="/assets/images/logo_toyvala 2.png" alt="logo" class="logo toyvala-logo img-fluid"/>
 
           </Link>
@@ -117,9 +118,9 @@ const Header = () => {
                     // dispatch(searchproduct(0,1000000));
 
                   }
-                  if(GLOBALTITLE.length<9)
+                  if(GLOBALTITLE.length < 3)
                   {
-                    alert('Title Length should be greater than or equal to 3')
+                    alert('Title Length should be greater than or equal to 3 testing')
 
                   }
                   else
@@ -157,7 +158,7 @@ const Header = () => {
                   <span style={{cursor:"pointer"}}  onClick={() => search1()} className="input-group-text border-0 bg-white">
                     <i className="ti-search" />
                   </span>
-                </div>
+                </div> 
               </div>
             </div>
             <a className="btn btn-search rounded-0 nav-link d-md-none" data-toggle="collapse" href="#searchdrop"  aria-expanded="false" aria-controls="searchdrop">

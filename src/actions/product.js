@@ -663,7 +663,8 @@ export function searchpricefilter(lower,higher) {
           dispatch(countproductsearch(res.data.total)) 
           dispatch(casepaginationsearch(1))        
 
-            dispatch(productlist(res.data.products))  
+            dispatch(productlist(res.data.products));
+            getState().GLOBALTITLE("")
         }
         else {
           dispatch(countproductsearch(0)) 

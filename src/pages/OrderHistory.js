@@ -85,83 +85,89 @@ const OrderHistory = ({ orders, load }) => {
             <div className="history-card col-12 px-0">
               <div className="card border-bottom border-top-0 border-left-0 border-right-0 g-none mx-auto">
                 <div className="card-body ">
-                  <div className="row justify-content-sm-between text-center">
-                    <div className="col font-weight-medium">Order Id</div>
-                    <div className="col font-weight-medium">Date</div>
-                    <div className="col font-weight-medium">Order Total</div>
+                  <div className="row justify-content-sm-between text-center table-responsive">
+                    <table class="table">
+                      <thead>
+                        <tr>
+                          <th className=" font-weight-medium">Order Id</th>
+                          <th className=" font-weight-medium">Date</th>
+                          <th className=" font-weight-medium">Order Total</th>
+                          <th className=" font-weight-medium">Discount</th>
+                          <th className=" font-weight-medium">Status</th>
+                          <th className=" font-weight-medium">Action</th>
+                          <th className=" font-weight-medium  ml-2">REORDER</th>
+                        </tr>
+                      </thead>
+                      {orders && orders.length > 0 ? (
+                        orders.map((value, index) => {
+                          const handleChange = () => {
+                            confirmAlert({
+                              // title: 'Change Status',
+                              message:
+                                "Are you sure you want to Cancel this Order?",
+                              buttons: [
+                                {
+                                  label: "Yes",
+                                  onClick: () => {
+                                    let obj = {
+                                      orderId: value.orderId,
+                                      isCancelled: true,
+                                    };
 
-                    <div className="col font-weight-medium">Discount</div>
-                    <div className="col font-weight-medium">Status</div>
-                    <div className="col font-weight-medium">Action</div>
-                    <div className="col font-weight-medium  ml-2">REORDER</div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          ) : null}
+                                    console.log("Cancel===>", obj);
 
-          {orders && orders.length > 0 ? (
-            orders.map((value, index) => {
-              const handleChange = () => {
-                confirmAlert({
-                  // title: 'Change Status',
-                  message: "Are you sure you want to Cancel this Order?",
-                  buttons: [
-                    {
-                      label: "Yes",
-                      onClick: () => {
-                        let obj = {
-                          orderId: value.orderId,
-                          isCancelled: true,
-                        };
+                                    axiosauth
+                                      .post("/order/update-orders", obj)
+                                      .then(async (response) => {
+                                        let res = JSON.parse(response.data);
+                                        if (res.success === true) {
+                                          addToast("Order Cancelled", {
+                                            appearance: "warning",
+                                            autoDismiss: true,
+                                          });
+                                          load();
+                                        } else {
+                                        }
+                                      })
+                                      .catch((error) => {
+                                        console.log(error);
+                                      });
+                                  },
+                                },
+                                {
+                                  label: "No",
+                                  onClick: () => console.log("Hello"),
+                                },
+                              ],
+                            });
+                          };
 
-                        console.log("Cancel===>", obj);
-
-                        axiosauth
-                          .post("/order/update-orders", obj)
-                          .then(async (response) => {
-                            let res = JSON.parse(response.data);
-                            if (res.success === true) {
-                              addToast("Order Cancelled", {
-                                appearance: "warning",
-                                autoDismiss: true,
-                              });
-                              load();
-                            } else {
-                            }
-                          })
-                          .catch((error) => {
-                            console.log(error);
-                          });
-                      },
-                    },
-                    {
-                      label: "No",
-                      onClick: () => console.log("Hello"),
-                    },
-                  ],
-                });
-              };
-
-              return (
-                <div className="history-card col-12 px-0">
-                  <div className="card border-0 bg-none mx-auto">
-                    <div className="card-body">
-                      <div className="row justify-content-sm-between text-center">
-                        <div className="col">{value.orderId}</div>
-                        <div className="col">{showDate(value.createdOn)}</div>
-                        <div className="col">Rs.{value.total.toFixed(2)}</div>
-
-                        <div className="col">
-                          Rs.{value.voucherCash.toFixed(2)}
-                        </div>
-                        <div className="col">
-                          {value.isCancelled === true ? (
-                            <span className="isCancelled">Cancelled</span>
-                          ) : value.isDelivered === true ? (
+                          return (
                             <>
-                              <div className="isDelivered">Delivered</div>
-                              {/* <div
+                              <tbody>
+                                <tr>
+                                  <td className="">{value.orderId}</td>
+                                  <td className="text-nowrap">
+                                    {showDate(value.createdOn)}
+                                  </td>
+                                  <td className="col">
+                                    Rs.{value.total.toFixed(2)}
+                                  </td>
+
+                                  <div className="col">
+                                    Rs.{value.voucherCash.toFixed(2)}
+                                  </div>
+                                  <td className="col">
+                                    {value.isCancelled === true ? (
+                                      <span className="isCancelled">
+                                        Cancelled
+                                      </span>
+                                    ) : value.isDelivered === true ? (
+                                      <>
+                                        <div className="isDelivered">
+                                          Delivered
+                                        </div>
+                                        {/* <div
                                 onClick={() => {
                                   window.location.href = value.invoiceLink;
                                 }}
@@ -169,203 +175,224 @@ const OrderHistory = ({ orders, load }) => {
                               >
                                 Download Invoice
                               </div> */}
+                                      </>
+                                    ) : value.isShipped === true ? (
+                                      <span className="isShipped">Shipped</span>
+                                    ) : (
+                                      <span className="isProgress d-block mb-2">
+                                        In Progress
+                                      </span>
+                                    )}
+
+                                    {/* <br className="mb-2"/> */}
+
+                                    {value.isDelivered === false &&
+                                    value.isCancelled === false &&
+                                    value.products.findIndex(
+                                      (x) => x.isShipped === true
+                                    ) === -1 ? (
+                                      <span
+                                        onClick={handleChange}
+                                        className="cancel-button btn-primary mt-4"
+                                      >
+                                        Cancel
+                                      </span>
+                                    ) : null}
+                                  </td>
+                                  <td className="col">
+                                    <div className="btn btn-group btn-drop p-0 ml-sm-3">
+                                      {/* eslint-disable-next-line */}
+                                      <button
+                                        onClick={() => {
+                                          if (i === index) {
+                                            seti(null);
+                                          } else {
+                                            seti(index);
+                                          }
+                                        }}
+                                        type="button"
+                                        className="btn p-0 btn-sm btn-link text-warning bg-none border-0 dropdown-toggle mb-0"
+                                        data-toggle="collapse"
+                                        href="#view-detail1"
+                                        role="button"
+                                        aria-expanded="false"
+                                        aria-controls="view-detail1"
+                                      >
+                                        <span className="name">VIEW ITEMS</span>
+                                      </button>
+                                    </div>
+                                  </td>
+                                  {(value.products.findIndex(
+                                    (x) => x.productId.delete === true
+                                  ) === -1 &&
+                                    value.isDelivered === true) ||
+                                  (value.products.findIndex(
+                                    (x) => x.productId.delete === true
+                                  ) === -1 &&
+                                    value.isCancelled === true) ? (
+                                    <td className="col text-primary ml-2">
+                                      <button
+                                        onClick={() => {
+                                          dispatch(reorder(value.orderId));
+                                          // dispatch(reordercart())
+                                          let obj = {
+                                            orderId: value.orderId,
+                                          };
+                                          axiosauth
+                                            .post(
+                                              "/products/re-order-cart",
+                                              obj
+                                            )
+                                            .then((response) => {
+                                              const res = JSON.parse(
+                                                response.data
+                                              );
+                                              if (res.status === true) {
+                                                dispatch(
+                                                  fetchcartsreorder(
+                                                    res.cart_details
+                                                  )
+                                                );
+                                                // dispatch(fetchcartdetail(res.cart_details))
+                                                setRedirect(true);
+                                              } else {
+                                                addToast(res.message, {
+                                                  appearance: "error",
+                                                  autoDismiss: true,
+                                                });
+                                                console.log(res.message);
+                                              }
+                                            })
+                                            .catch((error) => {
+                                              console.log(error);
+                                            })
+                                            .then(() => {
+                                              console.log(
+                                                "-----always executes"
+                                              );
+                                            });
+                                        }}
+                                        className="text-primary"
+                                        style={{
+                                          cursor: "pointer",
+                                          padding: 0,
+                                          border: "none",
+                                          background: "none",
+                                        }}
+                                      >
+                                        REORDER
+                                      </button>
+                                    </td>
+                                  ) : (
+                                    <td className="col text-primary">
+                                      <button
+                                        onClick={() => {
+                                          if (
+                                            value.isDelivered === false ||
+                                            value.isCancelled === false
+                                          ) {
+                                            addToast(
+                                              "You can reorder once your order is delivered or cancelled",
+                                              {
+                                                appearance: "error",
+                                                autoDismiss: true,
+                                              }
+                                            );
+                                            return;
+                                          }
+                                          let count = 0;
+                                          for (
+                                            var i = 0;
+                                            i < value.products.length;
+                                            i++
+                                          ) {
+                                            if (
+                                              value.products[i].productId
+                                                .delete === true
+                                            ) {
+                                              count++;
+                                            }
+                                          }
+                                          if (count === 1) {
+                                            let txt =
+                                              count +
+                                              " Product is currently unavailable";
+                                            addToast(txt, {
+                                              appearance: "error",
+                                              autoDismiss: true,
+                                            });
+                                          } else {
+                                            let txt =
+                                              count +
+                                              " Products is currently unavailable";
+                                            addToast(txt, {
+                                              appearance: "error",
+                                              autoDismiss: true,
+                                            });
+                                          }
+                                        }}
+                                        style={{
+                                          cursor: "pointer",
+                                          padding: 0,
+                                          border: "none",
+                                          background: "none",
+                                        }}
+                                        className="text-primary"
+                                      >
+                                        REORDER
+                                      </button>
+                                    </td>
+                                  )}
+                                </tr>
+                              </tbody>
+                              {i === index ? (
+                                <OrderItems
+                                  load={load}
+                                  items={value.products}
+                                  createdOn={value.createdOn}
+                                  orderId={value.orderId}
+                                />
+                              ) : null}
+                              {
+                                //orderitems}
+                              }
                             </>
-                          ) : value.isShipped === true ? (
-                            <span className="isShipped">Shipped</span>
-                          ) : (
-                            <span className="isProgress d-block mb-2">In Progress</span>
-                          )}
+                          );
+                        })
+                      ) : (
+                        <div>
+                          <div className="card-body">
+                            <p className="text-gray">
+                              You have not placed any order yet.{" "}
+                              <span
+                                style={{ cursor: "pointer" }}
+                                onClick={() => {
+                                  dispatch(allcategoryslug(null));
+                                  dispatch(allsubcategoryslug(null));
+                                  dispatch(allbrandslug(null));
+                                  dispatch(allhigherprice(1000000));
+                                  dispatch(alllowerprice(0));
+                                  dispatch(casepaginationall(1));
 
-                          {/* <br className="mb-2"/> */}
-
-                          {value.isDelivered === false &&
-                          value.isCancelled === false &&
-                          value.products.findIndex(
-                            (x) => x.isShipped === true
-                          ) === -1 ? (
-                            <span
-                              onClick={handleChange}
-                              className="cancel-button btn-primary mt-4"
-                            >
-                              Cancel
-                            </span>
-                          ) : null}
-                        </div>
-                        <div className="col">
-                          <div className="btn btn-group btn-drop p-0 ml-sm-3">
-                            {/* eslint-disable-next-line */}
-                            <button
-                              onClick={() => {
-                                if (i === index) {
-                                  seti(null);
-                                } else {
-                                  seti(index);
-                                }
-                              }}
-                              type="button"
-                              className="btn p-0 btn-sm btn-link text-warning bg-none border-0 dropdown-toggle mb-0"
-                              data-toggle="collapse"
-                              href="#view-detail1"
-                              role="button"
-                              aria-expanded="false"
-                              aria-controls="view-detail1"
-                            >
-                              <span className="name">VIEW ITEMS</span>
-                            </button>
+                                  dispatch(allsorttype(null));
+                                  dispatch(allsortorder(1));
+                                  setRedirect1(true);
+                                }}
+                                href="/"
+                                className="text-warning"
+                              >
+                                Start Shopping!
+                              </span>
+                            </p>
                           </div>
                         </div>
-                        {(value.products.findIndex(
-                          (x) => x.productId.delete === true
-                        ) === -1 &&
-                          value.isDelivered === true) ||
-                        (value.products.findIndex(
-                          (x) => x.productId.delete === true
-                        ) === -1 &&
-                          value.isCancelled === true) ? (
-                          <div className="col text-primary ml-2">
-                            <button
-                              onClick={() => {
-                                dispatch(reorder(value.orderId));
-                                // dispatch(reordercart())
-                                let obj = {
-                                  orderId: value.orderId,
-                                };
-                                axiosauth
-                                  .post("/products/re-order-cart", obj)
-                                  .then((response) => {
-                                    const res = JSON.parse(response.data);
-                                    if (res.status === true) {
-                                      dispatch(
-                                        fetchcartsreorder(res.cart_details)
-                                      );
-                                      // dispatch(fetchcartdetail(res.cart_details))
-                                      setRedirect(true);
-                                    } else {
-                                      addToast(res.message, {
-                                        appearance: "error",
-                                        autoDismiss: true,
-                                      });
-                                      console.log(res.message);
-                                    }
-                                  })
-                                  .catch((error) => {
-                                    console.log(error);
-                                  })
-                                  .then(() => {
-                                    console.log("-----always executes");
-                                  });
-                              }}
-                              className="text-primary"
-                              style={{
-                                cursor: "pointer",
-                                padding: 0,
-                                border: "none",
-                                background: "none",
-                              }}
-                            >
-                              REORDER
-                            </button>
-                          </div>
-                        ) : (
-                          <div className="col text-primary">
-                            <button
-                              onClick={() => {
-                                if (
-                                  value.isDelivered === false ||
-                                  value.isCancelled === false
-                                ) {
-                                  addToast(
-                                    "You can reorder once your order is delivered or cancelled",
-                                    { appearance: "error", autoDismiss: true }
-                                  );
-                                  return;
-                                }
-                                let count = 0;
-                                for (
-                                  var i = 0;
-                                  i < value.products.length;
-                                  i++
-                                ) {
-                                  if (
-                                    value.products[i].productId.delete === true
-                                  ) {
-                                    count++;
-                                  }
-                                }
-                                if (count === 1) {
-                                  let txt =
-                                    count + " Product is currently unavailable";
-                                  addToast(txt, {
-                                    appearance: "error",
-                                    autoDismiss: true,
-                                  });
-                                } else {
-                                  let txt =
-                                    count +
-                                    " Products is currently unavailable";
-                                  addToast(txt, {
-                                    appearance: "error",
-                                    autoDismiss: true,
-                                  });
-                                }
-                              }}
-                              style={{
-                                cursor: "pointer",
-                                padding: 0,
-                                border: "none",
-                                background: "none",
-                              }}
-                              className="text-primary"
-                            >
-                              REORDER
-                            </button>
-                          </div>
-                        )}
-                        {i === index ? (
-                          <OrderItems
-                            load={load}
-                            items={value.products}
-                            createdOn={value.createdOn}
-                            orderId={value.orderId}
-                          />
-                        ) : null}
-                        {
-                          //orderitems}
-                        }
-                      </div>
-                    </div>
+                      )}
+                    </table>
                   </div>
                 </div>
-              );
-            })
-          ) : (
-            <div>
-              <div className="card-body">
-                <p className="text-gray">
-                  You have not placed any order yet.{" "}
-                  <span
-                    style={{ cursor: "pointer" }}
-                    onClick={() => {
-                      dispatch(allcategoryslug(null));
-                      dispatch(allsubcategoryslug(null));
-                      dispatch(allbrandslug(null));
-                      dispatch(allhigherprice(1000000));
-                      dispatch(alllowerprice(0));
-                      dispatch(casepaginationall(1));
-
-                      dispatch(allsorttype(null));
-                      dispatch(allsortorder(1));
-                      setRedirect1(true);
-                    }}
-                    href="/"
-                    className="text-warning"
-                  >
-                    Start Shopping!
-                  </span>
-                </p>
               </div>
             </div>
-          )}
+          ) : null}
         </div>
       </div>
     </div>

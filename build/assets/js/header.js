@@ -91,9 +91,9 @@ $(document).ready(function() {
             stickyMenu();
         
             });   
-        $(function () {
-            document.getElementsByClassName("page-wrapper")[0].style = "padding-top:" + document.getElementsByTagName("header")[0].offsetHeight + "px;margin-bottom:" + (document.getElementsByTagName("footer")[0].offsetHeight - 0) + "px"
-            })
+        // $(function () {
+        //     document.getElementsByClassName("page-wrapper")[0].style = "padding-top:" + document.getElementsByTagName("header")[0].offsetHeight + "px;margin-bottom:" + (document.getElementsByTagName("footer")[0].offsetHeight - 0) + "px"
+        //     })
         $(function () {
             $('.reset-password').on('click',function(){
                 $($(this).attr('data-target')).removeClass("d-none");

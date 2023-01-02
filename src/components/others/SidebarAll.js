@@ -186,7 +186,7 @@ const SidebarAll = () => {
             </div>):null}
       
             <div className='sidebar-widget mt-4'>
-            <p className="text-dark font-weight-medium mb-0 py-2 text-uppercase">Price range1</p>
+            <p className="text-dark font-weight-medium mb-0 py-2 text-uppercase">Price range</p>
 
             <div style={{ width: '100%', position: 'relative', margin: '0' }} className='row mt-10 pt-4'>
           {/* <h5 style={{ display: 'block', width: '100%', marginBottom: '14px', fontSize: '16px', fontWeight: '500', color: '#333', marginTop: "20px" }}>Price Filter</h5> */}

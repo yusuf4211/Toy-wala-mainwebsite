@@ -79,7 +79,7 @@ const MostViewedProducts = () => {
         // style={{ ...style, display: "block", background: "red" }}
         onClick={onClick}
       >
-        <button className="btn  px-2 sprite-icon icon-arrow-right w-40p slick-arrow">
+        <button className="btn  px-2 sprite-icon icon-arrow-right w-40p slick-arrow most_viewed">
           {/* <i class="bi bi-arrow-right-short h3 text-white"></i> */}
         </button>
       </div>
@@ -216,7 +216,7 @@ const MostViewedProducts = () => {
                           )}
                           {/* <img src="assets/images/product/ferrero-rocher.png" alt="" className="img-fluid w-100" /> */}
                           {value.stock === 0 ? (
-                            <div className="text-center px-sm-3 mt-4">
+                            <div className="text-center px-sm-3 mt-4 mb-3">
                               <p style={{ color: "red" }}>Out Of Stock</p>
                               {/* <button onClick={()=>addToCart(value._id,addToast)} className="btn btn-outline-primary rounded-pill btn-block">Add to Cart</button> */}
                             </div>
@@ -224,7 +224,7 @@ const MostViewedProducts = () => {
                             <div className="text-center  mt-4">
                               <button
                                 onClick={() => addToCart(value._id, addToast)}
-                                className="btn btn-outline-primary rounded-pill text-nowrap btn-block"
+                                className="btn btn-outline-primary rounded-pill  btn-block"
                               >
                                 Add to Cart
                               </button>

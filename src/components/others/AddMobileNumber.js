@@ -73,7 +73,7 @@ const AddMobileNumber = () => {
             </div>
             <div className="modal-body custom-modal-body pt-0">
               <div className="text-center pb-4 pt-2">
-                <h6>Add your Mobile Number</h6>
+                <h6> Update your Mobile Number</h6>
               </div>
               <form onSubmit={resendotp} className>
                 <div className="form-group col-11 pt-3 mx-auto">
@@ -83,7 +83,8 @@ const AddMobileNumber = () => {
                         <i className="fas fa-mobile-alt" />
                       </div>
                     </div>
-                    <input 
+                    
+                 <input 
                     name="phoneNumber" id="phoneNumber" title="Please use a 10 digit telephone number with no dashes or dots"
                      pattern="[0-9]{10}" 
                      onInput={maxLengthCheck}

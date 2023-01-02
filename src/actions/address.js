@@ -235,6 +235,7 @@ export const removeaddress = (addressId, addToast) => async (dispatch) => {
 };
 
 export const loadaddressbyid = (addressId, addToast) => async (dispatch) => {
+  console.log("Loading address", addressId)
   try {
     let obj = {
       addressId: addressId,

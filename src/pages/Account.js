@@ -56,8 +56,8 @@ const Account = ({ order, load1 }) => {
   };
   const handleChange1 = (name) => (event) => {
     if (event.target.value.trim() !== "") {
-      setprofile({ ...profile, error: false, [name]: event.target.value});
-    }else{
+      setprofile({ ...profile, error: false, [name]: event.target.value });
+    } else {
       setprofile({
         firstName: ""
       });
@@ -129,7 +129,7 @@ const Account = ({ order, load1 }) => {
 
   useEffect(() => {
     loadjs("/assets/js/jquery.min.js", function () {
-      loadjs("/assets/js/myaccount.js", function () {});
+      loadjs("/assets/js/myaccount.js", function () { });
     });
   }, []);
   useEffect(() => {
@@ -358,7 +358,7 @@ const Account = ({ order, load1 }) => {
                   onClick={() => {
                     // if (variantForm.variantName.trim() !== ""){
                     if (profile.username.trim() !== "") {
-                      addToast("Please Enter username", {
+                      addToast(" Username is Updated", {
                         appearance: "warning",
                         autoDismiss: true,
                       });
@@ -443,7 +443,7 @@ const Account = ({ order, load1 }) => {
                   <p className="text-gray">
                     You have not placed any order yet.{" "}
                     <span style={{
-                      cursor:"pointer"
+                      cursor: "pointer"
                     }}
                       onClick={() => {
                         dispatch(allcategoryslug(null));
@@ -470,21 +470,191 @@ const Account = ({ order, load1 }) => {
                     <div className="history-card col-12 px-0">
                       <div className="card border-bottom border-top-0 border-left-0 border-right-0 g-none mx-auto">
                         <div className="card-body ">
-                          <div className="row justify-content-sm-between text-center">
-                            <div className="col font-weight-medium">
-                              Order Id
-                            </div>
-                            <div className="col font-weight-medium">Date</div>
-                            <div className="col font-weight-medium">
-                              Order Total
-                            </div>
+                          <div className="row justify-content-sm-between text-center table-responsive">
+                            <table className="table">
+                              <thead>
+                                <tr>
+                                  <th className=" font-weight-medium">
+                                    Order Id
+                                  </th>
+                                  <th className=" font-weight-medium">Date</th>
+                                  <th className=" font-weight-medium">
+                                    Order Total
+                                  </th>
 
-                            <div className="col font-weight-medium">Status</div>
+                                  <th className=" font-weight-medium">Status</th>
 
-                            <div className="col font-weight-medium">Action</div>
-                            <div className="col font-weight-medium ml-2">
-                              REORDER
-                            </div>
+                                  <th className=" font-weight-medium">Action</th>
+                                  <th className=" font-weight-medium ml-2">
+                                    REORDER
+                                  </th>
+                                </tr>
+                              </thead>
+                              <tbody>
+                              <tr>
+                                <td className="">{order.orderId}</td>
+                                <td className="text-nowrap ">
+                                  {showDate(order.createdOn)}
+                                </td>
+                                <td className="">
+                                  {/* Rs.{order.amount} */}
+                                  Rs.{order.total}
+                                </td>
+
+                                <td className="">
+                                  {order.isCancelled === true ? (
+                                    <span className="isCancelled">Cancelled</span>
+                                  ) : order.isDelivered === true ? (
+                                    <>
+                                      <div className="isDelivered">Delivered</div>
+                                      <div
+                                        onClick={() => {
+                                          window.location.href = order.invoiceLink;
+                                        }}
+                                        className="cancel-button btn-primary mt-4"
+                                      >
+                                        Download Invoice
+                                      </div>
+                                    </>
+                                  ) : order.isShipped === true ? (
+                                    <span className="isShipped">Shipped</span>
+                                  ) : (
+                                    <span className="isProgress">
+                                      In Progress check 1
+                                    </span>
+                                  )}
+
+                                  <br />
+
+                                  {order.isDelivered === false &&
+                                    order.isCancelled === false &&
+                                    order.products.findIndex(
+                                      (x) => x.isShipped === true
+                                    ) === -1 ? (
+                                    <span
+                                      onClick={handleChangeStatus}
+                                      className="cancel-button btn-primary"
+                                    >
+                                      Cancel
+                                    </span>
+                                  ) : null}
+                                </td>
+
+                                <td className="">
+                                  <div className="btn btn-group btn-drop p-0 ml-sm-3">
+                                    {/* eslint-disable-next-line */}
+                                    <button
+                                      type="button"
+                                      className="btn p-0 btn-sm btn-link text-warning bg-none border-0 dropdown-toggle mb-0"
+                                      data-toggle="collapse"
+                                      href="#view-detail1"
+                                      role="button"
+                                      aria-expanded="false"
+                                      aria-controls="view-detail1"
+                                    >
+                                      <span className="name">VIEW ITEMS</span>
+                                    </button>
+                                  </div>
+                                </td>
+                                {order.products.findIndex(
+                                  (x) => x.productId.delete === true
+                                ) === -1 ? (
+                                  <td className=" text-primary">
+                                    <button
+                                      onClick={() => {
+                                        dispatch(reorder(order.orderId));
+                                        let obj = {
+                                          orderId: order.orderId,
+                                        };
+                                        axiosauth
+                                          .post("/products/re-order-cart", obj)
+                                          .then((response) => {
+                                            const res = JSON.parse(response.data);
+                                            if (res.status === true) {
+                                              dispatch(
+                                                fetchcartsreorder(res.cart_details)
+                                              );
+                                              // dispatch(fetchcartdetail(res.cart_details))
+                                              setRedirect(true);
+                                            } else {
+                                              addToast(res.message, {
+                                                appearance: "error",
+                                                autoDismiss: true,
+                                              });
+                                              console.log(res.message);
+                                            }
+                                          })
+                                          .catch((error) => {
+                                            console.log(error);
+                                          })
+                                          .then(() => {
+                                            console.log("-----always executes");
+                                          });
+                                        // dispatch(reordercart())
+                                      }}
+                                      style={{
+                                        cursor: "pointer",
+                                        padding: 0,
+                                        border: "none",
+                                        background: "none",
+                                      }}
+                                      className="text-primary"
+                                    >
+                                      REORDER
+                                    </button>
+                                  </td>
+                                ) : (
+                                  <td className=" text-primary">
+                                    <button
+                                      onClick={() => {
+                                        let count = 0;
+                                        for (
+                                          var i = 0;
+                                          i < order.products.length;
+                                          i++
+                                        ) {
+                                          if (
+                                            order.products[i].productId.delete ===
+                                            true
+                                          ) {
+                                            count++;
+                                          }
+                                        }
+                                        if (count === 1) {
+                                          let txt =
+                                            count +
+                                            " Product is currently unavailable";
+                                          addToast(txt, {
+                                            appearance: "error",
+                                            autoDismiss: true,
+                                          });
+                                        } else {
+                                          let txt =
+                                            count +
+                                            " Products is currently unavailable";
+                                          addToast(txt, {
+                                            appearance: "error",
+                                            autoDismiss: true,
+                                          });
+                                        }
+                                      }}
+                                      style={{
+                                        cursor: "pointer",
+                                        padding: 0,
+                                        border: "none",
+                                        background: "none",
+                                      }}
+                                      className="text-primary"
+                                    >
+                                      REORDER
+                                    </button>
+                                  </td>
+                                
+
+                                )}
+                                </tr>
+                                </tbody>
+                              </table>
                           </div>
                         </div>
                       </div>
@@ -493,626 +663,474 @@ const Account = ({ order, load1 }) => {
                       <div className="card border-0 bg-none mx-auto">
                         <div className="card-body">
                           {/* <p className="text-gray">You have not placed any order yet. <a href="/" className="text-warning">Start Shopping!</a></p> */}
-                          <div className="row justify-content-sm-between text-center">
-                            <div className="col">{order.orderId}</div>
-                            <div className="col ">
-                              {showDate(order.createdOn)}
-                            </div>
-                            <div className="col">
-                              {/* Rs.{order.amount} */}
-                              Rs.{order.total}
-                            </div>
+                          <div className="row justify-content-sm-between  text-center">
+                        
+                                
+                              
+                            
+                            
 
-                            <div className="col">
-                              {order.isCancelled === true ? (
-                                <span className="isCancelled">Cancelled</span>
-                              ) : order.isDelivered === true ? (
-                                <>
-                                  <div className="isDelivered">Delivered</div>
-                                  <div
-                                    onClick={() => {
-                                      window.location.href = order.invoiceLink;
-                                    }}
-                                    className="cancel-button btn-primary mt-4"
-                                  >
-                                    Download Invoice
-                                  </div>
-                                </>
-                              ) : order.isShipped === true ? (
-                                <span className="isShipped">Shipped</span>
-                              ) : (
-                                <span className="isProgress">
-                                  In Progress check 1
-                                </span>
-                              )}
+                                {order.products && order.products.length > 0 ? (
+                                  order.products.map((value, index) => {
+                                    const checkreturn = () => {
+                                      var myDate = new Date(order.createdOn);
 
-                              <br />
-
-                              {order.isDelivered === false &&
-                              order.isCancelled === false &&
-                              order.products.findIndex(
-                                (x) => x.isShipped === true
-                              ) === -1 ? (
-                                <span
-                                  onClick={handleChangeStatus}
-                                  className="cancel-button btn-primary"
-                                >
-                                  Cancel
-                                </span>
-                              ) : null}
-                            </div>
-
-                            <div className="col">
-                              <div className="btn btn-group btn-drop p-0 ml-sm-3">
-                                {/* eslint-disable-next-line */}
-                                <button
-                                  type="button"
-                                  className="btn p-0 btn-sm btn-link text-warning bg-none border-0 dropdown-toggle mb-0"
-                                  data-toggle="collapse"
-                                  href="#view-detail1"
-                                  role="button"
-                                  aria-expanded="false"
-                                  aria-controls="view-detail1"
-                                >
-                                  <span className="name">VIEW ITEMS</span>
-                                </button>
-                              </div>
-                            </div>
-                            {order.products.findIndex(
-                              (x) => x.productId.delete === true
-                            ) === -1 ? (
-                              <div className="col text-primary">
-                                <button
-                                  onClick={() => {
-                                    dispatch(reorder(order.orderId));
-                                    let obj = {
-                                      orderId: order.orderId,
-                                    };
-                                    axiosauth
-                                      .post("/products/re-order-cart", obj)
-                                      .then((response) => {
-                                        const res = JSON.parse(response.data);
-                                        if (res.status === true) {
-                                          dispatch(
-                                            fetchcartsreorder(res.cart_details)
-                                          );
-                                          // dispatch(fetchcartdetail(res.cart_details))
-                                          setRedirect(true);
-                                        } else {
-                                          addToast(res.message, {
-                                            appearance: "error",
-                                            autoDismiss: true,
-                                          });
-                                          console.log(res.message);
-                                        }
-                                      })
-                                      .catch((error) => {
-                                        console.log(error);
-                                      })
-                                      .then(() => {
-                                        console.log("-----always executes");
-                                      });
-                                    // dispatch(reordercart())
-                                  }}
-                                  style={{
-                                    cursor: "pointer",
-                                    padding: 0,
-                                    border: "none",
-                                    background: "none",
-                                  }}
-                                  className="text-primary"
-                                >
-                                  REORDER
-                                </button>
-                              </div>
-                            ) : (
-                              <div className="col text-primary">
-                                <button
-                                  onClick={() => {
-                                    let count = 0;
-                                    for (
-                                      var i = 0;
-                                      i < order.products.length;
-                                      i++
-                                    ) {
-                                      if (
-                                        order.products[i].productId.delete ===
-                                        true
-                                      ) {
-                                        count++;
+                                      //add a day to the date
+                                      myDate.setDate(
+                                        myDate.getDate() +
+                                        value.productId.returnDays
+                                      );
+                                      if (new Date() > myDate) {
+                                        return false;
+                                      } else {
+                                        return true;
                                       }
-                                    }
-                                    if (count === 1) {
-                                      let txt =
-                                        count +
-                                        " Product is currently unavailable";
-                                      addToast(txt, {
-                                        appearance: "error",
-                                        autoDismiss: true,
-                                      });
-                                    } else {
-                                      let txt =
-                                        count +
-                                        " Products is currently unavailable";
-                                      addToast(txt, {
-                                        appearance: "error",
-                                        autoDismiss: true,
-                                      });
-                                    }
-                                  }}
-                                  style={{
-                                    cursor: "pointer",
-                                    padding: 0,
-                                    border: "none",
-                                    background: "none",
-                                  }}
-                                  className="text-primary"
-                                >
-                                  REORDER
-                                </button>
-                              </div>
-                            )}
-                            {order.products && order.products.length > 0 ? (
-                              order.products.map((value, index) => {
-                                const checkreturn = () => {
-                                  var myDate = new Date(order.createdOn);
+                                    };
 
-                                  //add a day to the date
-                                  myDate.setDate(
-                                    myDate.getDate() +
-                                      value.productId.returnDays
-                                  );
-                                  if (new Date() > myDate) {
-                                    return false;
-                                  } else {
-                                    return true;
-                                  }
-                                };
+                                    const handleChangeRetuen = () => {
+                                      if (value.productId.isReturnable === false) {
+                                        addToast("Product not returnable", {
+                                          appearance: "error",
+                                          autoDismiss: true,
+                                        });
+                                        return 0;
+                                      }
+                                      confirmAlert({
+                                        // title: 'Change Status',
+                                        message:
+                                          "Are you sure you want to Return this Product?",
+                                        buttons: [
+                                          {
+                                            label: "Yes",
+                                            onClick: () => {
+                                              let obj = {
+                                                orderId: order.orderId,
+                                                productId: value.productId
+                                                  ? value.productId._id
+                                                  : null,
+                                                returnStatus: "requested",
+                                                isReturn: true,
+                                              };
 
-                                const handleChangeRetuen = () => {
-                                  if (value.productId.isReturnable === false) {
-                                    addToast("Product not returnable", {
-                                      appearance: "error",
-                                      autoDismiss: true,
-                                    });
-                                    return 0;
-                                  }
-                                  confirmAlert({
-                                    // title: 'Change Status',
-                                    message:
-                                      "Are you sure you want to Return this Product?",
-                                    buttons: [
-                                      {
-                                        label: "Yes",
-                                        onClick: () => {
-                                          let obj = {
-                                            orderId: order.orderId,
-                                            productId: value.productId
-                                              ? value.productId._id
-                                              : null,
-                                            returnStatus: "requested",
-                                            isReturn: true,
-                                          };
-
-                                          axiosauth
-                                            .post(
-                                              "/order/update-order-product",
-                                              obj
-                                            )
-                                            .then(async (response) => {
-                                              let res = JSON.parse(
-                                                response.data
-                                              );
-                                              if (res.success === true) {
-                                                addToast("Return Requested", {
-                                                  appearance: "warning",
-                                                  autoDismiss: true,
+                                              axiosauth
+                                                .post(
+                                                  "/order/update-order-product",
+                                                  obj
+                                                )
+                                                .then(async (response) => {
+                                                  let res = JSON.parse(
+                                                    response.data
+                                                  );
+                                                  if (res.success === true) {
+                                                    addToast("Return Requested", {
+                                                      appearance: "warning",
+                                                      autoDismiss: true,
+                                                    });
+                                                    load1();
+                                                  } else {
+                                                  }
+                                                })
+                                                .catch((error) => {
+                                                  console.log(error);
                                                 });
-                                                load1();
-                                              } else {
-                                              }
-                                            })
-                                            .catch((error) => {
-                                              console.log(error);
-                                            });
-                                        },
-                                      },
-                                      {
-                                        label: "No",
-                                        onClick: () => console.log("Hello"),
-                                      },
-                                    ],
-                                  });
-                                };
+                                            },
+                                          },
+                                          {
+                                            label: "No",
+                                            onClick: () => console.log("Hello"),
+                                          },
+                                        ],
+                                      });
+                                    };
 
-                                return (
-                                  <div className="col-12" key={index}>
-                                    <div
-                                      className="collapse pt-3"
-                                      id="view-detail1"
-                                    >
-                                      <div className="card card-body border-0 bg-white p-0">
-                                        <div className="row col-xl-11 px-0">
-                                          <div className="col-md-20 col-12 py-sm-3 pb-3 d-md-flex justify-content-center align-items-center">
-                                            <div className="img-holder product-image d-flex">
-                                              {value.productId.delete ===
-                                              false ? (
-                                                <>
-                                                  {" "}
-                                                  {value.productId !== null &&
-                                                  value.productId
-                                                    .productCatalogue !==
-                                                    null &&
-                                                  (value.productId
-                                                    .productCatalogue
-                                                    .imageUrls[0] ||
-                                                    value.productId
-                                                      .selectedVariant
-                                                      .imageUrls[0]) ? (
-                                                    <Link
-                                                      to={{
-                                                        pathname:
-                                                          process.env
-                                                            .PUBLIC_URL +
-                                                          "/product-details/" +
-                                                          value.productId.slug,
-                                                      }}
-                                                    >
-                                                      <img
-                                                        style={{
-                                                          cursor: "pointer",
-                                                        }}
-                                                        onClick={() => {
-                                                          dispatch(
-                                                            productdetail(null)
-                                                          );
-                                                          dispatch(
-                                                            similarproduct([])
-                                                          );
-                                                        }}
-                                                        src={
-                                                          value.productId
-                                                            .selectedVariant &&
+                                    return (
+                                      <div className="col-12" key={index}>
+                                        <div
+                                          className="collapse pt-3"
+                                          id="view-detail1"
+                                        >
+                                          <div className="card card-body border-0 bg-white p-0">
+                                            <div className="row col-xl-11 px-0">
+                                              <div className="col-md-20 col-12 py-sm-3 pb-3 d-md-flex justify-content-center align-items-center">
+                                                <div className="img-holder product-image d-flex">
+                                                  {value.productId.delete ===
+                                                    false ? (
+                                                    <>
+                                                      {" "}
+                                                      {value.productId !== null &&
+                                                        value.productId
+                                                          .productCatalogue !==
+                                                        null &&
+                                                        (value.productId
+                                                          .productCatalogue
+                                                          .imageUrls[0] ||
                                                           value.productId
                                                             .selectedVariant
-                                                            .imageUrls.length >
-                                                            0
-                                                            ? value.productId
-                                                                .selectedVariant
-                                                                .imageUrls[0]
-                                                                .url
-                                                            : value.productId
-                                                                .productCatalogue
-                                                                .imageUrls[0]
-                                                                .url
-                                                        }
-                                                        alt=""
-                                                        className="img-fluid w-100"
-                                                      />
-                                                    </Link>
+                                                            .imageUrls[0]) ? (
+                                                        <Link
+                                                          to={{
+                                                            pathname:
+                                                              process.env
+                                                                .PUBLIC_URL +
+                                                              "/product-details/" +
+                                                              value.productId.slug,
+                                                          }}
+                                                        >
+                                                          <img
+                                                            style={{
+                                                              cursor: "pointer",
+                                                            }}
+                                                            onClick={() => {
+                                                              dispatch(
+                                                                productdetail(null)
+                                                              );
+                                                              dispatch(
+                                                                similarproduct([])
+                                                              );
+                                                            }}
+                                                            src={
+                                                              value.productId
+                                                                .selectedVariant &&
+                                                                value.productId
+                                                                  .selectedVariant
+                                                                  .imageUrls.length >
+                                                                0
+                                                                ? value.productId
+                                                                  .selectedVariant
+                                                                  .imageUrls[0]
+                                                                  .url
+                                                                : value.productId
+                                                                  .productCatalogue
+                                                                  .imageUrls[0]
+                                                                  .url
+                                                            }
+                                                            alt=""
+                                                            className="img-fluid w-100"
+                                                          />
+                                                        </Link>
+                                                      ) : (
+                                                        <Link
+                                                          to={{
+                                                            pathname:
+                                                              process.env
+                                                                .PUBLIC_URL +
+                                                              "/product-details/" +
+                                                              value.productId.slug,
+                                                          }}
+                                                        >
+                                                          <img
+                                                            style={{
+                                                              cursor: "pointer",
+                                                            }}
+                                                            onClick={() => {
+                                                              dispatch(
+                                                                productdetail(null)
+                                                              );
+                                                              dispatch(
+                                                                similarproduct([])
+                                                              );
+                                                            }}
+                                                            src="/assets/images/no-image.jpg"
+                                                            alt=""
+                                                            className="img-fluid w-100"
+                                                          />
+                                                        </Link>
+                                                      )}
+                                                    </>
                                                   ) : (
-                                                    <Link
-                                                      to={{
-                                                        pathname:
-                                                          process.env
-                                                            .PUBLIC_URL +
-                                                          "/product-details/" +
-                                                          value.productId.slug,
-                                                      }}
-                                                    >
-                                                      <img
-                                                        style={{
-                                                          cursor: "pointer",
-                                                        }}
-                                                        onClick={() => {
-                                                          dispatch(
-                                                            productdetail(null)
-                                                          );
-                                                          dispatch(
-                                                            similarproduct([])
-                                                          );
-                                                        }}
-                                                        src="/assets/images/no-image.jpg"
-                                                        alt=""
-                                                        className="img-fluid w-100"
-                                                      />
-                                                    </Link>
+                                                    <>
+                                                      {" "}
+                                                      {value.productId !== null &&
+                                                        value.productId
+                                                          .productCatalogue !==
+                                                        null &&
+                                                        (value.productId
+                                                          .productCatalogue
+                                                          .imageUrls[0] ||
+                                                          value.productId
+                                                            .selectedVariant
+                                                            .imageUrls[0]) ? (
+                                                        <img
+                                                          src={
+                                                            value.productId
+                                                              .selectedVariant &&
+                                                              value.productId
+                                                                .selectedVariant
+                                                                .imageUrls.length > 0
+                                                              ? value.productId
+                                                                .selectedVariant
+                                                                .imageUrls[0].url
+                                                              : value.productId
+                                                                .productCatalogue
+                                                                .imageUrls[0].url
+                                                          }
+                                                          alt=""
+                                                          className="img-fluid w-100"
+                                                        />
+                                                      ) : (
+                                                        <img
+                                                          src="/assets/images/no-image.jpg"
+                                                          alt=""
+                                                          className="img-fluid w-100"
+                                                        />
+                                                      )}
+                                                    </>
                                                   )}
+                                                  {/* <img src="assets/images/product/organic-green-tea.png" alt="" className="img-fluid w-100" /> */}
+                                                </div>
+                                              </div>
+                                              {value.productId.delete === false ? (
+                                                <>
+                                                  {value.productId !== null ? (
+                                                    <div className="col-md-20 col-9 py-md-3 py-1 d-md-flex justify-content-center align-items-center">
+                                                      <Link
+                                                        className=""
+                                                        to={{
+                                                          pathname:
+                                                            process.env.PUBLIC_URL +
+                                                            "/product-details/" +
+                                                            value.productId.slug,
+                                                        }}
+                                                      >
+                                                        <div
+                                                          style={{
+                                                            cursor: "pointer",
+                                                          }}
+                                                          onClick={() => {
+                                                            dispatch(
+                                                              productdetail(null)
+                                                            );
+                                                            dispatch(
+                                                              similarproduct([])
+                                                            );
+                                                          }}
+                                                          className="col-12 text-right px-0 text-capitalize"
+                                                        >
+                                                          <p className="font-weight-medium mb-0 text-truncate2 pr-2">
+                                                            {
+                                                              value.productId
+                                                                .productCatalogue
+                                                                .name
+                                                            }
+                                                          </p>
+                                                          <p className="text-gray">
+                                                            <span className="text-gray d-block text-uppercase">
+                                                              {" "}
+                                                              <small>
+                                                                {value.productId
+                                                                  .selectedVariant
+                                                                  .variant[0]
+                                                                  ? value.productId
+                                                                    .selectedVariant
+                                                                    .variant[0]
+                                                                    .parentVariant
+                                                                    .variantName
+                                                                  : ""}
+                                                                {value.productId
+                                                                  .selectedVariant
+                                                                  .variant[0]
+                                                                  ? "-"
+                                                                  : ""}
+                                                                {value.productId
+                                                                  .selectedVariant
+                                                                  .variant[0]
+                                                                  ? value.productId
+                                                                    .selectedVariant
+                                                                    .variant[0]
+                                                                    .value
+                                                                  : ""}
+                                                              </small>
+                                                              <br></br>
+                                                              <small>
+                                                                {value.productId
+                                                                  .selectedVariant
+                                                                  .variant[1]
+                                                                  ? " " +
+                                                                  value.productId
+                                                                    .selectedVariant
+                                                                    .variant[1]
+                                                                    .parentVariant
+                                                                    .variantName
+                                                                  : ""}
+                                                                {value.productId
+                                                                  .selectedVariant
+                                                                  .variant[1]
+                                                                  ? "-"
+                                                                  : ""}
+                                                                {value.productId
+                                                                  .selectedVariant
+                                                                  .variant[1]
+                                                                  ? value.productId
+                                                                    .selectedVariant
+                                                                    .variant[1]
+                                                                    .value
+                                                                  : ""}
+                                                              </small>
+                                                              {value.productId
+                                                                .selectedVariant
+                                                                .variant[1] ? (
+                                                                <br></br>
+                                                              ) : null}
+                                                              <small>
+                                                                {value.productId
+                                                                  .selectedVariant
+                                                                  .variant[2]
+                                                                  ? " " +
+                                                                  value.productId
+                                                                    .selectedVariant
+                                                                    .variant[2]
+                                                                    .parentVariant
+                                                                    .variantName
+                                                                  : ""}
+                                                                {value.productId
+                                                                  .selectedVariant
+                                                                  .variant[2]
+                                                                  ? "-"
+                                                                  : ""}
+                                                                {value.productId
+                                                                  .selectedVariant
+                                                                  .variant[2]
+                                                                  ? value.productId
+                                                                    .selectedVariant
+                                                                    .variant[2]
+                                                                    .value
+                                                                  : ""}
+                                                              </small>
+                                                              {value.productId
+                                                                .selectedVariant
+                                                                .variant[2] ? (
+                                                                <br></br>
+                                                              ) : null}
+                                                            </span>
+                                                          </p>
+                                                        </div>
+                                                      </Link>
+                                                    </div>
+                                                  ) : null}
                                                 </>
                                               ) : (
                                                 <>
-                                                  {" "}
-                                                  {value.productId !== null &&
-                                                  value.productId
-                                                    .productCatalogue !==
-                                                    null &&
-                                                  (value.productId
-                                                    .productCatalogue
-                                                    .imageUrls[0] ||
-                                                    value.productId
-                                                      .selectedVariant
-                                                      .imageUrls[0]) ? (
-                                                    <img
-                                                      src={
-                                                        value.productId
-                                                          .selectedVariant &&
-                                                        value.productId
-                                                          .selectedVariant
-                                                          .imageUrls.length > 0
-                                                          ? value.productId
+                                                  {value.productId !== null ? (
+                                                    <div className="col-md-20 col-9 py-md-3 py-1 d-md-flex justify-content-center align-items-center">
+                                                      <div className="col-12 text-right px-0 text-capitalize">
+                                                        <p className="font-weight-medium mb-0">
+                                                          {
+                                                            value.productId
+                                                              .productCatalogue.name
+                                                          }
+                                                        </p>
+                                                        <p className="text-gray">
+                                                          <span className="text-gray d-block text-uppercase">
+                                                            {" "}
+                                                            <small>
+                                                              {value.productId
+                                                                .selectedVariant
+                                                                .variant[0]
+                                                                ? value.productId
+                                                                  .selectedVariant
+                                                                  .variant[0]
+                                                                  .parentVariant
+                                                                  .variantName
+                                                                : ""}
+                                                              {value.productId
+                                                                .selectedVariant
+                                                                .variant[0]
+                                                                ? "-"
+                                                                : ""}
+                                                              {value.productId
+                                                                .selectedVariant
+                                                                .variant[0]
+                                                                ? value.productId
+                                                                  .selectedVariant
+                                                                  .variant[0]
+                                                                  .value
+                                                                : ""}
+                                                            </small>
+                                                            <br></br>
+                                                            <small>
+                                                              {value.productId
+                                                                .selectedVariant
+                                                                .variant[1]
+                                                                ? " " +
+                                                                value.productId
+                                                                  .selectedVariant
+                                                                  .variant[1]
+                                                                  .parentVariant
+                                                                  .variantName
+                                                                : ""}
+                                                              {value.productId
+                                                                .selectedVariant
+                                                                .variant[1]
+                                                                ? "-"
+                                                                : ""}
+                                                              {value.productId
+                                                                .selectedVariant
+                                                                .variant[1]
+                                                                ? value.productId
+                                                                  .selectedVariant
+                                                                  .variant[1]
+                                                                  .value
+                                                                : ""}
+                                                            </small>
+                                                            {value.productId
                                                               .selectedVariant
-                                                              .imageUrls[0].url
-                                                          : value.productId
-                                                              .productCatalogue
-                                                              .imageUrls[0].url
-                                                      }
-                                                      alt=""
-                                                      className="img-fluid w-100"
-                                                    />
-                                                  ) : (
-                                                    <img
-                                                      src="/assets/images/no-image.jpg"
-                                                      alt=""
-                                                      className="img-fluid w-100"
-                                                    />
-                                                  )}
+                                                              .variant[1] ? (
+                                                              <br></br>
+                                                            ) : null}
+                                                            <small>
+                                                              {value.productId
+                                                                .selectedVariant
+                                                                .variant[2]
+                                                                ? " " +
+                                                                value.productId
+                                                                  .selectedVariant
+                                                                  .variant[2]
+                                                                  .parentVariant
+                                                                  .variantName
+                                                                : ""}
+                                                              {value.productId
+                                                                .selectedVariant
+                                                                .variant[2]
+                                                                ? "-"
+                                                                : ""}
+                                                              {value.productId
+                                                                .selectedVariant
+                                                                .variant[2]
+                                                                ? value.productId
+                                                                  .selectedVariant
+                                                                  .variant[2]
+                                                                  .value
+                                                                : ""}
+                                                            </small>
+                                                            {value.productId
+                                                              .selectedVariant
+                                                              .variant[2] ? (
+                                                              <br></br>
+                                                            ) : null}
+                                                          </span>
+                                                        </p>
+                                                        <p style={{ color: "red" }}>
+                                                          Currently Unavailable
+                                                        </p>
+                                                      </div>
+                                                    </div>
+                                                  ) : null}
                                                 </>
                                               )}
-                                              {/* <img src="assets/images/product/organic-green-tea.png" alt="" className="img-fluid w-100" /> */}
-                                            </div>
-                                          </div>
-                                          {value.productId.delete === false ? (
-                                            <>
-                                              {value.productId !== null ? (
-                                                <div className="col-md-20 col-9 py-md-3 py-1 d-md-flex justify-content-center align-items-center">
-                                                  <Link
-                                                    className=""
-                                                    to={{
-                                                      pathname:
-                                                        process.env.PUBLIC_URL +
-                                                        "/product-details/" +
-                                                        value.productId.slug,
-                                                    }}
-                                                  >
-                                                    <div
-                                                      style={{
-                                                        cursor: "pointer",
-                                                      }}
-                                                      onClick={() => {
-                                                        dispatch(
-                                                          productdetail(null)
-                                                        );
-                                                        dispatch(
-                                                          similarproduct([])
-                                                        );
-                                                      }}
-                                                      className="col-12 text-right px-0 text-capitalize"
-                                                    >
-                                                      <p className="font-weight-medium mb-0 text-truncate2 pr-2">
-                                                        {
-                                                          value.productId
-                                                            .productCatalogue
-                                                            .name
-                                                        }
-                                                      </p>
-                                                      <p className="text-gray">
-                                                        <span className="text-gray d-block text-uppercase">
-                                                          {" "}
-                                                          <small>
-                                                            {value.productId
-                                                              .selectedVariant
-                                                              .variant[0]
-                                                              ? value.productId
-                                                                  .selectedVariant
-                                                                  .variant[0]
-                                                                  .parentVariant
-                                                                  .variantName
-                                                              : ""}
-                                                            {value.productId
-                                                              .selectedVariant
-                                                              .variant[0]
-                                                              ? "-"
-                                                              : ""}
-                                                            {value.productId
-                                                              .selectedVariant
-                                                              .variant[0]
-                                                              ? value.productId
-                                                                  .selectedVariant
-                                                                  .variant[0]
-                                                                  .value
-                                                              : ""}
-                                                          </small>
-                                                          <br></br>
-                                                          <small>
-                                                            {value.productId
-                                                              .selectedVariant
-                                                              .variant[1]
-                                                              ? " " +
-                                                                value.productId
-                                                                  .selectedVariant
-                                                                  .variant[1]
-                                                                  .parentVariant
-                                                                  .variantName
-                                                              : ""}
-                                                            {value.productId
-                                                              .selectedVariant
-                                                              .variant[1]
-                                                              ? "-"
-                                                              : ""}
-                                                            {value.productId
-                                                              .selectedVariant
-                                                              .variant[1]
-                                                              ? value.productId
-                                                                  .selectedVariant
-                                                                  .variant[1]
-                                                                  .value
-                                                              : ""}
-                                                          </small>
-                                                          {value.productId
-                                                            .selectedVariant
-                                                            .variant[1] ? (
-                                                            <br></br>
-                                                          ) : null}
-                                                          <small>
-                                                            {value.productId
-                                                              .selectedVariant
-                                                              .variant[2]
-                                                              ? " " +
-                                                                value.productId
-                                                                  .selectedVariant
-                                                                  .variant[2]
-                                                                  .parentVariant
-                                                                  .variantName
-                                                              : ""}
-                                                            {value.productId
-                                                              .selectedVariant
-                                                              .variant[2]
-                                                              ? "-"
-                                                              : ""}
-                                                            {value.productId
-                                                              .selectedVariant
-                                                              .variant[2]
-                                                              ? value.productId
-                                                                  .selectedVariant
-                                                                  .variant[2]
-                                                                  .value
-                                                              : ""}
-                                                          </small>
-                                                          {value.productId
-                                                            .selectedVariant
-                                                            .variant[2] ? (
-                                                            <br></br>
-                                                          ) : null}
-                                                        </span>
-                                                      </p>
-                                                    </div>
-                                                  </Link>
-                                                </div>
-                                              ) : null}
-                                            </>
-                                          ) : (
-                                            <>
-                                              {value.productId !== null ? (
-                                                <div className="col-md-20 col-9 py-md-3 py-1 d-md-flex justify-content-center align-items-center">
-                                                  <div className="col-12 text-right px-0 text-capitalize">
-                                                    <p className="font-weight-medium mb-0">
-                                                      {
-                                                        value.productId
-                                                          .productCatalogue.name
-                                                      }
-                                                    </p>
-                                                    <p className="text-gray">
-                                                      <span className="text-gray d-block text-uppercase">
-                                                        {" "}
-                                                        <small>
-                                                          {value.productId
-                                                            .selectedVariant
-                                                            .variant[0]
-                                                            ? value.productId
-                                                                .selectedVariant
-                                                                .variant[0]
-                                                                .parentVariant
-                                                                .variantName
-                                                            : ""}
-                                                          {value.productId
-                                                            .selectedVariant
-                                                            .variant[0]
-                                                            ? "-"
-                                                            : ""}
-                                                          {value.productId
-                                                            .selectedVariant
-                                                            .variant[0]
-                                                            ? value.productId
-                                                                .selectedVariant
-                                                                .variant[0]
-                                                                .value
-                                                            : ""}
-                                                        </small>
-                                                        <br></br>
-                                                        <small>
-                                                          {value.productId
-                                                            .selectedVariant
-                                                            .variant[1]
-                                                            ? " " +
-                                                              value.productId
-                                                                .selectedVariant
-                                                                .variant[1]
-                                                                .parentVariant
-                                                                .variantName
-                                                            : ""}
-                                                          {value.productId
-                                                            .selectedVariant
-                                                            .variant[1]
-                                                            ? "-"
-                                                            : ""}
-                                                          {value.productId
-                                                            .selectedVariant
-                                                            .variant[1]
-                                                            ? value.productId
-                                                                .selectedVariant
-                                                                .variant[1]
-                                                                .value
-                                                            : ""}
-                                                        </small>
-                                                        {value.productId
-                                                          .selectedVariant
-                                                          .variant[1] ? (
-                                                          <br></br>
-                                                        ) : null}
-                                                        <small>
-                                                          {value.productId
-                                                            .selectedVariant
-                                                            .variant[2]
-                                                            ? " " +
-                                                              value.productId
-                                                                .selectedVariant
-                                                                .variant[2]
-                                                                .parentVariant
-                                                                .variantName
-                                                            : ""}
-                                                          {value.productId
-                                                            .selectedVariant
-                                                            .variant[2]
-                                                            ? "-"
-                                                            : ""}
-                                                          {value.productId
-                                                            .selectedVariant
-                                                            .variant[2]
-                                                            ? value.productId
-                                                                .selectedVariant
-                                                                .variant[2]
-                                                                .value
-                                                            : ""}
-                                                        </small>
-                                                        {value.productId
-                                                          .selectedVariant
-                                                          .variant[2] ? (
-                                                          <br></br>
-                                                        ) : null}
-                                                      </span>
-                                                    </p>
-                                                    <p style={{ color: "red" }}>
-                                                      Currently Unavailable
-                                                    </p>
-                                                  </div>
-                                                </div>
-                                              ) : null}
-                                            </>
-                                          )}
 
-                                          <div className="col-md-20 col-auto order-4 order-md-3 py-sm-3 mb-3 py-1 d-flex justify-content-center align-items-center">
-                                            <p className="font-weight-medium text-light-success">
-                                              ₹<span>{value.price}</span>
-                                              <span className="text-gray ml-1">
-                                                x {value.quantity}
-                                              </span>
-                                            </p>
-                                          </div>
-                                          <div className="col-lg-20 col order-5 order-md-4 py-md-3 pl-md-3 pl-sm-0 py-2 d-md-flex justify-content-center align-items-center">
-                                            <div className="mb-4 pb-2">
-                                              {/* Ordered */}
+                                              <div className="col-md-20 col-auto order-4 order-md-3 py-sm-3 mb-3 py-1 d-flex justify-content-center align-items-center">
+                                                <p className="font-weight-medium text-light-success">
+                                                  ₹<span>{value.price}</span>
+                                                  <span className="text-gray ml-1">
+                                                    x {value.quantity}
+                                                  </span>
+                                                </p>
+                                              </div>
+                                              <div className="col-lg-20 col order-5 order-md-4 py-md-3 pl-md-3 pl-sm-0 py-2 d-md-flex justify-content-center align-items-center">
+                                                <div className="mb-4 pb-2">
+                                                  {/* Ordered */}
 
-                                              {/* 
+                                                  {/* 
                                           {value.isCancelled===true ?
                                           <span className="isCancelled">Cancelled</span> 
                                           :
@@ -1127,158 +1145,158 @@ const Account = ({ order, load1 }) => {
                                             )
                                           } */}
 
-                                              {value.isReturn === false ? (
-                                                <>
-                                                  {value.isCancelled ===
-                                                  true ? (
-                                                    <span className="isCancelled">
-                                                      Cancelled
-                                                    </span>
-                                                  ) : value.isDelivered ===
-                                                    true ? (
-                                                    <span className="isDelivered">
-                                                      Delivered
-                                                    </span>
-                                                  ) : value.isShipped ===
-                                                    true ? (
-                                                    <span className="isShipped">
-                                                      Shipped
-                                                    </span>
-                                                  ) : (
-                                                    <span className="isProgress">
-                                                      In Progress
-                                                    </span>
-                                                  )}
-                                                </>
-                                              ) : null}
-
-                                              <br />
-                                              <br />
-                                              {value.isDelivered === true ? (
-                                                <>
-                                                  {value.isReturn === false &&
-                                                  checkreturn() ? (
-                                                    <button
-                                                      className="return-button btn btn-primary"
-                                                      onClick={
-                                                        handleChangeRetuen
-                                                      }
-                                                    >
-                                                      Return
-                                                    </button>
-                                                  ) : (
+                                                  {value.isReturn === false ? (
                                                     <>
-                                                      <span>Return Status</span>
-                                                      <br />
-                                                      <span className="isReturn">
-                                                        {value.returnStatus}
-                                                      </span>
+                                                      {value.isCancelled ===
+                                                        true ? (
+                                                        <span className="isCancelled">
+                                                          Cancelled
+                                                        </span>
+                                                      ) : value.isDelivered ===
+                                                        true ? (
+                                                        <span className="isDelivered">
+                                                          Delivered
+                                                        </span>
+                                                      ) : value.isShipped ===
+                                                        true ? (
+                                                        <span className="isShipped">
+                                                          Shipped
+                                                        </span>
+                                                      ) : (
+                                                        <span className="isProgress">
+                                                          In Progress
+                                                        </span>
+                                                      )}
                                                     </>
-                                                  )}
-                                                </>
-                                              ) : null}
+                                                  ) : null}
+
+                                                  <br />
+                                                  <br />
+                                                  {value.isDelivered === true ? (
+                                                    <>
+                                                      {value.isReturn === false &&
+                                                        checkreturn() ? (
+                                                        <button
+                                                          className="return-button btn btn-primary"
+                                                          onClick={
+                                                            handleChangeRetuen
+                                                          }
+                                                        >
+                                                          Return
+                                                        </button>
+                                                      ) : (
+                                                        <>
+                                                          <span>Return Status</span>
+                                                          <br />
+                                                          <span className="isReturn">
+                                                            {value.returnStatus}
+                                                          </span>
+                                                        </>
+                                                      )}
+                                                    </>
+                                                  ) : null}
+                                                </div>
+                                              </div>
                                             </div>
                                           </div>
                                         </div>
                                       </div>
-                                    </div>
-                                  </div>
-                                );
-                              })
-                            ) : (
-                              <div></div>
-                            )}
+                                    );
+                                  })
+                                ) : (
+                                  <div></div>
+                                )}
+                              </div>
                           </div>
                         </div>
                       </div>
                     </div>
-                  </div>
                 ) : null}
-              </div>
+                  </div>
+            </div>
             </div>
           </div>
         </div>
-      </div>
-      <div className="reset-password d-none" id="reset-password">
-        <div className="modal-body custom-modal-body p-0">
-          <div className="d-flex">
-            <div className>
-              <button
-                className="border-0 bg-none h5 text-warning reset-password-dismiss"
-                data-target="#user-details"
-                data-target-dismis="#reset-password"
-              >
-                <i className="fas fa-chevron-left" />
-              </button>
-            </div>
-          </div>
-          <div className="modal-body custom-modal-body d-inline-block col-lg-5 col-md-6 pt-0">
-            <div className="col-12 pb-3 pt-2">
-              <h6>Reset Password</h6>
-            </div>
-            <form onSubmit={handleSubmit} className>
-              <div className="form-group col-12 pt-3 mx-auto">
-                <div className="input-group mb-4">
-                  <div className="input-group-prepend">
-                    <div className="input-group-text">
-                      <i className="fas fa-lock" />
-                    </div>
-                  </div>
-                  <input
-                    onChange={handleChange("OldPassword")}
-                    required={true}
-                    type="password"
-                    className="form-control"
-                    placeholder="Old Password"
-                  />
-                </div>
-              </div>
-              <div className="form-group col-12 pt-3 mx-auto">
-                <div className="input-group mb-4">
-                  <div className="input-group-prepend">
-                    <div className="input-group-text">
-                      <i className="fas fa-lock" />
-                    </div>
-                  </div>
-                  <input
-                    onChange={handleChange("newPassword")}
-                    required={true}
-                    type="password"
-                    className="form-control"
-                    placeholder="New Password"
-                  />
-                </div>
-              </div>
-              <div className="form-group col-12 pt-3 mx-auto">
-                <div className="input-group mb-4">
-                  <div className="input-group-prepend">
-                    <div className="input-group-text">
-                      <i className="fas fa-lock" />
-                    </div>
-                  </div>
-                  <input
-                    onChange={handleChange("confirmPassword")}
-                    required={true}
-                    type="password"
-                    className="form-control"
-                    placeholder="Confirm Password"
-                  />
-                </div>
-              </div>
-              <div className="col-sm-10 mx-auto pt-4">
+        <div className="reset-password d-none" id="reset-password">
+          <div className="modal-body custom-modal-body p-0">
+            <div className="d-flex">
+              <div className>
                 <button
-                  type="submit"
-                  className="btn btn-primary btn-block mb-4 px-4"
+                  className="border-0 bg-none h5 text-warning reset-password-dismiss"
+                  data-target="#user-details"
+                  data-target-dismis="#reset-password"
                 >
-                  Reset Password
+                  <i className="fas fa-chevron-left" />
                 </button>
               </div>
-            </form>
+            </div>
+            <div className="modal-body custom-modal-body d-inline-block col-lg-5 col-md-6 pt-0">
+              <div className="col-12 pb-3 pt-2">
+                <h6>Reset Password</h6>
+              </div>
+              <form onSubmit={handleSubmit} className>
+                <div className="form-group col-12 pt-3 mx-auto">
+                  <div className="input-group mb-4">
+                    <div className="input-group-prepend">
+                      <div className="input-group-text">
+                        <i className="fas fa-lock" />
+                      </div>
+                    </div>
+                    <input
+                      onChange={handleChange("OldPassword")}
+                      required={true}
+                      type="password"
+                      className="form-control"
+                      placeholder="Old Password"
+                    />
+                  </div>
+                </div>
+                <div className="form-group col-12 pt-3 mx-auto">
+                  <div className="input-group mb-4">
+                    <div className="input-group-prepend">
+                      <div className="input-group-text">
+                        <i className="fas fa-lock" />
+                      </div>
+                    </div>
+                    <input
+                      onChange={handleChange("newPassword")}
+                      required={true}
+                      type="password"
+                      className="form-control"
+                      placeholder="New Password"
+                    />
+                  </div>
+                </div>
+                <div className="form-group col-12 pt-3 mx-auto">
+                  <div className="input-group mb-4">
+                    <div className="input-group-prepend">
+                      <div className="input-group-text">
+                        <i className="fas fa-lock" />
+                      </div>
+                    </div>
+                    <input
+                      onChange={handleChange("confirmPassword")}
+                      required={true}
+                      type="password"
+                      className="form-control"
+                      placeholder="Confirm Password"
+                    />
+                  </div>
+                </div>
+                <div className="col-sm-10 mx-auto pt-4">
+                  <button
+                    type="submit"
+                    className="btn btn-primary btn-block mb-4 px-4"
+                  >
+                    Reset Password
+                  </button>
+                </div>
+              </form>
+            </div>
           </div>
         </div>
       </div>
-    </div>
-  );
+      );
 };
 
-export default Account;
+      export default Account;

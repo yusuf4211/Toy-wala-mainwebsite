@@ -28,7 +28,7 @@ const Address = () => {
         <div
          className={ACTIVEACCOUNT==="myAddress"  ? "tab-pane fade h-100 show active" : "tab-pane fade h-100"}
         id="my-address" role="tabpanel" aria-labelledby="my-address-tab">
-          {LOADADDRESS&&LOADADDRESS.length===0?( <div className="h-100 ">
+          {LOADADDRESS&&LOADADDRESS?.length===0?( <div className="h-100 ">
           <div className="text-center h-100 d-flex justify-content-center align-items-center">
             <div className="card-body">
               <h5 className="mb-4">You have not added your address</h5>
@@ -39,8 +39,8 @@ const Address = () => {
        
         <div className="row">
           <div className="col-12">
-            <div className={LOADADDRESS.length>0?"card bg-none":""}>
-             {LOADADDRESS&&LOADADDRESS.length>0?( <div className="card-header bg-none p-0">
+            <div className={LOADADDRESS?.length>0?"card bg-none":""}>
+             {LOADADDRESS&&LOADADDRESS?.length>0?( <div className="card-header bg-none p-0">
                 <button className="btn btn-block bg-none py-3 d-flex" data-target="#add-delivery-address-modal" data-toggle="modal" data-dismiss="modal" aria-expanded="false" aria-controls="add-delivery-address-modal-title">
                   <span className="add-icon-btn d-flex align-items-center justify-content-center rounded-circle border border-warning">
                     <i className="ti-plus" />
@@ -50,7 +50,7 @@ const Address = () => {
                   </span>
                 </button>
               </div>):(null)}
-              {LOADADDRESS && LOADADDRESS.length > 0
+              {LOADADDRESS && LOADADDRESS?.length > 0
                               ? LOADADDRESS.map((value, index) => {
                                 return (
                                   <div className="card-body">

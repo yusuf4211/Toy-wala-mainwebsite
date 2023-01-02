@@ -292,8 +292,8 @@ const TermandCondition = () => {
                </div>
                <div className="col-lg-6">
                   <p class="text-gray pl-3">
-                    <a href="/">Baby Care & </a> 
-                    <a href="/">Toys</a>              
+                    <a href="/" className='t&c'>Baby Care & </a> 
+                    <a href="/" className='t&c'>Toys</a>              
                   </p>
                </div>
             </div>
@@ -305,7 +305,7 @@ const TermandCondition = () => {
               </div>
                <div className="col-lg-6">
                  <p class="text-gray pl-3">
-                  <a href="/">TOYVALA</a>
+                  <a href="/" className='t&c'>TOYVALA</a>
                  </p>
                </div>
             </div>
@@ -317,7 +317,7 @@ const TermandCondition = () => {
               </div>
                <div className="col-lg-6">
                  <p class="text-gray pl-3">
-                 <a href="/"> PAN INDIA</a>
+                 <a href="/" className='t&c'> PAN INDIA</a>
                  </p>
                </div>
             </div>

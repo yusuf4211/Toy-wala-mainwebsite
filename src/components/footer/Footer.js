@@ -250,13 +250,13 @@ const Footer = (props) => {
                   </div>
                   <div className="col-auto col-lg-5">
                     {/* eslint-disable-next-line */}
-                    <a href="" className="btn px-0">
+                    <div  className=" px-0">
                       <img
                         src="/assets/images/bar.png"
                         className="img-fluid"
                         alt=""
                       />
-                    </a>
+                    </div>
                   </div>
                 </div>
               </div>

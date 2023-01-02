@@ -136,7 +136,7 @@ const Shop = () => {
                       class="breadcrumb-item active text-capitalize"
                       aria-current="page"
                     >
-                      STORE
+                      STORE  
                     </li>
                   ) : null}
                 </ol>
@@ -154,9 +154,14 @@ const Shop = () => {
                 <ProductCard />
               </div>
               {/* row */}
+
+              {/* {console.log(PRODUCTTOTAL, "alsdkjflaskdfjlkasdjflkasdjflasdkfj")}
+
+              {(PRODUCTTOTAL.length >= 12 ) ? ("hi"):("hello")}
+               */}
               <div className="row justify-content-center mx-0">
                 <div
-                  className="pro-pagination-style active text-center mt-100"
+                  className="pro-pagination-style active text-center mt-100 "
                   style={{ display: "flex" }}
                 >
                   {" "}

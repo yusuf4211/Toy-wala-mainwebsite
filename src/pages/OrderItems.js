@@ -82,7 +82,8 @@ const OrderItems = ({ items, load, orderId, createdOn }) => {
   };
 
   return (
-    <div className="col-12">
+    // <div className="col-12">
+    <>
       {items && items.length > 0 ? (
         items.map((value, index) => {
           const checkreturn = () => {
@@ -145,10 +146,13 @@ const OrderItems = ({ items, load, orderId, createdOn }) => {
           };
 
           return (
-            <div className=" pt-3">
-              <div className="card card-body border-0 bg-white p-0">
-                <div className="row col-xl-11 px-0">
-                  <div className="col-md-20 col-12 py-sm-3 pb-3 d-md-flex justify-content-center align-items-center">
+            // <div className=" pt-3">
+              // <div className="card card-body border-0 bg-white p-0">
+              <>
+                {/* <td className="row col-xl-11 px-0"> */}
+               <tr>
+                  {/* <div className="col-md-20 col-12 py-sm-3 pb-3 d-md-flex justify-content-center align-items-center"> */}
+                  <td>
                     <div className="img-holder product-image d-flex">
                       {value.productId.delete === false ? (
                         <>
@@ -238,11 +242,12 @@ const OrderItems = ({ items, load, orderId, createdOn }) => {
 
                       {/* <img src="assets/images/product/organic-green-tea.png" alt="" className="img-fluid w-100" /> */}
                     </div>
-                  </div>
+                    </td>
+                  {/* </div> */}
                   {value.productId.delete === false ? (
                     <>
                       {value.productId !== null ? (
-                        <div className="col-md-20 col-9 py-md-3 py-1 d-md-flex justify-content-center align-items-center">
+                        <td className=" ">
                           <Link
                             to={{
                               pathname:
@@ -319,7 +324,7 @@ const OrderItems = ({ items, load, orderId, createdOn }) => {
                               </p>
                             </div>
                           </Link>
-                        </div>
+                        </td>
                       ) : null}
                     </>
                   ) : (
@@ -392,7 +397,7 @@ const OrderItems = ({ items, load, orderId, createdOn }) => {
                     </>
                   )}
 
-                  <div className="col-md-20 col-auto order-4 order-md-3 py-sm-3 mb-3 py-1 d-flex justify-content-center align-items-center text-right">
+                  <td className="">
                     <p
                       style={{ marginLeft: "8em" }}
                       className="font-weight-medium text-light-success "
@@ -403,8 +408,8 @@ const OrderItems = ({ items, load, orderId, createdOn }) => {
                       {"\n"}
                       <span className="text-gray ">{value.quantity}</span>
                     </p>
-                  </div>
-                  <div className="col-lg-20 col order-5 order-md-4 py-md-3 pl-md-3 pl-sm-0 py-2 d-md-flex justify-content-center align-items-center">
+                  </td>
+                  <td >
                     <div style={{ marginLeft: "4em" }} className="mb-4 pb-2">
                       {/* {value.isCancelled===true&&value.isDelivered===false?"Cancelled":"" }
                                            {value.isCancelled===true&&value.isDelivered===false?"Cancelled":"" }
@@ -456,7 +461,8 @@ Download Invoice
                         </>
                       ) : null}
                     </div>
-                  </div>
+                  </td>
+                  </tr>
                   {value.productId !== null &&
                   value.productId.canReview === true &&
                   value.isDelivered === true &&
@@ -495,7 +501,7 @@ Download Invoice
                       </button>{" "}
                     </div>
                   ) : null}
-                </div>
+                
                 <div
                   style={{ display: i1 === index ? "" : "none" }}
                   className="row"
@@ -634,14 +640,16 @@ Download Invoice
                     </div>
                   </div>
                 ) : null}
-              </div>
-            </div>
+              {/* </div> */}
+              </>
+            // </div>
           );
         })
       ) : (
         <div></div>
       )}
-    </div>
+      </>
+    // </div>
   );
 };
 

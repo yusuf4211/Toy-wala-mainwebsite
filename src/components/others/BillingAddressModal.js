@@ -346,25 +346,25 @@ const BillingAddressModal = () => {
   useEffect(() => {
     if (LOADADDRESSBYID !== null) {
       setAddress({
-        addressId: LOADADDRESSBYID.addressId,
-        firstName: LOADADDRESSBYID.firstName,
-        lastName: LOADADDRESSBYID.lastName,
-        mobile: LOADADDRESSBYID.mobile,
-        area: LOADADDRESSBYID.area,
-        landmark: LOADADDRESSBYID.landmark,
-        city: LOADADDRESSBYID.city,
+        addressId: LOADADDRESSBYID?.addressId,
+        firstName: LOADADDRESSBYID?.firstName,
+        lastName: LOADADDRESSBYID?.lastName,
+        mobile: LOADADDRESSBYID?.mobile,
+        area: LOADADDRESSBYID?.area,
+        landmark: LOADADDRESSBYID?.landmark,
+        city: LOADADDRESSBYID?.city,
         state: "",
-        pincode: LOADADDRESSBYID.pincode,
+        pincode: LOADADDRESSBYID?.pincode,
         country: "India",
         type: "",
       });
       var productIndex = options.findIndex(
-        (x) => x.label === LOADADDRESSBYID.state
+        (x) => x.label === LOADADDRESSBYID?.state
       );
       if (productIndex !== undefined) {
         setSelectedOption({
-          value: options[productIndex].value,
-          label: LOADADDRESSBYID.state,
+          value: options[productIndex]?.value,
+          label: LOADADDRESSBYID?.state,
         });
 
         // handleChange54565(
@@ -460,10 +460,10 @@ const BillingAddressModal = () => {
     //   return 0;
     // }
     address.type = addressType;
-    address.state = selectedOption.label;
-    address.stateCode = selectedOption.stateCode;
-    address.stateName = selectedOption.stateName;
-    address.stateWithCode = selectedOption.stateWithCode;
+    address.state = selectedOption?.label;
+    address.stateCode = selectedOption?.stateCode;
+    address.stateName = selectedOption?.stateName;
+    address.stateWithCode = selectedOption?.stateWithCode;
     // address.city = selectedOption1.label;
     dispatch(updateaddress(address, addToast));
     handleClick();
@@ -621,7 +621,7 @@ const BillingAddressModal = () => {
                           onChange={handleChange4("city")}
                           required={true}
                           className="form-control"
-                          placeholder="Last Name"
+                          placeholder="City"
                         />
                       </div>
                     </div>

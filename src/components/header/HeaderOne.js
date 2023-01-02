@@ -24,7 +24,8 @@ const Header = () => {
 
   const [fullname, setfullname] = useState("");
   const [redirect, setRedirect] = useState(false);
-
+  
+  
   const dispatch = useDispatch();
   useEffect(() => {
     dispatch(loadprofile());
@@ -34,9 +35,11 @@ const Header = () => {
     if (LOADPROFILE)
       setfullname(LOADPROFILE.firstName + " " + LOADPROFILE.lastName);
   }, [LOADPROFILE]);
-  const search1 = () => {
-    if (GLOBALTITLE.length < 3) {
-      alert("Title Length should be greater than or equal to 3");
+
+  const search1 = (GLOBALTITLE) => {
+    if (GLOBALTITLE.length >= 3) {
+      // console.log(GLOBALTITLE.length, 'valuelkjalskdjflaskj')
+      // alert("Title Length should be greater than or equal to 3");
       // addToast('Title Length should be greater than or equal to 3', {
       //   appearance: 'warning',
       //   autoDismiss: true,
@@ -57,7 +60,10 @@ const Header = () => {
       loadjs("/assets/js/header.js", function () {});
     });
     dispatch(fetchcart());
+    
   }, [dispatch]);
+   
+
   if (redirect === true) {
     return <Redirect to={process.env.PUBLIC_URL + `/toystore`} />;
   }
@@ -65,14 +71,16 @@ const Header = () => {
     var element = document.getElementById("mycart");
     element.classList.toggle("overflow-hidden");
  }
+
+ 
+ 
   return (
     <header
       style={{ backgroundColor: "#2874f0 " }}
-      id="top-header"
       className="site-header custom-shadow px-md-4"
     >
       <nav className="navbar container-fluid navbar-expand-xl px-md-0 py-0 navbar-dark">
-        <Link to="/" className="navbar-brand">
+        <Link to="/" className="navbar-brand toyvala_brand">
           <img
             src="/assets/images/logo_toyvala 2.png"
             alt="logo"
@@ -98,6 +106,7 @@ const Header = () => {
                 value={GLOBALTITLE}
                 onKeyPress={(event) => {
                   if (event.key === "Enter") {
+                   
                     if (GLOBALTITLE.length < 3) {
                       alert(
                         "Title Length should be greater than or equal to 3"
@@ -116,7 +125,7 @@ const Header = () => {
                 className="form-control required border-0 bg-light-gray"
                 placeholder="Search Products..."
               />
-              <div className="input-group-append">
+              { <div className="input-group-append">
                 <span
                   style={{ cursor: "pointer" }}
                   onClick={() => search1()}
@@ -124,7 +133,7 @@ const Header = () => {
                 >
                   <i className="ti-search" />
                 </span>
-              </div>
+              </div> }
             </div>
           </div>
           <div
@@ -134,6 +143,7 @@ const Header = () => {
             aria-expanded="false"
             aria-controls="searchdrop"
           >
+             
             <button
               type="button"
               className="btn btn-danger dropdown-toggle mb-0"
@@ -141,12 +151,15 @@ const Header = () => {
               aria-haspopup="true"
               aria-expanded="false"
             >
+             
+            
               <span className="mr-1">
                 <i className="fas fa-user" />
               </span>
               <span style={{ color: "#fff" }} className="name user-name">
                 {fullname}
               </span>
+          
             </button>
             {/* <div className="dropdown-menu my-0" id="my-account-dropdown">
                 <a className="dropdown-item" href="/premium">Arjoi Premium</a>
