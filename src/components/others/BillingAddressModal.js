@@ -358,7 +358,7 @@ const BillingAddressModal = () => {
         country: "India",
         type: "",
       });
-      var productIndex = options.findIndex(
+      var productIndex = options?.findIndex(
         (x) => x.label === LOADADDRESSBYID?.state
       );
       if (productIndex !== undefined) {
@@ -375,7 +375,7 @@ const BillingAddressModal = () => {
         //   LOADADDRESSBYID.city
         // );
       }
-      setaddressType(LOADADDRESSBYID.type);
+      setaddressType(LOADADDRESSBYID?.type);
     }
 
     // eslint-disable-next-line
@@ -386,7 +386,7 @@ const BillingAddressModal = () => {
     setoptioncity([]);
     setSelectedOption1(null);
     var options3 = [];
-    var city_arr = s_a[selectedOption.value].split("|");
+    var city_arr = s_a[selectedOption?.value]?.split("|");
     console.log("jj", city_arr);
     for (var i = 0; i < city_arr.length; i++) {
       options3.push({
@@ -471,7 +471,7 @@ const BillingAddressModal = () => {
 
   const maxLengthCheck = (object) => {
     if (object.target.value.length > 6) {
-      object.target.value = object.target.value.slice(0, 6);
+      object.target.value = object.target.value?.slice(0, 6);
     }
   };
 
