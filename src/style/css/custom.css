@@ -4006,3 +4006,8 @@ ol.carousel-indicators {
   display: none!important;
 }
 
+
+.custom-checkbox .custom-control-input:checked~.custom-control-label::after{
+  background-color: #E56C25;
+border-radius: 3px;
+} 

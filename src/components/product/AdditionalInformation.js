@@ -147,7 +147,7 @@ const AdditionalInformation = () => {
                     </div>
                   </li>
                   <li className="list-group-item d-flex p-0">
-                    <div className="bg-lighter-gray col-6 py-3 font-weight-bold">Age Group</div>
+                    <div className="bg-lighter-gray col-6 py-3 font-weight-bold">Age Group </div>
                     <div className="col-6 py-3">
                       {PRODUCTBYSLUG.ageGroup.minAge === 0 &&
                       PRODUCTBYSLUG.ageGroup.maxAge === 1
