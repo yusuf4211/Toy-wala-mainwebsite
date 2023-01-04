@@ -3810,11 +3810,11 @@ footer .copyright .container {
 
 button.btn.px-2.sprite-icon.icon-arrow-right.w-40p.slick-arrow{
   position:absolute;
-  left:-1.1em;
+  left: -20px;
 }
 button.btn.px-2.sprite-icon.icon-arrow-right.w-40p.slick-arrow.most_viewed{
   position:absolute;
-  left:1.7em;
+  left: -20px;
 }
 button.btn.px-2.me-3.sprite-icon.icon-arrow-left.w-40p.slick-arrow:hover {
   

@@ -45,7 +45,7 @@ const BuyNow = () => {
     event.preventDefault();
     let catarray = [];
     let productarray = [];
-    for (let i = 0; i < BUYNOWDETAILS.length; i++) {
+    for (let i = 0; i < BUYNOWDETAILS?.length; i++) {
       catarray.push(BUYNOWDETAILS[i].productCatalogue.category.cat._id);
       productarray.push(BUYNOWDETAILS[i].productCatalogue._id);
     }

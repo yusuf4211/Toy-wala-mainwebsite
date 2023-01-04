@@ -190,6 +190,16 @@ const ChangeMobileNumber = () => {
     }
   };
 
+
+
+  const onlyNumberAllow1 = (e) => {
+    const re = /[0-9]+/g;
+    if (!re.test(e.key)) {
+      e.preventDefault();
+    }
+  };
+  
+
   const handleSubmit = (event) => {
     event.preventDefault();
 
@@ -281,6 +291,7 @@ const ChangeMobileNumber = () => {
         });
     }
   };
+  
   return (
     <div
       className="modal fade custom-modal"
@@ -489,10 +500,12 @@ const ChangeMobileNumber = () => {
                 <div className="d-flex justify-content-center mb-4">
                   <input
                     value={code1}
+                    onKeyPress={(e) => onlyNumberAllow1(e)}
                     onChange={handleChange1("code1")}
                     class="form-control"
                     required={true}
-                    type="number"
+                    maxLength="1"
+                    type="text"
                     id="digit-1"
                     name=""
                     data-next="digit-2"
@@ -500,9 +513,11 @@ const ChangeMobileNumber = () => {
                   <input
                     value={code2}
                     onChange={handleChange1("code2")}
+                    onKeyPress={(e) => onlyNumberAllow1(e)}
                     class="form-control"
                     required={true}
-                    type="number"
+                    maxLength="1"
+                    type="text"
                     id="digit-2"
                     name=""
                     data-next="digit-3"
@@ -511,9 +526,11 @@ const ChangeMobileNumber = () => {
                   <input
                     value={code3}
                     onChange={handleChange1("code3")}
+                    onKeyPress={(e) => onlyNumberAllow1(e)}
                     class="form-control"
                     required={true}
-                    type="number"
+                    maxLength="1"
+                    type="text"
                     id="digit-3"
                     name=""
                     data-next="digit-4"
@@ -522,9 +539,11 @@ const ChangeMobileNumber = () => {
                   <input
                     value={code4}
                     onChange={handleChange1("code4")}
+                    onKeyPress={(e) => onlyNumberAllow1(e)}
                     class="form-control"
                     required={true}
-                    type="number"
+                    maxLength="1"
+                    type="text"
                     id="digit-4"
                     name=""
                     data-next="digit-5"
@@ -535,7 +554,9 @@ const ChangeMobileNumber = () => {
                     onChange={handleChange1("code5")}
                     class="form-control"
                     required={true}
-                    type="number"
+                    onKeyPress={(e) => onlyNumberAllow1(e)}
+                    maxLength="1"
+                    type="text"
                     id="digit-5"
                     name=""
                     data-next="digit-6"
@@ -544,9 +565,13 @@ const ChangeMobileNumber = () => {
                   <input
                     value={code6}
                     onChange={handleChange1("code6")}
+                    onKeyPress={(e) => onlyNumberAllow1(e)}
                     class="form-control"
                     required={true}
-                    type="number"
+                    maxLength="1"
+                    type="text"
+                    // minLength={1}
+                    // type="number"
                     id="digit-6"
                     name=""
                     data-previous="digit-5"

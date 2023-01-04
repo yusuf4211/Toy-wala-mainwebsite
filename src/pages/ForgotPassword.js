@@ -79,7 +79,7 @@ const sendLink=(e)=>{
                 </div>
                 <p className="text-danger text-center">{errorMsg}</p>
                 <div className="col-sm-8 mx-auto pt-4">
-                  <button type="submit" className="btn btn-primary btn-block mb-4">Send Reset Link</button>
+                  <button type="submit" className="btn btn-primary btn-block mb-4" onClick={(e) => sendLink()}>Send Reset Link</button>
                   {/* <button type="submit" className="btn btn-primary btn-block mb-4" data-target="#reset-link-send-modal" data-toggle="modal" data-dismiss="modal" aria-expanded="false" aria-controls="reset-link-send-modal-title">Send Reset Link</button> */}
                 </div>
               </form>
