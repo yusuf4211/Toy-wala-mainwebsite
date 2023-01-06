@@ -174,6 +174,8 @@ const BuyNow = () => {
       orderAddressType: "shipping",
     });
   };
+
+  
   useEffect(() => {
     dispatch(loadaddress());
   }, [dispatch]);
