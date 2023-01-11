@@ -411,6 +411,17 @@ const DeliveryAddressModal = () => {
       object.target.value = object.target.value.slice(0, 6);
     }
   };
+  const onlyNumberAllow = (e) => {
+
+    const re = /[6-9]+/g;
+
+    if (!re.test(e.key)) {
+
+      e.preventDefault();
+
+    }
+
+  };
 
   return (
     <div
@@ -513,6 +524,7 @@ const DeliveryAddressModal = () => {
                           maxLength={10}
                           className="form-control"
                           placeholder="Enter Phone Number"
+                          onKeyPress={(e) => onlyNumberAllow(e)}
                         />
                       </div>
                     </div>
