@@ -923,7 +923,7 @@ const LoginRegister = () => {
                             required={true}
                             onChange={handleChange1("firstName")}
                             type="text"
-                            className="form-control"
+                            className="form-control mobileInput"
                             placeholder="First Name"
                           />
                         </div>
@@ -940,14 +940,14 @@ const LoginRegister = () => {
                             required={true}
                             onChange={handleChange1("lastName")}
                             type="text"
-                            className="form-control"
+                            className="form-control mobileInput"
                             placeholder="Last Name"
                           />
                         </div>
                       </div>
                     </div>
                     <div className="row px-3">
-                      <div className="form-group col-6 mx-auto pt-2">
+                      <div className="form-group col-12 mx-auto pt-2">
                         <div className="input-group">
                           <div className="input-group-prepend">
                             <div className="input-group-text">
@@ -970,7 +970,7 @@ const LoginRegister = () => {
                           />
                         </div>
                       </div>
-                      <div className="form-group col-6 mx-auto pt-2">
+                      <div className="form-group col-12 mx-auto pt-2">
                         <div className="input-group">
                           <div className="input-group-prepend">
                             <div className="input-group-text">

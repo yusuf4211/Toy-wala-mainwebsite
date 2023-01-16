@@ -12,7 +12,6 @@ import loadjs from "loadjs";
 
 // import loadjs from 'loadjs';
 
-
 // import { useToasts } from 'react-toast-notifications';
 import { searchproduct, title } from "../../actions/product";
 import { ActiveAccount, loadprofile } from "../../actions/address";
@@ -24,8 +23,7 @@ const Header = () => {
 
   const [fullname, setfullname] = useState("");
   const [redirect, setRedirect] = useState(false);
-  
-  
+
   const dispatch = useDispatch();
   useEffect(() => {
     dispatch(loadprofile());
@@ -60,9 +58,7 @@ const Header = () => {
       loadjs("/assets/js/header.js", function () {});
     });
     dispatch(fetchcart());
-    
   }, [dispatch]);
-   
 
   if (redirect === true) {
     return <Redirect to={process.env.PUBLIC_URL + `/toystore`} />;
@@ -70,10 +66,15 @@ const Header = () => {
   function myFunction() {
     var element = document.getElementById("mycart");
     element.classList.toggle("overflow-hidden");
- }
+  }
 
- 
- 
+  const openSearch = () => {
+    document.getElementById("myOverlay").style.display = "block";
+  };
+
+  const closeSearch = () => {
+    document.getElementById("myOverlay").style.display = "none";
+  };
   return (
     <header
       style={{ backgroundColor: "#2874f0 " }}
@@ -106,7 +107,6 @@ const Header = () => {
                 value={GLOBALTITLE}
                 onKeyPress={(event) => {
                   if (event.key === "Enter") {
-                   
                     if (GLOBALTITLE.length < 3) {
                       alert(
                         "Title Length should be greater than or equal to 3"
@@ -122,18 +122,73 @@ const Header = () => {
                   }
                 }}
                 onChange={(e) => dispatch(title(e.target.value))}
-                className="form-control required border-0 bg-light-gray"
+                className="form-control required border-0 bg-light-gray "
                 placeholder="Search Products..."
               />
-              { <div className="input-group-append">
-                <span
-                  style={{ cursor: "pointer" }}
-                  onClick={() => search1()}
-                  className="input-group-text border-0 bg-white"
-                >
-                  <i className="ti-search" />
-                </span>
-              </div> }
+              {
+                <div className="input-group-append">
+                  <span
+                    style={{ cursor: "pointer" }}
+                    onClick={() => search1()}
+                    className="input-group-text border-0 bg-white"
+                  >
+                    <i className="ti-search" />
+                  </span>
+                </div>
+              }
+            </div>
+          </div>
+          <div className="col d-md-none d-block ">
+            <span className="text-white openBtn" style={{paddingLeft:"0px"}} onClick={openSearch}>
+            <i class="fa fa-search" aria-hidden="true"></i>
+            </span>
+
+            <div id="myOverlay" class="overlay">
+              <span
+                class="closebtn"
+                onClick={closeSearch}
+                title="Close Overlay"
+              >
+                ×
+              </span>
+              <div class="overlay-content">
+                <div className="input-group">
+                  <input
+                    type="search"
+                    value={GLOBALTITLE}
+                    onKeyPress={(event) => {
+                      if (event.key === "Enter") {
+                        if (GLOBALTITLE.length < 3) {
+                          alert(
+                            "Title Length should be greater than or equal to 3"
+                          );
+                        } else {
+                          dispatch(title(GLOBALTITLE));
+                          dispatch(brandslug(null));
+
+                          dispatch(searchproduct(0, 1000000));
+                          if (window.location.href.includes("store")) return 0;
+                          setRedirect(true);
+                        }
+                      }
+                    }}
+                    onChange={(e) => dispatch(title(e.target.value))}
+                    className="form-control required border-0 bg-light-gray "
+                    placeholder="Search Products..."
+                  />
+                  {
+                    <div className="input-group-append">
+                      <span
+                        style={{ cursor: "pointer" }}
+                        onClick={() => search1()}
+                        className="input-group-text border-0 bg-white"
+                      >
+                        <i className="ti-search" />
+                      </span>
+                    </div>
+                  }
+                </div>
+              </div>
             </div>
           </div>
           <div
@@ -143,7 +198,6 @@ const Header = () => {
             aria-expanded="false"
             aria-controls="searchdrop"
           >
-             
             <button
               type="button"
               className="btn btn-danger dropdown-toggle mb-0"
@@ -151,15 +205,12 @@ const Header = () => {
               aria-haspopup="true"
               aria-expanded="false"
             >
-             
-            
               <span className="mr-1">
                 <i className="fas fa-user" />
               </span>
               <span style={{ color: "#fff" }} className="name user-name">
-                {fullname}
+                <span className="d-md-inline-block d-none">{fullname}</span>
               </span>
-          
             </button>
             {/* <div className="dropdown-menu my-0" id="my-account-dropdown">
                 <a className="dropdown-item" href="/premium">Arjoi Premium</a>
@@ -234,7 +285,7 @@ const Header = () => {
           <Link to={process.env.PUBLIC_URL + `/wishlist`}>
             {" "}
             <div
-              className="btn btns rounded-0 nav-link d-none d-sm-block"
+              className="btn btns rounded-0 nav-link"
               href="/wishlist"
             >
               <span className="mr-1">
@@ -246,8 +297,9 @@ const Header = () => {
             </div>
           </Link>
           <a
-            onClick={() => {              
-              dispatch(fetchcart())}}
+            onClick={() => {
+              dispatch(fetchcart());
+            }}
             className="btn btns px-0 nav-link d-flex"
             data-toggle="collapse"
             href="#sidebar-cart"
