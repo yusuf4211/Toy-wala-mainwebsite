@@ -32,7 +32,7 @@ const Account = ({ order, load1 }) => {
   const [redirect, setRedirect] = useState(false);
   const [redirect1, setRedirect1] = React.useState(false);
 
-  console.log("orderdd", order);
+  console.log("orderdd", LOADPROFILE);
   const [resetpassword, setResetPassword] = useState({
     OldPassword: "",
     newPassword: "",

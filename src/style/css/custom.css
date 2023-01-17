@@ -4034,9 +4034,9 @@ border-radius: 3px;
   cursor: pointer;
 }
 
-/* .openBtn:hover {
-  background: #bbb;
-} */
+.openBtn:hover {
+  background: none;
+}
 
 .overlay {
   height: 100%;

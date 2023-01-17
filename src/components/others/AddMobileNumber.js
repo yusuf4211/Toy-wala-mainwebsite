@@ -2,14 +2,18 @@ import React,{useState,useRef} from 'react';
 // import Layout from '../layout/LayoutTwo';
 import axios from '../../Api/axios-auth'
 import {loginState, signupmobile,verifyState } from "../../actions/login"
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import '../../style/css/custom.css'
 const AddMobileNumber = () => {
-
+ 
+  const { LOADPROFILE } = useSelector((state) => state);
   const dispatch = useDispatch();
   const [loginMobile,setloginMobile]=useState("")
   const[error,seterror]=useState("")
   const myRefname = useRef(null);
+
+  console.log(LOADPROFILE?.mobile, "LOADPROFILELOADPROFILE")
+ 
   const handleClick = () => {
     // myRefname.current.focus();
     myRefname.current.dispatchEvent(
@@ -87,12 +91,13 @@ const AddMobileNumber = () => {
                  <input 
                     name="phoneNumber" id="phoneNumber" title="Please use a 10 digit telephone number with no dashes or dots"
                      pattern="[0-9]{10}" 
+                     placeholder={LOADPROFILE?.mobile}
                      onInput={maxLengthCheck}
                      onKeyDown={(e) =>
                           /[+\-.,]$/.test(e.key) && e.preventDefault()
                         }
                       maxLength={10} minLength={10} value={loginMobile} required={true} onChange={(e)=>{setloginMobile(e.target.value)
-                      seterror("")}} type="number" className="form-control" placeholder="Mobile Number (10 digits)" 
+                      seterror("")}} type="number" className="form-control"  
                      />
                   </div>
                 </div>
