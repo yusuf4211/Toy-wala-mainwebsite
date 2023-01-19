@@ -4014,14 +4014,29 @@ border-radius: 3px;
 
 @media (max-width: 600px) {
   .mobileInput {
-     font-size: 16px !important;
+     font-size: 15px !important;
      padding-left: 0px !important;
   }
-  /* .inputMobile {
-    font-size: 13px !important;
-    padding-left: 0px !important;
-  } */
+  
 }
+@media (max-width: 420px){
+.mobileInput{
+  font-size: 14px !important;
+  padding-left: 0px !important;
+}
+}
+@media (max-width: 360px){
+  .mobileInput{
+    font-size: 12px !important;
+    padding-left: 0px !important;
+  }
+  }
+  @media (max-width: 300px){
+    .mobileInput{
+      font-size: 10px !important;
+      padding-left: 0px !important;
+    }
+    }
 
 /* search css header  */
 

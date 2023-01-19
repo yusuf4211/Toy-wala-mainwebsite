@@ -965,7 +965,7 @@ const LoginRegister = () => {
                             required={true}
                             onChange={handleChange1("mobile")}
                             type="tel"
-                            className="form-control"
+                            className="form-control mobileInput"
                             placeholder="Mobile Number"
                           />
                         </div>
@@ -982,7 +982,7 @@ const LoginRegister = () => {
                             required={true}
                             onChange={handleChange1("userName")}
                             type="text"
-                            className="form-control"
+                            className="form-control mobileInput"
                             placeholder="Username"
                           />
                         </div>
@@ -1002,7 +1002,7 @@ const LoginRegister = () => {
                           pattern="^([a-zA-Z0-9_\-\.]+)@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.)|(([a-zA-Z0-9\-]+\.)+))([a-zA-Z]{2,4}|[0-9]{1,3})(\]?)$"
                           title="Please Enter Valid Email"
                           onChange={handleChange1("userEmail")}
-                          className="form-control"
+                          className="form-control mobileInput"
                           placeholder="Email ID"
                         />
                       </div>
@@ -1020,7 +1020,7 @@ const LoginRegister = () => {
                           required={true}
                           onChange={handleChange1("password")}
                           type={passwordHide ? "password" : "text"}
-                          className="form-control"
+                          className="form-control mobileInput"
                           placeholder="Password"
                         />
                         <div
@@ -1068,7 +1068,7 @@ const LoginRegister = () => {
                           required={true}
                           onChange={handleChange1("confirmpassword")}
                           type={passwordHide1 ? "password" : "text"}
-                          className="form-control"
+                          className="form-control mobileInput"
                           placeholder="Confirm Password"
                         />
                         <div
@@ -1237,8 +1237,8 @@ const LoginRegister = () => {
                             seterror("");
                           }}
                           type="tel"
-                          className="form-control"
-                          placeholder="Mobile Number (10 digits)"
+                          className="form-control mobileInput"
+                          placeholder="Mobile Number(10 digits)"
                         />
                       </div>
                     </div>
