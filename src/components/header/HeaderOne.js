@@ -8,6 +8,7 @@ import { brandslug } from "../../actions/homepage";
 import { logoutUser } from "../../actions/login";
 import { useDispatch, useSelector } from "react-redux";
 import { Redirect, Link } from "react-router-dom";
+import { useToasts } from 'react-toast-notifications'
 import loadjs from "loadjs";
 
 // import loadjs from 'loadjs';
@@ -17,13 +18,16 @@ import { searchproduct, title } from "../../actions/product";
 import { ActiveAccount, loadprofile } from "../../actions/address";
 
 import { fetchcart } from "../../actions/cart";
+import { WISHLIST } from "../../reducers/wishlist";
 const Header = () => {
-  const { CARTITEMS, GLOBALTITLE } = useSelector((state) => state);
-  const { LOADPROFILE } = useSelector((state) => state);
+  const { CARTITEMS, WISHLIST, GLOBALTITLE } = useSelector((state) => state);
+  console.log("globaltitleYes",GLOBALTITLE)
 
+  const { LOADPROFILE } = useSelector((state) => state);
+ 
   const [fullname, setfullname] = useState("");
   const [redirect, setRedirect] = useState(false);
-
+  const {addToast} = useToasts()
   const dispatch = useDispatch();
   useEffect(() => {
     dispatch(loadprofile());
@@ -35,24 +39,33 @@ const Header = () => {
   }, [LOADPROFILE]);
 
   const search1 = (GLOBALTITLE) => {
-    if (GLOBALTITLE.length >= 3) {
-      // console.log(GLOBALTITLE.length, 'valuelkjalskdjflaskj')
+    // if (GLOBALTITLE.length < 3) {
+      // console.log("shubham")
+    //   console.log(GLOBALTITLE.length, 'valuelkjalskdjflaskj')
       // alert("Title Length should be greater than or equal to 3");
       // addToast('Title Length should be greater than or equal to 3', {
       //   appearance: 'warning',
       //   autoDismiss: true,
       // });
-    } else {
+    // }
+    if (GLOBALTITLE === GLOBALTITLE) {
+      if (GLOBALTITLE.length < 3) {
+        alert(
+          "Title Length should be greater than or equal to 3"
+        );
+      }
+     else {
       dispatch(title(GLOBALTITLE));
       dispatch(brandslug(null));
+
 
       dispatch(searchproduct(0, 1000000));
       if (window.location.href.includes("store")) return 0;
       setRedirect(true);
 
-      // setRedirect(true);
+      setRedirect(true);
     }
-  };
+  }};
   useEffect(() => {
     loadjs("/assets/js/jquery.min.js", function () {
       loadjs("/assets/js/header.js", function () {});
@@ -129,7 +142,7 @@ const Header = () => {
                 <div className="input-group-append">
                   <span
                     style={{ cursor: "pointer" }}
-                    onClick={() => search1()}
+                    onClick={() => search1(GLOBALTITLE)}
                     className="input-group-text border-0 bg-white"
                   >
                     <i className="ti-search" />
@@ -139,8 +152,12 @@ const Header = () => {
             </div>
           </div>
           <div className="col d-md-none d-block ">
-            <span className="text-white openBtn" style={{paddingLeft:"0px"}} onClick={openSearch}>
-            <i class="fa fa-search" aria-hidden="true"></i>
+            <span
+              className="text-white openBtn"
+              style={{ paddingLeft: "0px" }}
+              onClick={openSearch}
+            >
+              <i class="fa fa-search" aria-hidden="true"></i>
             </span>
 
             <div id="myOverlay" class="overlay">
@@ -180,7 +197,7 @@ const Header = () => {
                     <div className="input-group-append">
                       <span
                         style={{ cursor: "pointer" }}
-                        onClick={() => search1()}
+                        onClick={() => search1(GLOBALTITLE)}
                         className="input-group-text border-0 bg-white"
                       >
                         <i className="ti-search" />
@@ -284,16 +301,29 @@ const Header = () => {
           </div>
           <Link to={process.env.PUBLIC_URL + `/wishlist`}>
             {" "}
-            <div
-              className="btn btns rounded-0 nav-link"
-              href="/wishlist"
-            >
-              <span className="mr-1">
+            <div className="btn btns rounded-0 nav-link" href="/wishlist">
+              <div className="mr-3">
                 <i className="fas fa-heart" />
-              </span>
-              <span style={{ color: "#fff" }} className="name wish-list">
+                <span
+                  style={{
+                    color: "#fff",
+                    fontSize: "12px",
+                    lineHeight: "21px",
+                    position: "absolute",
+                    top: "18px",
+                    backgroundColor: "#E56C25",
+                    width: "21px",
+                    height: "21px",
+                    borderRadius: "100%",
+                    filter: "drop-shadow(0px 4px 4px rgba(0, 0, 0, 0.25))",
+                  }}
+                >
+                  {WISHLIST.length > 0 ? WISHLIST.length : 0}
+                </span>
+              </div>
+              {/* <span style={{ color: "#fff" }} className="name wish-list">
                 Wishlist
-              </span>
+              </span> */}
             </div>
           </Link>
           <a
