@@ -71,10 +71,7 @@ const OfferForYou = () => {
           {BLOCKBUSTER && BLOCKBUSTER.length > 0
             ? BLOCKBUSTER.map((value, index) => {
                 return (
-                  <div
-                    style={{ cursor: "pointer" }}
-                    className="col"
-                  >
+                  <div style={{ cursor: "pointer" }} className="col">
                     <div href="/" className="card product product-simple">
                       <div className="product-simple-top pb-4">
                         <div className="d-flex justify-content-end">

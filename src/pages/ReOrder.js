@@ -501,23 +501,21 @@ const ReOrder = () => {
 
                     <div></div>
                   </div>
-                   <div className="px-3 pt-3">
-                   <button
-                          className="btn btn-block bg-none px-0 pb-3 pt-0 d-none"
-                          data-target="#add-delivery-address-modal"
-                          data-toggle="modal"
-                          data-dismiss="modal"
-                          aria-expanded="false"
-                          aria-controls="add-delivery-address-modal-title"
-                        >
-                          <span className="add-icon-btn d-flex align-items-center justify-content-center rounded-circle border border-warning">
-                            <i className="ti-plus" />
-                          </span>
-                          <span className="ml-3 text-warning">
-                            Add New Address
-                          </span>
-                        </button>
-                   </div>
+                  <div className="px-3 pt-3">
+                    <button
+                      className="btn btn-block bg-none px-0 pb-3 pt-0 d-none"
+                      data-target="#add-delivery-address-modal"
+                      data-toggle="modal"
+                      data-dismiss="modal"
+                      aria-expanded="false"
+                      aria-controls="add-delivery-address-modal-title"
+                    >
+                      <span className="add-icon-btn d-flex align-items-center justify-content-center rounded-circle border border-warning">
+                        <i className="ti-plus" />
+                      </span>
+                      <span className="ml-3 text-warning">Add New Address</span>
+                    </button>
+                  </div>
                   <div
                     style={{ display: open === false ? "none" : "" }}
                     className="card-body"
@@ -564,26 +562,29 @@ const ReOrder = () => {
                                           type="radio"
                                           name="delivery-address"
                                         />
-                                         <label className="font-weight-bold" for={`redioId${index}`}>
-                                         <div>
-                                          <i className="fas fa-home" />
-                                        </div>
-                                        <div className="col-sm px-sm-3 px-0">
-                                          <span className="font-weight-medium">
-                                            ({value.type})
-                                          </span>
-                                          <span className="name d-block">
-                                            {value.firstName} {value.lastName}
-                                          </span>
-                                          <span className="address">
-                                            {value.area}, {value.state},{" "}
-                                            {value.city}
-                                            <br></br>Landmark:{value.landmark}
-                                            <br></br>Pincode: {value.pincode}
-                                            ,India
-                                          </span>
-                                        </div>
-                                         </label>
+                                        <label
+                                          className="font-weight-bold"
+                                          for={`redioId${index}`}
+                                        >
+                                          <div>
+                                            <i className="fas fa-home" />
+                                          </div>
+                                          <div className="col-sm px-sm-3 px-0">
+                                            <span className="font-weight-medium">
+                                              ({value.type})
+                                            </span>
+                                            <span className="name d-block">
+                                              {value.firstName} {value.lastName}
+                                            </span>
+                                            <span className="address">
+                                              {value.area}, {value.state},{" "}
+                                              {value.city}
+                                              <br></br>Landmark:{value.landmark}
+                                              <br></br>Pincode: {value.pincode}
+                                              ,India
+                                            </span>
+                                          </div>
+                                        </label>
                                       </div>
                                     </div>
                                   </div>
@@ -871,7 +872,9 @@ const ReOrder = () => {
                               <div>Delivery Charges</div>
                               <div>
                                 <span>₹</span>
-                                <span>{REORDERITEMS.shippingCost?.toFixed(2)}</span>
+                                <span>
+                                  {REORDERITEMS.shippingCost?.toFixed(2)}
+                                </span>
                               </div>
                             </div>
                             {/* <div className="d-flex justify-content-between py-2">
@@ -1015,7 +1018,7 @@ const ReOrder = () => {
               <div className="col-lg-3 py-3 d-none d-lg-block my-cart-box">
                 <div className="card">
                   <div className="card-header bg-none font-weight-medium">
-                    My Cart 
+                    My Cart
                   </div>
 
                   <div className="card-body p-0">

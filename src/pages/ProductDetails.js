@@ -31,6 +31,7 @@ const ProductDetails = () => {
   // eslint-disable-next-line
   const { PRODUCTBYSLUG, PRODUCTSIMILAR, authenticated, AVAILABLEVARIANTS } =
     useSelector((state) => state);
+  console.log("PRODUCTBYSLUG", PRODUCTBYSLUG.cod);
   const slug = decodeURIComponent(window.location.href.split("/")[4]);
   // eslint-disable-next-line
   const [show, setShow] = useState(true);
@@ -54,7 +55,7 @@ const ProductDetails = () => {
                   <nav aria-label="breadcrumb">
                     <ol class="breadcrumb pl-sm-0 main-heading custom-breadcrumb">
                       <li class="breadcrumb-item">
-                        <Link to="/">Home</Link>
+                        {/* <Link to="/">Home</Link> */}
                       </li>
                       {PRODUCTBYSLUG &&
                       PRODUCTBYSLUG.category &&
@@ -120,7 +121,10 @@ const ProductDetails = () => {
             <section className="pt-4">
               <div className="container-fluid px-md-5 mx-md-5">
                 <div className="row">
-                  {console.log("priodyct detaioslssssdghsdfg======================",PRODUCTBYSLUG.productCatalogue.thumbnail)}
+                  {console.log(
+                    "priodyct detaioslssssdghsdfg======================",
+                    PRODUCTBYSLUG.productCatalogue.thumbnail
+                  )}
                   {show === true ? (
                     <ImageGallery
                       youtube={

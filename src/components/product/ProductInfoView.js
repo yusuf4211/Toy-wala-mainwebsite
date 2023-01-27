@@ -35,9 +35,18 @@ import {
 import { Button, Container, Header, Segment, Grid } from "semantic-ui-react";
 
 const ProductInfoView = () => {
-  const { PRODUCTBYSLUG, authenticated, WISHLIST, AVAILABLEVARIANTS, SLUG } =
-    useSelector((state) => state);
-  console.log("slugiiiiii is here", SLUG);
+  const {
+    CARTITEMS,
+    PRODUCTBYSLUG,
+    authenticated,
+    WISHLIST,
+    AVAILABLEVARIANTS,
+    SLUG,
+  } = useSelector((state) => state);
+  console.log("slugiiiiii is here", PRODUCTBYSLUG.cod);
+
+  // const { CARTITEMS, CARTDETAIL } = useSelector((state) => state);
+  // console.log("CARTITEMS", CARTITEMS[0].cod === false ? "undefined" : null);
   const [quantityCount, setQuantityCount] = useState(1);
   // eslint-disable-next-line
   const [selectedOption, setselectedOption] = useState("");
@@ -115,6 +124,15 @@ const ProductInfoView = () => {
       handleClick();
     }
   };
+
+  //  setCod(
+  //    CARTDATA.products
+  //      ?.filter((item, index) => item?.cod === false)
+  //      .map((item) => {
+  //        return false;
+  //      })
+  //  );
+
   useEffect(() => {
     // dispatch(productreviews([]))
     //   dispatch(productslug((window.location.href.split("/"))[4]))
@@ -200,39 +218,39 @@ const ProductInfoView = () => {
           <div className="row">
             {AVAILABLEVARIANTS && AVAILABLEVARIANTS.length > 0
               ? AVAILABLEVARIANTS.map((value, index) => {
-                console.log("array Array 1----->", value);
-                if (index === 10000) {
-                  return <p>Select Value</p>;
-                } else {
-                  return (
-                    <div className="col-md-3">
-                      {/* {alert(PRODUCTBYSLUG.selectedVariant.variant[0].value)} */}
-                      <p className="text-capitalize">{value.name}</p>
-                      <Select
-                        // styles={customStyles}
-                        theme={(theme) => ({
-                          ...theme,
-                          borderRadius: 0,
-                          marginRight: 15,
-                          colors: {
-                            ...theme.colors,
-                            // primary25: '#e56c25',
-                            primary: "#e56c25",
-                          },
-                        })}
-                        defaultValue={{
-                          label:
-                            PRODUCTBYSLUG.selectedVariant.variant[index]
-                              .value,
-                          value: PRODUCTBYSLUG.slug,
-                        }}
-                        onChange={handleChange}
-                        options={value.value}
-                      />
-                    </div>
-                  );
-                }
-              })
+                  console.log("array Array 1----->", value);
+                  if (index === 10000) {
+                    return <p>Select Value</p>;
+                  } else {
+                    return (
+                      <div className="col-md-3">
+                        {/* {alert(PRODUCTBYSLUG.selectedVariant.variant[0].value)} */}
+                        <p className="text-capitalize">{value.name}</p>
+                        <Select
+                          // styles={customStyles}
+                          theme={(theme) => ({
+                            ...theme,
+                            borderRadius: 0,
+                            marginRight: 15,
+                            colors: {
+                              ...theme.colors,
+                              // primary25: '#e56c25',
+                              primary: "#e56c25",
+                            },
+                          })}
+                          defaultValue={{
+                            label:
+                              PRODUCTBYSLUG.selectedVariant.variant[index]
+                                .value,
+                            value: PRODUCTBYSLUG.slug,
+                          }}
+                          onChange={handleChange}
+                          options={value.value}
+                        />
+                      </div>
+                    );
+                  }
+                })
               : null}
           </div>
         </div>
@@ -300,9 +318,7 @@ const ProductInfoView = () => {
             >
               Out Of Stock
             </p>
-
           </>
-
         ) : null}
 
         {PRODUCTBYSLUG.stock > 0 && PRODUCTBYSLUG.stock < 10 ? (
@@ -498,7 +514,9 @@ const ProductInfoView = () => {
             <div className="row align-items-center">
               <div className="col-lg-6 col-md-6 col-max-xs-12 order-md-2 px-lg-0 mb-sm-4 mb-3">
                 <span
-                  onClick={() => addToWishlist(PRODUCTBYSLUG.productId, addToast)}
+                  onClick={() =>
+                    addToWishlist(PRODUCTBYSLUG.productId, addToast)
+                  }
                   className="btn btn-block text-left py-md-3 text-warning text-uppercase d-inline"
                 >
                   {WISHLIST.findIndex(
@@ -549,7 +567,11 @@ const ProductInfoView = () => {
                         title="Product Detail"
                         url={`https://www.toyvala.com/${process.env.PUBLIC_URL}product-details/${SLUG}`}
                       >
-                        <WhatsappIcon logoFillColor="red" size={38} round={true}>
+                        <WhatsappIcon
+                          logoFillColor="red"
+                          size={38}
+                          round={true}
+                        >
                           {" "}
                         </WhatsappIcon>
                       </WhatsappShareButton>
@@ -588,37 +610,47 @@ const ProductInfoView = () => {
               </div>
             </div>
           ) : null}
-
         </div>
       </div>
       {PRODUCTBYSLUG.stock === 0 ? (
-        <>
-
-        </>
+        <></>
       ) : (
         <>
-          <span class=" btn-block text-left font-weight-bold" >
+          <span class=" btn-block text-left font-weight-bold">
             {/* <i class="ti-arrow-circle-down mr-2">
        </i>COD Available */}
-            <i class="fa fa-check-circle mr-2 text-success pb-0 font-weight-bold" aria-hidden="true" style={{
-              fontSize: "15px",
-              paddingTop: "19px"
-            }}></i> In stock
+            <i
+              class="fa fa-check-circle mr-2 text-success pb-0 font-weight-bold"
+              aria-hidden="true"
+              style={{
+                fontSize: "15px",
+                paddingTop: "19px",
+              }}
+            ></i>{" "}
+            In stock
           </span>
-
-          <span class="btn-block text-left font-weight-bold">
-            {/* <i class="ti-arrow-circle-down mr-2">
+          {console.log("productfalsetrue", CARTITEMS[0].cod)}
+          {
+            // console.log(
+            //   "cardItems-----------",
+            PRODUCTBYSLUG.cod === true ? (
+              <span class="btn-block text-left font-weight-bold">
+                {/* <i class="ti-arrow-circle-down mr-2">
        </i>COD Available */}
-            <i class="fa fa-check-circle mr-2 text-success pt-0" aria-hidden="true" style={{
-              fontSize: "15px"
-            }}></i>
-             COD Available
-          </span>
-
+                <i
+                  class="fa fa-check-circle mr-2 text-success pt-0"
+                  aria-hidden="true"
+                  style={{
+                    fontSize: "15px",
+                  }}
+                ></i>
+                COD Available
+              </span>
+            ) : null
+            // )
+          }
         </>
       )}
-
-
 
       <button
         style={{ display: "none" }}

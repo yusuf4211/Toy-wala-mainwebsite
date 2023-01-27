@@ -11,6 +11,7 @@ import { useToasts } from "react-toast-notifications";
 
 const ProductCard = () => {
   const { PRODUCTLIST, authenticated } = useSelector((state) => state);
+  console.log("PRODUCTLIST", PRODUCTLIST);
 
   const dispatch = useDispatch();
   const { addToast } = useToasts();
@@ -41,28 +42,28 @@ const ProductCard = () => {
       {PRODUCTLIST && PRODUCTLIST.length > 0 ? (
         PRODUCTLIST.map((value, index) => {
           return (
-            <div className="col-xxl-3 col-lg-3 col-md-6 col-sm-6 py-3 col-6"
-                 >
+            <div className="col-xxl-3 col-lg-3 col-md-6 col-sm-6 py-3 col-6">
               <div
                 className="product product-item h-100 d-flex flex-column justify-content-between"
                 style={{ cursor: "pointer" }}
               >
                 <div className="d-flex justify-content-end">
-                 {value.price !== value.mrp &&
-                  <span
-                    onClick={() => {
-                      dispatch(productdetail(null));
-                      dispatch(similarproduct([]));
-                    }}
-                    className="badge badge-info"
-                  >
-                    -
-                    {Math.abs(
-                      parseInt(((value.mrp - value.price) / value.mrp) * 100)
-                    )}
-                    %
-                  </span>}
-                    </div>
+                  {value.price !== value.mrp && (
+                    <span
+                      onClick={() => {
+                        dispatch(productdetail(null));
+                        dispatch(similarproduct([]));
+                      }}
+                      className="badge badge-info"
+                    >
+                      -
+                      {Math.abs(
+                        parseInt(((value.mrp - value.price) / value.mrp) * 100)
+                      )}
+                      %
+                    </span>
+                  )}
+                </div>
                 {/* <Link to="/product-details" className="product-img"> */}
 
                 {value.productCatalogue !== null &&
@@ -75,36 +76,36 @@ const ProductCard = () => {
                         "/product-details/" +
                         value.slug,
                     }}
-                    target = '_blank'   
+                    target="_blank"
                   >
-                <div  style ={{width:"100"}} className = "edit-image"> 
-                    <img
-                      onClick={() => {
-                        dispatch(productdetail(null));
-                        dispatch(similarproduct([]));
-                      }}
-                      src={
-                        value.selectedVariant &&
-                        value.selectedVariant.imageUrls.length
-                          ? value.selectedVariant.imageUrls[0].url
-                          : value.productCatalogue.imageUrls[0].url
-                      }
-                      alt=""
-                      style={{
-                        height: "150px",
-                        width: "100%",
-                        objectFit: "contain",
-                      }}
-                    />
+                    <div style={{ width: "100" }} className="edit-image">
+                      <img
+                        onClick={() => {
+                          dispatch(productdetail(null));
+                          dispatch(similarproduct([]));
+                        }}
+                        src={
+                          value.selectedVariant &&
+                          value.selectedVariant.imageUrls.length
+                            ? value.selectedVariant.imageUrls[0].url
+                            : value.productCatalogue.imageUrls[0].url
+                        }
+                        alt=""
+                        style={{
+                          height: "150px",
+                          width: "100%",
+                          objectFit: "contain",
+                        }}
+                      />
                     </div>
                   </Link>
                 ) : (
                   <div>
-                  <img
-                    src="/assets/images/no-image.jpg"
-                    alt=""
-                    className="img-fluid"
-                  />
+                    <img
+                      src="/assets/images/no-image.jpg"
+                      alt=""
+                      className="img-fluid"
+                    />
                   </div>
                 )}
 
@@ -116,7 +117,6 @@ const ProductCard = () => {
                         "/product-details/" +
                         value.slug,
                     }}
-
                   >
                     <p
                       onClick={() => {
@@ -201,56 +201,68 @@ const ProductCard = () => {
                         "/product-details/" +
                         value.slug,
                     }}
-                  className="col-6 my-auto"
+                    className="col-6 my-auto"
                   >
                     <div
                       onClick={() => {
                         dispatch(productdetail(null));
                         dispatch(similarproduct([]));
-                      }
-                    }
+                      }}
                       className="product-price pull-left d-flex justify-content-between "
                     >
                       <div
                         className="font-weight-bold p-0  "
-                        style={{ fontSize: "" }}                      
-                      >                                       
-                        <span className="w-100"> <i className="fas fa-rupee-sign" /> {value.price}</span>
-                       
+                        style={{ fontSize: "" }}
+                      >
+                        <span className="w-100">
+                          {" "}
+                          <i className="fas fa-rupee-sign" /> {value.price}
+                        </span>
                       </div>
                       <div
                         className="mx-0 cross p-0  "
                         style={{ fontWeight: "light", color: "#aba9a9" }}
                       >
-                         {/* change mrp display */}
-                         {/* <span>M.R.P ₹</span>     */}
-                        {     
-                        value.price !== value.mrp  &&
-                        <div className="mrp" >
-                              <span className=" justify-content-between mrpWidth " style={{fontSize: "12px"}}> 
-                              <span className="">M.R.P ₹</span>  {value.mrp}</span>
-                        </div>
-                        }
+                        {/* change mrp display */}
+                        {/* <span>M.R.P ₹</span>     */}
+                        {value.price !== value.mrp && (
+                          <div className="mrp">
+                            <span
+                              className=" justify-content-between mrpWidth "
+                              style={{ fontSize: "12px" }}
+                            >
+                              <span className="">M.R.P ₹</span> {value.mrp}
+                            </span>
+                          </div>
+                        )}
                       </div>
-                      
                     </div>
-                  </Link> 
+                  </Link>
                   {value.stock === 0 ? (
                     <div className="col-12 px-0 py-1 pull-right p-2">
-                      <span className="btn btn-outline-primary btn-sm d-block px-0  rounded-pill  mx-auto"
-                      style={{fontSize:"10px",width:"80%"}}>
-                        Out Of Stock 
+                      <span
+                        className="btn btn-outline-primary btn-sm d-block px-0  rounded-pill  mx-auto"
+                        style={{ fontSize: "10px", width: "80%" }}
+                      >
+                        Out Of Stock
                       </span>
-                     </div>
+                    </div>
                   ) : (
                     <div className="col-12 px-0 py-1 p-2">
                       <span
                         onClick={() => addToCart(value._id, addToast)}
                         className="btn btn-outline-primary btn-sm d-block px-0 rounded-pill mx-auto cart1"
-                        style ={{fontSize:"11px",width:"80%",display:"flex",justifyContent:"center",alignItems:"center"}}>
+                        style={{
+                          fontSize: "11px",
+                          width: "80%",
+                          display: "flex",
+                          justifyContent: "center",
+                          alignItems: "center",
+                        }}
+                      >
                         Add to Cart
                       </span>
-                     </div>
+                    </div>
                   )}
                 </div>
               </div>

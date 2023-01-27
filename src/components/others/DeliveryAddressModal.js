@@ -319,7 +319,7 @@ const DeliveryAddressModal = () => {
     if (selectedOption === null) {
       setstateerror("Please Select State");
       return 0;
-    } 
+    }
     // else if (selectedOption1 === null) {
     //   setcityerror("Please Select City");
     //   return 0;
@@ -330,7 +330,7 @@ const DeliveryAddressModal = () => {
     address.stateName = selectedOption.stateName;
     address.stateWithCode = selectedOption.stateWithCode;
     // address.city = selectedOption1.label;
-    console.log(address)
+    console.log(address);
     dispatch(addaddress(address, addToast));
     handleClick();
   };
@@ -412,15 +412,11 @@ const DeliveryAddressModal = () => {
     }
   };
   const onlyNumberAllow = (e) => {
-
-    const re = /[6-9]+/g;
+    const re = /[0-9]+/g;
 
     if (!re.test(e.key)) {
-
       e.preventDefault();
-
     }
-
   };
 
   return (
@@ -586,8 +582,12 @@ const DeliveryAddressModal = () => {
                       {/* <p style={{ color: "red" }}>{cityerror}</p> */}
 
                       <div className="input-group mb-4">
-
-                        <input type="text" className="form-control" placeholder="City" onChange={handleChange4("city")}/>
+                        <input
+                          type="text"
+                          className="form-control"
+                          placeholder="City"
+                          onChange={handleChange4("city")}
+                        />
                       </div>
                     </div>
                   </div>

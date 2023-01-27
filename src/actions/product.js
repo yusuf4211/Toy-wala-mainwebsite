@@ -46,13 +46,18 @@ import {
   AGEGROUPALL,
   VARIANTAVAILABLE,
   SELECTEDOPTION,
-  PRODUCTREVIEWSCOUNT
-} from '../constants/types';
-import { SUB_CATEGORY_URL,BRAND_URL,PRODUCT_URL,PRODUCT_BY_SLUG,SIMILAR_PRODUCTS,PRODUCT_REVIEW_URL } from '../Api/constants';
+  PRODUCTREVIEWSCOUNT,
+} from "../constants/types";
+import {
+  SUB_CATEGORY_URL,
+  BRAND_URL,
+  PRODUCT_URL,
+  PRODUCT_BY_SLUG,
+  SIMILAR_PRODUCTS,
+  PRODUCT_REVIEW_URL,
+} from "../Api/constants";
 
-
-import axiosauth from '../Api/axios-auth';
-
+import axiosauth from "../Api/axios-auth";
 
 export function productlist(data) {
   return {
@@ -340,1260 +345,1205 @@ export function subcategorylist(data) {
   };
 }
 export function productdetail(data) {
+  console.log("dataAtProductJs", data.cod);
   return {
     type: PRODUCTDETAIL,
     product: data,
   };
 }
 export function loadSimilarProducts(slug) {
-  return async(dispatch) => {
+  return async (dispatch) => {
     try {
       let obj = {
-        "slug":slug,
-        "limit":8
-       
-      }
+        slug: slug,
+        limit: 8,
+      };
       axiosauth
         .post(SIMILAR_PRODUCTS, obj)
         .then((response) => {
           const res = JSON.parse(response.data);
           if (res.success === true) {
-            dispatch(similarproduct(res.data.products))           
-           
+            dispatch(similarproduct(res.data.products));
           } else {
-            dispatch(similarproduct([]))           
+            dispatch(similarproduct([]));
 
             console.log(res.message);
           }
-    }).catch((error) => {
-        console.log(error);
-    }).then(() => {
-        console.log("-----always executes");
-    })
-     
-    } catch(e) {
-    
-    }
+        })
+        .catch((error) => {
+          console.log(error);
+        })
+        .then(() => {
+          console.log("-----always executes");
+        });
+    } catch (e) {}
   };
 }
- 
+
 export function loadProductDetails(slug) {
-  return async(dispatch,getState) => {
-    console.log("rihn",getState())
-  
+  return async (dispatch, getState) => {
+    console.log("rihn", getState());
+
     try {
       let obj = {
-        "slug":getState().SLUG,
-      }
+        slug: getState().SLUG,
+      };
       axiosauth
         .post(PRODUCT_BY_SLUG, obj)
         .then((response) => {
           const res = JSON.parse(response.data);
           if (res.success === true) {
-            
-            dispatch(productdetail(res.data.product))  
-            dispatch(lastviewed(res.data.product))
+            dispatch(productdetail(res.data.product));
+            dispatch(lastviewed(res.data.product));
 
             function mapVariantFromResponse(res) {
-              return res.availableVariants.map(v => {
-                  return v.selectedVariant.variant.map(e => {
-                      return {
-                          name: e.parentVariant.variantName,
-                          label: e.value,
-                          slug: v.slug
-                      };
+              return res.availableVariants
+                .map((v) => {
+                  return v.selectedVariant.variant.map((e) => {
+                    return {
+                      name: e.parentVariant.variantName,
+                      label: e.value,
+                      slug: v.slug,
+                    };
                   });
-              }).flat();
-          }
-          
-          function partitionByName(variantArray) {
+                })
+                .flat();
+            }
+
+            function partitionByName(variantArray) {
               var obj = {};
-              variantArray.forEach(e => {
-                  if (obj[e.name] === undefined) {
-                      obj[e.name] = [];
-                  }
-                  obj[e.name].push({
-                      label: e.label,
-                      value: e.slug
-                  });
+              variantArray.forEach((e) => {
+                if (obj[e.name] === undefined) {
+                  obj[e.name] = [];
+                }
+                obj[e.name].push({
+                  label: e.label,
+                  value: e.slug,
+                });
               });
-          
-              
-          
+
               return obj;
-          }
-          
-          function deDuplicate(obj) {
+            }
+
+            function deDuplicate(obj) {
               var finalObj = {};
-          
-              Object.keys(obj).forEach(k => {
-                  finalObj[k] = _getUnduplicated(obj[k]);
-                  // console.log('ud', k, finalObj[k]);
+
+              Object.keys(obj).forEach((k) => {
+                finalObj[k] = _getUnduplicated(obj[k]);
+                // console.log('ud', k, finalObj[k]);
               });
-          
+
               return finalObj;
-          }
-          
-          function _getUnduplicated(arr) {
+            }
+
+            function _getUnduplicated(arr) {
               if (arr.length > 0) {
-                  var idx = arr.findIndex(e => {
-                      return e.value ===  getState().SLUG
+                var idx = arr.findIndex((e) => {
+                  return e.value === getState().SLUG;
+                });
+                if (idx === -1) {
+                  idx = 0;
+                }
+                var preseveredEntry = arr.splice(idx, 1);
+                // console.log('first',preseveredEntry);
+                // eslint-disable-next-line
+                var restIdx = arr
+                  .filter((e) => e.slug !== getState().SLUG)
+                  .forEach((e) => {
+                    if (!_checkIfExist(preseveredEntry, e)) {
+                      preseveredEntry.push(e);
+                    }
                   });
-                  if (idx === -1) {
-                      idx = 0;
-                  }
-                  var preseveredEntry = arr.splice(idx, 1);
-                  // console.log('first',preseveredEntry);
-                   // eslint-disable-next-line
-                  var restIdx = arr.filter(e => e.slug !== getState().SLUG).forEach(e => {
-                      if (!_checkIfExist(preseveredEntry, e)) {
-                          preseveredEntry.push(e);
-                      }
-                  });
-                  return preseveredEntry;
+                return preseveredEntry;
               }
               return arr;
-          }
-          
-          function _checkIfExist(array, obj) {
-              if (array.length >0) {
-                  return array.findIndex(e => e.label === obj.label) !== -1;
+            }
+
+            function _checkIfExist(array, obj) {
+              if (array.length > 0) {
+                return array.findIndex((e) => e.label === obj.label) !== -1;
               }
-          
+
               return false;
-          }
-          
-console.log(
-  "jdjdj",
-  deDuplicate(
-      partitionByName(
-          mapVariantFromResponse(res.data)
-      )
-  )
-);
-let obj=deDuplicate(
-  partitionByName(
-      mapVariantFromResponse(res.data)
-  )
-)
-let result = Object.keys(obj).map(
-  (key,index) => ({
-    name: key,
-    value:obj[key],
-  })
-);
-            dispatch(variantavailable(result))
-            dispatch(loadSimilarProducts(res.data.product.slug))         
-           
+            }
+
+            console.log(
+              "jdjdj",
+              deDuplicate(partitionByName(mapVariantFromResponse(res.data)))
+            );
+            let obj = deDuplicate(
+              partitionByName(mapVariantFromResponse(res.data))
+            );
+            let result = Object.keys(obj).map((key, index) => ({
+              name: key,
+              value: obj[key],
+            }));
+            dispatch(variantavailable(result));
+            dispatch(loadSimilarProducts(res.data.product.slug));
           } else {
             console.log(res.message);
           }
-    }).catch((error) => {
-        console.log(error);
-    }).then(() => {
-        console.log("-----always executes");
-    })
-     
-    } catch(e) {
-    
+        })
+        .catch((error) => {
+          console.log(error);
+        })
+        .then(() => {
+          console.log("-----always executes");
+        });
+    } catch (e) {}
+  };
+}
+
+export function lastviewed(slug) {
+  return async (dispatch, getState) => {
+    var newArray = getState().LASTVIEWED.slice();
+    console.log("rjha", newArray, slug);
+    if (newArray.length > 0) {
+      if (newArray.findIndex((x) => x.productId === slug.productId) === -1) {
+        newArray.push(slug);
+        dispatch(viewedlastlist(newArray.reverse()));
+      }
+    } else {
+      newArray.push(slug);
+      dispatch(viewedlastlist(newArray.reverse()));
     }
   };
 }
- 
-export function lastviewed(slug) {
-  return async(dispatch,getState) => {
-   
-            var newArray = getState().LASTVIEWED.slice();
-            console.log("rjha",newArray,slug)
-            if(newArray.length>0)
-            {
-              if( newArray.findIndex(
-                (x) => x.productId === slug.productId
-              )===-1)
-              {
-                newArray.push(slug);
-                dispatch(viewedlastlist(newArray.reverse()))
-              }
-            }
-            else{
-              newArray.push(slug);
-              dispatch(viewedlastlist(newArray.reverse()))
-            }
-           
-          
-            
-         
-  };
-}
-export function loadProductReviews(slug,count) {
-  return async(dispatch,getState) => {
-    console.log("rihn",getState())
+export function loadProductReviews(slug, count) {
+  return async (dispatch, getState) => {
+    console.log("rihn", getState());
     try {
       let obj = {
-        "slug":slug,
-        "limit":4,
-        "status":"true",
-  "count":parseInt(0+count)
+        slug: slug,
+        limit: 4,
+        status: "true",
+        count: parseInt(0 + count),
         // "productId":getState().SLUG
-      }
+      };
       axiosauth
         .post(PRODUCT_REVIEW_URL, obj)
         .then((response) => {
           const res = JSON.parse(response.data);
           if (res.success === true) {
-            dispatch(reviewcount(res.data.reviewCount))
+            dispatch(reviewcount(res.data.reviewCount));
             var newArray = getState().REVIEWS.slice();
-            for(var i=0;i<res.data.reviews.length;i++)
-            newArray.push(res.data.reviews[i]);
-        
-            dispatch(productreviews(newArray))  
+            for (var i = 0; i < res.data.reviews.length; i++)
+              newArray.push(res.data.reviews[i]);
+
+            dispatch(productreviews(newArray));
             // setMessage(catMsg)
 
-           
             // setSubDropdown(categoryUseList);
           } else {
             console.log(res.message);
           }
-    }).catch((error) => {
-        console.log(error);
-    }).then(() => {
-        console.log("-----always executes");
-    })
-     
-    } catch(e) {
-    
-    }
+        })
+        .catch((error) => {
+          console.log(error);
+        })
+        .then(() => {
+          console.log("-----always executes");
+        });
+    } catch (e) {}
   };
 }
 export function loadSubcategorybycategory(slug) {
-  return async(dispatch,getState) => {
-    console.log("rihn",getState())
+  return async (dispatch, getState) => {
+    console.log("rihn", getState());
     try {
       let obj = {
-        "slug":getState().CATSLUG
-      }
+        slug: getState().CATSLUG,
+      };
       axiosauth
         .post(SUB_CATEGORY_URL, obj)
         .then((response) => {
           const res = JSON.parse(response.data);
           if (res.success === true) {
-            dispatch(subcategorylist(res.data.category.childCategories))   
+            dispatch(subcategorylist(res.data.category.childCategories));
             // setMessage(catMsg)
 
-           
             // setSubDropdown(categoryUseList);
           } else {
             console.log(res.message);
           }
-    }).catch((error) => {
-        console.log(error);
-    }).then(() => {
-        console.log("-----always executes");
-    })
-     
-    } catch(e) {
-    
-    }
+        })
+        .catch((error) => {
+          console.log(error);
+        })
+        .then(() => {
+          console.log("-----always executes");
+        });
+    } catch (e) {}
   };
 }
 export function loadbrand(slug) {
-  return async(dispatch,getState) => {
-    console.log("rihn",getState())
+  return async (dispatch, getState) => {
+    console.log("rihn", getState());
     try {
       let obj = {
-        "count":0,
-        "limit":30,
-      
+        count: 0,
+        limit: 30,
       };
       axiosauth
         .post(BRAND_URL, obj)
         .then((response) => {
           const res = JSON.parse(response.data);
           if (res.success === true) {
-            dispatch(brandlist(res.data) )  
+            dispatch(brandlist(res.data));
             // setMessage(catMsg)
 
-           
             // setSubDropdown(categoryUseList);
           } else {
             console.log(res.message);
           }
-    }).catch((error) => {
-        console.log(error);
-    }).then(() => {
-        console.log("-----always executes");
-    })
-     
-    } catch(e) {
-    
-    }
+        })
+        .catch((error) => {
+          console.log(error);
+        })
+        .then(() => {
+          console.log("-----always executes");
+        });
+    } catch (e) {}
   };
 }
-export function searchpricefilter(lower,higher) {
-  return async(dispatch,getState) => {
-   
+export function searchpricefilter(lower, higher) {
+  return async (dispatch, getState) => {
     try {
-   
-        let count1
-        if (getState().PAGEACTIVESEARCH === 1) {
-          count1 = 0;
-        } else {
-          count1 = (getState().PAGEACTIVESEARCH - 1) * 12;
-        }
-        let obj={"count":count1,
-      "limit":12,
-      "field":"max",
-      "filters":{
-        "catalogueName":getState().GLOBALTITLE,
-        "category.category.slug":getState().CATEGORYSEARCHSLUG,
-        "category.sub1.slug":getState().SUBCATEGORYSEARCHSLUG,
-        "ageGroup":getState().AGESEARCH.length>0?getState().AGESEARCH:null,
+      let count1;
+      if (getState().PAGEACTIVESEARCH === 1) {
+        count1 = 0;
+      } else {
+        count1 = (getState().PAGEACTIVESEARCH - 1) * 12;
+      }
+      let obj = {
+        count: count1,
+        limit: 12,
+        field: "max",
+        filters: {
+          catalogueName: getState().GLOBALTITLE,
+          "category.category.slug": getState().CATEGORYSEARCHSLUG,
+          "category.sub1.slug": getState().SUBCATEGORYSEARCHSLUG,
+          ageGroup:
+            getState().AGESEARCH.length > 0 ? getState().AGESEARCH : null,
 
-        "brand":getState().BRANDSEARCHSLUG,
-          "range":{ "price":{ "min":lower, "max":higher }},
-         
-      }
-      }
+          brand: getState().BRANDSEARCHSLUG,
+          range: { price: { min: lower, max: higher } },
+        },
+      };
       axiosauth
-      .post(PRODUCT_URL, obj).then(response => {
-        let res = JSON.parse(response.data)
-        if (res.success === true) { 
-          dispatch(searchhigherprice(higher))
-          dispatch(searchlowerprice(lower)) 
-          dispatch(countproductsearch(res.data.total)) 
-          dispatch(casepaginationsearch(1))        
+        .post(PRODUCT_URL, obj)
+        .then((response) => {
+          let res = JSON.parse(response.data);
+          if (res.success === true) {
+            dispatch(searchhigherprice(higher));
+            dispatch(searchlowerprice(lower));
+            dispatch(countproductsearch(res.data.total));
+            dispatch(casepaginationsearch(1));
 
             dispatch(productlist(res.data.products));
-            getState().GLOBALTITLE("")
-        }
-        else {
-          dispatch(countproductsearch(0)) 
+            getState().GLOBALTITLE("");
+          } else {
+            dispatch(countproductsearch(0));
 
-          dispatch(productlist([]))
-        }
-    }).catch((error) => {
-        console.log(error);
-        // dispatch(productlist([]))
-
-    }).then(() => {
-        console.log("-----always executes");
-    })
-     
-    } catch(e) {
-    
-    }
+            dispatch(productlist([]));
+          }
+        })
+        .catch((error) => {
+          console.log(error);
+          // dispatch(productlist([]))
+        })
+        .then(() => {
+          console.log("-----always executes");
+        });
+    } catch (e) {}
   };
 }
 export function allagefilter(age) {
-  return async(dispatch,getState) => {
-   
+  return async (dispatch, getState) => {
     try {
-   
-        let count1
-        if (getState().PAGEACTIVEALL === 1) {
-          count1 = 0;
-        } else {
-          count1 = (getState().PAGEACTIVEALL - 1) * 12;
-        }
-        let obj={"count":count1,
-      "limit":12,
-      "field":"max",
-      "filters":{
-    
-
-          "category.category.slug":getState().CATEGORYALLSLUG,
-          "category.sub1.slug":getState().SUBCATEGORYALLSLUG,
-          "brand":getState().BRANDALLSLUG,
-          "ageGroup":age.length>0?age:null,
-          "range":{ "price":{ "min":getState().LOWERPRICEALLSLUG, "max":getState().HIGHERPRICEALLSLUG }},
-         
+      let count1;
+      if (getState().PAGEACTIVEALL === 1) {
+        count1 = 0;
+      } else {
+        count1 = (getState().PAGEACTIVEALL - 1) * 12;
       }
-      }
+      let obj = {
+        count: count1,
+        limit: 12,
+        field: "max",
+        filters: {
+          "category.category.slug": getState().CATEGORYALLSLUG,
+          "category.sub1.slug": getState().SUBCATEGORYALLSLUG,
+          brand: getState().BRANDALLSLUG,
+          ageGroup: age.length > 0 ? age : null,
+          range: {
+            price: {
+              min: getState().LOWERPRICEALLSLUG,
+              max: getState().HIGHERPRICEALLSLUG,
+            },
+          },
+        },
+      };
       axiosauth
-      .post(PRODUCT_URL, obj).then(response => {
-        let res = JSON.parse(response.data)
-        if (res.success === true) { 
-          dispatch(ageGroupAll(age))
-       
-          dispatch(countproductall(res.data.total)) 
-          dispatch(casepaginationall(1))        
+        .post(PRODUCT_URL, obj)
+        .then((response) => {
+          let res = JSON.parse(response.data);
+          if (res.success === true) {
+            dispatch(ageGroupAll(age));
 
-            dispatch(productlist(res.data.products))  
-        }
-        else {
-          dispatch(countproductall(0)) 
+            dispatch(countproductall(res.data.total));
+            dispatch(casepaginationall(1));
 
-          dispatch(productlist([]))
-        }
-    }).catch((error) => {
-        console.log(error);
-        // dispatch(productlist([]))
+            dispatch(productlist(res.data.products));
+          } else {
+            dispatch(countproductall(0));
 
-    }).then(() => {
-        console.log("-----always executes");
-    })
-     
-    } catch(e) {
-    
-    }
+            dispatch(productlist([]));
+          }
+        })
+        .catch((error) => {
+          console.log(error);
+          // dispatch(productlist([]))
+        })
+        .then(() => {
+          console.log("-----always executes");
+        });
+    } catch (e) {}
   };
 }
-export function allpricefilter(lower,higher) {
-  return async(dispatch,getState) => {
-   
+export function allpricefilter(lower, higher) {
+  return async (dispatch, getState) => {
     try {
-   
-        let count1
-        if (getState().PAGEACTIVEALL === 1) {
-          count1 = 0;
-        } else {
-          count1 = (getState().PAGEACTIVEALL - 1) * 12;
-        }
-        let obj={"count":count1,
-      "limit":12,
-      "field":"max",
-      "filters":{
-    
-        "ageGroup":getState().AGEALL.length>0?getState().AGEALL:null,
+      let count1;
+      if (getState().PAGEACTIVEALL === 1) {
+        count1 = 0;
+      } else {
+        count1 = (getState().PAGEACTIVEALL - 1) * 12;
+      }
+      let obj = {
+        count: count1,
+        limit: 12,
+        field: "max",
+        filters: {
+          ageGroup: getState().AGEALL.length > 0 ? getState().AGEALL : null,
 
-          "category.category.slug":getState().CATEGORYALLSLUG,
-          "category.sub1.slug":getState().SUBCATEGORYALLSLUG,
-          "brand":getState().BRANDALLSLUG,
-          "range":{ "price":{ "min":lower, "max":higher }},
-         
-      }
-      }
+          "category.category.slug": getState().CATEGORYALLSLUG,
+          "category.sub1.slug": getState().SUBCATEGORYALLSLUG,
+          brand: getState().BRANDALLSLUG,
+          range: { price: { min: lower, max: higher } },
+        },
+      };
       axiosauth
-      .post(PRODUCT_URL, obj).then(response => {
-        let res = JSON.parse(response.data)
-        if (res.success === true) { 
-          dispatch(allhigherprice(higher))
-          dispatch(alllowerprice(lower)) 
-          dispatch(countproductall(res.data.total)) 
-          dispatch(casepaginationall(1))        
+        .post(PRODUCT_URL, obj)
+        .then((response) => {
+          let res = JSON.parse(response.data);
+          if (res.success === true) {
+            dispatch(allhigherprice(higher));
+            dispatch(alllowerprice(lower));
+            dispatch(countproductall(res.data.total));
+            dispatch(casepaginationall(1));
 
-            dispatch(productlist(res.data.products))  
-        }
-        else {
-          dispatch(countproductall(0)) 
+            dispatch(productlist(res.data.products));
+          } else {
+            dispatch(countproductall(0));
 
-          dispatch(productlist([]))
-        }
-    }).catch((error) => {
-        console.log(error);
-        // dispatch(productlist([]))
-
-    }).then(() => {
-        console.log("-----always executes");
-    })
-     
-    } catch(e) {
-    
-    }
+            dispatch(productlist([]));
+          }
+        })
+        .catch((error) => {
+          console.log(error);
+          // dispatch(productlist([]))
+        })
+        .then(() => {
+          console.log("-----always executes");
+        });
+    } catch (e) {}
   };
 }
 export function agefilter(age) {
-  return async(dispatch,getState) => {
-   
+  return async (dispatch, getState) => {
     try {
-   
-        let count1
-        if (getState().PAGEACTIVE === 1) {
-          count1 = 0;
-        } else {
-          count1 = (getState().PAGEACTIVE - 1) * 12;
-        }
-        let obj={"count":count1,
-      "limit":12,
-      "field":"max",
-      "filters":{
-          "category.category.slug":getState().CATSLUG,
-          "category.sub1.slug":getState().SUBCATSLUG,
-          "brand":getState().BRASLUG,
-          "ageGroup":age.length>0?age:null,
-          "range":{ "price":{ "min":getState().LOWER, "max":getState().HIGHER }},
-         
+      let count1;
+      if (getState().PAGEACTIVE === 1) {
+        count1 = 0;
+      } else {
+        count1 = (getState().PAGEACTIVE - 1) * 12;
       }
-      }
+      let obj = {
+        count: count1,
+        limit: 12,
+        field: "max",
+        filters: {
+          "category.category.slug": getState().CATSLUG,
+          "category.sub1.slug": getState().SUBCATSLUG,
+          brand: getState().BRASLUG,
+          ageGroup: age.length > 0 ? age : null,
+          range: { price: { min: getState().LOWER, max: getState().HIGHER } },
+        },
+      };
       axiosauth
-      .post(PRODUCT_URL, obj).then(response => {
-        let res = JSON.parse(response.data)
-        if (res.success === true) { 
-       dispatch(ageGroup(age))
-          dispatch(countproduct(res.data.total)) 
+        .post(PRODUCT_URL, obj)
+        .then((response) => {
+          let res = JSON.parse(response.data);
+          if (res.success === true) {
+            dispatch(ageGroup(age));
+            dispatch(countproduct(res.data.total));
 
-            dispatch(productlist(res.data.products))  
-        }
-        else {
-          dispatch(countproduct(0)) 
+            dispatch(productlist(res.data.products));
+          } else {
+            dispatch(countproduct(0));
 
-          dispatch(productlist([]))
-        }
-    }).catch((error) => {
-        console.log(error);
-        // dispatch(productlist([]))
-
-    }).then(() => {
-        console.log("-----always executes");
-    })
-     
-    } catch(e) {
-    
-    }
+            dispatch(productlist([]));
+          }
+        })
+        .catch((error) => {
+          console.log(error);
+          // dispatch(productlist([]))
+        })
+        .then(() => {
+          console.log("-----always executes");
+        });
+    } catch (e) {}
   };
 }
 export function agefiltersearch(age) {
-  return async(dispatch,getState) => {
-   
+  return async (dispatch, getState) => {
     try {
-   let count1
+      let count1;
       if (getState().PAGEACTIVESEARCH === 1) {
         count1 = 0;
       } else {
         count1 = (getState().PAGEACTIVESEARCH - 1) * 12;
       }
-      let obj={"count":count1,
-      "limit":12,
-      "field":"max",
-      "filters":{
-        "catalogueName":getState().GLOBALTITLE,
-        "category.category.slug":getState().CATEGORYSEARCHSLUG,
-        "category.sub1.slug":getState().SUBCATEGORYSEARCHSLUG,
-        "brand":getState().BRANDSEARCHSLUG,
-        "ageGroup":age.length>0?age:null,
-                  "range":{ "price":{ "min":getState().LOWERPRICESLUG, "max":getState().HIGHERPRICESEARCH }},
-         
-      }
-      }
+      let obj = {
+        count: count1,
+        limit: 12,
+        field: "max",
+        filters: {
+          catalogueName: getState().GLOBALTITLE,
+          "category.category.slug": getState().CATEGORYSEARCHSLUG,
+          "category.sub1.slug": getState().SUBCATEGORYSEARCHSLUG,
+          brand: getState().BRANDSEARCHSLUG,
+          ageGroup: age.length > 0 ? age : null,
+          range: {
+            price: {
+              min: getState().LOWERPRICESLUG,
+              max: getState().HIGHERPRICESEARCH,
+            },
+          },
+        },
+      };
       axiosauth
-      .post(PRODUCT_URL, obj).then(response => {
-        let res = JSON.parse(response.data)
-        if (res.success === true) { 
-       dispatch(ageGroupSearch(age))
-          dispatch(countproduct(res.data.total)) 
+        .post(PRODUCT_URL, obj)
+        .then((response) => {
+          let res = JSON.parse(response.data);
+          if (res.success === true) {
+            dispatch(ageGroupSearch(age));
+            dispatch(countproduct(res.data.total));
 
-            dispatch(productlist(res.data.products))  
-        }
-        else {
-          dispatch(countproduct(0)) 
+            dispatch(productlist(res.data.products));
+          } else {
+            dispatch(countproduct(0));
 
-          dispatch(productlist([]))
-        }
-    }).catch((error) => {
-        console.log(error);
-        // dispatch(productlist([]))
-
-    }).then(() => {
-        console.log("-----always executes");
-    })
-     
-    } catch(e) {
-    
-    }
+            dispatch(productlist([]));
+          }
+        })
+        .catch((error) => {
+          console.log(error);
+          // dispatch(productlist([]))
+        })
+        .then(() => {
+          console.log("-----always executes");
+        });
+    } catch (e) {}
   };
 }
-export function pricefilter(lower,higher) {
-  return async(dispatch,getState) => {
-   
+export function pricefilter(lower, higher) {
+  return async (dispatch, getState) => {
     try {
-   
-        let count1
-        if (getState().PAGEACTIVE === 1) {
-          count1 = 0;
-        } else {
-          count1 = (getState().PAGEACTIVE - 1) * 12;
-        }
-        let obj={"count":count1,
-      "limit":12,
-      "field":"max",
-      "filters":{
-          "category.category.slug":getState().CATSLUG,
-          "category.sub1.slug":getState().SUBCATSLUG,
-          "brand":getState().BRASLUG,
-          "ageGroup":getState().AGE.length>0?getState().AGE:null,
+      let count1;
+      if (getState().PAGEACTIVE === 1) {
+        count1 = 0;
+      } else {
+        count1 = (getState().PAGEACTIVE - 1) * 12;
+      }
+      let obj = {
+        count: count1,
+        limit: 12,
+        field: "max",
+        filters: {
+          "category.category.slug": getState().CATSLUG,
+          "category.sub1.slug": getState().SUBCATSLUG,
+          brand: getState().BRASLUG,
+          ageGroup: getState().AGE.length > 0 ? getState().AGE : null,
 
-          "range":{ "price":{ "min":lower, "max":higher }},
-         
-      }
-      }
+          range: { price: { min: lower, max: higher } },
+        },
+      };
       axiosauth
-      .post(PRODUCT_URL, obj).then(response => {
-        let res = JSON.parse(response.data)
-        if (res.success === true) { 
-          dispatch(higherprice(higher))
-          dispatch(lowerprice(lower)) 
-          dispatch(countproduct(res.data.total)) 
+        .post(PRODUCT_URL, obj)
+        .then((response) => {
+          let res = JSON.parse(response.data);
+          if (res.success === true) {
+            dispatch(higherprice(higher));
+            dispatch(lowerprice(lower));
+            dispatch(countproduct(res.data.total));
 
-            dispatch(productlist(res.data.products))  
-        }
-        else {
-          dispatch(countproduct(0)) 
+            dispatch(productlist(res.data.products));
+          } else {
+            dispatch(countproduct(0));
 
-          dispatch(productlist([]))
-        }
-    }).catch((error) => {
-        console.log(error);
-        // dispatch(productlist([]))
-
-    }).then(() => {
-        console.log("-----always executes");
-    })
-     
-    } catch(e) {
-    
-    }
+            dispatch(productlist([]));
+          }
+        })
+        .catch((error) => {
+          console.log(error);
+          // dispatch(productlist([]))
+        })
+        .then(() => {
+          console.log("-----always executes");
+        });
+    } catch (e) {}
   };
 }
 export function mostsold() {
-  return async(dispatch,getState) => {
-   
+  return async (dispatch, getState) => {
     try {
-      let obj={"count":0,
-      "limit":8,
-      "field":"max",
-      
-      "sortBy":{
-        "type":"dealCount",
-        "order":-1
-      }
-      }
-      axiosauth
-      .post(PRODUCT_URL, obj).then(response => {
-        let res = JSON.parse(response.data)
-        if (res.success === true) {  
-            dispatch(soldmostlist(res.data.products))           
-        }
-        else {
-          dispatch(soldmostlist([]))
-        }
-    }).catch((error) => {
-        console.log(error);
-        // dispatch(productlist([]))
+      let obj = {
+        count: 0,
+        limit: 8,
+        field: "max",
 
-    }).then(() => {
-        console.log("-----always executes");
-    })
-     
-    } catch(e) {
-    
-    }
+        sortBy: {
+          type: "dealCount",
+          order: -1,
+        },
+      };
+      axiosauth
+        .post(PRODUCT_URL, obj)
+        .then((response) => {
+          let res = JSON.parse(response.data);
+          if (res.success === true) {
+            dispatch(soldmostlist(res.data.products));
+          } else {
+            dispatch(soldmostlist([]));
+          }
+        })
+        .catch((error) => {
+          console.log(error);
+          // dispatch(productlist([]))
+        })
+        .then(() => {
+          console.log("-----always executes");
+        });
+    } catch (e) {}
   };
 }
 export function mostviewed() {
-  return async(dispatch,getState) => {
-   
+  return async (dispatch, getState) => {
     try {
-      let obj={"count":0,
-      "limit":8,
-      "field":"max",
-      
-      "sortBy":{
-        "type":"views",
-        "order":-1
-      }
-      }
-      axiosauth
-      .post(PRODUCT_URL, obj).then(response => {
-        let res = JSON.parse(response.data)
-        if (res.success === true) {  
-            dispatch(viewedmostlist(res.data.products))           
-        }
-        else {
-          dispatch(viewedmostlist([]))
-        }
-    }).catch((error) => {
-        console.log(error);
-        // dispatch(productlist([]))
+      let obj = {
+        count: 0,
+        limit: 8,
+        field: "max",
 
-    }).then(() => {
-        console.log("-----always executes");
-    })
-     
-    } catch(e) {
-    
-    }
+        sortBy: {
+          type: "views",
+          order: -1,
+        },
+      };
+      axiosauth
+        .post(PRODUCT_URL, obj)
+        .then((response) => {
+          let res = JSON.parse(response.data);
+          if (res.success === true) {
+            dispatch(viewedmostlist(res.data.products));
+          } else {
+            dispatch(viewedmostlist([]));
+          }
+        })
+        .catch((error) => {
+          console.log(error);
+          // dispatch(productlist([]))
+        })
+        .then(() => {
+          console.log("-----always executes");
+        });
+    } catch (e) {}
   };
 }
 export function blockbusteroffers() {
-  return async(dispatch,getState) => {
-   
+  return async (dispatch, getState) => {
     try {
-      let obj={"count":0,
-      "limit":8,
-      "field":"max",
-      
-      "sortBy":{
-        "type":"discount",
-        "order":-1
-      }
-      }
-      axiosauth
-      .post(PRODUCT_URL, obj).then(response => {
-        let res = JSON.parse(response.data)
-        if (res.success === true) {  
-            dispatch(blockbusterlist(res.data.products))           
-        }
-        else {
-          dispatch(blockbusterlist([]))
-        }
-    }).catch((error) => {
-        console.log(error);
-        // dispatch(productlist([]))
+      let obj = {
+        count: 0,
+        limit: 8,
+        field: "max",
 
-    }).then(() => {
-        console.log("-----always executes");
-    })
-     
-    } catch(e) {
-    
-    }
+        sortBy: {
+          type: "discount",
+          order: -1,
+        },
+      };
+      axiosauth
+        .post(PRODUCT_URL, obj)
+        .then((response) => {
+          let res = JSON.parse(response.data);
+          if (res.success === true) {
+            dispatch(blockbusterlist(res.data.products));
+          } else {
+            dispatch(blockbusterlist([]));
+          }
+        })
+        .catch((error) => {
+          console.log(error);
+          // dispatch(productlist([]))
+        })
+        .then(() => {
+          console.log("-----always executes");
+        });
+    } catch (e) {}
   };
 }
-export function sortproduct(lower,higher,sorttype,order) {
-  return async(dispatch,getState) => {
-   
+export function sortproduct(lower, higher, sorttype, order) {
+  return async (dispatch, getState) => {
     try {
-      let count1
+      let count1;
       if (getState().PAGEACTIVE === 1) {
         count1 = 0;
       } else {
         count1 = (getState().PAGEACTIVE - 1) * 12;
       }
-      let obj={"count":count1,
-      "limit":12,
-      "field":"max",
-      "filters":{
-          "category.category.slug":getState().CATSLUG,
-          "category.sub1.slug":getState().SUBCATSLUG,
-          "brand":getState().BRASLUG,
-          "range":{ "price":{ "min":getState().LOWER, "max":getState().HIGHER }},
-          "ageGroup":getState().AGE.length>0?getState().AGE:null,
-
-      },
-      "sortBy":{
-        "type":sorttype,
-        "order":order
-      }
-      }
+      let obj = {
+        count: count1,
+        limit: 12,
+        field: "max",
+        filters: {
+          "category.category.slug": getState().CATSLUG,
+          "category.sub1.slug": getState().SUBCATSLUG,
+          brand: getState().BRASLUG,
+          range: { price: { min: getState().LOWER, max: getState().HIGHER } },
+          ageGroup: getState().AGE.length > 0 ? getState().AGE : null,
+        },
+        sortBy: {
+          type: sorttype,
+          order: order,
+        },
+      };
       axiosauth
-      .post(PRODUCT_URL, obj).then(response => {
-        let res = JSON.parse(response.data)
-        if (res.success === true) {  
-          dispatch(sortstype(sorttype))
-          dispatch(sortorder(order))
-          dispatch(countproduct(res.data.total)) 
+        .post(PRODUCT_URL, obj)
+        .then((response) => {
+          let res = JSON.parse(response.data);
+          if (res.success === true) {
+            dispatch(sortstype(sorttype));
+            dispatch(sortorder(order));
+            dispatch(countproduct(res.data.total));
 
-            dispatch(productlist(res.data.products))  
-            dispatch(casepagination(3))         
-        }
-        else {
-          dispatch(countproduct(0)) 
+            dispatch(productlist(res.data.products));
+            dispatch(casepagination(3));
+          } else {
+            dispatch(countproduct(0));
 
-          dispatch(productlist([]))
-        }
-    }).catch((error) => {
-        console.log(error);
-        // dispatch(productlist([]))
-
-    }).then(() => {
-        console.log("-----always executes");
-    })
-     
-    } catch(e) {
-    
-    }
+            dispatch(productlist([]));
+          }
+        })
+        .catch((error) => {
+          console.log(error);
+          // dispatch(productlist([]))
+        })
+        .then(() => {
+          console.log("-----always executes");
+        });
+    } catch (e) {}
   };
 }
-export function sortpagination(lower,higher,sorttype,order) {
-  return async(dispatch,getState) => {
-   
+export function sortpagination(lower, higher, sorttype, order) {
+  return async (dispatch, getState) => {
     try {
-      let count1
+      let count1;
       if (getState().PAGEACTIVE === 1) {
         count1 = 0;
       } else {
         count1 = (getState().PAGEACTIVE - 1) * 12;
       }
-      let obj={"count":count1,
-      "limit":12,
-      "field":"max",
-      "filters":{
-          "category.category.slug":getState().CATSLUG,
-          "category.sub1.slug":getState().SUBCATSLUG,
-          "brand":getState().BRASLUG,
-          "ageGroup":getState().AGE.length>0?getState().AGE:null,
+      let obj = {
+        count: count1,
+        limit: 12,
+        field: "max",
+        filters: {
+          "category.category.slug": getState().CATSLUG,
+          "category.sub1.slug": getState().SUBCATSLUG,
+          brand: getState().BRASLUG,
+          ageGroup: getState().AGE.length > 0 ? getState().AGE : null,
 
-          "range":{ "price":{ "min":getState().LOWER, "max":getState().HIGHER }},
-         
-      },
-      "sortBy":{
-        "type":getState().SORTINGTYPE,
-        "order":getState().SORTINGORDER
-      }
-      }
+          range: { price: { min: getState().LOWER, max: getState().HIGHER } },
+        },
+        sortBy: {
+          type: getState().SORTINGTYPE,
+          order: getState().SORTINGORDER,
+        },
+      };
       axiosauth
-      .post(PRODUCT_URL, obj).then(response => {
-        let res = JSON.parse(response.data)
-        if (res.success === true) {  
-          dispatch(countproduct(res.data.total)) 
+        .post(PRODUCT_URL, obj)
+        .then((response) => {
+          let res = JSON.parse(response.data);
+          if (res.success === true) {
+            dispatch(countproduct(res.data.total));
 
-            dispatch(productlist(res.data.products))  
-            dispatch(casepagination(3))         
-        }
-        else {
-          dispatch(countproduct(0)) 
+            dispatch(productlist(res.data.products));
+            dispatch(casepagination(3));
+          } else {
+            dispatch(countproduct(0));
 
-          dispatch(productlist([]))
-        }
-    }).catch((error) => {
-        console.log(error);
-        // dispatch(productlist([]))
-
-    }).then(() => {
-        console.log("-----always executes");
-    })
-     
-    } catch(e) {
-    
-    }
+            dispatch(productlist([]));
+          }
+        })
+        .catch((error) => {
+          console.log(error);
+          // dispatch(productlist([]))
+        })
+        .then(() => {
+          console.log("-----always executes");
+        });
+    } catch (e) {}
   };
 }
-export function sortsearchproductpagination(lower,higher,sorttype,order) {
-  return async(dispatch,getState) => {
-   
+export function sortsearchproductpagination(lower, higher, sorttype, order) {
+  return async (dispatch, getState) => {
     try {
-      let count1
+      let count1;
       if (getState().PAGEACTIVESEARCH === 1) {
         count1 = 0;
       } else {
         count1 = (getState().PAGEACTIVESEARCH - 1) * 12;
       }
-      let obj={"count":count1,
-      "limit":12,
-      "field":"max",
-      "filters":{
-        "catalogueName":getState().GLOBALTITLE,
-        "category.category.slug":getState().CATEGORYSEARCHSLUG,
-        "category.sub1.slug":getState().SUBCATEGORYSEARCHSLUG,
-        
-        "ageGroup":getState().AGESEARCH.length>0?getState().AGESEARCH:null,
+      let obj = {
+        count: count1,
+        limit: 12,
+        field: "max",
+        filters: {
+          catalogueName: getState().GLOBALTITLE,
+          "category.category.slug": getState().CATEGORYSEARCHSLUG,
+          "category.sub1.slug": getState().SUBCATEGORYSEARCHSLUG,
 
-        "brand":getState().BRANDSEARCHSLUG,
-                  "range":{ "price":{ "min":getState().LOWERPRICESLUG, "max":getState().HIGHERPRICESEARCH }},
-        //   "location":{
-        //     "longitude":getState().LONG,
-        //     "latitude":getState().LAT,
-        //     "distance":1000
-        // } 
-         
-      },
-      "sortBy":{
-        "type":getState().SORTTYPESEARCH,
-        "order":getState().SORTORDERSEARCH
-      }
-      }
+          ageGroup:
+            getState().AGESEARCH.length > 0 ? getState().AGESEARCH : null,
+
+          brand: getState().BRANDSEARCHSLUG,
+          range: {
+            price: {
+              min: getState().LOWERPRICESLUG,
+              max: getState().HIGHERPRICESEARCH,
+            },
+          },
+          //   "location":{
+          //     "longitude":getState().LONG,
+          //     "latitude":getState().LAT,
+          //     "distance":1000
+          // }
+        },
+        sortBy: {
+          type: getState().SORTTYPESEARCH,
+          order: getState().SORTORDERSEARCH,
+        },
+      };
       axiosauth
-      .post(PRODUCT_URL, obj).then(response => {
-        let res = JSON.parse(response.data)
-        if (res.success === true) {  
-        
-            dispatch(productlist(res.data.products))   
-            dispatch(countproductsearch(res.data.total))        
-        }
-        else {
-          dispatch(productlist([]))
-          dispatch(countproductsearch(0))
-        }
-    }).catch((error) => {
-        console.log(error);
-        // dispatch(productlist([]))
-
-    }).then(() => {
-        console.log("-----always executes");
-    })
-     
-    } catch(e) {
-    
-    }
+        .post(PRODUCT_URL, obj)
+        .then((response) => {
+          let res = JSON.parse(response.data);
+          if (res.success === true) {
+            dispatch(productlist(res.data.products));
+            dispatch(countproductsearch(res.data.total));
+          } else {
+            dispatch(productlist([]));
+            dispatch(countproductsearch(0));
+          }
+        })
+        .catch((error) => {
+          console.log(error);
+          // dispatch(productlist([]))
+        })
+        .then(() => {
+          console.log("-----always executes");
+        });
+    } catch (e) {}
   };
 }
-export function sortsearchproduct(lower,higher,sorttype,order) {
-  return async(dispatch,getState) => {
-   
+export function sortsearchproduct(lower, higher, sorttype, order) {
+  return async (dispatch, getState) => {
     try {
-      let count1
+      let count1;
       if (getState().PAGEACTIVESEARCH === 1) {
         count1 = 0;
       } else {
         count1 = (getState().PAGEACTIVESEARCH - 1) * 12;
       }
-      let obj={"count":count1,
-      "limit":12,
-      "field":"max",
-      "filters":{
-        "catalogueName":getState().GLOBALTITLE,
-        "category.category.slug":getState().CATEGORYSEARCHSLUG,
-        "category.sub1.slug":getState().SUBCATEGORYSEARCHSLUG,
-        "brand":getState().BRANDSEARCHSLUG,
-        "ageGroup":getState().AGESEARCH.length>0?getState().AGESEARCH:null,
+      let obj = {
+        count: count1,
+        limit: 12,
+        field: "max",
+        filters: {
+          catalogueName: getState().GLOBALTITLE,
+          "category.category.slug": getState().CATEGORYSEARCHSLUG,
+          "category.sub1.slug": getState().SUBCATEGORYSEARCHSLUG,
+          brand: getState().BRANDSEARCHSLUG,
+          ageGroup:
+            getState().AGESEARCH.length > 0 ? getState().AGESEARCH : null,
 
-                  "range":{ "price":{ "min":getState().LOWERPRICESLUG, "max":getState().HIGHERPRICESEARCH }},
-        //   "location":{
-        //     "longitude":getState().LONG,
-        //     "latitude":getState().LAT,
-        //     "distance":1000
-        // } 
-         
-      },
-      "sortBy":{
-        "type":sorttype,
-        "order":order
-      }
-      }
+          range: {
+            price: {
+              min: getState().LOWERPRICESLUG,
+              max: getState().HIGHERPRICESEARCH,
+            },
+          },
+          //   "location":{
+          //     "longitude":getState().LONG,
+          //     "latitude":getState().LAT,
+          //     "distance":1000
+          // }
+        },
+        sortBy: {
+          type: sorttype,
+          order: order,
+        },
+      };
       axiosauth
-      .post(PRODUCT_URL, obj).then(response => {
-        let res = JSON.parse(response.data)
-        if (res.success === true) {  
-          dispatch(searchsortingtype(sorttype))
-          dispatch(searchsortingorder(order))
-          dispatch(casepaginationsearch(3))        
+        .post(PRODUCT_URL, obj)
+        .then((response) => {
+          let res = JSON.parse(response.data);
+          if (res.success === true) {
+            dispatch(searchsortingtype(sorttype));
+            dispatch(searchsortingorder(order));
+            dispatch(casepaginationsearch(3));
 
-            dispatch(productlist(res.data.products))   
-            dispatch(countproductsearch(res.data.total))        
-        }
-        else {
-          dispatch(productlist([]))
-          dispatch(countproductsearch(0))
-        }
-    }).catch((error) => {
-        console.log(error);
-        // dispatch(productlist([]))
-
-    }).then(() => {
-        console.log("-----always executes");
-    })
-     
-    } catch(e) {
-    
-    }
+            dispatch(productlist(res.data.products));
+            dispatch(countproductsearch(res.data.total));
+          } else {
+            dispatch(productlist([]));
+            dispatch(countproductsearch(0));
+          }
+        })
+        .catch((error) => {
+          console.log(error);
+          // dispatch(productlist([]))
+        })
+        .then(() => {
+          console.log("-----always executes");
+        });
+    } catch (e) {}
   };
 }
-export function sortallproductpagination(lower,higher,sorttype,order) {
-  return async(dispatch,getState) => {
-   
+export function sortallproductpagination(lower, higher, sorttype, order) {
+  return async (dispatch, getState) => {
     try {
-      let count1
+      let count1;
       if (getState().PAGEACTIVEALL === 1) {
         count1 = 0;
       } else {
         count1 = (getState().PAGEACTIVEALL - 1) * 12;
       }
-      let obj={"count":count1,
-      "limit":12,
-      "field":"max",
-      "filters":{
-        "ageGroup":getState().AGEALL.length>0?getState().AGEALL:null,
+      let obj = {
+        count: count1,
+        limit: 12,
+        field: "max",
+        filters: {
+          ageGroup: getState().AGEALL.length > 0 ? getState().AGEALL : null,
 
-        "category.category.slug":getState().CATEGORYALLSLUG,
-        "category.sub1.slug":getState().SUBCATEGORYALLSLUG,
-        "brand":getState().BRANDALLSLUG,
-                  "range":{ "price":{ "min":getState().LOWERPRICEALLSLUG, "max":getState().HIGHERPRICEALLSLUG }},
-        //   "location":{
-        //     "longitude":getState().LONG,
-        //     "latitude":getState().LAT,
-        //     "distance":1000
-        // } 
-         
-      },
-      "sortBy":{
-        "type":getState().SORTTYPEALL,
-        "order":getState().SORTORDERALL
-      }
-      }
+          "category.category.slug": getState().CATEGORYALLSLUG,
+          "category.sub1.slug": getState().SUBCATEGORYALLSLUG,
+          brand: getState().BRANDALLSLUG,
+          range: {
+            price: {
+              min: getState().LOWERPRICEALLSLUG,
+              max: getState().HIGHERPRICEALLSLUG,
+            },
+          },
+          //   "location":{
+          //     "longitude":getState().LONG,
+          //     "latitude":getState().LAT,
+          //     "distance":1000
+          // }
+        },
+        sortBy: {
+          type: getState().SORTTYPEALL,
+          order: getState().SORTORDERALL,
+        },
+      };
       axiosauth
-      .post(PRODUCT_URL, obj).then(response => {
-        let res = JSON.parse(response.data)
-        if (res.success === true) {  
-         
-          dispatch(casepaginationall(3))        
+        .post(PRODUCT_URL, obj)
+        .then((response) => {
+          let res = JSON.parse(response.data);
+          if (res.success === true) {
+            dispatch(casepaginationall(3));
 
-            dispatch(productlist(res.data.products))   
-            dispatch(countproductall(res.data.total))        
-        }
-        else {
-          dispatch(productlist([]))
-          dispatch(countproductall(0))
-        }
-    }).catch((error) => {
-        console.log(error);
-        // dispatch(productlist([]))
-
-    }).then(() => {
-        console.log("-----always executes");
-    })
-     
-    } catch(e) {
-    
-    }
+            dispatch(productlist(res.data.products));
+            dispatch(countproductall(res.data.total));
+          } else {
+            dispatch(productlist([]));
+            dispatch(countproductall(0));
+          }
+        })
+        .catch((error) => {
+          console.log(error);
+          // dispatch(productlist([]))
+        })
+        .then(() => {
+          console.log("-----always executes");
+        });
+    } catch (e) {}
   };
 }
-export function sortallproduct(lower,higher,sorttype,order) {
-  return async(dispatch,getState) => {
-   
+export function sortallproduct(lower, higher, sorttype, order) {
+  return async (dispatch, getState) => {
     try {
-      let count1
+      let count1;
       if (getState().PAGEACTIVEALL === 1) {
         count1 = 0;
       } else {
         count1 = (getState().PAGEACTIVEALL - 1) * 12;
       }
-      let obj={"count":count1,
-      "limit":12,
-      "field":"max",
-      "filters":{
-    
-        "category.category.slug":getState().CATEGORYALLSLUG,
-        "category.sub1.slug":getState().SUBCATEGORYALLSLUG,
-        "brand":getState().BRANDALLSLUG,
-        "ageGroup":getState().AGEALL.length>0?getState().AGEALL:null,
+      let obj = {
+        count: count1,
+        limit: 12,
+        field: "max",
+        filters: {
+          "category.category.slug": getState().CATEGORYALLSLUG,
+          "category.sub1.slug": getState().SUBCATEGORYALLSLUG,
+          brand: getState().BRANDALLSLUG,
+          ageGroup: getState().AGEALL.length > 0 ? getState().AGEALL : null,
 
-                  "range":{ "price":{ "min":getState().LOWERPRICEALLSLUG, "max":getState().HIGHERPRICEALLSLUG }},
-        //   "location":{
-        //     "longitude":getState().LONG,
-        //     "latitude":getState().LAT,
-        //     "distance":1000
-        // } 
-         
-      },
-      "sortBy":{
-        "type":sorttype,
-        "order":order
-      }
-      }
+          range: {
+            price: {
+              min: getState().LOWERPRICEALLSLUG,
+              max: getState().HIGHERPRICEALLSLUG,
+            },
+          },
+          //   "location":{
+          //     "longitude":getState().LONG,
+          //     "latitude":getState().LAT,
+          //     "distance":1000
+          // }
+        },
+        sortBy: {
+          type: sorttype,
+          order: order,
+        },
+      };
       axiosauth
-      .post(PRODUCT_URL, obj).then(response => {
-        let res = JSON.parse(response.data)
-        if (res.success === true) {  
-          dispatch(allsorttype(sorttype))
-          dispatch(allsortorder(order))
-          dispatch(casepaginationall(3))        
+        .post(PRODUCT_URL, obj)
+        .then((response) => {
+          let res = JSON.parse(response.data);
+          if (res.success === true) {
+            dispatch(allsorttype(sorttype));
+            dispatch(allsortorder(order));
+            dispatch(casepaginationall(3));
 
-            dispatch(productlist(res.data.products))   
-            dispatch(countproductall(res.data.total))        
-        }
-        else {
-          dispatch(productlist([]))
-          dispatch(countproductall(0))
-        }
-    }).catch((error) => {
-        console.log(error);
-        // dispatch(productlist([]))
-
-    }).then(() => {
-        console.log("-----always executes");
-    })
-     
-    } catch(e) {
-    
-    }
+            dispatch(productlist(res.data.products));
+            dispatch(countproductall(res.data.total));
+          } else {
+            dispatch(productlist([]));
+            dispatch(countproductall(0));
+          }
+        })
+        .catch((error) => {
+          console.log(error);
+          // dispatch(productlist([]))
+        })
+        .then(() => {
+          console.log("-----always executes");
+        });
+    } catch (e) {}
   };
 }
-export function loadProductbycategory(cslug,sslug) {
-  return async(dispatch,getState) => {
-  
+export function loadProductbycategory(cslug, sslug) {
+  return async (dispatch, getState) => {
     try {
-      let count1
+      let count1;
       if (getState().PAGEACTIVE === 1) {
         count1 = 0;
       } else {
         count1 = (getState().PAGEACTIVE - 1) * 12;
       }
-      let obj={"count":count1,
-      "limit":12,
-      "field":"max",
-      "filters":{
-          "category.category.slug":getState().CATSLUG,
-          "category.sub1.slug":getState().SUBCATSLUG,
-          "brand":getState().BRASLUG,
-          "ageGroup":getState().AGE.length>0?getState().AGE:null,
+      let obj = {
+        count: count1,
+        limit: 12,
+        field: "max",
+        filters: {
+          "category.category.slug": getState().CATSLUG,
+          "category.sub1.slug": getState().SUBCATSLUG,
+          brand: getState().BRASLUG,
+          ageGroup: getState().AGE.length > 0 ? getState().AGE : null,
 
-          "range":{ "price":{ "min":getState().LOWER, "max":getState().HIGHER }},
-
-         
-      }
-      }
+          range: { price: { min: getState().LOWER, max: getState().HIGHER } },
+        },
+      };
       axiosauth
-      .post(PRODUCT_URL, obj).then(response => {
-        let res = JSON.parse(response.data)
-        if (res.success === true) { 
-          dispatch(casepagination(1))
-          dispatch(countproduct(res.data.total)) 
-            dispatch(productlist(res.data.products))           
-        }
-        else {
-          dispatch(countproduct(0))
-          dispatch(productlist([]))
-        }
-    }).catch((error) => {
-        console.log(error);
-        // dispatch(productlist([]))
-
-    }).then(() => {
-        console.log("-----always executes");
-    })
-     
-    } catch(e) {
-    
-    }
+        .post(PRODUCT_URL, obj)
+        .then((response) => {
+          let res = JSON.parse(response.data);
+          if (res.success === true) {
+            dispatch(casepagination(1));
+            dispatch(countproduct(res.data.total));
+            dispatch(productlist(res.data.products));
+          } else {
+            dispatch(countproduct(0));
+            dispatch(productlist([]));
+          }
+        })
+        .catch((error) => {
+          console.log(error);
+          // dispatch(productlist([]))
+        })
+        .then(() => {
+          console.log("-----always executes");
+        });
+    } catch (e) {}
   };
 }
-export function searchproduct(lower,higher) {
-  return async(dispatch,getState) => {
-   
+export function searchproduct(lower, higher) {
+  return async (dispatch, getState) => {
     try {
-      let count1
+      let count1;
       if (getState().PAGEACTIVESEARCH === 1) {
         count1 = 0;
       } else {
         count1 = (getState().PAGEACTIVESEARCH - 1) * 12;
       }
-      let obj={"count":count1,
-      "limit":12,
-      "field":"max",
-      "filters":{
-          "catalogueName":getState().GLOBALTITLE,
-          "category.category.slug":getState().CATEGORYSEARCHSLUG,
-          "category.sub1.slug":getState().SUBCATEGORYSEARCHSLUG,
-          "brand":getState().BRANDSEARCHSLUG,
-          "ageGroup":getState().AGESEARCH.length>0?getState().AGESEARCH:null,
+      let obj = {
+        count: count1,
+        limit: 12,
+        field: "max",
+        filters: {
+          catalogueName: getState().GLOBALTITLE,
+          "category.category.slug": getState().CATEGORYSEARCHSLUG,
+          "category.sub1.slug": getState().SUBCATEGORYSEARCHSLUG,
+          brand: getState().BRANDSEARCHSLUG,
+          ageGroup:
+            getState().AGESEARCH.length > 0 ? getState().AGESEARCH : null,
 
-                    "range":{ "price":{ "min":getState().LOWERPRICESLUG, "max":getState().HIGHERPRICESEARCH }},
-                  //   "location":{
-                  //     "longitude":getState().LONG,
-                  //     "latitude":getState().LAT,
-                  //     "distance":1000
-                  // } 
-         
-      }
-      }
+          range: {
+            price: {
+              min: getState().LOWERPRICESLUG,
+              max: getState().HIGHERPRICESEARCH,
+            },
+          },
+          //   "location":{
+          //     "longitude":getState().LONG,
+          //     "latitude":getState().LAT,
+          //     "distance":1000
+          // }
+        },
+      };
       axiosauth
-      .post(PRODUCT_URL, obj).then(response => {
-        let res = JSON.parse(response.data)
-        if (res.success === true) {  
-            dispatch(productlist(res.data.products))  
-            dispatch(countproductsearch(res.data.total)) 
-            dispatch(casepaginationsearch(1))        
-        }
-        else {
-          dispatch(countproductsearch(0))
-          dispatch(productlist([]))
-        }
-    }).catch((error) => {
-        console.log(error);
-        // dispatch(productlist([]))
-
-    }).then(() => {
-        console.log("-----always executes");
-    })
-     
-    } catch(e) {
-    
-    }
+        .post(PRODUCT_URL, obj)
+        .then((response) => {
+          let res = JSON.parse(response.data);
+          if (res.success === true) {
+            dispatch(productlist(res.data.products));
+            dispatch(countproductsearch(res.data.total));
+            dispatch(casepaginationsearch(1));
+          } else {
+            dispatch(countproductsearch(0));
+            dispatch(productlist([]));
+          }
+        })
+        .catch((error) => {
+          console.log(error);
+          // dispatch(productlist([]))
+        })
+        .then(() => {
+          console.log("-----always executes");
+        });
+    } catch (e) {}
   };
 }
-export function allproduct(lower,higher) {
-  return async(dispatch,getState) => {
-   
+export function allproduct(lower, higher) {
+  return async (dispatch, getState) => {
     try {
-      let count1
+      let count1;
       if (getState().PAGEACTIVEALL === 1) {
         count1 = 0;
       } else {
         count1 = (getState().PAGEACTIVEALL - 1) * 12;
       }
-      let obj={"count":count1,
-      "limit":12,
-      "field":"max",
-      "filters":{
-        "ageGroup":getState().AGEALL.length>0?getState().AGEALL:null,
+      let obj = {
+        count: count1,
+        limit: 12,
+        field: "max",
+        filters: {
+          ageGroup: getState().AGEALL.length > 0 ? getState().AGEALL : null,
 
-          "category.category.slug":getState().CATEGORYALLSLUG,
-          "category.sub1.slug":getState().SUBCATEGORYALLSLUG,
-          "brand":getState().BRANDALLSLUG,
-                    "range":{ "price":{ "min":getState().LOWERPRICEALLSLUG, "max":getState().HIGHERPRICEALLSLUG }},
-                  //   "location":{
-                  //     "longitude":getState().LONG,
-                  //     "latitude":getState().LAT,
-                  //     "distance":1000
-                  // } 
-         
-      }
-      }
+          "category.category.slug": getState().CATEGORYALLSLUG,
+          "category.sub1.slug": getState().SUBCATEGORYALLSLUG,
+          brand: getState().BRANDALLSLUG,
+          range: {
+            price: {
+              min: getState().LOWERPRICEALLSLUG,
+              max: getState().HIGHERPRICEALLSLUG,
+            },
+          },
+          //   "location":{
+          //     "longitude":getState().LONG,
+          //     "latitude":getState().LAT,
+          //     "distance":1000
+          // }
+        },
+      };
       axiosauth
-      .post(PRODUCT_URL, obj).then(response => {
-        let res = JSON.parse(response.data)
-        if (res.success === true) {  
-            dispatch(productlist(res.data.products))  
-            dispatch(countproductall(res.data.total)) 
-            dispatch(casepaginationall(1))        
-        }
-        else {
-          dispatch(countproductall(0))
-          dispatch(productlist([]))
-        }
-    }).catch((error) => {
-        console.log(error);
-        // dispatch(productlist([]))
-
-    }).then(() => {
-        console.log("-----always executes");
-    })
-     
-    } catch(e) {
-    
-    }
+        .post(PRODUCT_URL, obj)
+        .then((response) => {
+          let res = JSON.parse(response.data);
+          if (res.success === true) {
+            dispatch(productlist(res.data.products));
+            dispatch(countproductall(res.data.total));
+            dispatch(casepaginationall(1));
+          } else {
+            dispatch(countproductall(0));
+            dispatch(productlist([]));
+          }
+        })
+        .catch((error) => {
+          console.log(error);
+          // dispatch(productlist([]))
+        })
+        .then(() => {
+          console.log("-----always executes");
+        });
+    } catch (e) {}
   };
 }
-export function searchbylocation(lower,higher) {
-  return async(dispatch,getState) => {
-   
+export function searchbylocation(lower, higher) {
+  return async (dispatch, getState) => {
     try {
-      let obj={"count":0,
-      "limit":10,
-      "field":"max",
-      "filters":{
-         
-        "location":{
-          "longitude":higher,
-          "latitude":lower,
-          "distance":1000
-      } 
-         
-      }
-      }
+      let obj = {
+        count: 0,
+        limit: 10,
+        field: "max",
+        filters: {
+          location: {
+            longitude: higher,
+            latitude: lower,
+            distance: 1000,
+          },
+        },
+      };
       axiosauth
-      .post(PRODUCT_URL, obj).then(response => {
-        let res = JSON.parse(response.data)
-        if (res.success === true) {  
-            dispatch(productlist(res.data.products))           
-        }
-        else {
-          dispatch(productlist([]))
-        }
-    }).catch((error) => {
-        console.log(error);
-        // dispatch(productlist([]))
-
-    }).then(() => {
-        console.log("-----always executes");
-    })
-     
-    } catch(e) {
-    
-    }
+        .post(PRODUCT_URL, obj)
+        .then((response) => {
+          let res = JSON.parse(response.data);
+          if (res.success === true) {
+            dispatch(productlist(res.data.products));
+          } else {
+            dispatch(productlist([]));
+          }
+        })
+        .catch((error) => {
+          console.log(error);
+          // dispatch(productlist([]))
+        })
+        .then(() => {
+          console.log("-----always executes");
+        });
+    } catch (e) {}
   };
 }
-
-
-
-
