@@ -93,7 +93,11 @@ const Order = () => {
       });
   };
   const { LOADADDRESS, CARTITEMS, CARTDETAIL } = useSelector((state) => state);
-  console.log("jejeje", CARTITEMS);
+  console.log(
+    CARTITEMS.map((item) =>
+      console.log("jejeje", item.cod === true ? "shubham" : "Thakur")
+    )
+  );
   const [address, setAddress] = useState({
     addressId: "",
     firstName: "",
@@ -248,7 +252,6 @@ const Order = () => {
       });
   };
 
-  
   const orderNow = (event) => {
     event.preventDefault();
     if (address.firstName.length === 0) {
@@ -272,7 +275,7 @@ const Order = () => {
       paymentType: "cod",
     };
 
-    console.log("===>obj",obj)
+    console.log("===>obj", obj);
 
     if (paymentmode === "paytm") {
       makePayment();
@@ -346,7 +349,7 @@ const Order = () => {
       });
     }
   }, [dispatch, LOADADDRESS]);
-  console.log("==============>")
+  console.log("==============>");
   if (redirect === true) {
     return <Redirect to={process.env.PUBLIC_URL + `/arjoishopall?page=1`} />;
   }
@@ -883,7 +886,9 @@ const Order = () => {
                               <div>Delivery Charges </div>
                               <div>
                                 <span>₹</span>
-                                <span>{CARTDETAIL.shippingCost?.toFixed(2)}</span>
+                                <span>
+                                  {CARTDETAIL.shippingCost?.toFixed(2)}
+                                </span>
                               </div>
                             </div>
                             {/* <div className="d-flex justify-content-between py-2">
@@ -979,25 +984,29 @@ const Order = () => {
                             Online Payment
                           </label>
                         </div>
-                        <div
-                          onClick={() => setpaymentmode("cod")}
-                          className="custom-radio col-auto mt-2"
-                        >
-                          <input
-                            className="custom-radio-input"
-                            type="radio"
-                            name="paymentmode"
-                            id="paymentmode1"
-                            defaultValue="option1"
-                            hidden
-                          />
-                          <label
-                            className="custom-radio-label"
-                            htmlFor="paymentmode1"
-                          >
-                            Cash on Delivery
-                          </label>
-                        </div>
+                        {CARTITEMS.map((item) =>
+                          item.cod === true ? (
+                            <div
+                              onClick={() => setpaymentmode("cod")}
+                              className="custom-radio col-auto mt-2"
+                            >
+                              <input
+                                className="custom-radio-input"
+                                type="radio"
+                                name="paymentmode"
+                                id="paymentmode1"
+                                defaultValue="option1"
+                                hidden
+                              />
+                              <label
+                                className="custom-radio-label"
+                                htmlFor="paymentmode1"
+                              >
+                                Cash on Delivery
+                              </label>
+                            </div>
+                          ) : null
+                        )}
                       </div>
                       <button
                         onClick={orderNow}
@@ -1013,7 +1022,7 @@ const Order = () => {
               <div className="col-lg-3 py-3 d-none d-lg-block my-cart-box">
                 <div className="card">
                   <div className="card-header bg-none font-weight-medium">
-                    My Cart 
+                    My Cart
                   </div>
                   {CARTITEMS && CARTITEMS.length === 0 ? (
                     <div className="d-flex align-items-center justify-content-center ">

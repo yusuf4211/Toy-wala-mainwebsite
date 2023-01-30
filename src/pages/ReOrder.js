@@ -775,7 +775,7 @@ const ReOrder = () => {
                                         </div>
                                         <div className="col-sm px-sm-3 px-0">
                                           <span className="font-weight-medium">
-                                            ({value.type})
+                                            ({value.type}) custom-radio-label{" "}
                                           </span>
                                           <span className="name d-block">
                                             {value.firstName} {value.lastName}
