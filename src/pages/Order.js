@@ -93,11 +93,12 @@ const Order = () => {
       });
   };
   const { LOADADDRESS, CARTITEMS, CARTDETAIL } = useSelector((state) => state);
-  console.log(
-    CARTITEMS.map((item) =>
-      console.log("jejeje", item.cod === true ? "shubham" : "Thakur")
-    )
-  );
+  // console.log(CARTITEMS, "carditems");
+  // const item = CARTITEMS.map((item) => item.cod === false);
+  const cod = !CARTITEMS.some((el) => el.cod === false);
+
+  console.log(cod, "cod");
+
   const [address, setAddress] = useState({
     addressId: "",
     firstName: "",
@@ -984,29 +985,27 @@ const Order = () => {
                             Online Payment
                           </label>
                         </div>
-                        {CARTITEMS.map((item) =>
-                          item.cod === true ? (
-                            <div
-                              onClick={() => setpaymentmode("cod")}
-                              className="custom-radio col-auto mt-2"
+                        {cod === true ? (
+                          <div
+                            onClick={() => setpaymentmode("cod")}
+                            className="custom-radio col-auto mt-2"
+                          >
+                            <input
+                              className="custom-radio-input"
+                              type="radio"
+                              name="paymentmode"
+                              id="paymentmode1"
+                              defaultValue="option1"
+                              hidden
+                            />
+                            <label
+                              className="custom-radio-label"
+                              htmlFor="paymentmode1"
                             >
-                              <input
-                                className="custom-radio-input"
-                                type="radio"
-                                name="paymentmode"
-                                id="paymentmode1"
-                                defaultValue="option1"
-                                hidden
-                              />
-                              <label
-                                className="custom-radio-label"
-                                htmlFor="paymentmode1"
-                              >
-                                Cash on Delivery
-                              </label>
-                            </div>
-                          ) : null
-                        )}
+                              Cash on Delivery
+                            </label>
+                          </div>
+                        ) : null}
                       </div>
                       <button
                         onClick={orderNow}
@@ -1032,7 +1031,7 @@ const Order = () => {
                             src="/assets/images/icons/empty-cart.png"
                             alt=""
                             className="img-cat"
-                          />{" "}
+                          />
                         </div>
                         <div className="card-body">
                           <p className="text-gray">Empty Cart!</p>

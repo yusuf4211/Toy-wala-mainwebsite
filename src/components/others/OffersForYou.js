@@ -24,6 +24,7 @@ import {
 
 const OfferForYou = () => {
   const { BLOCKBUSTER } = useSelector((state) => state);
+  console.log("blockbuster", BLOCKBUSTER);
   const { authenticated } = useSelector((state) => state);
   const dispatch = useDispatch();
   const { addToast } = useToasts();

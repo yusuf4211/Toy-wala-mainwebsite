@@ -99,11 +99,11 @@ const BuyNow = () => {
     CARTITEMS,
     QUANTITYBUYNOW,
   } = useSelector((state) => state);
-  console.log("jejeje", CARTITEMS);
+  console.log("jejeje", BUYNOWDETAILS[0].cod);
   const [address, setAddress] = useState({
     addressId: "",
     firstName: "",
-    mobile:"",
+    mobile: "",
     lastName: "",
     area: "",
     landmark: "",
@@ -122,7 +122,7 @@ const BuyNow = () => {
 
     firstName: "",
     lastName: "",
-    mobile:"",
+    mobile: "",
     area: "",
     landmark: "",
     city: " ",
@@ -175,7 +175,6 @@ const BuyNow = () => {
     });
   };
 
-  
   useEffect(() => {
     dispatch(loadaddress());
   }, [dispatch]);
@@ -512,7 +511,9 @@ const BuyNow = () => {
                       <span className="add-icon-btn d-flex align-items-center justify-content-center rounded-circle border border-warning">
                         <i className="ti-plus" />
                       </span>
-                      <span className="ml-3 text-warning">Add New Address 1</span>
+                      <span className="ml-3 text-warning">
+                        Add New Address 1
+                      </span>
                     </button>
                   </div>
 
@@ -534,7 +535,7 @@ const BuyNow = () => {
                             <i className="ti-plus" />
                           </span>
                           <span className="ml-3 text-warning">
-                            Add New Address  
+                            Add New Address
                           </span>
                         </button>
                       ) : null}
@@ -550,7 +551,10 @@ const BuyNow = () => {
                                         <input
                                           onChange={() => handleToggle(value)}
                                           // value={value}
-                                          style={{ marginTop: "0.3em", marginRight:"0.8em" }}
+                                          style={{
+                                            marginTop: "0.3em",
+                                            marginRight: "0.8em",
+                                          }}
                                           className="custom-radio-input"
                                           id={`redioid${index}`}
                                           checked={
@@ -562,26 +566,29 @@ const BuyNow = () => {
                                           type="radio"
                                           name="delivery-address"
                                         />
-                                       <label for={`redioid${index}`} className="font-weight-normal">
-                                       <div>
-                                          <i className="fas fa-home" />
-                                        </div>
-                                        <div className="col-sm px-sm-3 px-0">
-                                          <span className="font-weight-medium">
-                                            ({value.type})
-                                          </span>
-                                          <span className="name d-block">
-                                            {value.firstName} {value.lastName}
-                                          </span>
-                                          <span className="address">
-                                            {value.area}, {value.state},{" "}
-                                            {value.city}
-                                            <br></br>Landmark:{value.landmark}
-                                            <br></br>Pincode: {value.pincode}
-                                            ,India
-                                          </span>
-                                        </div>
-                                       </label>
+                                        <label
+                                          for={`redioid${index}`}
+                                          className="font-weight-normal"
+                                        >
+                                          <div>
+                                            <i className="fas fa-home" />
+                                          </div>
+                                          <div className="col-sm px-sm-3 px-0">
+                                            <span className="font-weight-medium">
+                                              ({value.type})
+                                            </span>
+                                            <span className="name d-block">
+                                              {value.firstName} {value.lastName}
+                                            </span>
+                                            <span className="address">
+                                              {value.area}, {value.state},{" "}
+                                              {value.city}
+                                              <br></br>Landmark:{value.landmark}
+                                              <br></br>Pincode: {value.pincode}
+                                              ,India
+                                            </span>
+                                          </div>
+                                        </label>
                                       </div>
                                     </div>
                                   </div>
@@ -869,7 +876,9 @@ const BuyNow = () => {
                               <div>Delivery Charges</div>
                               <div>
                                 <span>₹</span>
-                                <span>{BUYNOWITEMS.shippingCost?.toFixed(2)}</span>
+                                <span>
+                                  {BUYNOWITEMS.shippingCost?.toFixed(2)}
+                                </span>
                               </div>
                             </div>
                             {/* <div className="d-flex justify-content-between py-2">
@@ -979,25 +988,27 @@ const BuyNow = () => {
                             Online Payment
                           </label>
                         </div>
-                        <div
-                          onClick={() => setpaymentmode("cod")}
-                          className="custom-radio col-auto mt-2"
-                        >
-                          <input
-                            className="custom-radio-input"
-                            type="radio"
-                            name="paymentmode"
-                            id="paymentmode1"
-                            defaultValue="option1"
-                            hidden
-                          />
-                          <label
-                            className="custom-radio-label"
-                            htmlFor="paymentmode1"
+                        {BUYNOWDETAILS[0].cod === true ? (
+                          <div
+                            onClick={() => setpaymentmode("cod")}
+                            className="custom-radio col-auto mt-2"
                           >
-                            Cash on Delivery
-                          </label>
-                        </div>
+                            <input
+                              className="custom-radio-input"
+                              type="radio"
+                              name="paymentmode"
+                              id="paymentmode1"
+                              defaultValue="option1"
+                              hidden
+                            />
+                            <label
+                              className="custom-radio-label"
+                              htmlFor="paymentmode1"
+                            >
+                              Cash on Delivery
+                            </label>
+                          </div>
+                        ) : null}
                       </div>
                       <button
                         onClick={orderNow}
