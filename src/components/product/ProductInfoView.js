@@ -629,7 +629,6 @@ const ProductInfoView = () => {
             ></i>{" "}
             In stock
           </span>
-          {/* {console.log("productfalsetrue", CARTITEMS[0].cod)} */}
           {
             // console.log(
             //   "cardItems-----------",
