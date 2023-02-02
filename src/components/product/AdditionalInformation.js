@@ -4,13 +4,13 @@ import "../../style/css/plugins.css";
 import "../../style/css/custom.css";
 import { useSelector } from "react-redux";
 import ReactHtmlParser from "react-html-parser";
-import  ShortDescription from "../../pages/ShortDescription"
+import ShortDescription from "../../pages/ShortDescription";
 import { useEffect } from "react";
 
 const AdditionalInformation = () => {
-  const { PRODUCTBYSLUG , SLUG} = useSelector((state) => state);
-  console.log("productBySlug ===> ",PRODUCTBYSLUG);
-  console.log("slugiiiiii is here",SLUG);
+  const { PRODUCTBYSLUG, SLUG } = useSelector((state) => state);
+  console.log("productBySlug ===> ", PRODUCTBYSLUG);
+  console.log("slugiiiiii is here", SLUG);
   // useEffect(() =>
   // {
   //  ShortDescription(PRODUCTBYSLUG);
@@ -40,10 +40,8 @@ const AdditionalInformation = () => {
     return dateStr;
   };
   return (
-
-    <div className="container-fluid " style = {{marginRight : "-10px"}}>
-      <div>
-      </div>
+    <div className="container-fluid " style={{ marginRight: "-10px" }}>
+      <div></div>
       <div className="row  pb-0 ">
         <div className="product-detail-card pr-5">
           <h6>Brand Details</h6>
@@ -110,7 +108,10 @@ const AdditionalInformation = () => {
                               <div className="bg-lighter-gray col-md-3 py-3">
                                 <li> {value.name}</li>
                               </div>
-                              <div className="col-md-8 py-3"> {value.value}</div>
+                              <div className="col-md-8 py-3">
+                                {" "}
+                                {value.value}
+                              </div>
                             </li>
                           ) : null}
                         </>
@@ -133,21 +134,27 @@ const AdditionalInformation = () => {
               <div className="card border-0 pr-md-5">
                 <ul className="list-group list-group-flush border-0 w-100">
                   <li className="list-group-item d-flex p-0">
-                    <div className="bg-lighter-gray col-6 py-3 font-weight-bold">Brand</div>
+                    <div className="bg-lighter-gray col-6 py-3 font-weight-bold">
+                      Brand
+                    </div>
                     <div className="col-6 py-3">
                       {" "}
                       {PRODUCTBYSLUG !== null ? PRODUCTBYSLUG.brand.name : ""}
                     </div>
                   </li>
                   <li className="list-group-item d-flex p-0">
-                    <div className="bg-lighter-gray col-6 py-3 font-weight-bold">HSN Code</div>
+                    <div className="bg-lighter-gray col-6 py-3 font-weight-bold">
+                      HSN Code
+                    </div>
                     <div className="col-6 py-3">
                       {" "}
                       {PRODUCTBYSLUG !== null ? PRODUCTBYSLUG.hsnCode : ""}
                     </div>
                   </li>
                   <li className="list-group-item d-flex p-0">
-                    <div className="bg-lighter-gray col-6 py-3 font-weight-bold">Age Group </div>
+                    <div className="bg-lighter-gray col-6 py-3 font-weight-bold">
+                      Age Group{" "}
+                    </div>
                     <div className="col-6 py-3">
                       {PRODUCTBYSLUG.ageGroup.minAge === 0 &&
                       PRODUCTBYSLUG.ageGroup.maxAge === 1
@@ -176,7 +183,9 @@ const AdditionalInformation = () => {
                     </div>
                   </li>
                   <li className="list-group-item d-flex p-0">
-                    <div className="bg-lighter-gray col-6 py-3 font-weight-bold">SKU</div>
+                    <div className="bg-lighter-gray col-6 py-3 font-weight-bold">
+                      SKU
+                    </div>
                     <div className="col-6 py-3">
                       {PRODUCTBYSLUG !== null ? PRODUCTBYSLUG.sku : ""}
                     </div>
@@ -227,7 +236,10 @@ const AdditionalInformation = () => {
                     </div>
                   </li>
                   <li className="list-group-item d-flex p-0">
-                    <div className="bg-lighter-gray col-6 py-3 font-weight-bold"> Type</div>
+                    <div className="bg-lighter-gray col-6 py-3 font-weight-bold">
+                      {" "}
+                      Type
+                    </div>
                     <div className="col-6 py-3">
                       {PRODUCTBYSLUG !== null
                         ? PRODUCTBYSLUG.productCatalogue.foodType
@@ -316,7 +328,6 @@ const AdditionalInformation = () => {
                       <img src="assets/images/icons/green-dot.png" alt="" />
                     </div>
                   </li>
-
                 </ul>
               </div>
             </div>

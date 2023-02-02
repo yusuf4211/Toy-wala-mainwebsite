@@ -21,15 +21,17 @@ import {
   allsorttype,
   allsortorder,
 } from "../../actions/product";
+import Address from "../../pages/Address";
 
 const OfferForYou = () => {
-  const { BLOCKBUSTER } = useSelector((state) => state);
-  console.log("blockbuster", BLOCKBUSTER);
+  const { BLOCKBUSTER, LOADADDRESS } = useSelector((state) => state);
+  console.log("blockbuster", Boolean(!LOADADDRESS));
   const { authenticated } = useSelector((state) => state);
   const dispatch = useDispatch();
   const { addToast } = useToasts();
 
   const [redirect, setRedirect] = useState(false);
+  const [isOpen, setIsOpen] = useState(false);
 
   const myRefname = useRef(null);
   const handleClick = () => {
@@ -53,6 +55,15 @@ const OfferForYou = () => {
       addToast("Please Login", { appearance: "error", autoDismiss: true });
       handleClick();
     }
+  };
+
+  const handleModalOpen = () => {
+    // setIsOpen(!isOpen);
+    addToast("You have not added your address", {
+      appearance: "error",
+      autoDismiss: true,
+    });
+    // handleClick();
   };
 
   if (redirect === true) {
@@ -131,7 +142,13 @@ const OfferForYou = () => {
                         ) : (
                           <div className="text-center px-sm-3 mt-4">
                             <button
-                              onClick={() => addToCart(value._id, addToast)}
+                              onClick={
+                                () =>
+                                  LOADADDRESS.length > 0
+                                    ? addToCart(value._id, addToast)
+                                    : handleModalOpen(addToast)
+                                // <Address />
+                              }
                               className="btn btn-outline-primary rounded-pill btn-block"
                               style={{ fontSize: "12px" }}
                             >
