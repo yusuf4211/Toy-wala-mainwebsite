@@ -515,6 +515,14 @@ const DeliveryAddressModal = () => {
                           type="text"
                           value={address.mobile}
                           onChange={handleChange4("mobile")}
+                          onKeyDown={(e) => {
+                            if (
+                              e.target.value.length === 0 &&
+                              !/[6-9]/.test(e.key)
+                            ) {
+                              e.preventDefault();
+                            }
+                          }}
                           required={true}
                           minLength={10}
                           maxLength={10}

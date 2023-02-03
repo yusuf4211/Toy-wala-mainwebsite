@@ -12,6 +12,7 @@ const ContactForm = () => {
   });
 
   const handleChange1 = (name) => (event) => {
+    event.preventDefault();
     if (name === "") {
       if (event.target.value.length <= 10) {
         setcontact({ ...contact, error: false, [name]: event.target.value });
@@ -58,6 +59,8 @@ const ContactForm = () => {
         console.log(error);
       });
   };
+
+  const verify = /^[6]\d{9}$/;
 
   const { name, email, mobile, enquiry } = contact;
   useEffect(() => {
@@ -189,7 +192,18 @@ const ContactForm = () => {
                         name="phoneNumber"
                         id="phoneNumber"
                         title="Please use a 10 digit telephone number with no dashes or dots"
-                        pattern="[0-9]{10}"
+                        // pattern="/[6]\d{9}/"
+                        // onKeyDown={(e) =>
+                        //   !/[0-9]/.test(e.key) && e.preventDefault()
+                        // }
+                        onKeyDown={(e) => {
+                          if (
+                            e.target.value.length === 0 &&
+                            !/[6-9]/.test(e.key)
+                          ) {
+                            e.preventDefault();
+                          }
+                        }}
                         maxLength={10}
                         minLength={10}
                         required={true}
