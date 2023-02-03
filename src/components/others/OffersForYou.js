@@ -1,7 +1,7 @@
 import React, { useEffect, useState, useRef } from "react";
 import "../../style/css/plugins.css";
 import { useDispatch, useSelector } from "react-redux";
-import { Link, Redirect } from "react-router-dom";
+import { Link, Redirect, useHistory } from "react-router-dom";
 
 import "../../style/css/custom.css";
 import {
@@ -22,6 +22,7 @@ import {
   allsortorder,
 } from "../../actions/product";
 import Address from "../../pages/Address";
+import MyAccount from "../../pages/MyAccount";
 
 const OfferForYou = () => {
   const { BLOCKBUSTER, LOADADDRESS } = useSelector((state) => state);
@@ -56,13 +57,17 @@ const OfferForYou = () => {
       handleClick();
     }
   };
-
+  const [address, setAddress] = useState(false);
+  const history = useHistory();
+  console.log(address, "address");
   const handleModalOpen = () => {
     // setIsOpen(!isOpen);
     addToast("You have not added your address", {
       appearance: "error",
       autoDismiss: true,
     });
+
+    history.push("/my-account");
     // handleClick();
   };
 
@@ -158,7 +163,6 @@ const OfferForYou = () => {
                         )}
                       </div>
                     </div>
-
                     <Link
                       to={{
                         pathname:
