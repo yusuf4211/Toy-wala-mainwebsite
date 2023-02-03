@@ -958,7 +958,15 @@ const LoginRegister = () => {
                             name="phoneNumber"
                             id="phoneNumber"
                             title="Please use a 10 digit telephone number with no dashes or dots"
-                            pattern="[0-9]{10}"
+                            // pattern="[0-9]{10}"
+                            onKeyDown={(e) => {
+                              if (
+                                e.target.value.length === 0 &&
+                                !/[6-9]/.test(e.key)
+                              ) {
+                                e.preventDefault();
+                              }
+                            }}
                             maxLength={10}
                             minLength={10}
                             value={mobile}
@@ -1147,9 +1155,14 @@ const LoginRegister = () => {
                   aria-labelledby="login-with-otp-tab"
                 >
                   <div className="social-icons text-socials d-flex justify-content-center align-items-center">
-                    { <button className="btn d-flex align-items-center justify-content-center custom-social-icon facebook">
-                    <img src="/assets/images/icons/facebook-icon.png" alt="" />
-                  </button> }
+                    {
+                      <button className="btn d-flex align-items-center justify-content-center custom-social-icon facebook">
+                        <img
+                          src="/assets/images/icons/facebook-icon.png"
+                          alt=""
+                        />
+                      </button>
+                    }
                     {/*<FacebookLogin
                             appId="1572524456432227"
                             // appId="2699168020396898"
@@ -1227,7 +1240,7 @@ const LoginRegister = () => {
                           name="phoneNumber"
                           id="phoneNumber"
                           title="Please use a 10 digit telephone number with no dashes or dots"
-                          pattern="[0-9]{10}"
+                          // pattern="[0-9]{10}"
                           maxLength={10}
                           minLength={10}
                           value={loginMobile}
@@ -1235,6 +1248,14 @@ const LoginRegister = () => {
                           onChange={(e) => {
                             setloginMobile(e.target.value);
                             seterror("");
+                          }}
+                          onKeyDown={(e) => {
+                            if (
+                              e.target.value.length === 0 &&
+                              !/[6-9]/.test(e.key)
+                            ) {
+                              e.preventDefault();
+                            }
                           }}
                           type="tel"
                           className="form-control mobileInput"
