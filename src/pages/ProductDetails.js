@@ -31,7 +31,7 @@ const ProductDetails = () => {
   // eslint-disable-next-line
   const { PRODUCTBYSLUG, PRODUCTSIMILAR, authenticated, AVAILABLEVARIANTS } =
     useSelector((state) => state);
-  console.log("PRODUCTBYSLUG", PRODUCTBYSLUG.cod);
+  // console.log("PRODUCTBYSLUG", PRODUCTBYSLUG.cod);
   const slug = decodeURIComponent(window.location.href.split("/")[4]);
   // eslint-disable-next-line
   const [show, setShow] = useState(true);
