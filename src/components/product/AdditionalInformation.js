@@ -10,7 +10,7 @@ import { useEffect } from "react";
 const AdditionalInformation = () => {
   const { PRODUCTBYSLUG, SLUG } = useSelector((state) => state);
   console.log("productBySlug ===> ", PRODUCTBYSLUG);
-  console.log("slugiiiiii is here", SLUG);
+  // console.log("slugiiiiii is here", SLUG);
   // useEffect(() =>
   // {
   //  ShortDescription(PRODUCTBYSLUG);
@@ -285,17 +285,17 @@ const AdditionalInformation = () => {
                     <div className="col-6 py-3">
                       Length:{" "}
                       {PRODUCTBYSLUG !== null && PRODUCTBYSLUG.dimensions
-                        ? PRODUCTBYSLUG.dimensions.length
+                        ? PRODUCTBYSLUG.dimensions.length + " cm"
                         : ""}
                       <br />
                       Breadth:{" "}
                       {PRODUCTBYSLUG !== null && PRODUCTBYSLUG.dimensions
-                        ? PRODUCTBYSLUG.dimensions.breadth
+                        ? PRODUCTBYSLUG.dimensions.breadth + " cm"
                         : ""}
                       <br />
                       Height:{" "}
                       {PRODUCTBYSLUG !== null && PRODUCTBYSLUG.dimensions
-                        ? PRODUCTBYSLUG.dimensions.height
+                        ? PRODUCTBYSLUG.dimensions.height + " cm"
                         : ""}
                     </div>
 
@@ -309,18 +309,18 @@ const AdditionalInformation = () => {
                     </div>
                     <div className="col-6 py-3">
                       Length:{" "}
-                      {PRODUCTBYSLUG !== null && PRODUCTBYSLUG.dimensions
-                        ? PRODUCTBYSLUG.dimensions.length
+                      {PRODUCTBYSLUG !== null && PRODUCTBYSLUG.packageDimensions
+                        ? PRODUCTBYSLUG.packageDimensions.length + " cm"
                         : ""}
                       <br />
                       Breadth:{" "}
-                      {PRODUCTBYSLUG !== null && PRODUCTBYSLUG.dimensions
-                        ? PRODUCTBYSLUG.dimensions.breadth
+                      {PRODUCTBYSLUG !== null && PRODUCTBYSLUG.packageDimensions
+                        ? PRODUCTBYSLUG.packageDimensions.breadth + " cm"
                         : ""}
                       <br />
                       Height:{" "}
-                      {PRODUCTBYSLUG !== null && PRODUCTBYSLUG.dimensions
-                        ? PRODUCTBYSLUG.dimensions.height
+                      {PRODUCTBYSLUG !== null && PRODUCTBYSLUG.packageDimensions
+                        ? PRODUCTBYSLUG.packageDimensions.height + " cm"
                         : ""}
                     </div>
 
