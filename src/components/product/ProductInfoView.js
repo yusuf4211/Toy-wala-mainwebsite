@@ -43,7 +43,10 @@ const ProductInfoView = () => {
     AVAILABLEVARIANTS,
     SLUG,
   } = useSelector((state) => state);
-  console.log("slugiiiiii is here", PRODUCTBYSLUG.cod);
+  console.log(
+    "slugiiiiii is here",
+    PRODUCTBYSLUG?.selectedVariant?.variant[1]?.value
+  );
 
   // const { CARTITEMS, CARTDETAIL } = useSelector((state) => state);
   // console.log("CARTITEMS", CARTITEMS[0].cod === false ? "undefined" : null);
@@ -52,7 +55,7 @@ const ProductInfoView = () => {
   const [selectedOption, setselectedOption] = useState("");
   const handleChange = (selectedOption) => {
     setselectedOption(selectedOption);
-    console.log("log the selectedOP +========>", selectedOption);
+    // console.log("log the selectedOP +========>", selectedOption);
     if (PRODUCTBYSLUG.slug !== selectedOption.value) {
       dispatch(productslug(selectedOption.value));
       setTimeout(function () {
@@ -210,15 +213,15 @@ const ProductInfoView = () => {
             <button ref={myRefname1}></button>
           </Link>
         </div>
-        {console.log(
+        {/* {console.log(
           " url Path =>>>>>>>>>>>>cccccccccc",
           `${process.env.PUBLIC_URL}product-details/${SLUG}`
-        )}
+        )} */}
         <div style={{ width: "100%" }}>
           <div className="row">
             {AVAILABLEVARIANTS && AVAILABLEVARIANTS.length > 0
               ? AVAILABLEVARIANTS.map((value, index) => {
-                  console.log("array Array 1----->", value);
+                  console.log("array Array 1----->", value?.value);
                   if (index === 10000) {
                     return <p>Select Value</p>;
                   } else {
@@ -240,9 +243,9 @@ const ProductInfoView = () => {
                           })}
                           defaultValue={{
                             label:
-                              PRODUCTBYSLUG.selectedVariant.variant[index]
-                                .value,
-                            value: PRODUCTBYSLUG.slug,
+                              PRODUCTBYSLUG?.selectedVariant?.variant[index]
+                                ?.value,
+                            // value: PRODUCTBYSLUG?.slug,
                           }}
                           onChange={handleChange}
                           options={value.value}
@@ -612,9 +615,7 @@ const ProductInfoView = () => {
           ) : null}
         </div>
       </div>
-      {PRODUCTBYSLUG.stock === 0 ? (
-        <></>
-      ) : (
+      {PRODUCTBYSLUG?.isReturnable === true ? (
         <>
           <span class=" btn-block text-left font-weight-bold">
             {/* <i class="ti-arrow-circle-down mr-2">
@@ -627,12 +628,28 @@ const ProductInfoView = () => {
                 paddingTop: "19px",
               }}
             ></i>{" "}
-            In stock
+            Return Available
+          </span>
+        </>
+      ) : (
+        <>
+          <span class=" btn-block text-left font-weight-bold">
+            {/* <i class="ti-arrow-circle-down mr-2">
+       </i>COD Available */}
+            <i
+              class="fa fa-check-circle mr-2 text-danger pb-0 font-weight-bold"
+              aria-hidden="true"
+              style={{
+                fontSize: "15px",
+                paddingTop: "19px",
+              }}
+            ></i>{" "}
+            Return Not Available
           </span>
           {
             // console.log(
             //   "cardItems-----------",
-            PRODUCTBYSLUG.cod === true ? (
+            PRODUCTBYSLUG?.cod === true ? (
               <span class="btn-block text-left font-weight-bold">
                 {/* <i class="ti-arrow-circle-down mr-2">
        </i>COD Available */}
@@ -645,7 +662,20 @@ const ProductInfoView = () => {
                 ></i>
                 COD Available
               </span>
-            ) : null
+            ) : (
+              <span class="btn-block text-left font-weight-bold">
+                {/* <i class="ti-arrow-circle-down mr-2">
+       </i>COD Available */}
+                <i
+                  class="fa fa-check-circle mr-2 text-danger pt-0"
+                  aria-hidden="true"
+                  style={{
+                    fontSize: "15px",
+                  }}
+                ></i>
+                COD Not Available
+              </span>
+            )
             // )
           }
         </>

@@ -100,6 +100,7 @@ const OrderHistory = ({ orders, load }) => {
                       </thead>
                       {orders && orders.length > 0 ? (
                         orders.map((value, index) => {
+                          console.log(value.orderStatus, "orderValue");
                           const handleChange = () => {
                             confirmAlert({
                               // title: 'Change Status',
@@ -120,6 +121,7 @@ const OrderHistory = ({ orders, load }) => {
                                       .post("/order/update-orders", obj)
                                       .then(async (response) => {
                                         let res = JSON.parse(response.data);
+                                        console.log(res, "dataResponse");
                                         if (res.success === true) {
                                           addToast("Order Cancelled", {
                                             appearance: "warning",
@@ -180,7 +182,7 @@ const OrderHistory = ({ orders, load }) => {
                                       <span className="isShipped">Shipped</span>
                                     ) : (
                                       <span className="isProgress d-block mb-2">
-                                        In Progress
+                                        {value?.orderStatus}
                                       </span>
                                     )}
 

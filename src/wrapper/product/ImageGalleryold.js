@@ -7,12 +7,13 @@ import Zoom from "react-img-zoom";
 import { AVAILABLEVARIANTS } from "../../reducers/product";
 
 const Image = ({ product, youtube }) => {
-  console.log("product ====== >", product)
-  console.log("youtube ====== >", youtube)
+  console.log("product ====== >", product);
+  console.log("youtube ====== >", youtube);
   const [show, setShow] = React.useState(true);
   const [data, setdata] = useState([]);
-  console.log("Dd==============================", product);
+  console.log("Dd==============================", data);
   const _renderVideo = (item) => {
+    // console.log(item, "item");
     return (
       <div>
         <div className="video-wrapper">
@@ -29,6 +30,7 @@ const Image = ({ product, youtube }) => {
     );
   };
   const _renderImage = (item) => {
+    console.log(item, "item1");
     return (
       <div>
         <div className="video-wrapper">
@@ -144,12 +146,12 @@ const Image = ({ product, youtube }) => {
               renderItem: _renderImage,
             },
             {
-               thumbnail:
+              thumbnail:
                 "http://img.youtube.com/vi/" +
                 youtube.split("https://www.youtube.com/embed/")[1] +
                 "/hqdefault.jpg",
-                //  "https:www.iconpacks.net/icons/2/free-youtube-logo-icon-2431-thumb.png",
-                
+              //  "https:www.iconpacks.net/icons/2/free-youtube-logo-icon-2431-thumb.png",
+
               original:
                 "http://img.youtube.com/vi/" +
                 youtube.split("https://www.youtube.com/embed/")[1] +
@@ -442,7 +444,6 @@ const Image = ({ product, youtube }) => {
         }
       }
 
-
       setShow(true);
     }
 
@@ -463,9 +464,7 @@ const Image = ({ product, youtube }) => {
               items={data}
             />
           </div>
-           
         </div>
-        
       ) : null}
     </>
   );
