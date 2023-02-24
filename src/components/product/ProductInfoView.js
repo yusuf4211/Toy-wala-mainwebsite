@@ -245,7 +245,7 @@ const ProductInfoView = () => {
                             label:
                               PRODUCTBYSLUG?.selectedVariant?.variant[index]
                                 ?.value,
-                            // value: PRODUCTBYSLUG?.slug,
+                            value: PRODUCTBYSLUG?.slug,
                           }}
                           onChange={handleChange}
                           options={value.value}
