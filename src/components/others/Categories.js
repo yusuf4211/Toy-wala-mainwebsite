@@ -67,7 +67,7 @@ const Categories = () => {
 
   var settings = {
     dots: false,
-    infinite: true,
+    infinite: false,
     speed: 500,
     slidesToShow: 8,
     slidesToScroll: 2,
@@ -168,21 +168,19 @@ const Categories = () => {
                   })
                 : null} */}
               {isLoading ? (
-                  <div className="col-12 text-center py-2">
-                     <div class="spinner-border"></div>
-                  </div>
+                <div className="col-12 text-center py-2">
+                  <div class="spinner-border"></div>
+                </div>
               ) : (
                 <Slider {...settings}>
                   {NAVDATA.length > 0
                     ? NAVDATA.map((value, index) => {
+                        console.log(value, "imageValue");
                         return (
                           <Link
                             to={
                               authenticated
-                                ? process.env.PUBLIC_URL +
-                                  "/toyvala-shop/" +
-                                  value.slug +
-                                  "?page=1"
+                                ? +"/toyvala-shop/" + value.slug + "?page=1"
                                 : process.env.PUBLIC_URL +
                                   "/shop/" +
                                   value.slug +
@@ -200,6 +198,7 @@ const Categories = () => {
                                   dispatch(loadbrand());
                                 }}
                               >
+                                {console.log(value.image, "image@123")}
                                 {value.image === "" ? (
                                   <img
                                     src="/assets/images/no-image.jpg"
