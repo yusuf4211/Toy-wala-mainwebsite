@@ -86,7 +86,7 @@ const Header = () => {
   if (redirect === true) {
     return <Redirect to={process.env.PUBLIC_URL + `/store?page=1`} />;
   }
- 
+
   const openSearch = () => {
     document.getElementById("myOverlay").style.display = "block";
   };
@@ -317,12 +317,12 @@ const Header = () => {
             <span className="mr-1">
               <i className="fas fa-heart" />
             </span>
-            <span
+            {/* <span
               style={{ color: "#fff" }}
               className="name text-uppercase log-out-icon"
             >
               Wishlist
-            </span>
+            </span> */}
           </a>
           <span
             onClick={() => {
