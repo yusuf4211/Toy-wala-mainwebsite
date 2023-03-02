@@ -353,6 +353,7 @@ const OrderHistory = ({ orders, load }) => {
                                   items={value.products}
                                   createdOn={value.createdOn}
                                   orderId={value.orderId}
+                                  orderStatus={value?.orderStatus}
                                 />
                               ) : null}
                               {

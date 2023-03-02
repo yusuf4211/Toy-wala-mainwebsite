@@ -322,7 +322,7 @@ const Header = () => {
               className="name text-uppercase log-out-icon"
             >
               Wishlist
-            </span> */}
+            </span> */} 
           </a>
           <span
             onClick={() => {

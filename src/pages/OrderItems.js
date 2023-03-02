@@ -11,7 +11,7 @@ import { confirmAlert } from "react-confirm-alert";
 
 import { Link } from "react-router-dom";
 import { productdetail, similarproduct } from "../actions/product";
-const OrderItems = ({ items, load, orderId, createdOn }) => {
+const OrderItems = ({ items, load, orderId, createdOn, orderStatus }) => {
   const dispatch = useDispatch();
   const myRefname = useRef(null);
   const handleClick = () => {
@@ -86,6 +86,7 @@ const OrderItems = ({ items, load, orderId, createdOn }) => {
     <>
       {items && items.length > 0 ? (
         items.map((value, index) => {
+          console.log(value, "productValue");
           const checkreturn = () => {
             var myDate = new Date(createdOn);
 
@@ -147,77 +148,34 @@ const OrderItems = ({ items, load, orderId, createdOn }) => {
 
           return (
             // <div className=" pt-3">
-              // <div className="card card-body border-0 bg-white p-0">
-              <>
-                {/* <td className="row col-xl-11 px-0"> */}
-               <tr>
-                  {/* <div className="col-md-20 col-12 py-sm-3 pb-3 d-md-flex justify-content-center align-items-center"> */}
-                  <td>
-                    <div className="img-holder product-image d-flex">
-                      {value.productId.delete === false ? (
-                        <>
-                          {" "}
-                          {value.productId !== null &&
-                          value.productId.productCatalogue !== null &&
-                          (value.productId.productCatalogue.imageUrls[0] ||
-                            value.productId.selectedVariant.imageUrls[0]) ? (
-                            <Link
-                              to={{
-                                pathname:
-                                  process.env.PUBLIC_URL +
-                                  "/product-details/" +
-                                  value.productId.slug,
-                              }}
-                            >
-                              <img
-                                style={{ cursor: "pointer" }}
-                                onClick={() => {
-                                  dispatch(productdetail(null));
-                                  dispatch(similarproduct([]));
-                                }}
-                                src={
-                                  value.productId.selectedVariant &&
-                                  value.productId.selectedVariant.imageUrls
-                                    .length > 0
-                                    ? value.productId.selectedVariant
-                                        .imageUrls[0].url
-                                    : value.productId.productCatalogue
-                                        .imageUrls[0].url
-                                }
-                                alt=""
-                                className="img-fluid w-100"
-                              />
-                            </Link>
-                          ) : (
-                            <Link
-                              to={{
-                                pathname:
-                                  process.env.PUBLIC_URL +
-                                  "/product-details/" +
-                                  value.productId.slug,
-                              }}
-                            >
-                              <img
-                                style={{ cursor: "pointer" }}
-                                onClick={() => {
-                                  dispatch(productdetail(null));
-                                  dispatch(similarproduct([]));
-                                }}
-                                src="/assets/images/no-image.jpg"
-                                alt=""
-                                className="img-fluid w-100"
-                              />
-                            </Link>
-                          )}
-                        </>
-                      ) : (
-                        <>
-                          {" "}
-                          {value.productId !== null &&
-                          value.productId.productCatalogue !== null &&
-                          (value.productId.productCatalogue.imageUrls[0] ||
-                            value.productId.selectedVariant.imageUrls[0]) ? (
+            // <div className="card card-body border-0 bg-white p-0">
+            <>
+              {/* <td className="row col-xl-11 px-0"> */}
+              <tr>
+                {/* <div className="col-md-20 col-12 py-sm-3 pb-3 d-md-flex justify-content-center align-items-center"> */}
+                <td>
+                  <div className="img-holder product-image d-flex">
+                    {value.productId.delete === false ? (
+                      <>
+                        {" "}
+                        {value.productId !== null &&
+                        value.productId.productCatalogue !== null &&
+                        (value.productId.productCatalogue.imageUrls[0] ||
+                          value.productId.selectedVariant.imageUrls[0]) ? (
+                          <Link
+                            to={{
+                              pathname:
+                                process.env.PUBLIC_URL +
+                                "/product-details/" +
+                                value.productId.slug,
+                            }}
+                          >
                             <img
+                              style={{ cursor: "pointer" }}
+                              onClick={() => {
+                                dispatch(productdetail(null));
+                                dispatch(similarproduct([]));
+                              }}
                               src={
                                 value.productId.selectedVariant &&
                                 value.productId.selectedVariant.imageUrls
@@ -230,24 +188,8 @@ const OrderItems = ({ items, load, orderId, createdOn }) => {
                               alt=""
                               className="img-fluid w-100"
                             />
-                          ) : (
-                            <img
-                              src="/assets/images/no-image.jpg"
-                              alt=""
-                              className="img-fluid w-100"
-                            />
-                          )}
-                        </>
-                      )}
-
-                      {/* <img src="assets/images/product/organic-green-tea.png" alt="" className="img-fluid w-100" /> */}
-                    </div>
-                    </td>
-                  {/* </div> */}
-                  {value.productId.delete === false ? (
-                    <>
-                      {value.productId !== null ? (
-                        <td className=" ">
+                          </Link>
+                        ) : (
                           <Link
                             to={{
                               pathname:
@@ -256,83 +198,74 @@ const OrderItems = ({ items, load, orderId, createdOn }) => {
                                 value.productId.slug,
                             }}
                           >
-                            <div
+                            <img
                               style={{ cursor: "pointer" }}
                               onClick={() => {
                                 dispatch(productdetail(null));
                                 dispatch(similarproduct([]));
                               }}
-                              className="col-12 text-right px-0 text-capitalize"
-                            >
-                              <p className="font-weight-medium mb-0 text-truncate2 pr-2">
-                                {value.productId.productCatalogue.name}
-                              </p>
-                              <p className="text-gray">
-                                <span className="text-gray d-block text-uppercase">
-                                  {" "}
-                                  <small>
-                                    {value.productId.selectedVariant.variant[0]
-                                      ? value.productId.selectedVariant
-                                          .variant[0].parentVariant.variantName
-                                      : ""}
-                                    {value.productId.selectedVariant.variant[0]
-                                      ? "-"
-                                      : ""}
-                                    {value.productId.selectedVariant.variant[0]
-                                      ? value.productId.selectedVariant
-                                          .variant[0].value
-                                      : ""}
-                                  </small>
-                                  <br></br>
-                                  <small>
-                                    {value.productId.selectedVariant.variant[1]
-                                      ? " " +
-                                        value.productId.selectedVariant
-                                          .variant[1].parentVariant.variantName
-                                      : ""}
-                                    {value.productId.selectedVariant.variant[1]
-                                      ? "-"
-                                      : ""}
-                                    {value.productId.selectedVariant.variant[1]
-                                      ? value.productId.selectedVariant
-                                          .variant[1].value
-                                      : ""}
-                                  </small>
-                                  {value.productId.selectedVariant
-                                    .variant[1] ? (
-                                    <br></br>
-                                  ) : null}
-                                  <small>
-                                    {value.productId.selectedVariant.variant[2]
-                                      ? " " +
-                                        value.productId.selectedVariant
-                                          .variant[2].parentVariant.variantName
-                                      : ""}
-                                    {value.productId.selectedVariant.variant[2]
-                                      ? "-"
-                                      : ""}
-                                    {value.productId.selectedVariant.variant[2]
-                                      ? value.productId.selectedVariant
-                                          .variant[2].value
-                                      : ""}
-                                  </small>
-                                  {value.productId.selectedVariant
-                                    .variant[2] ? (
-                                    <br></br>
-                                  ) : null}
-                                </span>
-                              </p>
-                            </div>
+                              src="/assets/images/no-image.jpg"
+                              alt=""
+                              className="img-fluid w-100"
+                            />
                           </Link>
-                        </td>
-                      ) : null}
-                    </>
-                  ) : (
-                    <>
-                      {value.productId !== null ? (
-                        <div className="col-md-20 col-9 py-md-3 py-1 d-md-flex justify-content-center align-items-center">
-                          <div className="col-12 text-right px-0 text-capitalize">
-                            <p className="font-weight-medium mb-0">
+                        )}
+                      </>
+                    ) : (
+                      <>
+                        {" "}
+                        {value.productId !== null &&
+                        value.productId.productCatalogue !== null &&
+                        (value.productId.productCatalogue.imageUrls[0] ||
+                          value.productId.selectedVariant.imageUrls[0]) ? (
+                          <img
+                            src={
+                              value.productId.selectedVariant &&
+                              value.productId.selectedVariant.imageUrls.length >
+                                0
+                                ? value.productId.selectedVariant.imageUrls[0]
+                                    .url
+                                : value.productId.productCatalogue.imageUrls[0]
+                                    .url
+                            }
+                            alt=""
+                            className="img-fluid w-100"
+                          />
+                        ) : (
+                          <img
+                            src="/assets/images/no-image.jpg"
+                            alt=""
+                            className="img-fluid w-100"
+                          />
+                        )}
+                      </>
+                    )}
+
+                    {/* <img src="assets/images/product/organic-green-tea.png" alt="" className="img-fluid w-100" /> */}
+                  </div>
+                </td>
+                {/* </div> */}
+                {value.productId.delete === false ? (
+                  <>
+                    {value.productId !== null ? (
+                      <td className=" ">
+                        <Link
+                          to={{
+                            pathname:
+                              process.env.PUBLIC_URL +
+                              "/product-details/" +
+                              value.productId.slug,
+                          }}
+                        >
+                          <div
+                            style={{ cursor: "pointer" }}
+                            onClick={() => {
+                              dispatch(productdetail(null));
+                              dispatch(similarproduct([]));
+                            }}
+                            className="col-12 text-right px-0 text-capitalize"
+                          >
+                            <p className="font-weight-medium mb-0 text-truncate2 pr-2">
                               {value.productId.productCatalogue.name}
                             </p>
                             <p className="text-gray">
@@ -388,267 +321,329 @@ const OrderItems = ({ items, load, orderId, createdOn }) => {
                                 ) : null}
                               </span>
                             </p>
-                            <p style={{ color: "red" }}>
-                              Currently Unavailable
-                            </p>
                           </div>
+                        </Link>
+                      </td>
+                    ) : null}
+                  </>
+                ) : (
+                  <>
+                    {value.productId !== null ? (
+                      <div className="py-md-3 py-1 d-md-flex justify-content-center align-items-center">
+                        <div className=" text-right px-0 text-capitalize">
+                          <p className="font-weight-medium mb-0">
+                            {value.productId.productCatalogue.name}
+                          </p>
+                          <p className="text-gray">
+                            <span className="text-gray d-block text-uppercase">
+                              {" "}
+                              <small>
+                                {value.productId.selectedVariant.variant[0]
+                                  ? value.productId.selectedVariant.variant[0]
+                                      .parentVariant.variantName
+                                  : ""}
+                                {value.productId.selectedVariant.variant[0]
+                                  ? "-"
+                                  : ""}
+                                {value.productId.selectedVariant.variant[0]
+                                  ? value.productId.selectedVariant.variant[0]
+                                      .value
+                                  : ""}
+                              </small>
+                              <br></br>
+                              <small>
+                                {value.productId.selectedVariant.variant[1]
+                                  ? " " +
+                                    value.productId.selectedVariant.variant[1]
+                                      .parentVariant.variantName
+                                  : ""}
+                                {value.productId.selectedVariant.variant[1]
+                                  ? "-"
+                                  : ""}
+                                {value.productId.selectedVariant.variant[1]
+                                  ? value.productId.selectedVariant.variant[1]
+                                      .value
+                                  : ""}
+                              </small>
+                              {value.productId.selectedVariant.variant[1] ? (
+                                <br></br>
+                              ) : null}
+                              <small>
+                                {value.productId.selectedVariant.variant[2]
+                                  ? " " +
+                                    value.productId.selectedVariant.variant[2]
+                                      .parentVariant.variantName
+                                  : ""}
+                                {value.productId.selectedVariant.variant[2]
+                                  ? "-"
+                                  : ""}
+                                {value.productId.selectedVariant.variant[2]
+                                  ? value.productId.selectedVariant.variant[2]
+                                      .value
+                                  : ""}
+                              </small>
+                              {value.productId.selectedVariant.variant[2] ? (
+                                <br></br>
+                              ) : null}
+                            </span>
+                          </p>
+                          <p style={{ color: "red" }}>Currently Unavailable</p>
                         </div>
-                      ) : null}
-                    </>
-                  )}
+                      </div>
+                    ) : null}
+                  </>
+                )}
 
-                  <td className="">
-                    <p
-                      style={{ marginLeft: "8em" }}
-                      className="font-weight-medium text-light-success "
-                    >
-                      ₹<span>{value.price}</span>
-                      {"\n"}
-                      <span className="text-gray ml-1">x </span>
-                      {"\n"}
-                      <span className="text-gray ">{value.quantity}</span>
-                    </p>
-                  </td>
-                  <td >
-                    <div style={{ marginLeft: "4em" }} className="mb-4 pb-2">
-                      {/* {value.isCancelled===true&&value.isDelivered===false?"Cancelled":"" }
+                <td className="">
+                  <p
+                    style={{ marginLeft: "8em" }}
+                    className="font-weight-medium text-light-success "
+                  >
+                    ₹<span>{value.price}</span>
+                    {"\n"}
+                    <span className="text-gray ml-1">x </span>
+                    {"\n"}
+                    <span className="text-gray ">{value.quantity}</span>
+                  </p>
+                </td>
+                <td>
+                  <div style={{ marginLeft: "4em" }} className="mb-4 pb-2">
+                    {/* {value.isCancelled===true&&value.isDelivered===false?"Cancelled":"" }
                                            {value.isCancelled===true&&value.isDelivered===false?"Cancelled":"" }
                                           Status:Ordered */}
 
-                      {value.isReturn === false ? (
-                        <>
-                          {value.isCancelled === true ? (
-                            <span className="isCancelled">Cancelled</span>
-                          ) : value.isDelivered === true ? (
-                            <span className="isDelivered">Delivered</span>
-                          ) : value.isShipped === true ? (
-                            <span className="isShipped">Shipped</span>
-                          ) : (
-                            <span className="isProgress">In Progress</span>
-                          )}
-                        </>
-                      ) : null}
+                    {value.isReturn === false ? (
+                      <>
+                        {value.isCancelled === true ? (
+                          <span className="isCancelled">Cancelled</span>
+                        ) : value.isDelivered === true ? (
+                          <span className="isDelivered">Delivered</span>
+                        ) : value.isShipped === true ? (
+                          <span className="isShipped">Shipped</span>
+                        ) : (
+                          <span className="isProgress">{orderStatus}</span>
+                        )}
+                      </>
+                    ) : null}
 
-                      <br />
-                      <br />
-                      {value.isDelivered === true ? (
-                        <>
-                          {value.isReturn === false && checkreturn() ? (
-                            <button
-                              className="return-button btn btn-primary"
-                              onClick={handleChange}
+                    <br />
+                    <br />
+                    {value.isDelivered === true ? (
+                      <>
+                        {value.isReturn === false && checkreturn() ? (
+                          <button
+                            className="return-button btn btn-primary"
+                            onClick={handleChange}
+                          >
+                            Return
+                          </button>
+                        ) : (
+                          <>
+                            <span>Return Status</span>
+                            <br />
+                            <span className="isReturn">
+                              {value.returnStatus}
+                            </span>
+                            <br />
+                            <div
+                              onClick={() => {
+                                window.location.href = value.invoiceLink;
+                              }}
+                              className="cancel-button btn-primary mt-4"
                             >
-                              Return
-                            </button>
-                          ) : (
-                            <>
-                              <span>Return Status</span>
-                              <br />
-                              <span className="isReturn">
-                                {value.returnStatus}
-                              </span>
-                              <br/>
-                              <div
-onClick={() => {
-  window.location.href = value.invoiceLink;
-}}
-className="cancel-button btn-primary mt-4"
->
-Download Invoice
-</div>
-                            </>
-                          )}
-                        </>
-                      ) : null}
-                    </div>
-                  </td>
-                  </tr>
-                  {value.productId !== null &&
-                  value.productId.canReview === true &&
-                  value.isDelivered === true &&
-                  value.isReturn === false ? (
-                    <div className="col-lg-20 col-md-auto col-auto order-3 order-md-6 py-md-3 mb-3 p-0 d-md-flex justify-content-center align-items-center">
-                      <button
-                        onClick={() => seti1(index)}
-                        className="btn btn-sm text-warning text-uppercase mb-3"
-                        type="button"
-                        data-toggle="collapse"
-                        data-target="#view-detail1-review1"
-                        aria-expanded="false"
-                        aria-controls="view-detail1-review1"
-                      >
-                        WRITE A REVIEW
-                      </button>
-                    </div>
-                  ) : null}
-                  {value.productId !== null &&
-                  value.productId.canReview === false &&
-                  value.isDelivered === true &&
-                  value.isReturn === false ? (
-                    <div className="col-lg-20 col-md-auto col-auto order-3 order-md-6 py-md-3 mb-3 p-0 d-md-flex justify-content-center align-items-center">
-                      <button
-                        onClick={() => {
-                          if (i === null) {
-                            seti(index);
-                          } else {
-                            seti(null);
-                          }
-                        }}
-                        className="btn btn-sm text-warning text-uppercase mb-3"
-                        type="button"
-                      >
-                        View Review
-                      </button>{" "}
-                    </div>
-                  ) : null}
-                
-                <div
-                  style={{ display: i1 === index ? "" : "none" }}
-                  className="row"
-                >
-                  <div className="col-12">
-                    <div className="col">
-                      <div className="collapse" id="view-detail1-review1">
-                        <form onSubmit={(e) => e.preventDefault()} action>
-                          <div className="row">
-                            <div className="star-box ml-4">
-                              {/* <span>Your rating:</span> */}
-                              <div className="ratting-star">
-                                {/* <ReactStars
+                              Download Invoice
+                            </div>
+                          </>
+                        )}
+                      </>
+                    ) : null}
+                  </div>
+                </td>
+              </tr>
+              {value.productId !== null &&
+              value.productId.canReview === true &&
+              value.isDelivered === true &&
+              value.isReturn === false ? (
+                <div className="col-lg-20 col-md-auto col-auto order-3 order-md-6 py-md-3 mb-3 p-0 d-md-flex justify-content-center align-items-center">
+                  <button
+                    onClick={() => seti1(index)}
+                    className="btn btn-sm text-warning text-uppercase mb-3"
+                    type="button"
+                    data-toggle="collapse"
+                    data-target="#view-detail1-review1"
+                    aria-expanded="false"
+                    aria-controls="view-detail1-review1"
+                  >
+                    WRITE A REVIEW
+                  </button>
+                </div>
+              ) : null}
+              {value.productId !== null &&
+              value.productId.canReview === false &&
+              value.isDelivered === true &&
+              value.isReturn === false ? (
+                <div className="col-lg-20 col-md-auto col-auto order-3 order-md-6 py-md-3 mb-3 p-0 d-md-flex justify-content-center align-items-center">
+                  <button
+                    onClick={() => {
+                      if (i === null) {
+                        seti(index);
+                      } else {
+                        seti(null);
+                      }
+                    }}
+                    className="btn btn-sm text-warning text-uppercase mb-3"
+                    type="button"
+                  >
+                    View Review
+                  </button>{" "}
+                </div>
+              ) : null}
+
+              <div
+                style={{ display: i1 === index ? "" : "none" }}
+                className="row"
+              >
+                <div className="col-12">
+                  <div className="col">
+                    <div className="collapse" id="view-detail1-review1">
+                      <form onSubmit={(e) => e.preventDefault()} action>
+                        <div className="row">
+                          <div className="star-box ml-4">
+                            {/* <span>Your rating:</span> */}
+                            <div className="ratting-star">
+                              {/* <ReactStars
                                             count={5}
                                             value={updateRating.rating1}
                                             onChange={ratingChanged1}
                                             size={24}
                                             activeColor="#ffd700"
                                           /> */}
-                                <StarRatings
-                                  rating={updateRating.rating1}
-                                  starRatedColor="#ffd700"
-                                  starHoverColor="#ffd700"
-                                  starDimension="40px"
-                                  starSpacing="15px"
-                                  changeRating={ratingChanged1}
-                                  numberOfStars={5}
-                                  name="rating"
-                                />
-                              </div>
+                              <StarRatings
+                                rating={updateRating.rating1}
+                                starRatedColor="#ffd700"
+                                starHoverColor="#ffd700"
+                                starDimension="40px"
+                                starSpacing="15px"
+                                changeRating={ratingChanged1}
+                                numberOfStars={5}
+                                name="rating"
+                              />
                             </div>
                           </div>
-                          <textarea
-                            value={updateRating.review1}
-                            onChange={(e) =>
+                        </div>
+                        <textarea
+                          value={updateRating.review1}
+                          onChange={(e) =>
+                            setUpdateRating({
+                              ...updateRating,
+                              review1: e.target.value,
+                            })
+                          }
+                          name
+                          id
+                          rows={2}
+                          className="form-control bg-light-gray border-0 mt-3"
+                          placeholder="Write a Review..."
+                          defaultValue={""}
+                        />
+                        <div className="text-right col-12">
+                          <button
+                            onClick={() => {
                               setUpdateRating({
                                 ...updateRating,
-                                review1: e.target.value,
-                              })
-                            }
-                            name
-                            id
-                            rows={2}
-                            className="form-control bg-light-gray border-0 mt-3"
-                            placeholder="Write a Review..."
-                            defaultValue={""}
-                          />
-                          <div className="text-right col-12">
-                            <button
-                              onClick={() => {
-                                setUpdateRating({
-                                  ...updateRating,
-                                  rating1: 0,
-                                  review1: "",
-                                });
-                                seti1(null);
-                              }}
-                              data-toggle="collapse"
-                              data-target="#view-detail1-review1"
-                              aria-expanded="false"
-                              aria-controls="view-detail1-review1"
-                              className="btn btn-sm my-3 btn-outline-primary mr-2"
-                            >
-                              Cancel
-                            </button>
-                            <button
-                              onClick={() =>
-                                addReview(value.productId.productId)
-                              }
-                              className="btn btn-sm my-3 btn-primary"
-                            >
-                              Submit
-                            </button>
-                            <button
-                              ref={myRefname}
-                              style={{ display: "none" }}
-                              data-toggle="collapse"
-                              data-target="#view-detail1-review1"
-                              aria-expanded="false"
-                              aria-controls="view-detail1-review1"
-                              className="btn btn-sm my-3 btn-primary"
-                            >
-                              Submit
-                            </button>
-                          </div>
-                        </form>
-                      </div>
+                                rating1: 0,
+                                review1: "",
+                              });
+                              seti1(null);
+                            }}
+                            data-toggle="collapse"
+                            data-target="#view-detail1-review1"
+                            aria-expanded="false"
+                            aria-controls="view-detail1-review1"
+                            className="btn btn-sm my-3 btn-outline-primary mr-2"
+                          >
+                            Cancel
+                          </button>
+                          <button
+                            onClick={() => addReview(value.productId.productId)}
+                            className="btn btn-sm my-3 btn-primary"
+                          >
+                            Submit
+                          </button>
+                          <button
+                            ref={myRefname}
+                            style={{ display: "none" }}
+                            data-toggle="collapse"
+                            data-target="#view-detail1-review1"
+                            aria-expanded="false"
+                            aria-controls="view-detail1-review1"
+                            className="btn btn-sm my-3 btn-primary"
+                          >
+                            Submit
+                          </button>
+                        </div>
+                      </form>
                     </div>
                   </div>
                 </div>
+              </div>
 
-                {i === index ? (
-                  <div className="row">
-                    <div className="col-12">
-                      <div className="col">
-                        <div>
-                          <div className="row">
-                            <div className="star-box ml-4">
-                              {/* <span>Your rating:</span> */}
-                              <div className="ratting-star">
-                                {/* <ReactStars
+              {i === index ? (
+                <div className="row">
+                  <div className="col-12">
+                    <div className="col">
+                      <div>
+                        <div className="row">
+                          <div className="star-box ml-4">
+                            {/* <span>Your rating:</span> */}
+                            <div className="ratting-star">
+                              {/* <ReactStars
                                             count={5}
                                             value={value.productId.rating}
                                            
                                             size={24}
                                             activeColor="#ffd700"
                                           /> */}
-                                <StarRatings
-                                  rating={value.productId.rating}
-                                  starRatedColor="#ffd700"
-                                  starHoverColor="#ffd700"
-                                  // changeRating={ratingChanged1}
-                                  starDimension="40px"
-                                  starSpacing="15px"
-                                  numberOfStars={5}
-                                  name="rating"
-                                />
-                              </div>
+                              <StarRatings
+                                rating={value.productId.rating}
+                                starRatedColor="#ffd700"
+                                starHoverColor="#ffd700"
+                                // changeRating={ratingChanged1}
+                                starDimension="40px"
+                                starSpacing="15px"
+                                numberOfStars={5}
+                                name="rating"
+                              />
                             </div>
                           </div>
-                          <div className="row">
-                            <span className="ml-4">Your review: </span>
+                        </div>
+                        <div className="row">
+                          <span className="ml-4">Your review: </span>
 
-                            <p>{value.productId.review}</p>
-                          </div>
-                          <div className="row ">
-                            <button
-                              onClick={() => seti(null)}
-                              className="btn btn-sm my-3 btn-outline-primary ml-4"
-                            >
-                              Ok
-                            </button>
-                          </div>
+                          <p>{value.productId.review}</p>
+                        </div>
+                        <div className="row ">
+                          <button
+                            onClick={() => seti(null)}
+                            className="btn btn-sm my-3 btn-outline-primary ml-4"
+                          >
+                            Ok
+                          </button>
                         </div>
                       </div>
                     </div>
                   </div>
-                ) : null}
+                </div>
+              ) : null}
               {/* </div> */}
-              </>
+            </>
             // </div>
           );
         })
       ) : (
         <div></div>
       )}
-      </>
+    </>
     // </div>
   );
 };
