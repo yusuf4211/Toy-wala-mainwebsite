@@ -100,8 +100,7 @@ const ChangeMobileNumber = () => {
 
         if (res.success === true) {
           setMessage("OTP Sent Successfully");
-          if (verifystate === true) 
-          setModalShow2(true);
+          if (verifystate === true) setModalShow2(true);
           else setModalShow(true);
           // alert("OTP Sent Successfully")
           // addToast("OTP Sent", { appearance: "success", autoDismiss: true });
@@ -190,15 +189,12 @@ const ChangeMobileNumber = () => {
     }
   };
 
-
-
   const onlyNumberAllow1 = (e) => {
     const re = /[0-9]+/g;
     if (!re.test(e.key)) {
       e.preventDefault();
     }
   };
-  
 
   const handleSubmit = (event) => {
     event.preventDefault();
@@ -235,16 +231,19 @@ const ChangeMobileNumber = () => {
           let res = JSON.parse(response.data);
 
           if (res.success === true) {
-            addToast("Otp Verified successfully", { appearance: "success", autoDismiss: true });
+            addToast("Otp Verified successfully", {
+              appearance: "success",
+              autoDismiss: true,
+            });
             setModalShow1(false);
             setModalShow4(false);
-            
+
             if (loginstate === false) {
               setModalShow4(false);
               // setMessage(
               //   "Email Activation Link Has Been Sent.Please Click On the Link Recieved On Your Email To Verify It"
               // );
-              window.reload()
+              window.reload();
               // setModalShow1(false);
               // dispatch(loginState(false));
               // handleClick()
@@ -275,7 +274,7 @@ const ChangeMobileNumber = () => {
                 autoDismiss: true,
               });
               setModalShow1(false);
-              window.reload()
+              window.reload();
             }
           } else {
             seterror(res.message);
@@ -291,7 +290,7 @@ const ChangeMobileNumber = () => {
         });
     }
   };
-  
+
   return (
     <div
       className="modal fade custom-modal"
@@ -421,7 +420,7 @@ const ChangeMobileNumber = () => {
                     data-dismiss="modal"
                     aria-label="Close"
                   >
-                     <i className="fas fa-chevron-left" /> 
+                    <i className="fas fa-chevron-left" />
                   </button>
                 </div>
               ) : null}
@@ -467,12 +466,27 @@ const ChangeMobileNumber = () => {
                     {/* <span className="text-warning ti-close" /> */}
                   </button>
                 </NavLink>
-                <button className="border-0 bg-none h5 text-warning" data-target="#login-signup-modal" data-toggle="modal" aria-expanded="false" aria-controls="login-signup-modal-title" data-dismiss="modal" aria-label="Close">
-                    <span className="text-warning ti-close" />
-
-                    </button>
+                <button
+                  className="border-0 bg-none h5 text-warning"
+                  data-target="#login-signup-modal"
+                  data-toggle="modal"
+                  aria-expanded="false"
+                  aria-controls="login-signup-modal-title"
+                  data-dismiss="modal"
+                  aria-label="Close"
+                >
+                  <span className="text-warning ti-close" />
+                </button>
               </div>
-              <button class="border-0 bg-none h5 text-warning" data-target="#login-signup-modal" data-toggle="modal" aria-expanded="false" aria-controls="login-signup-modal-title" data-dismiss="modal" aria-label="Close">
+              <button
+                class="border-0 bg-none h5 text-warning"
+                data-target="#login-signup-modal"
+                data-toggle="modal"
+                aria-expanded="false"
+                aria-controls="login-signup-modal-title"
+                data-dismiss="modal"
+                aria-label="Close"
+              >
                 {/* <i class="fas fa-chevron-left">
                   </i> */}
               </button>
