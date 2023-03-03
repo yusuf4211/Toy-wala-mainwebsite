@@ -420,9 +420,8 @@ const OrderItems = ({ items, load, orderId, createdOn, orderStatus }) => {
                           <span className="isDelivered">Delivered</span>
                         ) : value.isShipped === true ? (
                           <span className="isShipped">Shipped</span>
-                        ) : (
-                          <span className="isProgress">{orderStatus}</span>
-                        )}
+                        ) : // <span className="isProgress">{orderStatus}</span>
+                        null}
                       </>
                     ) : null}
 
@@ -439,7 +438,7 @@ const OrderItems = ({ items, load, orderId, createdOn, orderStatus }) => {
                           </button>
                         ) : (
                           <>
-                            <span>Return Status</span>
+                            {/* <span>Return Status</span> */}
                             <br />
                             <span className="isReturn">
                               {value.returnStatus}
