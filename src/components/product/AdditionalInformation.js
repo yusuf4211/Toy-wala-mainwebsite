@@ -9,7 +9,7 @@ import { useEffect } from "react";
 
 const AdditionalInformation = () => {
   const { PRODUCTBYSLUG, SLUG } = useSelector((state) => state);
-  console.log("productBySlug ===> ", PRODUCTBYSLUG);
+  console.log("productBySlug ===> ", PRODUCTBYSLUG.ageGroup);
   // console.log("slugiiiiii is here", SLUG);
   // useEffect(() =>
   // {
@@ -168,13 +168,29 @@ const AdditionalInformation = () => {
                       PRODUCTBYSLUG.ageGroup.maxAge === 4
                         ? "3-4 Years"
                         : null}
+                      {PRODUCTBYSLUG.ageGroup.minAge === 1 &&
+                      PRODUCTBYSLUG.ageGroup.maxAge === 5
+                        ? "1-5 Years"
+                        : null}
                       {PRODUCTBYSLUG.ageGroup.minAge === 5 &&
                       PRODUCTBYSLUG.ageGroup.maxAge === 7
                         ? "5-7 Years"
                         : null}
+                      {PRODUCTBYSLUG.ageGroup.minAge === 1 &&
+                      PRODUCTBYSLUG.ageGroup.maxAge === 8
+                        ? "1-8 Years"
+                        : null}
+                      {PRODUCTBYSLUG.ageGroup.minAge === 1 &&
+                      PRODUCTBYSLUG.ageGroup.maxAge === 10
+                        ? "1-10 Years"
+                        : null}
                       {PRODUCTBYSLUG.ageGroup.minAge === 8 &&
                       PRODUCTBYSLUG.ageGroup.maxAge === 11
                         ? "8-11 Years"
+                        : null}
+                      {PRODUCTBYSLUG.ageGroup.minAge === 1 &&
+                      PRODUCTBYSLUG.ageGroup.maxAge === 12
+                        ? "1-12 Years"
                         : null}
                       {PRODUCTBYSLUG.ageGroup.minAge === 12 &&
                       PRODUCTBYSLUG.ageGroup.maxAge === 100
