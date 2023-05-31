@@ -4,19 +4,14 @@ import { Link } from "react-router-dom";
 import { useSelector, useDispatch } from "react-redux";
 import loadjs from "loadjs";
 import Slider from "react-slick/lib/slider";
-
 import { categoryslug } from "../../actions/homepage";
-import {
-  loadbrand,
-  loadSubcategorybycategory,
-  loadProductbycategory,
-} from "../../actions/product";
+import { loadbrand, loadSubcategorybycategory, loadProductbycategory } from "../../actions/product";
 
 const Categories = () => {
   const dispatch = useDispatch();
   const [show, setShow] = React.useState(false);
   const { NAVDATA, CATSLUG, authenticated } = useSelector((state) => state);
-  console.log("rjjjjj======>>>>", CATSLUG);
+
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
@@ -33,6 +28,7 @@ const Categories = () => {
       });
     });
   });
+
   function SamplePrevArrow(props) {
     const { className, style, onClick } = props;
     return (
@@ -67,11 +63,12 @@ const Categories = () => {
 
   var settings = {
     dots: false,
-    infinite: false,
-    speed: 500,
-    slidesToShow: 8,
-    slidesToScroll: 2,
+    infinite: true,
+    speed: 300,
+    slidesToShow: 7,
+    slidesToScroll: 1,
     initialSlide: 0,
+    autoplay: true,
     // centerMode: true,
     // variableWidth: true,
     prevArrow: <SamplePrevArrow />,
@@ -80,7 +77,7 @@ const Categories = () => {
       {
         breakpoint: 1300,
         settings: {
-          slidesToShow: 8,
+          slidesToShow: 7,
           slidesToScroll: 1,
         },
       },
@@ -88,7 +85,7 @@ const Categories = () => {
         breakpoint: 992,
         settings: {
           slidesToShow: 7,
-          slidesToScroll: 2,
+          slidesToScroll: 1,
         },
       },
       {
@@ -175,16 +172,13 @@ const Categories = () => {
                 <Slider {...settings}>
                   {NAVDATA.length > 0
                     ? NAVDATA.map((value, index) => {
-                        console.log(value, "imageValue");
                         return (
                           <Link
+                            key={index}
                             to={
                               authenticated
-                                ? +"/toyvala-shop/" + value.slug + "?page=1"
-                                : process.env.PUBLIC_URL +
-                                  "/shop/" +
-                                  value.slug +
-                                  "?page=1"
+                                ? `${process.env.PUBLIC_URL}/toyvala-shop/${value.slug}?page=1`
+                                : `${process.env.PUBLIC_URL}/shop/${value.slug}?page=1`
                             }
                             className=" text-center w-100"
                           >
@@ -198,7 +192,6 @@ const Categories = () => {
                                   dispatch(loadbrand());
                                 }}
                               >
-                                {console.log(value.image, "image@123")}
                                 {value.image === "" ? (
                                   <img
                                     src="/assets/images/no-image.jpg"
@@ -228,17 +221,8 @@ const Categories = () => {
                                     }}
                                   />
                                 )}
-                                <div
-                                  className="card-body px-0 pb-0"
-                                  style={{ margin: "auto", padding: "15px" }}
-                                >
-                                  <p
-                                    className={
-                                      CATSLUG === value.slug
-                                        ? "brand-nav-color text-capitalize pt-2"
-                                        : "text-capitalize pt-2"
-                                    }
-                                  >
+                                <div className="card-body px-0 pb-0" style={{ margin: "auto", padding: "15px" }}>
+                                  <p className={CATSLUG === value.slug ? "brand-nav-color text-capitalize pt-2" : "text-capitalize pt-2"}>
                                     {value.name}
                                   </p>
                                 </div>
