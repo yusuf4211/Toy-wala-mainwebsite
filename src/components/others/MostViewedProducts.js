@@ -79,7 +79,7 @@ const MostViewedProducts = () => {
         // style={{ ...style, display: "block", background: "red" }}
         onClick={onClick}
       >
-        <button className="btn  px-2 sprite-icon icon-arrow-right w-40p slick-arrow most_viewed" style={{left:"28px"}}>
+        <button className="btn  px-2 sprite-icon icon-arrow-right w-40p slick-arrow most_viewed" style={{ left: "28px" }}>
           {/* <i class="bi bi-arrow-right-short h3 text-white"></i> */}
         </button>
       </div>
@@ -122,10 +122,7 @@ const MostViewedProducts = () => {
     ],
   };
   return (
-    <section
-      style={{ display: MOSTVIEWED.length > 3 ? "" : "none" }}
-      className="viewed-product pt-0 px-md-5"
-    >
+    <section style={{ display: MOSTVIEWED.length > 3 ? "" : "none" }} className="viewed-product pt-0 px-md-5">
       {/* <section style={{display:MOSTVIEWED.length>0?"":"none"}} className="viewed-product pt-0"> */}
       {/* {show===false?(  <div className='flone-preloader-wrapper'>
             <div className='flone-preloader'>
@@ -143,10 +140,7 @@ const MostViewedProducts = () => {
         aria-controls="login-signup-modal-title"
         data-href="#login"
       ></button>
-      <div
-        style={{ display: show ? "" : "none" }}
-        className="container-fluid px-md-5 padding0"
-      >
+      <div style={{ display: show ? "" : "none" }} className="container-fluid px-md-5 padding0">
         <div className="row section-heading text-center justify-content-center">
           <h2 className="main-heading">Most Viewed Toys</h2>
         </div>
@@ -156,155 +150,107 @@ const MostViewedProducts = () => {
           </div>
         ) : (
           <div className="product-items-carousel">
-                 <Slider {...settings}>
-            {MOSTVIEWED && MOSTVIEWED.length > 0
-              ? MOSTVIEWED.map((value, index) => {
-                  return (
-                    <div
-                      style={{ cursor: "pointer" }}
-                      className=""
-                    >
-                      <div
-                        href="/"
-                        className="card product product-simple product-size px-3"
-                      >
-                        <div className="product-simple-top pb-4">
-                          <div className="d-flex justify-content-end">
-                            <span className="badge badge-info">
-                              -
-                              {Math.abs(
-                                parseInt(
-                                  ((value.mrp - value.price) / value.mrp) * 100
-                                )
-                              )}
-                              %
-                            </span>
-                          </div>
-                          {value.productCatalogue !== null &&
-                          (value.productCatalogue.imageUrls[0] ||
-                            value.selectedVariant.imageUrls[0]) ? (
-                            <Link
-                              to={{
-                                pathname:
-                                  process.env.PUBLIC_URL +
-                                  "/product-details/" +
-                                  value.slug,
-                              }}
-                              target="_blank"
-                            >
-                              <img
-                                onClick={() => {
-                                  dispatch(productdetail(null));
-                                  dispatch(similarproduct([]));
+            <Slider {...settings}>
+              {MOSTVIEWED && MOSTVIEWED.length > 0
+                ? MOSTVIEWED.map((value, index) => {
+                    return (
+                      <div style={{ cursor: "pointer" }} className="">
+                        <div href="/" className="card product product-simple product-size px-3">
+                          <div className="product-simple-top pb-4">
+                            <div className="d-flex justify-content-end">
+                              <span className="badge badge-info">
+                                -{Math.abs(parseInt(((value.mrp - value.price) / value.mrp) * 100))}%
+                              </span>
+                            </div>
+                            {value.productCatalogue !== null &&
+                            (value.productCatalogue.imageUrls[0] || value.selectedVariant.imageUrls[0]) ? (
+                              <Link
+                                to={{
+                                  pathname: process.env.PUBLIC_URL + "/product-details/" + value.slug,
                                 }}
-                                src={
-                                  value.selectedVariant &&
-                                  value.selectedVariant.imageUrls.length > 0
-                                    ? value.selectedVariant.imageUrls[0].url
-                                    : value.productCatalogue.imageUrls[0].url
-                                }
-                                alt=""
-                                className="img-fluid w-100"
-                              />
-                            </Link>
-                          ) : (
-                            <img
-                              src="/assets/images/no-image.jpg"
-                              alt=""
-                              style={{ width: "100%", hight: "250px" }}
-                            />
-                          )}
-                          {/* <img src="assets/images/product/ferrero-rocher.png" alt="" className="img-fluid w-100" /> */}
-                          {value.stock === 0 ? (
-                            <div className="text-center px-sm-3 mt-4 mb-3">
-                              <p style={{ color: "red" }}>Out Of Stock</p>
-                              {/* <button onClick={()=>addToCart(value._id,addToast)} className="btn btn-outline-primary rounded-pill btn-block">Add to Cart</button> */}
-                            </div>
-                          ) : (
-                            <div className="text-center  mt-4">
-                              <button
-                                onClick={() => addToCart(value._id, addToast)}
-                                className="btn btn-outline-primary rounded-pill  btn-block"
+                                target="_blank"
                               >
-                                Add to Cart
-                              </button>
-                            </div>
-                          )}{" "}
+                                <img
+                                  onClick={() => {
+                                    dispatch(productdetail(null));
+                                    dispatch(similarproduct([]));
+                                  }}
+                                  src={
+                                    value.selectedVariant && value.selectedVariant.imageUrls.length > 0
+                                      ? value.selectedVariant.imageUrls[0].url
+                                      : value.productCatalogue.imageUrls[0].url
+                                  }
+                                  alt=""
+                                  className="img-fluid w-100"
+                                />
+                              </Link>
+                            ) : (
+                              <img src="/assets/images/no-image.jpg" alt="" style={{ width: "100%", hight: "250px" }} />
+                            )}
+                            {/* <img src="assets/images/product/ferrero-rocher.png" alt="" className="img-fluid w-100" /> */}
+                            {value.stock === 0 ? (
+                              <div className="text-center px-sm-3 mt-4 mb-3">
+                                <p style={{ color: "red" }}>Out Of Stock</p>
+                                {/* <button onClick={()=>addToCart(value._id,addToast)} className="btn btn-outline-primary rounded-pill btn-block">Add to Cart</button> */}
+                              </div>
+                            ) : (
+                              <div className="text-center  mt-4">
+                                <button
+                                  onClick={() => addToCart(value._id, addToast)}
+                                  className="btn btn-outline-primary rounded-pill  btn-block"
+                                >
+                                  Add to Cart
+                                </button>
+                              </div>
+                            )}{" "}
+                          </div>
                         </div>
-                      </div>
-                      <Link
-                        to={{
-                          pathname:
-                            process.env.PUBLIC_URL +
-                            "/product-details/" +
-                            value.slug,
-                        }}
-                      >
-                        <div
-                          onClick={() => {
-                            dispatch(productdetail(null));
-                            dispatch(similarproduct([]));
+                        <Link
+                          to={{
+                            pathname: process.env.PUBLIC_URL + "/product-details/" + value.slug,
                           }}
-                          className="card-body text-center text-capitalize"
                         >
-                          <span
-                            href="/"
-                            className="card product product-simple"
-                          ></span>
-                          <span
-                            href="/"
-                            className="mb-2 product-name text-capitalize"
+                          <div
+                            onClick={() => {
+                              dispatch(productdetail(null));
+                              dispatch(similarproduct([]));
+                            }}
+                            className="card-body text-center text-capitalize"
                           >
-                            {value.catalogueName}
-                          </span>
-                          <br />
-                          <small>
-                            {value.selectedVariant.variant[0]
-                              ? "(" +
-                                value.selectedVariant.variant[0].parentVariant
-                                  .variantName
-                              : ""}
-                            {value.selectedVariant.variant[0] ? "-" : ""}
-                            {value.selectedVariant.variant[0]
-                              ? value.selectedVariant.variant[0].value
-                              : ""}
-                          </small>
-                          <small>
-                            {value.selectedVariant.variant[1]
-                              ? ", " +
-                                value.selectedVariant.variant[1].parentVariant
-                                  .variantName
-                              : ""}
-                            {value.selectedVariant.variant[1] ? "-" : ""}
-                            {value.selectedVariant.variant[1]
-                              ? value.selectedVariant.variant[1].value
-                              : ""}
-                          </small>
-                          {value.selectedVariant.variant[2] ? "," : ""}
-                          {value.selectedVariant.variant[1] ? <br></br> : null}
-                          <small>
-                            {value.selectedVariant.variant[2]
-                              ? " " +
-                                value.selectedVariant.variant[2].parentVariant
-                                  .variantName
-                              : ""}
-                            {value.selectedVariant.variant[2] ? "-" : ""}
-                            {value.selectedVariant.variant[2]
-                              ? value.selectedVariant.variant[2].value + ")"
-                              : ""}
-                          </small>
-                          {value.selectedVariant.variant[2] ? <br></br> : null}
-                          <p className="product-price">
-                            <i className="fas fa-rupee-sign" /> {value.price}
-                          </p>
-                        </div>
-                      </Link>
-                    </div>
-                  );
-                })
-              : null}
-              </Slider>
-           </div>
+                            <span href="/" className="card product product-simple"></span>
+                            <span href="/" className="mb-2 product-name text-capitalize">
+                              {value.catalogueName}
+                            </span>
+                            <br />
+                            <small>
+                              {value.selectedVariant.variant[0] ? "(" + value.selectedVariant.variant[0].parentVariant.variantName : ""}
+                              {value.selectedVariant.variant[0] ? "-" : ""}
+                              {value.selectedVariant.variant[0] ? value.selectedVariant.variant[0].value : ""}
+                            </small>
+                            <small>
+                              {value.selectedVariant.variant[1] ? ", " + value.selectedVariant.variant[1].parentVariant.variantName : ""}
+                              {value.selectedVariant.variant[1] ? "-" : ""}
+                              {value.selectedVariant.variant[1] ? value.selectedVariant.variant[1].value : ""}
+                            </small>
+                            {value.selectedVariant.variant[2] ? "," : ""}
+                            {value.selectedVariant.variant[1] ? <br></br> : null}
+                            <small>
+                              {value.selectedVariant.variant[2] ? " " + value.selectedVariant.variant[2].parentVariant.variantName : ""}
+                              {value.selectedVariant.variant[2] ? "-" : ""}
+                              {value.selectedVariant.variant[2] ? value.selectedVariant.variant[2].value + ")" : ""}
+                            </small>
+                            {value.selectedVariant.variant[2] ? <br></br> : null}
+                            <p className="product-price">
+                              <i className="fas fa-rupee-sign" /> {value.price}
+                            </p>
+                          </div>
+                        </Link>
+                      </div>
+                    );
+                  })
+                : null}
+            </Slider>
+          </div>
         )}
       </div>
     </section>
