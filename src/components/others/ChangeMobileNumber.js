@@ -249,11 +249,11 @@ const ChangeMobileNumber = () => {
               // handleClick()
             } else {
               if (
-                res.data.profile.mobileVerified === true &&
+                res.data.profile.mobileVerified === true ||
                 res.data.profile.emailVerified === false
               ) {
                 sendactivationlink(res.sessionId);
-                return 0;
+                
               }
               if (res.data.profile.active === false) {
                 setMessage("You have been banned from using this website");

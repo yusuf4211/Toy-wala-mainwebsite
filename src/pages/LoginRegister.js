@@ -378,23 +378,23 @@ const LoginRegister = () => {
         console.log("rjha", res);
         if (res.success === true) {
           if (
-            res.data.profile.mobileVerified === false &&
+            res.data.profile.mobileVerified === false ||
             res.data.profile.emailVerified === false
           ) {
             resendotp1(res.data.profile.mobile);
           } else if (
-            res.data.profile.mobileVerified === true &&
+            res.data.profile.mobileVerified === true ||
             res.data.profile.emailVerified === false
           ) {
             sendactivationlink(res.sessionId);
           } else if (
-            res.data.profile.mobileVerified === false &&
+            res.data.profile.mobileVerified === false ||
             res.data.profile.emailVerified === true
           ) {
             console.log("--- resend-----");
             resendotp1(res.data.profile.mobile);
           } else if (
-            res.data.profile.mobileVerified === true &&
+            res.data.profile.mobileVerified === true ||
             res.data.profile.emailVerified === true
           ) {
             if (res.data.profile.active === false) {
